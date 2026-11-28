@@ -75,6 +75,12 @@ A profile line can leave engines out of its job with `SHACL_SKIP=<engine>`, as
 [`../profiles/shacl.txt`](../profiles/shacl.txt) does for GraphDB on all of RINF; the SHACL report
 shows such an engine as skipped, with the reason.
 
+Before a full run that will be published, check the engine versions: the defaults are pinned
+(see the top-level README, "Engine versions"). Bump one only on purpose, in its engine script
+(and, for QLever, in `env.py` too), and rerun every engine's results that the new version
+changes. After the run, check that each results folder's `env.json` names an image digest for
+every engine that ran.
+
 ### Inputs that cannot be generated
 
 [`../data/fetch_inputs.sh`](../data/fetch_inputs.sh) downloads them once per server:

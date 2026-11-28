@@ -14,6 +14,56 @@ def out(*cmd):
         return f"n/a ({e})"
 
 
+# QLever publishes no releases; its default image is pinned to one build (tripletrail-bench#99).
+# Keep in step with engines/qlever.sh.
+QLEVER_IMAGE = "mirror.gcr.io/adfreiburg/qlever:commit-ba7b74ccb0"
+FORMAT = "{{.Id}}|{{join .RepoTags \",\"}}|{{join .RepoDigests \",\"}}"
+
+
+def image(ref, base=None):
+    """What `docker image inspect` says of an engine image: its id, tags and registry digests;
+    "not pulled" when neither the name nor its docker.io fallback is here. base: the image a
+    locally built one (maplib's) starts from, recorded as well."""
+    names = [ref]
+    registry, _, path = ref.partition("/")
+    if registry == "mirror.gcr.io":
+        names.append("docker.io/" + path)
+    rec = {"ref": ref, "id": "not pulled"}
+    for n in names:
+        try:
+            r = subprocess.run(["docker", "image", "inspect", "--format", FORMAT, n],
+                               capture_output=True, text=True, timeout=60)
+        except Exception as e:  # noqa: BLE001
+            rec["id"] = f"n/a ({e})"
+            break
+        if r.returncode == 0 and r.stdout.strip():
+            i, tags, digests = (r.stdout.strip().split("|") + ["", ""])[:3]
+            rec = {"ref": n, "id": i, "tags": [t for t in tags.split(",") if t],
+                   "digests": [d for d in digests.split(",") if d]}
+            break
+        if "No such image" not in r.stderr:
+            rec["id"] = f"n/a ({r.stderr.strip()[-200:]})"
+            break
+    if base:
+        rec["base"] = image(base)
+    return rec
+
+
+def postgis_server():
+    dsn = os.environ.get("PG_DSN_BASE", "host=/var/run/postgresql user=postgres")
+    try:
+        r = subprocess.run(["psql", f"{dsn} dbname=postgres connect_timeout=5", "-Atc",
+                            "SELECT version() || ' | ' || string_agg(name || ' ' || default_version, ', ' ORDER BY name) "
+                            "FROM pg_available_extensions WHERE name IN ('postgis', 'pgrouting')"],
+                           capture_output=True, text=True, timeout=30)
+    except Exception as e:  # noqa: BLE001
+        return f"n/a ({e})"
+    if r.returncode == 0:
+        return r.stdout.strip()[-600:]
+    # no server up
+    return f"n/a ({r.stderr.strip()[-200:]})"
+
+
 def budget(here):
     try:
         r = subprocess.run(["bash", os.path.join(here, "engines", "budget.sh"), "json"],
@@ -47,14 +97,21 @@ def main():
         # from the packages, so the server need not run
         "postgis": out("dpkg-query", "-W", "-f", "${Package} ${Version}\\n", "postgresql-16-postgis-3",
                        "postgresql-16-pgrouting"),
+        # the versions of PostgreSQL, PostGIS and pgRouting the server offers, when one is up
+        "postgis_server": postgis_server(),
         "docker": out("docker", "version", "--format", "{{.Server.Version}}"),
-        "graphdb_image": out("docker", "image", "inspect", "--format", "{{.Id}} {{index .RepoTags 0}}",
-                             os.environ.get("GRAPHDB_IMAGE", "mirror.gcr.io/ontotext/graphdb:10.8.0")),
-        "qlever_image": out("docker", "image", "inspect", "--format",
-                            "{{.Id}} {{index .Config.Labels \"org.opencontainers.image.version\"}}",
-                            os.environ.get("QLEVER_IMAGE", "mirror.gcr.io/adfreiburg/qlever:latest")),
-        "oxigraph_image": out("docker", "image", "inspect", "--format", "{{.Id}} {{index .RepoTags 0}}",
-                              os.environ.get("OXIGRAPH_IMAGE", "ghcr.io/oxigraph/oxigraph:0.5.13")),
+        # Each engine image's id, tag and registry digest (tripletrail-bench#99). The engine
+        # scripts pull mirror.gcr.io images from docker.io when the mirror has no copy, so both
+        # names are looked up.
+        "graphdb_image": image(os.environ.get("GRAPHDB_IMAGE", "mirror.gcr.io/ontotext/graphdb:10.8.0")),
+        "qlever_image": image(os.environ.get("QLEVER_IMAGE", QLEVER_IMAGE)),
+        "oxigraph_image": image(os.environ.get("OXIGRAPH_IMAGE", "ghcr.io/oxigraph/oxigraph:0.5.13")),
+        # bench.sh's PostGIS container, on a machine without a local cluster
+        "postgis_image": image(os.environ.get("POSTGIS_IMAGE", "mirror.gcr.io/pgrouting/pgrouting:16-3.4-3.6.1")),
+        "maplib_image": image("bench-maplib:" + os.environ.get("MAPLIB_VERSION", "0.22.0"),
+                              os.environ.get("MAPLIB_PY_IMAGE", "mirror.gcr.io/library/python:3.12-slim")),
+        # used only by hosts without java (engines/jena.sh) and by BSBM's tools
+        "java_image": image(os.environ.get("JENA_JAVA_IMAGE", "mirror.gcr.io/library/eclipse-temurin:21-jre")),
         # the last lines only: JAVA_TOOL_OPTIONS (proxy settings) is echoed first
         "java": "\n".join(out("java", "-version").splitlines()[-3:]),
         "jena_jar": "jena-fuseki-geosparql-6.2.0.jar",

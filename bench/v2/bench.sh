@@ -157,6 +157,8 @@ run_geographica() {
     "$V2/engines/$e.sh" stop >/dev/null 2>&1
     [ -n "${DROP_AFTER:-}" ] && rm -rf "${W:?}/$e/geographica"
   done
+  # After the engines ran, so that their images are pulled and named (tripletrail-bench#99).
+  python3 "$V2/env.py" >"$V2/results/geographica/env.json"
   python3 "$V2/geographica/run_geographica.py" report >/dev/null || return 1
   return $failed
 }

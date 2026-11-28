@@ -10,7 +10,9 @@ set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 W=${BENCH_WORK:-$HERE/../work}
 . "$HERE/budget.sh"
-IMAGE=${QLEVER_IMAGE:-mirror.gcr.io/adfreiburg/qlever:latest}
+# Pinned to one build (QLever publishes no releases), so runs on different days measure the same
+# QLever; env.py records it with its digest (tripletrail-bench#99). Keep in step with env.py.
+IMAGE=${QLEVER_IMAGE:-mirror.gcr.io/adfreiburg/qlever:commit-ba7b74ccb0}
 MEM=${QLEVER_MEMORY:-$BENCH_MEMORY}
 INDEX_MEM=${QLEVER_INDEX_MEMORY:-$BENCH_MEMORY}
 CACHE=${QLEVER_CACHE:-2G}
