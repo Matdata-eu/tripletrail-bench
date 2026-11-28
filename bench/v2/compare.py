@@ -14,6 +14,17 @@ Runs are matched by run index (same parameters). Checks per result kind:
            edge sequence counts as "tie" (an equal-cost alternative), not as a mismatch
   costs    same number of paths, costs equal within the tolerance
 
+A differing answer counts as "method" (a method difference of the reference, not a wrong answer)
+when one of these rules shows the reference is the odd one (tripletrail-bench#113):
+  shortest  route_bddijkstra: pgRouting's pgr_bdDijkstra can return a costlier path than its own
+            pgr_dijkstra on the same pair. An answer with pgr_dijkstra's cost (the shortest-path
+            cost, which is one number) is a method difference of the reference.
+  notes     reference_notes.json in the dataset folder records a traced method difference, with its
+            source: "spheroid_knn" names the run whose k-th neighbour PostGIS's index KNN took by
+            sphere distance and the neighbour that is k-th on the spheroid; "threshold_band" gives
+            the rows of pairs within a band (1 cm) of a distance threshold, so a count that differs
+            from the reference by at most those rows agrees.
+
 Without PostGIS (the scale suite, OSM runs without it), the reference of each run is the answer a
 strict majority of the engines that answered gave, and at least two of them: with two engines they
 must agree, and one engine alone is never the reference. A run without such a majority counts
@@ -104,6 +115,43 @@ def cmp(kind, ref, got, tol):
     raise ValueError(kind)
 
 
+# Queries whose reference is pgRouting's bidirectional search, checked against the one-directional
+# search on the same pairs (p_pair gives both queries the same pair for the same run index).
+SHORTEST = {"route_bddijkstra": "route_dijkstra"}
+
+
+def method_rule(qid, index, ref, got, tol, shortest, notes):
+    """The reason a differing answer is a method difference of the reference, or None.
+    shortest: {index: pgr_dijkstra's result} for a SHORTEST query; notes: this query's entry of
+    reference_notes.json."""
+    if qid in SHORTEST and index in shortest:
+        best = shortest[index].get("total")
+        if (best is not None and ref.get("total") is not None and got.get("total") is not None
+                and ref["total"] > best and rel_close(got["total"], best, tol)):
+            return "pgr_bdDijkstra costs more than pgr_dijkstra; this answer has pgr_dijkstra's cost"
+    rule = (notes or {}).get("rule")
+    if rule == "spheroid_knn":
+        run = notes.get("runs", {}).get(str(index))
+        if run and "ids" in got and "ids" in ref:
+            want = (set(ref["ids"]) - {run["reference"]}) | {run["spheroid"]}
+            if set(got["ids"]) == want:
+                return (f"PostGIS's index KNN takes the k-th neighbour by sphere distance; "
+                        f"{run['spheroid'].rsplit('/', 2)[-2]}/{run['spheroid'].rsplit('/', 1)[-1]} is k-th on the spheroid")
+    if rule == "threshold_band":
+        r, g = ref.get("values"), got.get("values")
+        if r and g and len(r) == len(g) == 1 and abs(r[0] - g[0]) <= notes["rows"]:
+            return f"differs only by the {notes['rows']} rows of pairs within {notes['band_m'] * 100:g} cm of the threshold"
+    return None
+
+
+def reference_notes(folder):
+    path = os.path.join(folder, "reference_notes.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path) as f:
+        return {k: v for k, v in json.load(f).items() if not k.startswith("_")}
+
+
 def triples(folder):
     """Triples each engine loaded, from its load.json (engines without the field are left out)."""
     out = {}
@@ -182,6 +230,7 @@ def main():
     folder = sys.argv[1]
     res = load(folder)
     loaded = triples(folder)
+    notes_of = reference_notes(folder)
     rows, details = [], {}
     for qid, q in QUERIES.items():
         by = res.get(qid, {})
@@ -189,15 +238,20 @@ def main():
         if not ok:
             continue
         ref_engine, ref_runs, elsewhere = references(q, ok, loaded)
+        shortest = {}
+        if qid in SHORTEST and ref_engine == "postgis":
+            alt = res.get(SHORTEST[qid], {}).get("postgis", {})
+            shortest = {r["index"]: r["result"] for r in alt.get("runs", []) if r.get("ok")}
+        qnotes = notes_of.get(qid) if ref_engine == "postgis" else None
         for e, rec in sorted(by.items()):
             if e == ref_engine:
                 continue
             if not rec.get("status", "").startswith("ok"):
                 rows.append(dict(qid=qid, engine=e, reference=ref_engine, compared=0, match=0, tie=0,
-                                 mismatch=0, other_extract=0, no_reference=0,
+                                 mismatch=0, method=0, other_extract=0, no_reference=0,
                                  note=f"{rec.get('status')}: {rec.get('reason', '')}"[:200]))
                 continue
-            counts = {"match": 0, "tie": 0, "mismatch": 0, "no_reference": 0}
+            counts = {"match": 0, "tie": 0, "mismatch": 0, "method": 0, "no_reference": 0}
             notes, examples = {}, []
             for r in rec["runs"]:
                 if not r.get("ok"):
@@ -206,6 +260,10 @@ def main():
                     counts["no_reference"] += 1
                     continue
                 v, note = cmp(q["kind"], ref_runs[r["index"]], r["result"], q["tol"])
+                if v == "mismatch":
+                    why = method_rule(qid, r["index"], ref_runs[r["index"]], r["result"], q["tol"], shortest, qnotes)
+                    if why:
+                        v, note = "method", f"method: {why}"
                 counts[v] += 1
                 if note:
                     key = note if v != "match" else "match: " + note.split(":")[0]
@@ -223,10 +281,10 @@ def main():
                 summary_note = (f"other extract ({loaded[e]:,} triples against {theirs:,}): "
                                 f"{counts['match'] + counts['tie']} agree, "
                                 f"{counts['mismatch'] + counts['no_reference']} differ") if theirs else "other extract"
-                counts = {"match": counts["match"], "tie": counts["tie"], "mismatch": 0, "no_reference": 0,
-                          "other_extract": counts["mismatch"] + counts["no_reference"]}
+                counts = {"match": counts["match"], "tie": counts["tie"], "mismatch": 0, "method": counts["method"],
+                          "no_reference": 0, "other_extract": counts["mismatch"] + counts["no_reference"]}
             rows.append(dict(qid=qid, engine=e, reference=ref_engine, compared=sum(counts.values()),
-                             **{k: counts.get(k, 0) for k in ("match", "tie", "mismatch", "other_extract",
+                             **{k: counts.get(k, 0) for k in ("match", "tie", "mismatch", "method", "other_extract",
                                                               "no_reference")},
                              note=summary_note[:300]))
             details[f"{qid}/{e}"] = {"counts": counts, "examples": examples, "notes": notes}
@@ -238,28 +296,29 @@ def main():
         json.dump(details, f, indent=1)
     for r in rows:
         print(f"{r['qid']:24s} {r['engine']:8s} vs {r['reference']:8s} {r['compared']:5d} compared: "
-              f"{r['match']} match, {r['tie']} tie, {r['mismatch']} mismatch, {r['other_extract']} other extract, "
+              f"{r['match']} match, {r['tie']} tie, {r['mismatch']} mismatch, {r['method']} method, {r['other_extract']} other extract, "
               f"{r['no_reference']} no reference  {r['note'][:150]}")
 
 
-FIELDS = ["qid", "engine", "reference", "compared", "match", "tie", "mismatch", "other_extract", "no_reference",
-          "note"]
+FIELDS = ["qid", "engine", "reference", "compared", "match", "tie", "mismatch", "method", "other_extract",
+          "no_reference", "note"]
 
 
 def verdicts(folder):
     """{(qid, engine): (verdict, note)} from a dataset's correctness.csv, for the report and the
     dashboard: "mismatch" when any run differs from the reference, "unchecked" when no run could
-    be compared (another extract, no majority), else "ok". Empty without the file."""
+    be compared (another extract, no majority), else "ok" (a "method" run, a method difference of
+    the reference, counts as agreeing). Empty without the file."""
     out = {}
     path = os.path.join(folder, "correctness.csv")
     if not os.path.exists(path):
         return out
     with open(path, newline="") as f:
         for r in csv.DictReader(f):
-            n = {k: int(r.get(k) or 0) for k in ("match", "tie", "mismatch", "other_extract", "no_reference")}
+            n = {k: int(r.get(k) or 0) for k in ("match", "tie", "mismatch", "method", "other_extract", "no_reference")}
             if n["mismatch"]:
                 v = "mismatch"
-            elif n["match"] + n["tie"] == 0 and n["other_extract"] + n["no_reference"]:
+            elif n["match"] + n["tie"] + n["method"] == 0 and n["other_extract"] + n["no_reference"]:
                 v = "unchecked"
             else:
                 v = "ok"

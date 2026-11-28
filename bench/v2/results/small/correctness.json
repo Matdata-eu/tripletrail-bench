@@ -4,6 +4,7 @@
    "match": 33,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -14,6 +15,7 @@
    "match": 33,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -24,6 +26,7 @@
    "match": 33,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -34,6 +37,7 @@
    "match": 33,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -44,6 +48,7 @@
    "match": 33,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -54,6 +59,7 @@
    "match": 33,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -64,6 +70,7 @@
    "match": 33,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -74,6 +81,7 @@
    "match": 33,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -84,6 +92,7 @@
    "match": 33,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -94,6 +103,7 @@
    "match": 32,
    "tie": 0,
    "mismatch": 1,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [
@@ -112,6 +122,7 @@
    "match": 32,
    "tie": 0,
    "mismatch": 1,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [
@@ -130,6 +141,7 @@
    "match": 33,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -140,6 +152,7 @@
    "match": 33,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -150,6 +163,7 @@
    "match": 33,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -160,6 +174,7 @@
    "match": 33,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -170,6 +185,7 @@
    "match": 33,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -179,18 +195,19 @@
   "counts": {
    "match": 32,
    "tie": 0,
-   "mismatch": 1,
+   "mismatch": 0,
+   "method": 1,
    "no_reference": 0
   },
   "examples": [
    {
     "index": 32,
-    "verdict": "mismatch",
-    "note": "9/10 in common"
+    "verdict": "method",
+    "note": "method: PostGIS's index KNN takes the k-th neighbour by sphere distance; op/1393 is k-th on the spheroid"
    }
   ],
   "notes": {
-   "9/10 in common": 1
+   "method: PostGIS's index KNN takes the k-th neighbour by sphere distance; op/1393 is k-th on the spheroid": 1
   }
  },
  "knn_ops/jena": {
@@ -198,6 +215,7 @@
    "match": 33,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -210,6 +228,7 @@
    "match": 33,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -221,18 +240,19 @@
   "counts": {
    "match": 32,
    "tie": 0,
-   "mismatch": 1,
+   "mismatch": 0,
+   "method": 1,
    "no_reference": 0
   },
   "examples": [
    {
     "index": 32,
-    "verdict": "mismatch",
-    "note": "9/10 in common"
+    "verdict": "method",
+    "note": "method: PostGIS's index KNN takes the k-th neighbour by sphere distance; op/1393 is k-th on the spheroid"
    }
   ],
   "notes": {
-   "9/10 in common": 1
+   "method: PostGIS's index KNN takes the k-th neighbour by sphere distance; op/1393 is k-th on the spheroid": 1
   }
  },
  "join_signal_ne_20m/jena": {
@@ -240,6 +260,7 @@
    "match": 0,
    "tie": 0,
    "mismatch": 8,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [
@@ -278,6 +299,7 @@
    "match": 8,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -288,6 +310,7 @@
    "match": 8,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -298,6 +321,7 @@
    "match": 8,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -308,6 +332,7 @@
    "match": 8,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -318,6 +343,7 @@
    "match": 8,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -328,6 +354,7 @@
    "match": 8,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -338,6 +365,7 @@
    "match": 8,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -348,6 +376,7 @@
    "match": 0,
    "tie": 0,
    "mismatch": 8,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [
@@ -391,6 +420,7 @@
    "match": 8,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -401,6 +431,7 @@
    "match": 23,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -411,6 +442,7 @@
    "match": 33,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -424,6 +456,7 @@
    "match": 33,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -434,6 +467,7 @@
    "match": 33,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -444,6 +478,7 @@
    "match": 33,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -454,6 +489,7 @@
    "match": 33,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -464,6 +500,7 @@
    "match": 1003,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -476,6 +513,7 @@
    "match": 1003,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -485,52 +523,41 @@
   "counts": {
    "match": 989,
    "tie": 1,
-   "mismatch": 13,
+   "mismatch": 0,
+   "method": 13,
    "no_reference": 0
   },
   "examples": [
    {
     "index": 29,
-    "verdict": "mismatch",
-    "note": "cost 90053.70000000004 vs 89838.50000000001 (178 vs 178 edges)"
+    "verdict": "method",
+    "note": "method: pgr_bdDijkstra costs more than pgr_dijkstra; this answer has pgr_dijkstra's cost"
    },
    {
     "index": 47,
-    "verdict": "mismatch",
-    "note": "cost 173070.3 vs 172747.69999999992 (344 vs 344 edges)"
+    "verdict": "method",
+    "note": "method: pgr_bdDijkstra costs more than pgr_dijkstra; this answer has pgr_dijkstra's cost"
    },
    {
     "index": 69,
-    "verdict": "mismatch",
-    "note": "cost 101097.79999999993 vs 101008.2 (199 vs 199 edges)"
+    "verdict": "method",
+    "note": "method: pgr_bdDijkstra costs more than pgr_dijkstra; this answer has pgr_dijkstra's cost"
    },
    {
     "index": 105,
-    "verdict": "mismatch",
-    "note": "cost 165978.70000000007 vs 165747.79999999993 (327 vs 327 edges)"
+    "verdict": "method",
+    "note": "method: pgr_bdDijkstra costs more than pgr_dijkstra; this answer has pgr_dijkstra's cost"
    },
    {
     "index": 148,
-    "verdict": "mismatch",
-    "note": "cost 141384.10000000003 vs 141253.50000000003 (275 vs 275 edges)"
+    "verdict": "method",
+    "note": "method: pgr_bdDijkstra costs more than pgr_dijkstra; this answer has pgr_dijkstra's cost"
    }
   ],
   "notes": {
    "match: no path": 64,
-   "cost 90053.70000000004 vs 89838.50000000001 (178 vs 178 edges)": 1,
-   "cost 173070.3 vs 172747.69999999992 (344 vs 344 edges)": 1,
-   "cost 101097.79999999993 vs 101008.2 (199 vs 199 edges)": 1,
-   "cost 165978.70000000007 vs 165747.79999999993 (327 vs 327 edges)": 1,
-   "cost 141384.10000000003 vs 141253.50000000003 (275 vs 275 edges)": 1,
-   "cost 95391.69999999995 vs 95307.29999999996 (187 vs 187 edges)": 1,
-   "cost 104944.49999999994 vs 104887.99999999996 (210 vs 210 edges)": 1,
-   "cost 146872.99999999994 vs 146626.69999999998 (281 vs 281 edges)": 1,
-   "cost 112997.29999999999 vs 112901.70000000003 (217 vs 217 edges)": 1,
-   "same cost, other edges (98 vs 98)": 1,
-   "cost 106360.50000000001 vs 106201.60000000005 (210 vs 210 edges)": 1,
-   "cost 196420.20000000004 vs 196414.79999999993 (391 vs 393 edges)": 1,
-   "cost 108326.20000000001 vs 108223.89999999998 (209 vs 209 edges)": 1,
-   "cost 68247.1 vs 68220.70000000001 (136 vs 136 edges)": 1
+   "method: pgr_bdDijkstra costs more than pgr_dijkstra; this answer has pgr_dijkstra's cost": 13,
+   "same cost, other edges (98 vs 98)": 1
   }
  },
  "route_ch/tripletrail": {
@@ -538,6 +565,7 @@
    "match": 0,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 1003
   },
   "examples": [],
@@ -548,6 +576,7 @@
    "match": 203,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -560,6 +589,7 @@
    "match": 53,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -570,6 +600,7 @@
    "match": 53,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -580,6 +611,7 @@
    "match": 13,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -590,6 +622,7 @@
    "match": 8,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -600,6 +633,7 @@
    "match": 53,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],

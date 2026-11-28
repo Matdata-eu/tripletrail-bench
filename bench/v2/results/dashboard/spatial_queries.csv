@@ -7,13 +7,13 @@ small,6 routing,cost_matrix_100,tripletrail,ok,62.782,31.606,33.841,ok,,600
 small,6 routing,driving_distance_50km,tripletrail,ok,3.61,6.679,9.03,ok,,300
 small,3 join,join_op_region,tripletrail,ok,17.437,16.521,16.904,ok,,600
 small,3 join,join_signal_ne_20m,tripletrail,ok,65.005,67.018,73.059,ok,,300
-small,2 knn,knn_ops,tripletrail,wrong answer,13.27,11.606,16.076,mismatch,9/10 in common,300
+small,2 knn,knn_ops,tripletrail,ok,13.27,11.606,16.076,ok,method: PostGIS's index KNN takes the k-th neighbour by sphere distance; op/1393 is k-th on the spheroid,300
 small,2 knn,knn_signals,tripletrail,ok,18.228,6.184,10.428,ok,,300
 small,6 routing,ksp5,tripletrail,ok,12.81,18.11,43.693,ok,,300
 small,5 linear referencing,lr_assets_between_km,tripletrail,ok,44.628,3.578,3.923,ok,,300
 small,5 linear referencing,lr_km_to_point,tripletrail,ok,6.164,5.518,6.52,ok,match: 0.000 m (x21); match: 0.001 m (x12),300
 small,7 mixed,mixed_route_signals,tripletrail,ok,106.498,79.854,90.352,ok,,300
-small,6 routing,route_bddijkstra,tripletrail,wrong answer,5.004,6.542,12.095,mismatch,match: no path (x64); cost 90053.70000000004 vs 89838.50000000001 (178 vs 178 edges); cost 173070.3 vs 172747.69999999992 (344 vs 344 edges),300
+small,6 routing,route_bddijkstra,tripletrail,ok,5.004,6.542,12.095,ok,match: no path (x64); method: pgr_bdDijkstra costs more than pgr_dijkstra; this answer has pgr_dijkstra's cost (x13); same cost; other edges (98 vs 98),300
 small,6 routing,route_ch,tripletrail,ok,109.612,3.189,5.276,unchecked,1003 runs without a majority answer,300
 small,6 routing,route_constrained,tripletrail,ok,558.497,7.093,10.077,ok,match: no path (x90),300
 small,6 routing,route_dijkstra,tripletrail,ok,279.177,7.55,11.79,ok,match: no path (x64),300
@@ -73,7 +73,7 @@ small,6 routing,cost_matrix_100,graphdb,n/a,,,,ok,n/a: no routing,600
 small,6 routing,driving_distance_50km,graphdb,n/a,,,,ok,n/a: no routing,300
 small,3 join,join_op_region,graphdb,ok,663.91,465.827,498.97,ok,,600
 small,3 join,join_signal_ne_20m,graphdb,failed,,,,ok,failed: HTTP 503: Query interrupted: Query evaluation took too long ,300
-small,2 knn,knn_ops,graphdb,wrong answer,79.396,78.525,93.23,mismatch,9/10 in common,300
+small,2 knn,knn_ops,graphdb,ok,79.396,78.525,93.23,ok,method: PostGIS's index KNN takes the k-th neighbour by sphere distance; op/1393 is k-th on the spheroid,300
 small,2 knn,knn_signals,graphdb,ok,923.941,311.297,657.212,ok,,300
 small,6 routing,ksp5,graphdb,n/a,,,,ok,n/a: no routing,300
 small,5 linear referencing,lr_assets_between_km,graphdb,ok,226.131,11.233,22.223,ok,,300
@@ -123,7 +123,7 @@ large,6 routing,ksp5,tripletrail,ok,174.418,94.247,217.83,ok,3 runs without a ma
 large,5 linear referencing,lr_assets_between_km,tripletrail,ok,387.348,5.212,5.603,ok,,300
 large,5 linear referencing,lr_km_to_point,tripletrail,ok,12.518,10.88,12.921,ok,match: 0.000 m (x26); match: 0.001 m (x7),300
 large,7 mixed,mixed_route_signals,tripletrail,ok,1319.03,591.617,663.368,ok,,300
-large,6 routing,route_bddijkstra,tripletrail,wrong answer,67.198,43.025,79.812,mismatch,cost 116812.4 vs 116700.80000000003 (232 vs 232 edges); match: no path (x23); cost 180525.2000000001 vs 180465.59999999986 (354 vs 356 edges),300
+large,6 routing,route_bddijkstra,tripletrail,ok,67.198,43.025,79.812,ok,method: pgr_bdDijkstra costs more than pgr_dijkstra; this answer has pgr_dijkstra's cost (x2); match: no path (x23),300
 large,6 routing,route_ch,tripletrail,ok,3330.721,9.121,15.244,unchecked,1003 runs without a majority answer,300
 large,6 routing,route_constrained,tripletrail,ok,7366.691,41.804,69.224,ok,match: no path (x74),300
 large,6 routing,route_dijkstra,tripletrail,ok,3944.844,50.657,79.819,ok,match: no path (x23),300
@@ -221,7 +221,7 @@ large,1 selection,sel_distance,postgis,ok,23.894,1.636,3.799,,,300
 large,1 selection,sel_polygon,postgis,ok,0.848,0.7,0.805,,,300
 osm_norway,8 osm,osm_station_admin,tripletrail,ok,68.914,41.272,43.641,ok,,600
 osm_norway,8 osm,osm_track_landuse,tripletrail,ok,165.697,162.378,175.558,ok,,600
-osm_norway,8 osm,osm_track_track_5m,tripletrail,wrong answer,81.479,41.161,44.591,mismatch,[42326.0] vs [42328.0] (x6),600
+osm_norway,8 osm,osm_track_track_5m,tripletrail,ok,81.479,41.161,44.591,ok,method: differs only by the 2 rows of pairs within 1 cm of the threshold (x6),600
 osm_norway,8 osm,osm_station_admin,qlever,ok,2804.006,2769.598,2782.545,ok,,600
 osm_norway,8 osm,osm_track_landuse,qlever,wrong answer,2222.312,2143.663,2158.448,mismatch,[6599.0] vs [6601.0] (x6),600
 osm_norway,8 osm,osm_track_track_5m,qlever,wrong answer,501.393,451.374,462.884,mismatch,[42326.0] vs [42346.0] (x6),600

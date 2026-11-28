@@ -394,26 +394,30 @@ function spCommon(q) {
   return { common, geo };
 }
 // The time a query counts for in a pairwise mean (as summary.py's spatial_time, #98): its
-// warm median when answered; twice its timeout when it was asked but failed, timed out or
-// answered wrongly; null when it was not asked.
+// warm median when answered; twice its timeout when it failed or timed out; null when it was
+// answered wrongly (#96 leaves those out of the means) or not asked.
 const spTime = (r) => {
   const status = r.status || "ok";
   if (status === "ok") return num(r.p50_ms);
-  if (status === "failed" || status === "wrong answer") { const t = num(r.timeout_s); return t ? 2 * t * 1000 : null; }
+  if (status === "failed") { const t = num(r.timeout_s); return t ? 2 * t * 1000 : null; }
   return null;
 };
-// Pairwise: TripleTrail against each engine over the queries both were asked, one not answered
-// counted as twice its timeout, with how many each answered (as summary.py does, #98).
+const SP_ASKED = ["ok", "failed", "wrong answer"];
+// Pairwise: TripleTrail against each engine over the queries both were asked, one failed or
+// timed out counted as twice its timeout and one answered wrongly by either left out of the
+// mean, with how many each answered of all the queries both were asked (as summary.py, #98).
 function spPairwise(q) {
   const row = (e, qq) => q.find((r) => r.engine === e && r.query === qq);
+  const asked = (e, qq) => { const r = row(e, qq); return !!r && SP_ASKED.includes(r.status || "ok"); };
   const time = (e, qq) => { const r = row(e, qq); return r ? spTime(r) : null; };
   const answered = (e, qs) => qs.filter((qq) => (row(e, qq).status || "ok") === "ok").length;
   return ordered(q.map((r) => r.engine), ENGINES).filter((e) => e !== OURS).map((e) => {
-    const both = uniq(q.map((r) => r.query)).filter((qq) => time(OURS, qq) && time(e, qq));
+    const all = uniq(q.map((r) => r.query)).filter((qq) => asked(OURS, qq) && asked(e, qq));
+    const both = all.filter((qq) => time(OURS, qq) && time(e, qq));
     if (!both.length) return null;
     const ours = gmean(both.map((qq) => time(OURS, qq))), theirs = gmean(both.map((qq) => time(e, qq)));
-    return { engine: e, n: both.length, ours, theirs, speedup: theirs / ours,
-      oursAnswered: answered(OURS, both), theirsAnswered: answered(e, both) };
+    return { engine: e, n: all.length, ours, theirs, speedup: theirs / ours,
+      oursAnswered: answered(OURS, all), theirsAnswered: answered(e, all) };
   }).filter(Boolean);
 }
 
@@ -515,7 +519,7 @@ function spatial(D) {
         el("p", { class: "lead" },
           ourLoad?.triples ? ["The dataset holds ", b(Math.round(ourLoad.triples).toLocaleString("en")), " triples. "] : null,
           versus(geo, { field: "geomean_ms", unit: "ms", what: `Geometric mean of the warm medians over the ${nCommon} every engine answered:` }),
-          pairs.length ? ["Pairwise, over the queries TripleTrail and each engine were both asked (routing only runs on PostGIS), one not answered counted as twice its timeout, TripleTrail is ",
+          pairs.length ? ["Pairwise, over the queries TripleTrail and each engine were both asked (routing only runs on PostGIS), one failed or timed out counted as twice its timeout and one answered wrongly left out, TripleTrail is ",
             pairs.flatMap((p, i) => [i ? (i === pairs.length - 1 ? " and " : ", ") : "", b(ratioText(p.speedup)),
               ` ${name(p.engine)} (TripleTrail answered ${p.oursAnswered} of ${p.n}, ${name(p.engine)} ${p.theirsAnswered})`]), ". "] : null,
           versus(loads, { field: "load_s", unit: "s", what: "Load:" }),
@@ -743,7 +747,7 @@ function overview(summary, D) {
   const tiles = Object.values(SUITES).map(([label]) => [label, best(label)]).filter(([, v]) => v != null);
   return [
     el("p", { class: "lead" }, "TripleTrail is faster in ", b(`${wins} of ${all.length}`),
-      " comparisons below. Each cell is how many times faster TripleTrail is than that engine (geometric means over the queries both were asked, a failure counted as twice its timeout, or the suite's own score); below 1× means slower. Click a row for its charts."),
+      " comparisons below. Each cell is how many times faster TripleTrail is than that engine (geometric means over the queries both were asked, a failure counted as twice its timeout and a wrong answer left out, or the suite's own score); below 1× means slower. Click a row for its charts."),
     el("div", { class: "kpis" }, tiles.map(([label, v]) => el("div", { class: "card kpi" },
       el("div", { class: "big", text: times(v) }), el("div", { text: label }),
       el("div", { class: "what", text: "geometric mean of the speedups over every engine and dataset" })))),
@@ -781,7 +785,7 @@ function spatialNote(D) {
     }
   }
   return el("p", { class: "note", style: "margin-top:10px" },
-    "Spatial query time is pairwise: each cell is over the queries TripleTrail and that engine were both asked, a query one of them failed, timed out on or answered wrongly counted as twice its timeout (as Sparqloscope scores it). In brackets: how many TripleTrail answered / how many that engine answered, of how many. For PostGIS that includes routing, which the RDF engines do not run. The Spatial tab also compares every engine on only the queries all of them answered, which can give the opposite result. ",
+    "Spatial query time is pairwise: each cell is over the queries TripleTrail and that engine were both asked, a query one of them failed or timed out on counted as twice its timeout (as Sparqloscope scores it), and a query one of them answered wrongly left out of the mean. In brackets: how many TripleTrail answered right / how many that engine answered right, of how many asked. For PostGIS that includes routing, which the RDF engines do not run. The Spatial tab also compares every engine on only the queries all of them answered, which can give the opposite result. ",
     flips.length ? ["Where it does: ", flips.flatMap((f, i) => [i ? "; " : "", ...f]), "."] : null);
 }
 

@@ -9,9 +9,9 @@ CSV files (bench/v2/results/dashboard). The website reads it from a tag of this 
 For each dataset of each suite: TripleTrail's number, every other engine's, and how many times
 faster TripleTrail is (`speedup` > 1) or slower (< 1). Lower is better for times, higher for
 query mixes per hour. A BSBM mix with wrong result counts (the dashboard's CSV files mark them,
-#96) is no headline number. The spatial means count a query an engine failed, timed out on or
-answered wrongly as twice its timeout, as Sparqloscope's means do (#98), and give how many of
-the queries each engine answered.
+#96) is no headline number. The spatial means count a query an engine failed or timed out on as
+twice its timeout, as Sparqloscope's means do (#98), leave out a query either engine answered
+wrongly (#96), and give how many of the queries each engine answered.
 Standard library only.
 """
 
@@ -68,13 +68,14 @@ NOT_ANSWERED = ("failed", "wrong answer")
 
 
 def spatial_time(r):
-    """The time a spatial query counts for in a mean (#98): its p50 when answered; when it was
-    asked but not answered, twice its timeout (Sparqloscope's penalty, as QLever's evaluation
-    scores it); None when it was not asked, or its timeout is unknown."""
+    """The time a spatial query counts for in a mean (#98): its p50 when answered; when it
+    failed or timed out, twice its timeout (Sparqloscope's penalty, as QLever's evaluation
+    scores it). None when it was answered wrongly (#96 leaves those out of the means), not asked,
+    or its timeout is unknown."""
     status = r.get("status") or "ok"
     if status == "ok":
         return num(r.get("p50_ms"))
-    if status in NOT_ANSWERED:
+    if status == "failed":
         t = num(r.get("timeout_s"))
         return 2 * t * 1000 if t else None
     return None
@@ -83,27 +84,32 @@ def spatial_time(r):
 def spatial_means(qrows):
     """Spatial queries per dataset: TripleTrail against each engine, the geometric mean of
     spatial_time over the queries both were asked, so a query one of them failed counts against
-    it rather than dropping out, with how many each answered."""
+    it rather than dropping out. A query either answered wrongly is left out of that pair's mean,
+    but counted in `total` and as not answered. `answered`, `tripletrail_answered`: how many
+    each answered (right)."""
     per = {}
     for r in qrows:
-        v = spatial_time(r)
-        if v:
-            per.setdefault(r["dataset"], {}).setdefault(r["query"], {})[r["engine"]] = (v, (r.get("status") or "ok") == "ok")
+        status = r.get("status") or "ok"
+        if status != "ok" and status not in NOT_ANSWERED:
+            continue
+        per.setdefault(r["dataset"], {}).setdefault(r["query"], {})[r["engine"]] = (spatial_time(r), status == "ok")
     out = []
     for ds, queries in sorted(per.items()):
         engines = sorted({e for q in queries.values() for e in q} - {ENGINE})
         others = {}
         for e in engines:
             both = [q for q in queries.values() if ENGINE in q and e in q]
-            if not both:
+            timed = [q for q in both if q[ENGINE][0] and q[e][0]]
+            if not timed:
                 continue
-            ours, theirs = gmean([q[ENGINE][0] for q in both]), gmean([q[e][0] for q in both])
+            ours, theirs = gmean([q[ENGINE][0] for q in timed]), gmean([q[e][0] for q in timed])
             others[e] = {"value": round(theirs, 3), "tripletrail": round(ours, 3), "speedup": round(theirs / ours, 2),
                          "total": len(both), "answered": sum(q[e][1] for q in both),
                          "tripletrail_answered": sum(q[ENGINE][1] for q in both)}
         if others:
             out.append({"dataset": ds, "metric": "geometric mean p50 over the queries both were asked, "
-                        "one not answered counted as 2 x its timeout (ms)", "others": others})
+                        "one failed or timed out counted as 2 x its timeout, one answered wrongly left out (ms)",
+                        "others": others})
     return out
 
 

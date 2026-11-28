@@ -1,0 +1,18 @@
+{
+ "_about": "Method differences of the PostGIS reference, traced by hand; compare.py counts an answer they explain as \"method\", not as a mismatch (tripletrail-bench#113).",
+ "osm_track_track_5m": {
+  "rule": "threshold_band",
+  "source": "https://github.com/Matdata-eu/tripletrail/issues/417#issuecomment-7241971873",
+  "why": "One pair of tracks, counted both ways, lies 0.05 mm from 5 m: PostGIS measures the closest points of great-circle arcs on the spheroid (5.000029 m), TripleTrail straight segments in the tangent plane (4.999978 m). Every other pair is in both answers.",
+  "band_m": 0.01,
+  "rows": 2,
+  "pairs": [
+   {
+    "a": "way/322242738",
+    "b": "way/770885346",
+    "postgis_m": 5.000029,
+    "tripletrail_m": 4.999978
+   }
+  ]
+ }
+}

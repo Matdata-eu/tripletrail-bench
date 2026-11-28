@@ -86,6 +86,19 @@ real-world tarballs into one N-Quads file, each dataset in the named graph the q
     them, on the extract most of them loaded. One engine is never the reference on its own, and
     TripleTrail is no exception.
   - A run without such a majority counts as "no reference" for every engine, not as a mismatch.
+  - Some answers differ from PostGIS/pgRouting because of the reference's own method, and count
+    as "method" in `correctness.csv` (agreeing, with the reason in the note), not as wrong
+    (tripletrail-bench#113):
+    - `route_bddijkstra`: pgRouting's `pgr_bdDijkstra` sometimes returns a costlier path than its
+      own `pgr_dijkstra` on the same pair. An answer with `pgr_dijkstra`'s cost is the shortest.
+    - Cases traced by hand are recorded with their source in `reference_notes.json` in the
+      dataset folder:
+      - `small`/`knn_ops` run 32: PostGIS's index KNN took the 10th neighbour by sphere
+        distance. Since #113, the PostGIS KNN queries take 50 candidates and keep the 10 nearest
+        on the spheroid.
+      - `osm_norway`/`osm_track_track_5m`: one pair lies 0.05 mm from 5 m, so a count within
+        those 2 rows of PostGIS's agrees. A rerun on another extract needs this note checked
+        again.
   - A query an engine answered differently from the reference in any run is a wrong answer.
     `report.md` strikes its time out, and the dashboard counts it as not answered and lists it
     with its note.
@@ -102,11 +115,13 @@ real-world tarballs into one N-Quads file, each dataset in the named graph the q
       templates' average times are left out of the per-template times.
 - **Failures in the headline means.** The spatial means of `summary.json` and the dashboard's
   pairwise comparison (TripleTrail against each engine) are over the queries both engines were
-  asked. A query an engine failed, timed out on or answered wrongly counts as twice its timeout
-  (`timeout_s` in `spatial_queries.csv`, from `workload.py`), the penalty Sparqloscope's means
-  use, so a failure counts against the engine instead of dropping out (#98). Each mean comes
-  with how many of those queries each engine answered (`answered`, `tripletrail_answered`,
-  `total`). The Spatial tab's "every engine answered" mean is still over the queries all
+  asked. A query an engine failed or timed out on counts as twice its timeout (`timeout_s` in
+  `spatial_queries.csv`, from `workload.py`), the penalty Sparqloscope's means use, so a failure
+  counts against the engine instead of dropping out (#98). A query either engine answered
+  wrongly is left out of that pair's mean, as above (#96): a wrong answer is often a small
+  method difference, and twice the timeout would weigh it as a failure. Each mean comes with
+  how many of those queries each engine answered right (`answered`, `tripletrail_answered`,
+  `total`), so a wrong answer still shows there. The Spatial tab's "every engine answered" mean is still over the queries all
   engines answered, and says how many.
 - **Query forms.** Each engine runs its own fastest correct form of the same question, in
   `bench/v2/queries/<engine>/`. TripleTrail and GraphDB use standard GeoSPARQL `FILTER` functions
@@ -148,6 +163,21 @@ real-world tarballs into one N-Quads file, each dataset in the named graph the q
     `PG_EFFECTIVE_CACHE`) still overrides it.
   - Results from before #94 ran with unequal budgets: Jena, GraphDB and QLever had 8 GB,
     TripleTrail had no limit, and PostgreSQL had 4 parallel workers.
+- **Engine versions.** Every engine runs a fixed version, and every run records the one it ran
+  (tripletrail-bench#99).
+  - The defaults: GraphDB `ontotext/graphdb:10.8.0`, Oxigraph `oxigraph/oxigraph:0.5.13`,
+    Jena Fuseki GeoSPARQL 6.2.0, maplib 0.22.0, PostGIS + pgRouting
+    `pgrouting/pgrouting:16-3.4-3.6.1` (or the machine's PostgreSQL 16 packages), and QLever
+    `adfreiburg/qlever:commit-ba7b74ccb0`. QLever publishes no releases, so its image is pinned
+    to one build rather than `latest`, which changes daily: the 2026-11-21 build that most of the
+    committed QLever results (v2 small, large and OSM Norway, BSBM, Sparqloscope, Trainmarks)
+    ran on.
+  - `env.json` names each engine image with its id, tags and registry digest (`*_image`), and
+    the PostgreSQL, PostGIS and pgRouting versions the server offers (`postgis_server`). Each
+    suite writes it twice: before the engines run, and again after them, once their images are
+    pulled. The run manifest is captured again at the end the same way.
+  - Results from before #99 often name no image (they were captured before the pull), and
+    QLever ran whatever `latest` was that day.
 - **Memory after start.** "RSS after start" is taken once the engine is ready to be timed: for
   TripleTrail, after the R-tree and the map warm-up above. The figure "when it first answered" is
   TripleTrail's RSS as soon as the dataset answers `ASK {}`, before that start-up work. Runs from
