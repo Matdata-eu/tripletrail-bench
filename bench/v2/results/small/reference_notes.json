@@ -1,0 +1,25 @@
+{
+ "_about": "Method differences of the PostGIS reference, traced by hand; compare.py counts an answer they explain as \"method\", not as a mismatch (tripletrail-bench#113).",
+ "knn_ops": {
+  "rule": "spheroid_knn",
+  "source": "https://github.com/Matdata-eu/tripletrail/issues/417#issuecomment-7241823072",
+  "why": "PostGIS's index KNN (geom::geography <-> point) took its 10 candidates by sphere distance before the query re-sorted them by spheroid distance.",
+  "runs": {
+   "32": {
+    "point": "POINT(7.572281 59.767559)",
+    "reference": "http://example.org/rinf-synth/op/1469",
+    "spheroid": "http://example.org/rinf-synth/op/1393",
+    "metres": {
+     "op/1393": {
+      "sphere": 7121.244,
+      "spheroid": 7137.218
+     },
+     "op/1469": {
+      "sphere": 7121.183,
+      "spheroid": 7143.914
+     }
+    }
+   }
+  }
+ }
+}

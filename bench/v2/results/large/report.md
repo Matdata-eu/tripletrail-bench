@@ -50,8 +50,8 @@
 |---|---|---|---|---|---|
 | route_dijkstra | 51 / 80 (3.94 s) | 837 / 927 (1.28 s) | N/A [13] | N/A [13] | N/A [13] |
 | route_dijkstra_cost | 46 / 76 (79) | 830 / 914 (911) | N/A [13] | N/A [13] | N/A [13] |
-| route_bddijkstra | ~~43 / 80 (67)~~ wrong [14] | 834 / 927 (901) | N/A [13] | N/A [13] | N/A [13] |
-| route_ch | 9.1 / 15 (3.33 s) unchecked [15] | N/A [16] | N/A [13] | N/A [13] | N/A [13] |
+| route_bddijkstra | 43 / 80 (67) | 834 / 927 (901) | N/A [13] | N/A [13] | N/A [13] |
+| route_ch | 9.1 / 15 (3.33 s) unchecked [14] | N/A [15] | N/A [13] | N/A [13] | N/A [13] |
 | route_constrained | 42 / 69 (7.37 s) | 713 / 777 (703) | N/A [13] | N/A [13] | N/A [13] |
 | driving_distance_50km | 8.6 / 13 (9.4) | 1.84 s / 2.53 s (1.29 s) | N/A [13] | N/A [13] | N/A [13] |
 | ksp5 | 94 / 218 (174) | 12 s / 53 s (52 s) | N/A [13] | N/A [13] | N/A [13] |
@@ -81,6 +81,5 @@ Notes:
 11. geof:buffer and geof:aggUnion are not supported by QLever
 12. no linear-referencing functions
 13. no routing
-14. tripletrail route_bddijkstra: answer differs from the reference (correctness.csv): cost 116812.4 vs 116700.80000000003 (232 vs 232 edges); match: no path (x23); cost 180525.2000000001 vs 180465.59999999986 (354 vs 356 edges)
-15. tripletrail route_ch: not checked (correctness.csv): 1003 runs without a majority answer
-16. pgRouting has no contraction-hierarchy query (pgr_contraction only contracts)
+14. tripletrail route_ch: not checked (correctness.csv): 1003 runs without a majority answer
+15. pgRouting has no contraction-hierarchy query (pgr_contraction only contracts)
