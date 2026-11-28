@@ -141,6 +141,21 @@ real-world tarballs into one N-Quads file, each dataset in the named graph the q
     `PG_EFFECTIVE_CACHE`) still overrides it.
   - Results from before #94 ran with unequal budgets: Jena, GraphDB and QLever had 8 GB,
     TripleTrail had no limit, and PostgreSQL had 4 parallel workers.
+- **Engine versions.** Every engine runs a fixed version, and every run records the one it ran
+  (tripletrail-bench#99).
+  - The defaults: GraphDB `ontotext/graphdb:10.8.0`, Oxigraph `oxigraph/oxigraph:0.5.13`,
+    Jena Fuseki GeoSPARQL 6.2.0, maplib 0.22.0, PostGIS + pgRouting
+    `pgrouting/pgrouting:16-3.4-3.6.1` (or the machine's PostgreSQL 16 packages), and QLever
+    `adfreiburg/qlever:commit-ba7b74ccb0`. QLever publishes no releases, so its image is pinned
+    to one build rather than `latest`, which changes daily: the 2026-11-21 build that most of the
+    committed QLever results (v2 small, large and OSM Norway, BSBM, Sparqloscope, Trainmarks)
+    ran on.
+  - `env.json` names each engine image with its id, tags and registry digest (`*_image`), and
+    the PostgreSQL, PostGIS and pgRouting versions the server offers (`postgis_server`). Each
+    suite writes it twice: before the engines run, and again after them, once their images are
+    pulled. The run manifest is captured again at the end the same way.
+  - Results from before #99 often name no image (they were captured before the pull), and
+    QLever ran whatever `latest` was that day.
 - **Memory after start.** "RSS after start" is taken once the engine is ready to be timed: for
   TripleTrail, after the R-tree and the map warm-up above. The figure "when it first answered" is
   TripleTrail's RSS as soon as the dataset answers `ASK {}`, before that start-up work. Runs from
