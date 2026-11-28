@@ -284,10 +284,11 @@ function sparqloscope(D) {
     build(ds) {
       const rows = inOrder(D.sq.filter((r) => r.dataset === ds)).map((r) => ({
         engine: r.engine, geomean_ms: num(r.geomean_ms), load_s: num(r.load_s),
-        answered: +r.answered || 0, timed_out: +r.timed_out || 0, failed: +r.failed || 0,
+        answered: +r.answered || 0, timed_out: +r.timed_out || 0, failed: +r.failed || 0, wrong: +r.wrong || 0,
       }));
       const tipLines = (r) => [[null, "Geometric mean", `${fmt(r.geomean_ms)} ms`], [null, "Load", `${fmt(r.load_s)} s`],
-        [null, "Answered", `${r.answered} of ${r.answered + r.timed_out + r.failed}`], [null, "Timed out", String(r.timed_out)]];
+        [null, "Answered", `${r.answered} of ${r.answered + r.timed_out + r.failed + r.wrong}`], [null, "Timed out", String(r.timed_out)],
+        [null, "Wrong (not in the mean)", String(r.wrong)]];
       const cats = D.cats.filter((r) => r.dataset === ds).map((r) => ({ group: r.category, engine: r.engine, v: num(r.ms) }));
       return [
         el("p", { class: "lead" }, versus(rows, { field: "geomean_ms", unit: "ms", what: "Geometric mean over the feature-isolating queries:" }),
@@ -298,12 +299,13 @@ function sparqloscope(D) {
             bars(rows.map((r) => ({ ...r, v: r.geomean_ms })), { label: (r) => `${fmt(r.v)} ms`, tip: tipLines })),
           card("sq-load", "Load time", "Bulk load into the engine's store, seconds.",
             bars(rows.map((r) => ({ ...r, v: r.load_s })), { label: (r) => `${fmt(r.v)} s`, tip: tipLines })),
-          card("sq-table", "Answers", "A query counts as timed out after the suite's limit.",
+          card("sq-table", "Answers", "A query counts as timed out after the suite's limit. Wrong: its row count, or the value of its one-row answer, differs from the majority; it is left out of the means.",
             table(rows, [
               { label: "Engine", l: true, get: (r) => name(r.engine) },
               { label: "Answered", get: (r) => String(r.answered) },
               { label: "Timed out", get: (r) => String(r.timed_out) },
               { label: "Failed", get: (r) => String(r.failed) },
+              { label: "Wrong", get: (r) => String(r.wrong) },
             ]))),
         card("sq-categories", "Geometric mean per query category", "ms per category, log scale. Hover a row for every engine.",
           dots(cats, uniq(cats.map((r) => r.group)), "ms")),
@@ -319,13 +321,14 @@ function bsbm(D) {
     sizes: sizeList(D.qmph.map((r) => r.scale), BSBM_SIZES),
     build(scale) {
       const uc = (u) => inOrder(D.qmph.filter((r) => r.scale === scale && r.usecase === u))
-        .map((r) => ({ engine: r.engine, qmph: num(r.qmph), note: r.note }));
+        .map((r) => ({ engine: r.engine, qmph: num(r.qmph), note: r.note, wrong: r.wrong }));
       const qmphBars = (u) => bars(uc(u).map((r) => ({ ...r, v: r.qmph })), {
         label: (r) => r.v == null ? "not run" : `${Math.round(r.v).toLocaleString("en")}${r.note ? " *" : ""}`,
         tip: (r) => [[null, "QMpH", r.v == null ? "not run" : Math.round(r.v).toLocaleString("en")]].concat(r.note ? [[null, r.note]] : []),
       });
-      // Full mixes only for the lead sentence: an engine that skipped templates ran a lighter mix.
-      const full = (u) => uc(u).filter((r) => !r.note);
+      // Full, correct mixes only for the lead sentence: an engine that skipped templates ran a
+      // lighter mix, and one with wrong result counts has wrong answers in its QMpH.
+      const full = (u) => uc(u).filter((r) => !r.note && !r.wrong);
       const aqet = D.aqet.filter((r) => r.scale === scale && num(r.ms));
       const geo = (u) => {
         const rows = aqet.filter((r) => r.usecase === u);
@@ -370,7 +373,8 @@ const ratioText = (r) => r >= 1 ? `${times(r)} faster than` : `${times(1 / r)} s
 function tmGeo(D, scale) {
   const q = D.tq.filter((r) => r.scale === scale);
   const isRead = (r) => !/delete|insert|update/i.test(r.query);
-  const reads = q.filter((r) => isRead(r) && num(r.warm_ms));
+  // A query whose row count differs from the majority (check "wrong") is left out.
+  const reads = q.filter((r) => isRead(r) && num(r.warm_ms) && r.check !== "wrong");
   const nq = uniq(q.filter(isRead).map((r) => r.query)).length;
   return inOrder(uniq(reads.map((r) => r.engine)).map((e) => {
     const rs = reads.filter((r) => r.engine === e);
@@ -410,7 +414,7 @@ function trainmarks(D) {
       const loads = inOrder(D.tload.filter((r) => r.scale === scale).map((r) => ({ engine: r.engine, load_s: num(r.load_s) })));
       const q = D.tq.filter((r) => r.scale === scale);
       const geo = tmGeo(D, scale);
-      const perQuery = q.map((r) => ({ group: r.query, engine: r.engine, v: num(r.warm_ms),
+      const perQuery = q.filter((r) => r.check !== "wrong").map((r) => ({ group: r.query, engine: r.engine, v: num(r.warm_ms),
         extra: num(r.cold_ms) ? ` (cold ${fmt(num(r.cold_ms))})` : "" }));
       return [
         el("p", { class: "lead" },
@@ -443,6 +447,22 @@ const FAMILIES = [
   ["9 scale", "Scans, groups and lookups on a store larger than its memory limit."],
 ];
 
+// The answers that differ from the reference (compare.py's correctness.csv): left out of every
+// time, mean and speedup above, each with its note and a link to the file.
+function wrongCard(q, ds) {
+  const wrong = q.filter((r) => r.check === "mismatch");
+  if (!wrong.length) return null;
+  const file = `https://github.com/Matdata-eu/tripletrail-bench/blob/main/bench/v2/results/${ds}/correctness.csv`;
+  return card("sp-wrong", "Answers that differ from the reference",
+    "The reference is PostGIS where it ran, else the answer most engines gave. These times are left out of the means and speedups above.",
+    table(inOrder(wrong), [
+      { label: "Query", l: true, get: (r) => r.query },
+      { label: "Engine", l: true, get: (r) => name(r.engine) },
+      { label: "Difference", l: true, get: (r) => r.check_note || "–" },
+      { label: "", l: true, get: () => el("a", { href: file, text: "correctness.csv" }) },
+    ]));
+}
+
 function spatial(D) {
   if (!D.sload.length && !D.squeries.length) return null;
   return {
@@ -462,7 +482,8 @@ function spatial(D) {
         const mine = q.filter((r) => r.engine === e);
         const l = loads.find((r) => r.engine === e) || {};
         return { engine: e, answered: mine.filter((r) => (r.status || "ok") === "ok").length, of: total,
-          timeout: mine.filter((r) => /time/i.test(r.status)).length, load_s: l.load_s, disk_gib: l.disk_gib,
+          timeout: mine.filter((r) => /time/i.test(r.status)).length, wrong: mine.filter((r) => r.status === "wrong answer").length,
+          load_s: l.load_s, disk_gib: l.disk_gib,
           geomean_ms: geo.find((g) => g.engine === e)?.geomean_ms };
       });
       const fams = [];
@@ -495,11 +516,12 @@ function spatial(D) {
             bars(loads.map((r) => ({ ...r, v: r.load_s })), { label: (r) => `${fmt(r.v)} s`,
               tip: (r) => [[null, "Load", `${fmt(r.v)} s`], [null, "On disk", `${fmt(r.disk_gib)} GiB`]]
                 .concat(r.triples ? [[null, "Triples", Math.round(r.triples).toLocaleString("en")]] : []) })),
-          card("sp-table", "Answers", "Queries answered of those asked on this dataset; the rest were not supported, failed or timed out.",
+          card("sp-table", "Answers", "Queries answered of those asked on this dataset; the rest were not supported, failed, timed out or answered wrongly.",
             table(summary, [
               { label: "Engine", l: true, get: (r) => name(r.engine) },
               { label: "Answered", get: (r) => `${r.answered} / ${r.of}` },
               { label: "Timed out", get: (r) => String(r.timeout) },
+              { label: "Wrong", get: (r) => String(r.wrong) },
               { label: "On disk", get: (r) => r.disk_gib ? `${fmt(r.disk_gib)} GiB` : "–" },
             ]))),
         grid("",
@@ -507,8 +529,9 @@ function spatial(D) {
             dots(fams, famOrder, "ms"),
             el("details", {}, el("summary", { text: "What the families measure" }),
               el("dl", {}, FAMILIES.filter(([f]) => famOrder.includes(f)).flatMap(([f, d]) => [el("dt", { text: f }), el("dd", { text: d })])))),
-          card("sp-queries", "Time per query", "Warm median, ms, log scale; hover for the cold first run. Queries an engine did not answer are left out.",
+          card("sp-queries", "Time per query", "Warm median, ms, log scale; hover for the cold first run. Queries an engine did not answer, or answered wrongly, are left out.",
             dots(perQuery, queryOrder, "ms"))),
+        wrongCard(q, ds),
       ];
     },
   };
@@ -530,8 +553,9 @@ function routing(D) {
       const queries = uniq(q.map((r) => r.query));
       const rows = queries.map((qq) => {
         const t = get(OURS, qq), p = get("postgis", qq);
-        return { query: qq, t_warm: num(t.p50_ms), t_cold: num(t.cold_ms), p_warm: num(p.p50_ms), p_cold: num(p.cold_ms),
-          p_status: p.status || "not run" };
+        const tOk = (t.status || "ok") === "ok";
+        return { query: qq, t_warm: tOk ? num(t.p50_ms) : null, t_cold: tOk ? num(t.cold_ms) : null, p_warm: num(p.p50_ms), p_cold: num(p.cold_ms),
+          t_status: t.status || "not run", p_status: p.status || "not run" };
       });
       const both = rows.filter((r) => r.t_warm && r.p_warm);
       const ratio = (a, b2) => a && b2 ? ratioText(b2 / a) : "–";
@@ -555,7 +579,7 @@ function routing(D) {
         card("rt-table", "Per query", "Warm median and cold first run, ms. The ratio compares the warm medians.",
           table(rows, [
             { label: "Query", l: true, get: (r) => r.query },
-            { label: "TripleTrail warm", get: (r) => ms(r.t_warm) },
+            { label: "TripleTrail warm", get: (r) => r.t_warm ? ms(r.t_warm) : r.t_status },
             { label: "TripleTrail cold", get: (r) => ms(r.t_cold) },
             { label: "pgRouting warm", get: (r) => r.p_warm ? ms(r.p_warm) : r.p_status },
             { label: "pgRouting cold", get: (r) => ms(r.p_cold) },
@@ -765,6 +789,7 @@ function runs(D) {
         { label: "Machine", l: true, get: (r) => r.machine }, { label: "CPUs", get: (r) => r.cpus },
         { label: "TripleTrail", l: true, get: (r) => commit(r.commit) }, { label: "Date", l: true, get: (r) => r.date },
         { label: "Engines", l: true, get: (r) => (r.engines || "").split(" ").filter(Boolean).map(name).join(", ") || "–" },
+        { label: "Budget per engine", l: true, get: (r) => r.budget || "unequal (before #94)" },
       ])) : null,
   ];
 }
