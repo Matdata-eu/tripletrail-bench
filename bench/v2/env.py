@@ -21,11 +21,13 @@ FORMAT = "{{.Id}}|{{join .RepoTags \",\"}}|{{join .RepoDigests \",\"}}"
 
 
 def image(ref, base=None):
-    """What `docker image inspect` says of an engine image: its id, tags, registry digests; "not pulled" when neither the name nor its docker.io fallback is here. base:
-    the image a locally built one (maplib's) starts from, recorded as well."""
+    """What `docker image inspect` says of an engine image: its id, tags and registry digests;
+    "not pulled" when neither the name nor its docker.io fallback is here. base: the image a
+    locally built one (maplib's) starts from, recorded as well."""
     names = [ref]
-    if ref.startswith("mirror.gcr.io/"):
-        names.append("docker.io/" + ref[len("mirror.gcr.io/"):])
+    registry, _, path = ref.partition("/")
+    if registry == "mirror.gcr.io":
+        names.append("docker.io/" + path)
     rec = {"ref": ref, "id": "not pulled"}
     for n in names:
         try:
