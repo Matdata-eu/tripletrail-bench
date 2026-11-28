@@ -123,6 +123,15 @@ real-world tarballs into one N-Quads file, each dataset in the named graph the q
   how many of those queries each engine answered right (`answered`, `tripletrail_answered`,
   `total`), so a wrong answer still shows there. The Spatial tab's "every engine answered" mean is still over the queries all
   engines answered, and says how many.
+- **Same run only.** TripleTrail is compared only with engines measured in the same run
+  (tripletrail-bench#95). A later run of some engines replaces only their results, so one
+  dataset's results can come from several runs, on other commits, machines or extracts.
+  `provenance.csv` gives each run manifest's `run` id and engines. An engine from another run
+  than TripleTrail's is listed in `summary.json` under `other_runs`, with its value and its run's
+  date but no speedup. The dashboard leaves it out of the leads, the overview's counts and
+  means, and shows its cell as "other run" with the date. Its own numbers still show in the
+  tab's tables and charts. Results with no run manifest (from before manifests) are compared as
+  before.
 - **Query forms.** Each engine runs its own fastest correct form of the same question, in
   `bench/v2/queries/<engine>/`. TripleTrail and GraphDB use standard GeoSPARQL `FILTER` functions
   (GraphDB uses its indexed `geo:sfWithin` property form for the box and polygon selections).

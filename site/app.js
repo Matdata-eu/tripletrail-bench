@@ -229,10 +229,39 @@ const card = (id, title, note, ...body) => el("section", { class: "card", id }, 
   note ? el("p", { class: "note" }, note) : null, ...body);
 const grid = (cls, ...cards) => el("div", { class: `grid ${cls || ""}`.trim() }, ...cards);
 
+// The run that measured an engine's results on a dataset, from provenance.csv (#95): the first of
+// suites that lists the dataset with engines. A later run of some engines only replaces their
+// results, so one dataset can hold several runs. null when no run manifest says.
+function runOf(prov, suites, ds, engine) {
+  for (const s of suites) {
+    const ps = (prov || []).filter((r) => r.suite === s && r.dataset === ds && (r.engines || "").trim());
+    if (!ps.length) continue;
+    const p = ps.find((r) => r.engines.split(" ").includes(engine));
+    return p ? { key: p.run || `${p.commit} ${p.date}`, date: p.date } : null;
+  }
+  return null;
+}
+// The date of the other run when an engine's results come from another run than TripleTrail's
+// (as summary.py's Runs.other); such an engine is never compared with TripleTrail (#95).
+function otherRun(prov, suites, ds, engine) {
+  const ours = runOf(prov, suites, ds, OURS), theirs = runOf(prov, suites, ds, engine);
+  return ours && theirs && ours.key !== theirs.key ? (theirs.date || "an unrecorded date") : null;
+}
+const SP_SUITES = ["v2", "scale"];
+// "Not compared: QLever (other run, 2026-11-21)." for the engines of other runs.
+function otherRunsNote(prov, suites, ds, engines) {
+  const out = engines.filter((e) => e !== OURS).map((e) => [e, otherRun(prov, suites, ds, e)]).filter(([, d]) => d);
+  if (!out.length) return null;
+  return ["Not compared, from another run than TripleTrail's: ",
+    out.flatMap(([e, d], i) => [i ? ", " : "", `${name(e)} (${d})`]), ". "];
+}
+
 // "TripleTrail X; the fastest other engine, E, Y: TripleTrail is k× faster." One clause.
-function versus(rows, { field, lower = true, unit, what }) {
+// run: { prov, suites, ds } leaves out engines measured in another run than TripleTrail (#95).
+function versus(rows, { field, lower = true, unit, what, run }) {
   const ours = rows.find((r) => r.engine === OURS);
-  const others = rows.filter((r) => r.engine !== OURS && r[field] != null);
+  const others = rows.filter((r) => r.engine !== OURS && r[field] != null
+    && !(run && otherRun(run.prov, run.suites, run.ds, r.engine)));
   if (!ours || ours[field] == null || !others.length) return null;
   const best = others.sort((a, b) => lower ? a[field] - b[field] : b[field] - a[field])[0];
   const ratio = lower ? best[field] / ours[field] : ours[field] / best[field];
@@ -291,7 +320,9 @@ function sparqloscope(D) {
         [null, "Wrong (not in the mean)", String(r.wrong)]];
       const cats = D.cats.filter((r) => r.dataset === ds).map((r) => ({ group: r.category, engine: r.engine, v: num(r.ms) }));
       return [
-        el("p", { class: "lead" }, versus(rows, { field: "geomean_ms", unit: "ms", what: "Geometric mean over the feature-isolating queries:" }),
+        el("p", { class: "lead" }, versus(rows, { field: "geomean_ms", unit: "ms", what: "Geometric mean over the feature-isolating queries:",
+          run: { prov: D.prov, suites: ["sparqloscope"], ds } }),
+          otherRunsNote(D.prov, ["sparqloscope"], ds, rows.map((r) => r.engine)),
           "Lower is better."),
         provLine(D.prov, "sparqloscope", ds),
         grid("three",
@@ -345,10 +376,12 @@ function bsbm(D) {
         return dots(rows, qs, "ms");
       };
       const nGeo = (u) => geo(u)[0]?.n ?? "the";
+      const bsbmRun = { prov: D.prov, suites: ["bsbm"], ds: scale.replace(/^bsbm-/, "") };
       return [
         el("p", { class: "lead" },
-          versus(full("explore"), { field: "qmph", lower: false, what: "Explore mixes per hour:" }),
-          versus(full("bi"), { field: "qmph", lower: false, what: "Business intelligence mixes per hour:" }),
+          versus(full("explore"), { field: "qmph", lower: false, what: "Explore mixes per hour:", run: bsbmRun }),
+          versus(full("bi"), { field: "qmph", lower: false, what: "Business intelligence mixes per hour:", run: bsbmRun }),
+          otherRunsNote(D.prov, ["bsbm"], bsbmRun.ds, uniq(D.qmph.filter((r) => r.scale === scale).map((r) => r.engine))),
           "Higher is better; engines that skipped templates (marked *) are left out of this comparison."),
         provLine(D.prov, "bsbm", scale.replace(/^bsbm-/, "")),
         grid("three",
@@ -434,8 +467,10 @@ function trainmarks(D) {
         extra: num(r.cold_ms) ? ` (cold ${fmt(num(r.cold_ms))})` : "" }));
       return [
         el("p", { class: "lead" },
-          versus(loads, { field: "load_s", unit: "s", what: "Load:" }),
-          versus(geo.filter((r) => r.answered === r.of), { field: "geomean_ms", unit: "ms", what: "Geometric mean of the warm read queries:" }),
+          versus(loads, { field: "load_s", unit: "s", what: "Load:", run: { prov: D.prov, suites: ["trainmarks"], ds: scale } }),
+          versus(geo.filter((r) => r.answered === r.of), { field: "geomean_ms", unit: "ms", what: "Geometric mean of the warm read queries:",
+            run: { prov: D.prov, suites: ["trainmarks"], ds: scale } }),
+          otherRunsNote(D.prov, ["trainmarks"], scale, loads.map((r) => r.engine)),
           "Lower is better."),
         provLine(D.prov, "trainmarks", scale),
         grid("",
@@ -491,7 +526,8 @@ function spatial(D) {
       const ok = spOk(q);
       const engines = ordered(q.map((r) => r.engine), ENGINES);
       const { common, geo } = spCommon(q);
-      const pairs = spPairwise(q);
+      const spRun = { prov: D.prov, suites: SP_SUITES, ds };
+      const pairs = spPairwise(q).filter((p) => !otherRun(D.prov, SP_SUITES, ds, p.engine));
       const nCommon = plural(common.length, "query", "queries");
       const total = uniq(q.map((r) => r.query)).length;
       const summary = engines.map((e) => {
@@ -518,11 +554,12 @@ function spatial(D) {
       return [
         el("p", { class: "lead" },
           ourLoad?.triples ? ["The dataset holds ", b(Math.round(ourLoad.triples).toLocaleString("en")), " triples. "] : null,
-          versus(geo, { field: "geomean_ms", unit: "ms", what: `Geometric mean of the warm medians over the ${nCommon} every engine answered:` }),
+          versus(geo, { field: "geomean_ms", unit: "ms", what: `Geometric mean of the warm medians over the ${nCommon} every engine answered:`, run: spRun }),
           pairs.length ? ["Pairwise, over the queries TripleTrail and each engine were both asked (routing only runs on PostGIS), one failed or timed out counted as twice its timeout and one answered wrongly left out, TripleTrail is ",
             pairs.flatMap((p, i) => [i ? (i === pairs.length - 1 ? " and " : ", ") : "", b(ratioText(p.speedup)),
               ` ${name(p.engine)} (TripleTrail answered ${p.oursAnswered} of ${p.n}, ${name(p.engine)} ${p.theirsAnswered})`]), ". "] : null,
-          versus(loads, { field: "load_s", unit: "s", what: "Load:" }),
+          versus(loads, { field: "load_s", unit: "s", what: "Load:", run: spRun }),
+          otherRunsNote(D.prov, SP_SUITES, ds, engines),
           "Lower is better."),
         provLine(D.prov, "v2", ds),
         grid("three",
@@ -665,7 +702,9 @@ function rinfshapes(D) {
       };
       return [
         el("p", { class: "lead" },
-          versus(geo, { field: "v", unit: "ms", what: `Geometric mean of the rows form's warm medians over the ${plural(common.length, "query", "queries")} every engine answered:` }),
+          versus(geo, { field: "v", unit: "ms", what: `Geometric mean of the rows form's warm medians over the ${plural(common.length, "query", "queries")} every engine answered:`,
+            run: { prov: D.prov, suites: ["rinfshapes"], ds } }),
+          otherRunsNote(D.prov, ["rinfshapes"], ds, engines),
           nDiffer ? ["The engines return different rows on ", b(plural(nDiffer, "query", "queries")), " (flagged in the table). "] : null,
           "Lower is better."),
         provLine(D.prov, "rinfshapes", ds),
@@ -705,6 +744,16 @@ const SUITES = {
 };
 const LABELS = { sparqloscope: SQ_SIZES, bsbm: BSBM_SIZES, trainmarks: TM_SIZES, spatial: SP_SIZES, rinfshapes: RS_SIZES };
 
+// Splits an engine map into those of TripleTrail's run and other_runs: {engine: {date}} (#95).
+function splitRuns(D, suites, ds, others) {
+  const same = {}, other_runs = {};
+  for (const [e, v] of Object.entries(others)) {
+    const d = otherRun(D.prov, suites, ds, e);
+    if (d) other_runs[e] = { date: d }; else same[e] = v;
+  }
+  return { others: same, other_runs };
+}
+
 // Rows the page works out from the CSV files itself, the same way as on the suite's tab.
 function computedItems(D, suite) {
   if (suite === "trainmarks_queries") {
@@ -713,14 +762,14 @@ function computedItems(D, suite) {
       const geo = tmGeo(D, scale).filter((r) => r.answered === r.of);
       const ours = geo.find((r) => r.engine === OURS);
       if (!ours) return null;
-      return { dataset: scale, others: Object.fromEntries(geo.filter((r) => r.engine !== OURS)
-        .map((r) => [r.engine, { speedup: r.geomean_ms / ours.geomean_ms }])) };
+      return { dataset: scale, ...splitRuns(D, ["trainmarks"], scale, Object.fromEntries(geo.filter((r) => r.engine !== OURS)
+        .map((r) => [r.engine, { speedup: r.geomean_ms / ours.geomean_ms }]))) };
     }).filter(Boolean);
   }
   if (suite === "spatial_queries_p50_ms") {
     return ordered(D.squeries.map((r) => r.dataset), Object.keys(SP_SIZES)).map((ds) => ({
-      dataset: ds, others: Object.fromEntries(spPairwise(D.squeries.filter((r) => r.dataset === ds))
-        .map((p) => [p.engine, { speedup: p.speedup, n: p.n, answered: `${p.oursAnswered}/${p.theirsAnswered} of ${p.n}` }])),
+      dataset: ds, ...splitRuns(D, SP_SUITES, ds, Object.fromEntries(spPairwise(D.squeries.filter((r) => r.dataset === ds))
+        .map((p) => [p.engine, { speedup: p.speedup, n: p.n, answered: `${p.oursAnswered}/${p.theirsAnswered} of ${p.n}` }]))),
     }));
   }
   return null;
@@ -732,11 +781,13 @@ function overview(summary, D) {
     for (const item of computedItems(D, suite) || (summary.suites || {})[suite] || []) {
       const size = sizeOf(item.dataset);
       const rest = item.dataset.slice(size.length).trim();
-      rows.push({ label, tab, size, what: `${LABELS[tab][size] || size}${rest ? ` · ${rest}` : ""}`, others: item.others || {} });
+      rows.push({ label, tab, size, what: `${LABELS[tab][size] || size}${rest ? ` · ${rest}` : ""}`, others: item.others || {},
+        otherRuns: item.other_runs || {} });
     }
   }
   if (!rows.length) return null;
-  const engines = ordered(rows.flatMap((r) => Object.keys(r.others)), ENGINES);
+  const engines = ordered(rows.flatMap((r) => [...Object.keys(r.others), ...Object.keys(r.otherRuns)]), ENGINES);
+  const nOther = rows.reduce((n, r) => n + Object.keys(r.otherRuns).length, 0);
   const all = rows.flatMap((r) => Object.values(r.others).map((o) => o.speedup)).filter((v) => v > 0);
   const wins = all.filter((v) => v >= 1).length;
   const best = (suite) => {
@@ -747,7 +798,9 @@ function overview(summary, D) {
   const tiles = Object.values(SUITES).map(([label]) => [label, best(label)]).filter(([, v]) => v != null);
   return [
     el("p", { class: "lead" }, "TripleTrail is faster in ", b(`${wins} of ${all.length}`),
-      " comparisons below. Each cell is how many times faster TripleTrail is than that engine (geometric means over the queries both were asked, a failure counted as twice its timeout and a wrong answer left out, or the suite's own score); below 1× means slower. Click a row for its charts."),
+      " comparisons below. Each cell is how many times faster TripleTrail is than that engine (geometric means over the queries both were asked, a failure counted as twice its timeout and a wrong answer left out, or the suite's own score); below 1× means slower. ",
+      nOther ? [b(plural(nOther, "cell", "cells")), " say ", el("i", { text: "other run" }), ": that engine was measured in another run than TripleTrail (its date given), so it is not compared and not counted. "] : null,
+      "Click a row for its charts."),
     el("div", { class: "kpis" }, tiles.map(([label, v]) => el("div", { class: "card kpi" },
       el("div", { class: "big", text: times(v) }), el("div", { text: label }),
       el("div", { class: "what", text: "geometric mean of the speedups over every engine and dataset" })))),
@@ -757,7 +810,8 @@ function overview(summary, D) {
         { label: "Dataset", l: true, get: (r) => el("a", { href: `#${r.tab}/${r.size}`, text: r.what }) },
         ...engines.map((e) => ({
           label: name(e),
-          get: (r) => r.others[e] ? times(r.others[e].speedup) + (r.others[e].answered ? ` (${r.others[e].answered})` : r.others[e].n ? ` (${r.others[e].n})` : "") : "–",
+          get: (r) => r.others[e] ? times(r.others[e].speedup) + (r.others[e].answered ? ` (${r.others[e].answered})` : r.others[e].n ? ` (${r.others[e].n})` : "")
+            : r.otherRuns[e] ? `other run, ${r.otherRuns[e].date}` : "–",
           cls: (r) => !r.others[e] ? "na" : r.others[e].speedup >= 1 ? "up" : "down",
         })),
       ]),
@@ -774,7 +828,7 @@ function spatialNote(D) {
     const { common, geo } = spCommon(q);
     const ours = geo.find((r) => r.engine === OURS);
     if (!ours) continue;
-    for (const p of spPairwise(q)) {
+    for (const p of spPairwise(q).filter((p) => !otherRun(D.prov, SP_SUITES, ds, p.engine))) {
       const g = geo.find((r) => r.engine === p.engine);
       if (!g) continue;
       const all = g.geomean_ms / ours.geomean_ms;

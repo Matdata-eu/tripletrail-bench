@@ -59,5 +59,43 @@ class SpatialMeans(unittest.TestCase):
         self.assertEqual(summary.spatial_time(row("a", "jena", "ok", "3.5")), 3.5)
 
 
+def prov(suite, ds, run, date, engines):
+    return {"suite": suite, "dataset": ds, "run": run, "date": date, "commit": "c", "engines": engines}
+
+
+class SameRunOnly(unittest.TestCase):
+    """#95: no speedup between TripleTrail and an engine of another run."""
+
+    def test_an_engine_of_another_run_has_no_speedup(self):
+        runs = summary.Runs([prov("bsbm", "2785", "1", "2026-11-22", "jena qlever"),
+                             prov("bsbm", "2785", "2", "2026-11-27", "tripletrail")])
+        [d] = summary.compare({"bsbm-2785 explore": {"tripletrail": 100.0, "jena": 50.0}}, "qmph",
+                              lower_is_better=False, runs=runs,
+                              where=lambda k: (("bsbm",), k.split()[0].removeprefix("bsbm-")))
+        self.assertEqual(d["others"], {})
+        self.assertEqual(d["other_runs"], {"jena": {"value": 50.0, "date": "2026-11-22"}})
+
+    def test_engines_of_the_same_run_are_compared(self):
+        runs = summary.Runs([prov("bsbm", "2785", "1", "2026-11-22", "jena tripletrail")])
+        [d] = summary.compare({"k": {"tripletrail": 100.0, "jena": 50.0}}, "qmph", lower_is_better=False,
+                              runs=runs, where=lambda k: (("bsbm",), "2785"))
+        self.assertEqual(d["others"]["jena"]["speedup"], 2.0)
+        self.assertNotIn("other_runs", d)
+
+    def test_without_a_manifest_the_comparison_stays(self):
+        [d] = summary.compare({"k": {"tripletrail": 1.0, "jena": 2.0}}, "ms", runs=summary.Runs([]))
+        self.assertEqual(d["others"]["jena"]["speedup"], 2.0)
+
+    def test_spatial_means_of_another_run(self):
+        runs = summary.Runs([prov("v2", "osm_benelux", "", "", ""),
+                             prov("scale", "osm_benelux", "1", "2026-11-21", "qlever"),
+                             prov("scale", "osm_benelux", "2", "2026-11-27", "tripletrail")])
+        rows = [row("a", "tripletrail", "ok", "10", dataset="osm_benelux"),
+                row("a", "qlever", "ok", "40", dataset="osm_benelux")]
+        [d] = summary.spatial_means(rows, runs)
+        self.assertEqual(d["others"], {})
+        self.assertEqual(d["other_runs"], {"qlever": {"date": "2026-11-21", "total": 1}})
+
+
 if __name__ == "__main__":
     unittest.main()
