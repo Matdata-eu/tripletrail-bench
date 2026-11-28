@@ -154,10 +154,25 @@ real-world tarballs into one N-Quads file, each dataset in the named graph the q
   `bench/v2/queries/<engine>/`. TripleTrail and GraphDB use standard GeoSPARQL `FILTER` functions
   (GraphDB uses its indexed `geo:sfWithin` property form for the box and polygon selections).
   Jena uses `spatial:withinBox`, `spatial:nearby` and `spatial:nearbyGeom` from its spatial
-  index; a `FILTER` was faster than its property functions for the region join. QLever uses
-  `geof:metricDistance`, its `spatialSearch` service (S2 for KNN, libspatialjoin for the
-  distance joins). PostGIS uses `ST_Intersects` / `ST_DWithin` on `geography`, `<->` KNN and
-  pgRouting functions on a `micro_edges` table built from the same N-Triples.
+  index; a `FILTER` was faster than its property functions for the region join. QLever uses its
+  `spatialSearch` service: libspatialjoin for the selections (the box, polygon or point as a
+  one-row side, since tripletrail-bench#100) and the distance joins, S2 for KNN, and
+  `geof:metricDistance` elsewhere. PostGIS uses `ST_Intersects` / `ST_DWithin` on `geography`,
+  `<->` KNN and pgRouting functions on a `micro_edges` table built from the same N-Triples.
+  Where an engine's form does not use its spatial index, the query file says why: Jena has no
+  nearest-neighbour search, and GraphDB indexes no distance for WKT data.
+  - **Reviewed by each engine's maintainers.** None of these forms has been reviewed by
+    QLever's, Jena's or Ontotext's maintainers yet. Their answers will be linked here.
+
+    | Engine | Files | Reviewed |
+    |---|---|---|
+    | QLever | `queries/qlever/`, `engines/qlever.sh` | not yet |
+    | Jena | `queries/jena/`, `engines/jena.sh` | not yet |
+    | GraphDB | `queries/graphdb/`, `engines/graphdb.sh`, `engines/graphdb-repo.ttl` | not yet |
+
+  - The QLever selection times in the committed results come from runs before
+    tripletrail-bench#100, with `FILTER` forms that scanned every signal. The new forms give the same answers on v2 small
+    and large; the next full run measures them.
 - **Spatial indexes.** TripleTrail's `serve` builds its R-tree in the background once a dataset is
   open, and makes each dataset's map (profile, shapes, facet counts) after that. The bench waits until
   `/$/ready` answers 200 (the index is built) and the map's line is in the server log ("map

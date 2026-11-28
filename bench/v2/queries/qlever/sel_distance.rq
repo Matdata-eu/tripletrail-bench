@@ -1,5 +1,12 @@
-# QLever rejects uom:metre in geof:distance; geof:metricDistance is its metre distance
+PREFIX spatialSearch: <https://qlever.cs.uni-freiburg.de/spatialSearch/>
+# spatialSearch with libspatialjoin, the point as a one-row left side, within-dist in metres.
+# FILTER(geof:metricDistance) gave the same answers on v2 small and large but scanned every signal
+# (tripletrail-bench#100; timings in its pull request).
 SELECT ?s WHERE {
-  ?s a era:Signal ; geo:hasGeometry/geo:asWKT ?w .
-  FILTER(geof:metricDistance(?w, "{{pt_wkt}}"^^geo:wktLiteral) <= {{radius_m}})
+  VALUES ?c { "{{pt_wkt}}"^^geo:wktLiteral }
+  SERVICE spatialSearch: {
+    _:c spatialSearch:algorithm spatialSearch:libspatialjoin ; spatialSearch:left ?c ; spatialSearch:right ?w ;
+        spatialSearch:joinType spatialSearch:within-dist ; spatialSearch:maxDistance {{radius_m}} ; spatialSearch:payload ?s .
+    { ?s a era:Signal ; geo:hasGeometry/geo:asWKT ?w }
+  }
 }
