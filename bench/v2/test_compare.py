@@ -176,6 +176,43 @@ class MethodDifferences(unittest.TestCase):
         # Three rows off is more than the band.
         self.assertEqual((r["qlever"]["method"], r["qlever"]["mismatch"]), ("0", "1"))
 
+    def test_the_answer_under_another_earth_model(self):
+        # tripletrail-bench#118: an answer equal to the same query's answer on a sphere (worked out
+        # from the data) is a method difference; any other differing answer stays a mismatch.
+        ids = lambda *n: {"n": len(n), "digest": "-".join(map(str, n)), "ids": [f"http://x/sig/{i}" for i in n]}  # noqa: E731
+        write_runs(self.dir, "sel_distance", "ids", {
+            "postgis": [ids(1, 2), ids(1, 2)],
+            "jena": [ids(1, 2, 3), ids(1, 2, 3)]})
+        self.notes({"sel_distance": {"rule": "models", "source": "test",
+                                     "runs": {"0": {"models": {"on a sphere": {"ids": ["http://x/sig/1", "http://x/sig/2", "http://x/sig/3"]}}}}}})
+        r = rows_of(self.dir, "sel_distance")["jena"]
+        self.assertEqual((r["method"], r["mismatch"]), ("1", "1"))
+        self.assertIn("method: the answer on a sphere", r["note"])
+
+    def test_groups_under_another_projection(self):
+        g = lambda a, b: {"groups": {"http://x/r/a": a, "http://x/r/b": b}}  # noqa: E731
+        write_runs(self.dir, "join_op_region", "groups", {
+            "postgis": [g(10.0, 5.0)], "qlever": [g(11.0, 4.0)], "jena": [g(11.0, 5.0)]})
+        self.notes({"join_op_region": {"rule": "models", "source": "test",
+                                       "models": {"with edges straight in Web Mercator": {"groups": {"http://x/r/a": 11.0, "http://x/r/b": 4.0}}}}})
+        r = rows_of(self.dir, "join_op_region")
+        self.assertEqual((r["qlever"]["method"], r["qlever"]["mismatch"]), ("1", "0"))
+        self.assertEqual((r["jena"]["method"], r["jena"]["mismatch"]), ("0", "1"))
+
+    def test_a_count_between_the_earth_models_and_a_traced_error(self):
+        write(self.dir, {"postgis": [100.0], "qlever": [104.0], "jena": [90.0], "graphdb": [111.0]})
+        self.notes({QID: [{"rule": "threshold_band", "source": "test", "band_m": 0.01, "rows": 2},
+                          {"rule": "models", "source": "test", "range": True,
+                           "models": {"on a sphere": {"values": [110.0]}},
+                           "errors": [{"answer": {"values": [90.0]}, "why": "measured from the wrong point"}]}]})
+        r = rows(self.dir)
+        self.assertEqual((r["qlever"]["method"], r["qlever"]["mismatch"]), ("1", "0"))
+        self.assertIn("between the reference and the answer on a sphere", r["qlever"]["note"])
+        # Outside the range: a mismatch; a traced error: a mismatch with its reason.
+        self.assertEqual((r["graphdb"]["method"], r["graphdb"]["mismatch"]), ("0", "1"))
+        self.assertEqual((r["jena"]["method"], r["jena"]["mismatch"]), ("0", "1"))
+        self.assertIn("traced: measured from the wrong point", r["jena"]["note"])
+
     def test_notes_do_not_apply_without_postgis(self):
         write(self.dir, {"tripletrail": [102.0], "qlever": [100.0], "jena": [100.0]})
         self.notes({QID: {"rule": "threshold_band", "source": "test", "band_m": 0.01, "rows": 2}})

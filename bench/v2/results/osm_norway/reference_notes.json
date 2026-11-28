@@ -1,17 +1,71 @@
 {
- "_about": "Method differences of the PostGIS reference, traced by hand; compare.py counts an answer they explain as \"method\", not as a mismatch (tripletrail-bench#113).",
- "osm_track_track_5m": {
+ "_about": "Method differences, traced by hand: of the PostGIS reference (tripletrail-bench#113) and of the engines (tripletrail-bench#118). compare.py counts an answer they explain as \"method\", not as a mismatch; an answer listed under \"errors\" stays a mismatch, with its reason.",
+ "osm_track_track_5m": [
+  {
+   "rule": "threshold_band",
+   "source": "https://github.com/Matdata-eu/tripletrail/issues/417#issuecomment-7241971873",
+   "why": "One pair of tracks, counted both ways, lies 0.05 mm from 5 m: PostGIS measures the closest points of great-circle arcs on the spheroid (5.000029 m), TripleTrail straight segments in the tangent plane (4.999978 m). Every other pair is in both answers.",
+   "band_m": 0.01,
+   "rows": 2,
+   "pairs": [
+    {
+     "a": "way/322242738",
+     "b": "way/770885346",
+     "postgis_m": 5.000029,
+     "tripletrail_m": 4.999978
+    }
+   ]
+  },
+  {
+   "rule": "models",
+   "source": "https://github.com/Matdata-eu/tripletrail-bench/issues/118#issuecomment-7244807025",
+   "range": true,
+   "why": "Ordered pairs of OSM rail ways within 5 m, worked out from the extract: 42,326 on great-circle arcs on the spheroid (PostGIS's answer), 42,328 with straight segments in the tangent plane, 42,358 on a sphere of radius 6378137 m, 42,402 on a sphere of the mean radius. The pairs that differ lie within a few centimetres of 5 m.",
+   "models": {
+    "on a sphere of radius 6378137 m": {
+     "values": [
+      42358.0
+     ]
+    },
+    "on a sphere of the mean radius": {
+     "values": [
+      42402.0
+     ]
+    }
+   },
+   "errors": [
+    {
+     "answer": {
+      "values": [
+       39689.0
+      ]
+     },
+     "why": "measures from the point of the way nearest in degrees of longitude and latitude, not the nearest in metres, so it overstates distances and misses pairs within 5 m on every earth model; the same method on the extract gives 39,692 (the 3 left may be rounding of the hand calculation)"
+    }
+   ]
+  }
+ ],
+ "osm_track_landuse": {
   "rule": "threshold_band",
-  "source": "https://github.com/Matdata-eu/tripletrail/issues/417#issuecomment-7241971873",
-  "why": "One pair of tracks, counted both ways, lies 0.05 mm from 5 m: PostGIS measures the closest points of great-circle arcs on the spheroid (5.000029 m), TripleTrail straight segments in the tangent plane (4.999978 m). Every other pair is in both answers.",
-  "band_m": 0.01,
-  "rows": 2,
+  "source": "https://github.com/Matdata-eu/tripletrail-bench/issues/118#issuecomment-7244807025",
+  "band_m": 0.001,
+  "rows": 3,
+  "why": "Planar intersection on the extract gives 6,599 track-landuse pairs (PostGIS's answer). Three pairs that do not intersect lie within 1 mm of each other (way/583382144 and way/2166545954 at 0.0000 m, way/1319737051 and way/1319737052 with way/38657505 at 0.0009 m), and polygon edges straight in Web Mercator swap one pair for another, so a count within those 3 rows is a coordinate-precision or projection difference.",
   "pairs": [
    {
-    "a": "way/322242738",
-    "b": "way/770885346",
-    "postgis_m": 5.000029,
-    "tripletrail_m": 4.999978
+    "a": "way/583382144",
+    "b": "way/2166545954",
+    "m": 0.0
+   },
+   {
+    "a": "way/1319737051",
+    "b": "way/38657505",
+    "m": 0.0009
+   },
+   {
+    "a": "way/1319737052",
+    "b": "way/38657505",
+    "m": 0.0009
    }
   ]
  }

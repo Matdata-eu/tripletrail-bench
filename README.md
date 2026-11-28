@@ -99,6 +99,24 @@ real-world tarballs into one N-Quads file, each dataset in the named graph the q
       - `osm_norway`/`osm_track_track_5m`: one pair lies 0.05 mm from 5 m, so a count within
         those 2 rows of PostGIS's agrees. A rerun on another extract needs this note checked
         again.
+  - The other engines' differences were traced the same way (tripletrail-bench#118). The rule
+    is the same for every engine: `reference_notes.json` gives the answer the same query has
+    under another earth model or projection, worked out by hand from the data, and an answer
+    equal to one of them (or a count between the reference and the furthest of them) is
+    "method". The rules look at answers only, never at the engine.
+    - `sel_distance`, small and large: one signal lies 3-4 m beyond 2 km on the spheroid but
+      within it on a sphere. Answers measured on a sphere include it.
+    - `agg_total_length`: the sum of the lengths on a sphere of radius 6378137 m is 0.16-0.18 %
+      below the spheroid's, exactly the answer that differs.
+    - `join_signal_ne_20m` large, and `osm_track_track_5m`: counts between the spheroid's and
+      a sphere's, the pairs that differ lying within a few centimetres of the threshold.
+    - `join_op_region` large: two operational points 0.2 m and 0.8 m from a shared border change
+      region when polygon edges are straight in Web Mercator instead of in longitude and
+      latitude.
+    - Answers traced to a real error are listed under `errors` and stay mismatches, with the
+      reason as their note: a line distance measured from the point nearest in degrees rather
+      than in metres overstates it, and misses pairs within the threshold on every earth model
+      (`join_signal_ne_20m` small, `osm_track_track_5m`).
   - A query an engine answered differently from the reference in any run is a wrong answer.
     `report.md` strikes its time out, and the dashboard counts it as not answered and lists it
     with its note.

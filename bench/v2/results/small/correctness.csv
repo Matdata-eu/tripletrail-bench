@@ -8,8 +8,8 @@ sel_polygon,jena,postgis,33,33,0,0,0,0,0,
 sel_polygon,qlever,postgis,33,33,0,0,0,0,0,
 sel_polygon,tripletrail,postgis,33,33,0,0,0,0,0,
 sel_distance,graphdb,postgis,33,33,0,0,0,0,0,
-sel_distance,jena,postgis,33,32,0,1,0,0,0,"ref 7 got 8: 0 missing, 1 extra"
-sel_distance,qlever,postgis,33,32,0,1,0,0,0,"ref 7 got 8: 0 missing, 1 extra"
+sel_distance,jena,postgis,33,32,0,0,1,0,0,method: the answer on a sphere
+sel_distance,qlever,postgis,33,32,0,0,1,0,0,method: the answer on a sphere
 sel_distance,tripletrail,postgis,33,33,0,0,0,0,0,
 knn_signals,graphdb,postgis,33,33,0,0,0,0,0,
 knn_signals,jena,postgis,33,33,0,0,0,0,0,
@@ -21,7 +21,7 @@ knn_ops,qlever,postgis,33,33,0,0,0,0,0,"match: same set, other order"
 knn_ops,tripletrail,postgis,33,32,0,0,1,0,0,method: PostGIS's index KNN takes the k-th neighbour by sphere distance; op/1393 is k-th on the spheroid
 join_signal_ne_20m,graphdb,postgis,0,0,0,0,0,0,0,"failed: HTTP 503: Query interrupted: Query evaluation took too long
 "
-join_signal_ne_20m,jena,postgis,8,0,0,8,0,0,0,[24145.0] vs [24084.0] (x8)
+join_signal_ne_20m,jena,postgis,8,0,0,8,0,0,0,"traced: measures from the point of the element nearest in degrees of longitude and latitude, not the nearest in metres (at 60 degrees north a degree of longitude is half a degree of latitude), so it overstates distances: the same method on the generated data gives exactly 24,084, below every earth m"
 join_signal_ne_20m,qlever,postgis,8,8,0,0,0,0,0,
 join_signal_ne_20m,tripletrail,postgis,8,8,0,0,0,0,0,
 join_op_region,graphdb,postgis,8,8,0,0,0,0,0,
@@ -34,7 +34,7 @@ agg_length_region,qlever,postgis,0,0,0,0,0,0,0,n/a: geof:intersection is not sup
 agg_length_region,tripletrail,postgis,8,8,0,0,0,0,0,
 agg_total_length,graphdb,postgis,0,0,0,0,0,0,0,n/a: geof:metricLength / metricArea / aggUnion (GeoSPARQL 1.1) are unknown to GraphDB 10.8 (HTTP 500 'Unknown function')
 agg_total_length,jena,postgis,0,0,0,0,0,0,0,n/a: geof:metricLength / metricArea / aggUnion are not implemented by jena-geosparql 6.2 (they return no value; geof:intersection works)
-agg_total_length,qlever,postgis,8,0,0,8,0,0,0,[13282488.070671618] vs [13261308.97391] (x2); [13282488.070671652] vs [13261308.97391] (x2); [13282488.07067167] vs [13261308.97391]
+agg_total_length,qlever,postgis,8,0,0,0,8,0,0,method: the answer on a sphere of radius 6378137 m (x8)
 agg_total_length,tripletrail,postgis,8,8,0,0,0,0,0,
 agg_union_buffers,graphdb,postgis,0,0,0,0,0,0,0,n/a: geof:metricLength / metricArea / aggUnion (GeoSPARQL 1.1) are unknown to GraphDB 10.8 (HTTP 500 'Unknown function')
 agg_union_buffers,jena,postgis,0,0,0,0,0,0,0,n/a: geof:metricLength / metricArea / aggUnion are not implemented by jena-geosparql 6.2 (they return no value; geof:intersection works)

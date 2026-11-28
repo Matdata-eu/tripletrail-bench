@@ -12,8 +12,8 @@ sel_polygon,qlever,ok,ok,756.424,30,420.738,749.135,140.945,750.667,502.521
 sel_distance,tripletrail,ok,ok,4.004,30,4.491,5.858,1.764,6.621,3.868
 sel_distance,postgis,ok,,23.894,30,1.636,3.799,1.556,5.235,2.418
 sel_distance,graphdb,ok,ok,2729.926,30,2075.501,2304.228,2029.539,2390.032,2101.243
-sel_distance,jena,wrong answer,mismatch,37.206,30,33.316,54.641,16.477,63.765,35.197
-sel_distance,qlever,wrong answer,mismatch,154.869,30,144.395,725.224,116.807,736.016,301.557
+sel_distance,jena,ok,ok,37.206,30,33.316,54.641,16.477,63.765,35.197
+sel_distance,qlever,ok,ok,154.869,30,144.395,725.224,116.807,736.016,301.557
 knn_signals,tripletrail,ok,ok,281.575,30,12.658,20.25,6.124,20.93,13.531
 knn_signals,postgis,ok,,37.612,30,0.674,0.814,0.381,0.821,0.602
 knn_signals,graphdb,ok,ok,4946.644,30,3162.82,3754.036,2909.975,3795.721,3261.065
@@ -26,17 +26,17 @@ knn_ops,jena,ok,ok,1707.618,30,411.924,470.577,395.494,505.563,421.729
 knn_ops,qlever,ok,ok,76.71,30,40.663,55.509,39.106,68.569,42.975
 join_signal_ne_20m,tripletrail,ok,ok,321.346,5,274.802,309.466,243.973,309.466,273.707
 join_signal_ne_20m,postgis,ok,,964.265,5,866.799,877.759,865.97,877.759,868.883
-join_signal_ne_20m,qlever,wrong answer,mismatch,2797.643,5,2919.357,3096.666,2731.227,3096.666,2928.404
+join_signal_ne_20m,qlever,ok,ok,2797.643,5,2919.357,3096.666,2731.227,3096.666,2928.404
 join_op_region,tripletrail,ok,ok,47.235,5,76.425,110.525,74.082,110.525,85.003
 join_op_region,postgis,ok,,56.196,5,41.188,41.411,41.064,41.411,41.217
 join_op_region,graphdb,ok,ok,16672.413,5,16529.891,16650.34,16470.919,16650.34,16545.908
 join_op_region,jena,ok,ok,9366.721,5,7642.115,8023.601,7370.288,8023.601,7685.034
-join_op_region,qlever,wrong answer,mismatch,388.858,5,391.952,412.913,365.525,412.913,392.057
+join_op_region,qlever,ok,ok,388.858,5,391.952,412.913,365.525,412.913,392.057
 agg_length_region,tripletrail,ok,ok,1685.291,5,1585.23,1616.577,1536.133,1616.577,1579.746
 agg_length_region,postgis,ok,,5833.028,5,5462.866,5484.658,5436.432,5484.658,5461.528
 agg_total_length,tripletrail,ok,ok,101.0,5,116.183,125.843,107.268,125.843,118.203
 agg_total_length,postgis,ok,,297.776,5,256.152,262.474,254.418,262.474,258.101
-agg_total_length,qlever,wrong answer,mismatch,502.506,5,448.236,488.094,439.575,488.094,459.042
+agg_total_length,qlever,ok,ok,502.506,5,448.236,488.094,439.575,488.094,459.042
 agg_union_buffers,tripletrail,ok,ok,49.576,20,9.899,16.764,5.603,16.764,10.798
 agg_union_buffers,postgis,ok,,12.204,20,5.626,12.562,5.44,12.562,7.02
 lr_km_to_point,tripletrail,ok,ok,12.518,30,10.88,12.921,5.922,15.0,10.589

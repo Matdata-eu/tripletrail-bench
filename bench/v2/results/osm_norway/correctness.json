@@ -47,39 +47,39 @@
   "counts": {
    "match": 0,
    "tie": 0,
-   "mismatch": 6,
-   "method": 0,
+   "mismatch": 0,
+   "method": 6,
    "no_reference": 0
   },
   "examples": [
    {
     "index": 0,
-    "verdict": "mismatch",
-    "note": "[6599.0] vs [6601.0]"
+    "verdict": "method",
+    "note": "method: differs only by the 3 rows of pairs within 0.1 cm of the threshold"
    },
    {
     "index": 1,
-    "verdict": "mismatch",
-    "note": "[6599.0] vs [6601.0]"
+    "verdict": "method",
+    "note": "method: differs only by the 3 rows of pairs within 0.1 cm of the threshold"
    },
    {
     "index": 2,
-    "verdict": "mismatch",
-    "note": "[6599.0] vs [6601.0]"
+    "verdict": "method",
+    "note": "method: differs only by the 3 rows of pairs within 0.1 cm of the threshold"
    },
    {
     "index": 3,
-    "verdict": "mismatch",
-    "note": "[6599.0] vs [6601.0]"
+    "verdict": "method",
+    "note": "method: differs only by the 3 rows of pairs within 0.1 cm of the threshold"
    },
    {
     "index": 4,
-    "verdict": "mismatch",
-    "note": "[6599.0] vs [6601.0]"
+    "verdict": "method",
+    "note": "method: differs only by the 3 rows of pairs within 0.1 cm of the threshold"
    }
   ],
   "notes": {
-   "[6599.0] vs [6601.0]": 6
+   "method: differs only by the 3 rows of pairs within 0.1 cm of the threshold": 6
   }
  },
  "osm_track_landuse/tripletrail": {
@@ -105,70 +105,70 @@
    {
     "index": 0,
     "verdict": "mismatch",
-    "note": "[42326.0] vs [39689.0]"
+    "note": "traced: measures from the point of the way nearest in degrees of longitude and latitude, not the nearest in metres, so it overstates distances and misses pairs within 5 m on every earth model; the same method on the extract gives 39,692 (the 3 left may be rounding of the hand calculation)"
    },
    {
     "index": 1,
     "verdict": "mismatch",
-    "note": "[42326.0] vs [39689.0]"
+    "note": "traced: measures from the point of the way nearest in degrees of longitude and latitude, not the nearest in metres, so it overstates distances and misses pairs within 5 m on every earth model; the same method on the extract gives 39,692 (the 3 left may be rounding of the hand calculation)"
    },
    {
     "index": 2,
     "verdict": "mismatch",
-    "note": "[42326.0] vs [39689.0]"
+    "note": "traced: measures from the point of the way nearest in degrees of longitude and latitude, not the nearest in metres, so it overstates distances and misses pairs within 5 m on every earth model; the same method on the extract gives 39,692 (the 3 left may be rounding of the hand calculation)"
    },
    {
     "index": 3,
     "verdict": "mismatch",
-    "note": "[42326.0] vs [39689.0]"
+    "note": "traced: measures from the point of the way nearest in degrees of longitude and latitude, not the nearest in metres, so it overstates distances and misses pairs within 5 m on every earth model; the same method on the extract gives 39,692 (the 3 left may be rounding of the hand calculation)"
    },
    {
     "index": 4,
     "verdict": "mismatch",
-    "note": "[42326.0] vs [39689.0]"
+    "note": "traced: measures from the point of the way nearest in degrees of longitude and latitude, not the nearest in metres, so it overstates distances and misses pairs within 5 m on every earth model; the same method on the extract gives 39,692 (the 3 left may be rounding of the hand calculation)"
    }
   ],
   "notes": {
-   "[42326.0] vs [39689.0]": 6
+   "traced: measures from the point of the way nearest in degrees of longitude and latitude, not the nearest in metres, so it overstates distances and misses pairs within 5 m on every earth model; the same method on the extract gives 39,692 (the 3 left may be rounding of the hand calculation)": 6
   }
  },
  "osm_track_track_5m/qlever": {
   "counts": {
    "match": 0,
    "tie": 0,
-   "mismatch": 6,
-   "method": 0,
+   "mismatch": 0,
+   "method": 6,
    "no_reference": 0
   },
   "examples": [
    {
     "index": 0,
-    "verdict": "mismatch",
-    "note": "[42326.0] vs [42346.0]"
+    "verdict": "method",
+    "note": "method: between the reference and the answer on a sphere of the mean radius"
    },
    {
     "index": 1,
-    "verdict": "mismatch",
-    "note": "[42326.0] vs [42346.0]"
+    "verdict": "method",
+    "note": "method: between the reference and the answer on a sphere of the mean radius"
    },
    {
     "index": 2,
-    "verdict": "mismatch",
-    "note": "[42326.0] vs [42346.0]"
+    "verdict": "method",
+    "note": "method: between the reference and the answer on a sphere of the mean radius"
    },
    {
     "index": 3,
-    "verdict": "mismatch",
-    "note": "[42326.0] vs [42346.0]"
+    "verdict": "method",
+    "note": "method: between the reference and the answer on a sphere of the mean radius"
    },
    {
     "index": 4,
-    "verdict": "mismatch",
-    "note": "[42326.0] vs [42346.0]"
+    "verdict": "method",
+    "note": "method: between the reference and the answer on a sphere of the mean radius"
    }
   ],
   "notes": {
-   "[42326.0] vs [42346.0]": 6
+   "method: between the reference and the answer on a sphere of the mean radius": 6
   }
  },
  "osm_track_track_5m/tripletrail": {
