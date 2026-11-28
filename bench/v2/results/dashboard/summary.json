@@ -632,111 +632,159 @@
   "spatial_queries_p50_ms": [
    {
     "dataset": "large",
-    "metric": "geometric mean p50 over shared answered queries (ms)",
+    "metric": "geometric mean p50 over the queries both were asked, one not answered counted as 2 x its timeout (ms)",
     "others": {
      "graphdb": {
-      "value": 595.591,
-      "tripletrail": 9.768,
-      "speedup": 60.97
+      "value": 1413.672,
+      "tripletrail": 14.824,
+      "speedup": 95.36,
+      "total": 8,
+      "answered": 7,
+      "tripletrail_answered": 8
      },
      "jena": {
-      "value": 261.165,
-      "tripletrail": 11.119,
-      "speedup": 23.49
+      "value": 1808.106,
+      "tripletrail": 14.824,
+      "speedup": 121.97,
+      "total": 8,
+      "answered": 6,
+      "tripletrail_answered": 8
      },
      "postgis": {
-      "value": 77.754,
-      "tripletrail": 42.027,
-      "speedup": 1.85
+      "value": 87.056,
+      "tripletrail": 66.277,
+      "speedup": 1.31,
+      "total": 21,
+      "answered": 21,
+      "tripletrail_answered": 20
      },
      "qlever": {
-      "value": 123.616,
-      "tripletrail": 7.562,
-      "speedup": 16.35
+      "value": 6269.411,
+      "tripletrail": 18.635,
+      "speedup": 336.44,
+      "total": 9,
+      "answered": 5,
+      "tripletrail_answered": 9
      }
     }
    },
    {
     "dataset": "osm_benelux",
-    "metric": "geometric mean p50 over shared answered queries (ms)",
+    "metric": "geometric mean p50 over the queries both were asked, one not answered counted as 2 x its timeout (ms)",
     "others": {
      "graphdb": {
-      "value": 245.353,
-      "tripletrail": 4.977,
-      "speedup": 49.3
+      "value": 9353.154,
+      "tripletrail": 37.643,
+      "speedup": 248.47,
+      "total": 7,
+      "answered": 4,
+      "tripletrail_answered": 7
      },
      "qlever": {
       "value": 162.807,
       "tripletrail": 37.643,
-      "speedup": 4.33
+      "speedup": 4.33,
+      "total": 7,
+      "answered": 7,
+      "tripletrail_answered": 7
      }
     }
    },
    {
     "dataset": "osm_europe",
-    "metric": "geometric mean p50 over shared answered queries (ms)",
+    "metric": "geometric mean p50 over the queries both were asked, one not answered counted as 2 x its timeout (ms)",
     "others": {
      "graphdb": {
-      "value": 1180.236,
-      "tripletrail": 6.899,
-      "speedup": 171.07
+      "value": 4714.237,
+      "tripletrail": 51.742,
+      "speedup": 91.11,
+      "total": 5,
+      "answered": 4,
+      "tripletrail_answered": 5
      },
      "qlever": {
-      "value": 327.028,
-      "tripletrail": 106.747,
-      "speedup": 3.06
+      "value": 1056.362,
+      "tripletrail": 404.618,
+      "speedup": 2.61,
+      "total": 7,
+      "answered": 6,
+      "tripletrail_answered": 6
      }
     }
    },
    {
     "dataset": "osm_norway",
-    "metric": "geometric mean p50 over shared answered queries (ms)",
+    "metric": "geometric mean p50 over the queries both were asked, one not answered counted as 2 x its timeout (ms)",
     "others": {
      "graphdb": {
-      "value": 204261.684,
-      "tripletrail": 41.272,
-      "speedup": 4949.16
+      "value": 665043.112,
+      "tripletrail": 2003.494,
+      "speedup": 331.94,
+      "total": 3,
+      "answered": 1,
+      "tripletrail_answered": 2
      },
      "jena": {
-      "value": 3947.839,
-      "tripletrail": 41.272,
-      "speedup": 95.65
+      "value": 178473.596,
+      "tripletrail": 2003.494,
+      "speedup": 89.08,
+      "total": 3,
+      "answered": 1,
+      "tripletrail_answered": 2
      },
      "postgis": {
-      "value": 336.54,
-      "tripletrail": 81.864,
-      "speedup": 4.11
+      "value": 676.657,
+      "tripletrail": 2003.494,
+      "speedup": 0.34,
+      "total": 3,
+      "answered": 3,
+      "tripletrail_answered": 2
      },
      "qlever": {
-      "value": 2769.598,
-      "tripletrail": 41.272,
-      "speedup": 67.11
+      "value": 158584.137,
+      "tripletrail": 2003.494,
+      "speedup": 79.15,
+      "total": 3,
+      "answered": 1,
+      "tripletrail_answered": 2
      }
     }
    },
    {
     "dataset": "small",
-    "metric": "geometric mean p50 over shared answered queries (ms)",
+    "metric": "geometric mean p50 over the queries both were asked, one not answered counted as 2 x its timeout (ms)",
     "others": {
      "graphdb": {
-      "value": 83.121,
-      "tripletrail": 4.989,
-      "speedup": 16.66
+      "value": 766.163,
+      "tripletrail": 29.79,
+      "speedup": 25.72,
+      "total": 8,
+      "answered": 6,
+      "tripletrail_answered": 7
      },
      "jena": {
-      "value": 53.311,
-      "tripletrail": 5.39,
-      "speedup": 9.89
+      "value": 523.423,
+      "tripletrail": 29.79,
+      "speedup": 17.57,
+      "total": 8,
+      "answered": 6,
+      "tripletrail_answered": 7
      },
      "postgis": {
-      "value": 15.795,
-      "tripletrail": 12.435,
-      "speedup": 1.27
+      "value": 14.25,
+      "tripletrail": 34.729,
+      "speedup": 0.41,
+      "total": 21,
+      "answered": 21,
+      "tripletrail_answered": 19
      },
      "qlever": {
-      "value": 41.06,
-      "tripletrail": 8.204,
-      "speedup": 5.0
+      "value": 339.377,
+      "tripletrail": 30.54,
+      "speedup": 11.11,
+      "total": 9,
+      "answered": 7,
+      "tripletrail_answered": 8
      }
     }
    }

@@ -87,9 +87,8 @@ real-world tarballs into one N-Quads file, each dataset in the named graph the q
     TripleTrail is no exception.
   - A run without such a majority counts as "no reference" for every engine, not as a mismatch.
   - A query an engine answered differently from the reference in any run is a wrong answer.
-    `report.md` strikes its time out, and the dashboard counts it as not answered. It is
-    therefore left out of every geometric mean and speedup, `summary.json` included, and the
-    dashboard lists it with its note.
+    `report.md` strikes its time out, and the dashboard counts it as not answered and lists it
+    with its note.
   - Times that could not be checked (another extract, no majority) stay in, marked "unchecked"
     in `report.md`.
   - Sparqloscope, BSBM and Trainmarks compare result sizes by the same majority rule
@@ -101,6 +100,14 @@ real-world tarballs into one N-Quads file, each dataset in the named graph the q
     - BSBM's mixes cannot be split. A use case with wrong result counts keeps its QMpH, marked †,
       but that QMpH is left out of `summary.json` and of the dashboard's comparison. The wrong
       templates' average times are left out of the per-template times.
+- **Failures in the headline means.** The spatial means of `summary.json` and the dashboard's
+  pairwise comparison (TripleTrail against each engine) are over the queries both engines were
+  asked. A query an engine failed, timed out on or answered wrongly counts as twice its timeout
+  (`timeout_s` in `spatial_queries.csv`, from `workload.py`), the penalty Sparqloscope's means
+  use, so a failure counts against the engine instead of dropping out (#98). Each mean comes
+  with how many of those queries each engine answered (`answered`, `tripletrail_answered`,
+  `total`). The Spatial tab's "every engine answered" mean is still over the queries all
+  engines answered, and says how many.
 - **Query forms.** Each engine runs its own fastest correct form of the same question, in
   `bench/v2/queries/<engine>/`. TripleTrail and GraphDB use standard GeoSPARQL `FILTER` functions
   (GraphDB uses its indexed `geo:sfWithin` property form for the box and polygon selections).
