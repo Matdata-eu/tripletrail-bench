@@ -4,6 +4,7 @@
    "match": 5,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -14,6 +15,7 @@
    "match": 6,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -24,6 +26,7 @@
    "match": 6,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -34,6 +37,7 @@
    "match": 6,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -44,6 +48,7 @@
    "match": 0,
    "tie": 0,
    "mismatch": 6,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [
@@ -82,6 +87,7 @@
    "match": 6,
    "tie": 0,
    "mismatch": 0,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [],
@@ -92,6 +98,7 @@
    "match": 0,
    "tie": 0,
    "mismatch": 6,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [
@@ -130,6 +137,7 @@
    "match": 0,
    "tie": 0,
    "mismatch": 6,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [
@@ -167,38 +175,39 @@
   "counts": {
    "match": 0,
    "tie": 0,
-   "mismatch": 6,
+   "mismatch": 0,
+   "method": 6,
    "no_reference": 0
   },
   "examples": [
    {
     "index": 0,
-    "verdict": "mismatch",
-    "note": "[42326.0] vs [42328.0]"
+    "verdict": "method",
+    "note": "method: differs only by the 2 rows of pairs within 1 cm of the threshold"
    },
    {
     "index": 1,
-    "verdict": "mismatch",
-    "note": "[42326.0] vs [42328.0]"
+    "verdict": "method",
+    "note": "method: differs only by the 2 rows of pairs within 1 cm of the threshold"
    },
    {
     "index": 2,
-    "verdict": "mismatch",
-    "note": "[42326.0] vs [42328.0]"
+    "verdict": "method",
+    "note": "method: differs only by the 2 rows of pairs within 1 cm of the threshold"
    },
    {
     "index": 3,
-    "verdict": "mismatch",
-    "note": "[42326.0] vs [42328.0]"
+    "verdict": "method",
+    "note": "method: differs only by the 2 rows of pairs within 1 cm of the threshold"
    },
    {
     "index": 4,
-    "verdict": "mismatch",
-    "note": "[42326.0] vs [42328.0]"
+    "verdict": "method",
+    "note": "method: differs only by the 2 rows of pairs within 1 cm of the threshold"
    }
   ],
   "notes": {
-   "[42326.0] vs [42328.0]": 6
+   "method: differs only by the 2 rows of pairs within 1 cm of the threshold": 6
   }
  }
 }

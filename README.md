@@ -86,6 +86,19 @@ real-world tarballs into one N-Quads file, each dataset in the named graph the q
     them, on the extract most of them loaded. One engine is never the reference on its own, and
     TripleTrail is no exception.
   - A run without such a majority counts as "no reference" for every engine, not as a mismatch.
+  - Some answers differ from PostGIS/pgRouting because of the reference's own method, and count
+    as "method" in `correctness.csv` (agreeing, with the reason in the note), not as wrong
+    (tripletrail-bench#113):
+    - `route_bddijkstra`: pgRouting's `pgr_bdDijkstra` sometimes returns a costlier path than its
+      own `pgr_dijkstra` on the same pair. An answer with `pgr_dijkstra`'s cost is the shortest.
+    - Cases traced by hand are recorded with their source in `reference_notes.json` in the
+      dataset folder:
+      - `small`/`knn_ops` run 32: PostGIS's index KNN took the 10th neighbour by sphere
+        distance. Since #113, the PostGIS KNN queries take 50 candidates and keep the 10 nearest
+        on the spheroid.
+      - `osm_norway`/`osm_track_track_5m`: one pair lies 0.05 mm from 5 m, so a count within
+        those 2 rows of PostGIS's agrees. A rerun on another extract needs this note checked
+        again.
   - A query an engine answered differently from the reference in any run is a wrong answer.
     `report.md` strikes its time out, and the dashboard counts it as not answered. It is
     therefore left out of every geometric mean and speedup, `summary.json` included, and the

@@ -19,9 +19,9 @@ knn_signals,postgis,ok,,36.984,30,0.859,0.921,0.353,0.934,0.799
 knn_signals,graphdb,ok,ok,923.941,30,311.297,657.212,243.88,663.515,351.145
 knn_signals,jena,ok,ok,1326.037,30,200.446,318.998,160.151,323.076,228.247
 knn_signals,qlever,ok,ok,44.738,30,17.864,34.429,16.734,34.916,21.643
-knn_ops,tripletrail,wrong answer,mismatch,13.27,30,11.606,16.076,7.595,16.724,11.615
+knn_ops,tripletrail,ok,ok,13.27,30,11.606,16.076,7.595,16.724,11.615
 knn_ops,postgis,ok,,1.539,30,0.803,0.917,0.665,0.923,0.808
-knn_ops,graphdb,wrong answer,mismatch,79.396,30,78.525,93.23,49.658,94.625,76.503
+knn_ops,graphdb,ok,ok,79.396,30,78.525,93.23,49.658,94.625,76.503
 knn_ops,jena,ok,ok,147.17,30,36.344,82.017,31.51,82.408,44.836
 knn_ops,qlever,ok,ok,18.948,30,17.311,18.797,16.95,19.226,17.507
 join_signal_ne_20m,tripletrail,ok,ok,65.005,5,67.018,73.059,56.925,73.059,66.237
@@ -51,7 +51,7 @@ route_dijkstra,tripletrail,ok,ok,279.177,1000,7.55,11.79,1.917,14.807,7.526
 route_dijkstra,postgis,ok,,85.385,1000,36.047,41.27,31.497,53.793,36.316
 route_dijkstra_cost,tripletrail,ok,ok,4.753,1000,5.379,8.594,1.207,11.744,5.427
 route_dijkstra_cost,postgis,ok,,33.272,1000,35.179,40.93,31.484,51.525,35.574
-route_bddijkstra,tripletrail,wrong answer,mismatch,5.004,1000,6.542,12.095,1.682,26.496,6.885
+route_bddijkstra,tripletrail,ok,ok,5.004,1000,6.542,12.095,1.682,26.496,6.885
 route_bddijkstra,postgis,ok,,36.726,1000,35.745,41.687,31.313,50.92,36.259
 route_ch,tripletrail,ok,unchecked,109.612,1000,3.189,5.276,1.229,9.074,3.291
 route_constrained,tripletrail,ok,ok,558.497,200,7.093,10.077,2.55,11.787,6.346

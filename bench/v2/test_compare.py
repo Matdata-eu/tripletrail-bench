@@ -104,6 +104,85 @@ class ReferenceRule(unittest.TestCase):
         self.assertEqual((r["qlever"]["match"], r["graphdb"]["match"]), ("1", "1"))
 
 
+def write_runs(folder, qid, kind, answers):
+    """answers: {engine: [result of run 0, ...]} for any result kind."""
+    for e, results in answers.items():
+        os.makedirs(os.path.join(folder, e), exist_ok=True)
+        runs = [{"index": i, "ok": True, "result": r} for i, r in enumerate(results)]
+        with open(os.path.join(folder, e, f"{qid}.json"), "w") as f:
+            json.dump({"qid": qid, "kind": kind, "status": "ok", "runs": runs}, f)
+
+
+def rows_of(folder, qid):
+    old = sys.argv
+    sys.argv = ["compare.py", folder]
+    try:
+        compare.main()
+    finally:
+        sys.argv = old
+    with open(os.path.join(folder, "correctness.csv"), newline="") as f:
+        return {r["engine"]: r for r in csv.DictReader(f) if r["qid"] == qid}
+
+
+class MethodDifferences(unittest.TestCase):
+    """Answers that differ from PostGIS because of the reference's method (tripletrail-bench#113)."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        self._stdout = sys.stdout
+        sys.stdout = open(os.devnull, "w")
+
+    def tearDown(self):
+        sys.stdout.close()
+        sys.stdout = self._stdout
+        shutil.rmtree(self.dir)
+
+    def notes(self, notes):
+        with open(os.path.join(self.dir, "reference_notes.json"), "w") as f:
+            json.dump(notes, f)
+
+    def test_a_shortest_path_has_one_cost(self):
+        path = lambda total, digest: {"n": 3, "total": total, "digest": digest}  # noqa: E731
+        # Run 0: pgr_bdDijkstra costs more than pgr_dijkstra, and the engine has pgr_dijkstra's
+        # cost. Run 1: the engine costs more than both, which stays a mismatch.
+        write_runs(self.dir, "route_dijkstra", "path", {"postgis": [path(10.0, "a"), path(10.0, "a")]})
+        write_runs(self.dir, "route_bddijkstra", "path", {
+            "postgis": [path(12.0, "b"), path(10.0, "a")],
+            "tripletrail": [path(10.0, "a"), path(11.0, "c")]})
+        r = rows_of(self.dir, "route_bddijkstra")["tripletrail"]
+        self.assertEqual((r["match"], r["method"], r["mismatch"]), ("0", "1", "1"))
+        self.assertIn("pgr_bdDijkstra costs more than pgr_dijkstra", r["note"])
+        self.assertEqual(compare.verdicts(self.dir)[("route_bddijkstra", "tripletrail")][0], "mismatch")
+
+    def test_the_kth_neighbour_on_the_spheroid(self):
+        ids = lambda *n: {"n": len(n), "ids": [f"http://x/op/{i}" for i in n]}  # noqa: E731
+        write_runs(self.dir, "knn_ops", "ranked", {
+            "postgis": [ids(1, 2, 3), ids(1, 2, 3)],
+            "tripletrail": [ids(1, 2, 4), ids(1, 2, 5)]})
+        self.notes({"knn_ops": {"rule": "spheroid_knn", "source": "test",
+                                "runs": {"0": {"reference": "http://x/op/3", "spheroid": "http://x/op/4"}}}})
+        r = rows_of(self.dir, "knn_ops")["tripletrail"]
+        # Run 0 is the traced one; run 1 has no note and stays a mismatch.
+        self.assertEqual((r["method"], r["mismatch"]), ("1", "1"))
+        self.assertIn("op/4 is k-th on the spheroid", r["note"])
+
+    def test_a_threshold_join_agrees_within_the_band(self):
+        write(self.dir, {"postgis": [100.0], "tripletrail": [102.0], "qlever": [103.0]})
+        self.notes({QID: {"rule": "threshold_band", "source": "test", "band_m": 0.01, "rows": 2}})
+        r = rows(self.dir)
+        self.assertEqual((r["tripletrail"]["method"], r["tripletrail"]["mismatch"]), ("1", "0"))
+        self.assertIn("within 1 cm of the threshold", r["tripletrail"]["note"])
+        self.assertEqual(compare.verdicts(self.dir)[(QID, "tripletrail")][0], "ok")
+        # Three rows off is more than the band.
+        self.assertEqual((r["qlever"]["method"], r["qlever"]["mismatch"]), ("0", "1"))
+
+    def test_notes_do_not_apply_without_postgis(self):
+        write(self.dir, {"tripletrail": [102.0], "qlever": [100.0], "jena": [100.0]})
+        self.notes({QID: {"rule": "threshold_band", "source": "test", "band_m": 0.01, "rows": 2}})
+        r = rows(self.dir)
+        self.assertEqual((r["tripletrail"]["method"], r["tripletrail"]["mismatch"]), ("0", "1"))
+
+
 class MajorityOfSizes(unittest.TestCase):
     """majority.wrong, the same rule for Sparqloscope's and Trainmarks' result sizes."""
 
