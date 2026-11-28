@@ -300,7 +300,7 @@ def provenance(res):
             by_run.setdefault(m.get("run"), (m, []))[1].append(e)
         for m, engines in sorted(by_run.values(), key=lambda x: (-len(x[1]), x[0].get("started", ""))):
             env = m.get("env", {})
-            rows.append([suite, ds, m.get("machine", ""), env.get("cpus", ""),
+            rows.append([suite, ds, clean(m.get("machine", "")), env.get("cpus", ""),
                          m.get("commit", "")[:7], m.get("started", "")[:10], " ".join(sorted(engines)),
                          budget(env)])
 
