@@ -8,9 +8,10 @@ CSV files (bench/v2/results/dashboard). The website reads it from a tag of this 
 
 For each dataset of each suite: TripleTrail's number, every other engine's, and how many times
 faster TripleTrail is (`speedup` > 1) or slower (< 1). Lower is better for times, higher for
-query mixes per hour. Engines that did not answer are left out, and so are wrong answers (the
-dashboard's CSV files mark them, #96): a BSBM mix with wrong result counts, and the spatial
-queries whose status is "wrong answer"; Sparqloscope's means leave such queries out already.
+query mixes per hour. A BSBM mix with wrong result counts (the dashboard's CSV files mark them,
+#96) is no headline number. The spatial means count a query an engine failed or timed out on as
+twice its timeout, as Sparqloscope's means do (#98), leave out a query either engine answered
+wrongly (#96), and give how many of the queries each engine answered.
 Standard library only.
 """
 
@@ -61,6 +62,57 @@ def gmean(xs):
     return math.exp(sum(math.log(x) for x in xs) / len(xs)) if xs else None
 
 
+# The statuses of a query an engine was asked but did not answer: it failed (an error or a
+# timeout) or answered wrongly (#96). "n/a" (not run on that engine) is not one of them.
+NOT_ANSWERED = ("failed", "wrong answer")
+
+
+def spatial_time(r):
+    """The time a spatial query counts for in a mean (#98): its p50 when answered; when it
+    failed or timed out, twice its timeout (Sparqloscope's penalty, as QLever's evaluation
+    scores it). None when it was answered wrongly (#96 leaves those out of the means), not asked,
+    or its timeout is unknown."""
+    status = r.get("status") or "ok"
+    if status == "ok":
+        return num(r.get("p50_ms"))
+    if status == "failed":
+        t = num(r.get("timeout_s"))
+        return 2 * t * 1000 if t else None
+    return None
+
+
+def spatial_means(qrows):
+    """Spatial queries per dataset: TripleTrail against each engine, the geometric mean of
+    spatial_time over the queries both were asked, so a query one of them failed counts against
+    it rather than dropping out. A query either answered wrongly is left out of that pair's mean,
+    but counted in `total` and as not answered. `answered`, `tripletrail_answered`: how many
+    each answered (right)."""
+    per = {}
+    for r in qrows:
+        status = r.get("status") or "ok"
+        if status != "ok" and status not in NOT_ANSWERED:
+            continue
+        per.setdefault(r["dataset"], {}).setdefault(r["query"], {})[r["engine"]] = (spatial_time(r), status == "ok")
+    out = []
+    for ds, queries in sorted(per.items()):
+        engines = sorted({e for q in queries.values() for e in q} - {ENGINE})
+        others = {}
+        for e in engines:
+            both = [q for q in queries.values() if ENGINE in q and e in q]
+            timed = [q for q in both if q[ENGINE][0] and q[e][0]]
+            if not timed:
+                continue
+            ours, theirs = gmean([q[ENGINE][0] for q in timed]), gmean([q[e][0] for q in timed])
+            others[e] = {"value": round(theirs, 3), "tripletrail": round(ours, 3), "speedup": round(theirs / ours, 2),
+                         "total": len(both), "answered": sum(q[e][1] for q in both),
+                         "tripletrail_answered": sum(q[ENGINE][1] for q in both)}
+        if others:
+            out.append({"dataset": ds, "metric": "geometric mean p50 over the queries both were asked, "
+                        "one failed or timed out counted as 2 x its timeout, one answered wrongly left out (ms)",
+                        "others": others})
+    return out
+
+
 def main():
     d = sys.argv[1] if len(sys.argv) > 1 else "bench/v2/results/dashboard"
     suites = {}
@@ -94,31 +146,7 @@ def main():
             g.setdefault(r["dataset"], {})[r["engine"]] = v
     suites["spatial_load_s"] = compare(g, "load time (s)")
 
-    # Spatial queries: geometric mean of p50 over the queries every compared engine answered.
-    per = {}
-    for r in rows(d, "spatial_queries.csv"):
-        v = num(r["p50_ms"])
-        if v and r.get("status", "ok") == "ok":
-            per.setdefault(r["dataset"], {}).setdefault(r["query"], {})[r["engine"]] = v
-    g = {}
-    for ds, queries in per.items():
-        engines = {e for q in queries.values() for e in q}
-        for e in engines - {ENGINE}:
-            both = [q for q in queries.values() if ENGINE in q and e in q]
-            if both:
-                g.setdefault(ds, {})[e] = gmean([q[e] for q in both])
-                g[ds].setdefault(f"{ENGINE}@{e}", gmean([q[ENGINE] for q in both]))
-    spatial = []
-    for ds, by in sorted(g.items()):
-        others = {}
-        for e, v in sorted(by.items()):
-            if e.startswith(ENGINE + "@"):
-                continue
-            ours = by[f"{ENGINE}@{e}"]
-            others[e] = {"value": round(v, 3), "tripletrail": round(ours, 3), "speedup": round(v / ours, 2)}
-        spatial.append({"dataset": ds, "metric": "geometric mean p50 over shared answered queries (ms)",
-                        "others": others})
-    suites["spatial_queries_p50_ms"] = spatial
+    suites["spatial_queries_p50_ms"] = spatial_means(rows(d, "spatial_queries.csv"))
 
     prov = rows(d, "provenance.csv")
     out = {"engine": ENGINE, "provenance": prov, "suites": suites}

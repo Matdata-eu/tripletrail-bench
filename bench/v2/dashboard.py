@@ -17,9 +17,11 @@ Files (plain CSV, no quoted fields):
   trainmarks_load.csv    Trainmarks: scale,engine,load_s
   trainmarks_queries.csv Trainmarks: scale,query,engine,warm_ms,cold_ms,check ("wrong": rows differ from the majority)
   spatial_load.csv       bench v2: dataset,engine,load_s,disk_gib,triples
-  spatial_queries.csv    bench v2: dataset,family,query,engine,status,cold_ms,p50_ms,p95_ms,check,check_note;
-                         check is compare.py's verdict (ok, mismatch, unchecked); a mismatch has the
-                         status "wrong answer", so it counts as not answered everywhere (#96)
+  spatial_queries.csv    bench v2: dataset,family,query,engine,status,cold_ms,p50_ms,p95_ms,check,check_note,
+                         timeout_s; check is compare.py's verdict (ok, mismatch, unchecked); a mismatch has
+                         the status "wrong answer", so it counts as not answered everywhere (#96);
+                         timeout_s is the query's timeout (workload.py), whose double the headline means
+                         count for a query not answered (#98)
   rinfshapes_queries.csv RINF shapes: dataset,shape,query,control_of,engine,status,rows_ms,count_ms,rows,title
   provenance.csv         suite,dataset,machine,cpus,commit,date,engines,budget: where and when each result ran,
                          and the memory and cores every engine got (env.json's budget, #94)
@@ -41,6 +43,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from compare import verdicts  # noqa: E402
 from majority import sparqloscope_answer, sparqloscope_failed, wrong as off_majority  # noqa: E402
+from workload import QUERIES as V2_QUERIES  # noqa: E402
 ENGINES = ["tripletrail", "oxigraph", "qlever", "jena", "graphdb", "maplib", "postgis"]
 # bench v2 datasets in the order the dashboard shows them; any other dataset folder follows.
 V2_DATASETS = ["small", "large", "osm_norway", "osm_benelux", "osm_europe", "osm_planet"]
@@ -223,7 +226,7 @@ def v2(res):
                         status = "wrong answer"
                     queries.append([ds, clean(r.get("family", "")), r["qid"], e, status,
                                     num(r.get("cold_ms")), num(w.get("p50_ms")), num(w.get("p95_ms")),
-                                    check, clean(note)])
+                                    check, clean(note), V2_QUERIES.get(r["qid"], {}).get("timeout", "")])
     return load, queries
 
 
@@ -346,7 +349,7 @@ def main():
     load, queries = v2(res)
     write(out, "spatial_load.csv", ["dataset", "engine", "load_s", "disk_gib", "triples"], load)
     write(out, "spatial_queries.csv", ["dataset", "family", "query", "engine", "status", "cold_ms", "p50_ms", "p95_ms",
-                                       "check", "check_note"], queries)
+                                       "check", "check_note", "timeout_s"], queries)
     write(out, "rinfshapes_queries.csv",
           ["dataset", "shape", "query", "control_of", "engine", "status", "rows_ms", "count_ms", "rows", "title"],
           rinfshapes(res))

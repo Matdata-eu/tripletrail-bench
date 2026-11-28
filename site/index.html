@@ -47,9 +47,11 @@
       <dt>Correct answers</dt>
       <dd>Spatial and routing answers are checked against PostGIS where it ran. Elsewhere they are
         checked against the answer most engines gave, never against one engine alone. A query an
-        engine answered differently is counted as not answered, so its time is in no mean or
-        speedup, and each such answer is listed under the tab with a link to its note in
-        correctness.csv. Sparqloscope, BSBM and Trainmarks compare result sizes the same way.
+        engine answered differently is counted as not answered, and each such answer is listed
+        under the tab with a link to its note in correctness.csv. In the pairwise spatial
+        comparison and the overview, a query an engine failed or timed out on counts as twice its
+        timeout, as in Sparqloscope's means, a query either engine answered wrongly is left out
+        of that pair's mean, and each mean says how many queries each engine answered. Sparqloscope, BSBM and Trainmarks compare result sizes the same way.
         A query whose result size differs from the majority is counted as wrong and left out of
         the means; a BSBM mix with wrong result counts is left out of the comparison.</dd>
       <dt>Sparqloscope</dt>
