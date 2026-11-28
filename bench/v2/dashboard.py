@@ -23,8 +23,10 @@ Files (plain CSV, no quoted fields):
                          timeout_s is the query's timeout (workload.py), whose double the headline means
                          count for a query not answered (#98)
   rinfshapes_queries.csv RINF shapes: dataset,shape,query,control_of,engine,status,rows_ms,count_ms,rows,title
-  provenance.csv         suite,dataset,machine,cpus,commit,date,engines,budget: where and when each result ran,
-                         and the memory and cores every engine got (env.json's budget, #94)
+  provenance.csv         suite,dataset,machine,cpus,commit,date,engines,budget,run: where and when each result ran,
+                         and the memory and cores every engine got (env.json's budget, #94); run is the
+                         run manifest's id (empty for results without one), so that comparisons stay
+                         within one run (#95)
 """
 import csv
 import glob
@@ -305,7 +307,7 @@ def provenance(res):
             env = m.get("env", {})
             rows.append([suite, ds, clean(m.get("machine", "")), env.get("cpus", ""),
                          m.get("commit", "")[:7], m.get("started", "")[:10], " ".join(sorted(engines)),
-                         budget(env)])
+                         budget(env), m.get("run", "")])
 
     for suite, pattern, strip in [("sparqloscope", "env-*.json", "env-"), ("bsbm", "env-*.json", "env-"),
                                   ("trainmarks", "env-*.json", "env-"), ("rinfshapes", "env-*.json", "env-"),
@@ -325,7 +327,7 @@ def provenance(res):
             env = json.load(open(f))
             machine = "ccx43" if env.get("cpus") == 16 and "EPYC" in env.get("cpu", "") else f"{env.get('cpus', '?')} vCPU container"
             rows.append([suite, ds, machine, env.get("cpus", ""), env.get("tripletrail_commit", "")[:7], "", "",
-                         budget(env)])
+                         budget(env), ""])
     return sorted(rows, key=lambda r: (r[0], r[1]))  # stable: the widest run stays first
 
 
@@ -353,7 +355,7 @@ def main():
     write(out, "rinfshapes_queries.csv",
           ["dataset", "shape", "query", "control_of", "engine", "status", "rows_ms", "count_ms", "rows", "title"],
           rinfshapes(res))
-    write(out, "provenance.csv", ["suite", "dataset", "machine", "cpus", "commit", "date", "engines", "budget"],
+    write(out, "provenance.csv", ["suite", "dataset", "machine", "cpus", "commit", "date", "engines", "budget", "run"],
           provenance(res))
     print(f"dashboard files written to {out}")
 
