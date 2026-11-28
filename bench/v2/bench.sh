@@ -202,6 +202,8 @@ while read -r suite ds extra; do
   (
     # KEY=VALUE words after the dataset in a profile line set the job's environment.
     for kv in $extra; do export "${kv?}"; done
+    # The profile file this run read, for the reasons the suites give for engines it leaves out.
+    if [ "$SUITE" = all ]; then export BENCH_PROFILE="bench/v2/profiles/$DS.txt"; fi
     case $suite in
       v2) run_v2 "$ds" $es ;;
       geographica) run_geographica $es ;;

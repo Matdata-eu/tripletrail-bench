@@ -73,5 +73,18 @@ class Differences(unittest.TestCase):
             self.assertEqual(os.listdir(keys), ["jena.keys"])
 
 
+class LeftOut(unittest.TestCase):
+    """A skipped engine's reason names the profile file the run read (tripletrail-bench#68)."""
+
+    def test_names_the_profile_the_run_read(self):
+        reason = run_shacl.left_out_reason("bench/v2/profiles/shacl-ml.txt")
+        self.assertIn("(bench/v2/profiles/shacl-ml.txt)", reason)
+        self.assertNotIn("shacl.txt", reason.replace("shacl-ml.txt", ""))
+
+    def test_names_no_file_outside_a_profile(self):
+        self.assertEqual(run_shacl.left_out_reason(None),
+                         "left out of this dataset by the benchmark profile")
+
+
 if __name__ == "__main__":
     unittest.main()

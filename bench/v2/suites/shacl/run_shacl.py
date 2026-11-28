@@ -246,6 +246,14 @@ def run_one(engine, data, shapes, out, keys_out=None, once=False):
     return rec
 
 
+def left_out_reason(profile):
+    """Why an engine of SHACL_SKIP was not run: the profile file the run read (BENCH_PROFILE, set by
+    `bench.sh all <profile>`), or no file name when the job did not come from a profile."""
+    if profile:
+        return f"left out of this dataset by the benchmark profile ({profile})"
+    return "left out of this dataset by the benchmark profile"
+
+
 def run(ds, engines):
     run_phase0.need_rdflib()
     env = engine_env()
@@ -261,8 +269,8 @@ def run(ds, engines):
         res = os.path.join(RESULTS, ds, profile)
         os.makedirs(res, exist_ok=True)
         for engine in left_out:
-            json.dump({"engine": engine, "skipped": "left out of this dataset by the benchmark profile "
-                       "(bench/v2/profiles/shacl.txt)"}, open(os.path.join(res, f"{engine}.json"), "w"), indent=1)
+            json.dump({"engine": engine, "skipped": left_out_reason(os.environ.get("BENCH_PROFILE"))},
+                      open(os.path.join(res, f"{engine}.json"), "w"), indent=1)
         keys_dir = os.path.join(work, profile, "keys")
         os.makedirs(keys_dir, exist_ok=True)
         for engine in engines:
