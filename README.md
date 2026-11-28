@@ -104,7 +104,7 @@ real-world tarballs into one N-Quads file, each dataset in the named graph the q
     under another earth model or projection, worked out by hand from the data, and an answer
     equal to one of them (or a count between the reference and the furthest of them) is
     "method". The rules look at answers only, never at the engine.
-    - `sel_distance`, small and large: one signal lies 4-6 m beyond 2 km on the spheroid but
+    - `sel_distance`, small and large: one signal lies 3-4 m beyond 2 km on the spheroid but
       within it on a sphere. Answers measured on a sphere include it.
     - `agg_total_length`: the sum of the lengths on a sphere of radius 6378137 m is 0.16-0.18 %
       below the spheroid's, exactly the answer that differs.
