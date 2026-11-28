@@ -1,3 +1,6 @@
+# Jena's spatial index has no nearest-neighbour search: spatial:nearby needs a radius and, as we
+# read its documentation, does not return the nearest first, so this orders every candidate by
+# distance (tripletrail-bench#100; not yet reviewed by Jena's maintainers).
 SELECT ?s WHERE {
   ?s a era:Signal ; geo:hasGeometry/geo:asWKT ?w .
 } ORDER BY (geof:distance(?w, "{{pt_wkt}}"^^geo:wktLiteral, uom:metre)) LIMIT 10

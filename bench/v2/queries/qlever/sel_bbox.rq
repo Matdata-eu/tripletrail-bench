@@ -1,4 +1,12 @@
+PREFIX spatialSearch: <https://qlever.cs.uni-freiburg.de/spatialSearch/>
+# spatialSearch with libspatialjoin, the box as a one-row left side: the box contains the signal.
+# FILTER(geof:sfWithin) gave the same answers on v2 small and large but scanned every signal
+# (tripletrail-bench#100; timings in its pull request).
 SELECT ?s WHERE {
-  ?s a era:Signal ; geo:hasGeometry/geo:asWKT ?w .
-  FILTER(geof:sfWithin(?w, "{{bbox_wkt}}"^^geo:wktLiteral))
+  VALUES ?c { "{{bbox_wkt}}"^^geo:wktLiteral }
+  SERVICE spatialSearch: {
+    _:c spatialSearch:algorithm spatialSearch:libspatialjoin ; spatialSearch:left ?c ; spatialSearch:right ?w ;
+        spatialSearch:joinType spatialSearch:contains ; spatialSearch:payload ?s .
+    { ?s a era:Signal ; geo:hasGeometry/geo:asWKT ?w }
+  }
 }
