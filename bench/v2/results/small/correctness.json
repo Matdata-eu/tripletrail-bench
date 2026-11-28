@@ -102,38 +102,38 @@
   "counts": {
    "match": 32,
    "tie": 0,
-   "mismatch": 1,
-   "method": 0,
+   "mismatch": 0,
+   "method": 1,
    "no_reference": 0
   },
   "examples": [
    {
     "index": 12,
-    "verdict": "mismatch",
-    "note": "ref 7 got 8: 0 missing, 1 extra"
+    "verdict": "method",
+    "note": "method: the answer on a sphere"
    }
   ],
   "notes": {
-   "ref 7 got 8: 0 missing, 1 extra": 1
+   "method: the answer on a sphere": 1
   }
  },
  "sel_distance/qlever": {
   "counts": {
    "match": 32,
    "tie": 0,
-   "mismatch": 1,
-   "method": 0,
+   "mismatch": 0,
+   "method": 1,
    "no_reference": 0
   },
   "examples": [
    {
     "index": 12,
-    "verdict": "mismatch",
-    "note": "ref 7 got 8: 0 missing, 1 extra"
+    "verdict": "method",
+    "note": "method: the answer on a sphere"
    }
   ],
   "notes": {
-   "ref 7 got 8: 0 missing, 1 extra": 1
+   "method: the answer on a sphere": 1
   }
  },
  "sel_distance/tripletrail": {
@@ -267,31 +267,31 @@
    {
     "index": 0,
     "verdict": "mismatch",
-    "note": "[24145.0] vs [24084.0]"
+    "note": "traced: measures from the point of the element nearest in degrees of longitude and latitude, not the nearest in metres (at 60 degrees north a degree of longitude is half a degree of latitude), so it overstates distances: the same method on the generated data gives exactly 24,084, below every earth model's count"
    },
    {
     "index": 1,
     "verdict": "mismatch",
-    "note": "[24145.0] vs [24084.0]"
+    "note": "traced: measures from the point of the element nearest in degrees of longitude and latitude, not the nearest in metres (at 60 degrees north a degree of longitude is half a degree of latitude), so it overstates distances: the same method on the generated data gives exactly 24,084, below every earth model's count"
    },
    {
     "index": 2,
     "verdict": "mismatch",
-    "note": "[24145.0] vs [24084.0]"
+    "note": "traced: measures from the point of the element nearest in degrees of longitude and latitude, not the nearest in metres (at 60 degrees north a degree of longitude is half a degree of latitude), so it overstates distances: the same method on the generated data gives exactly 24,084, below every earth model's count"
    },
    {
     "index": 3,
     "verdict": "mismatch",
-    "note": "[24145.0] vs [24084.0]"
+    "note": "traced: measures from the point of the element nearest in degrees of longitude and latitude, not the nearest in metres (at 60 degrees north a degree of longitude is half a degree of latitude), so it overstates distances: the same method on the generated data gives exactly 24,084, below every earth model's count"
    },
    {
     "index": 4,
     "verdict": "mismatch",
-    "note": "[24145.0] vs [24084.0]"
+    "note": "traced: measures from the point of the element nearest in degrees of longitude and latitude, not the nearest in metres (at 60 degrees north a degree of longitude is half a degree of latitude), so it overstates distances: the same method on the generated data gives exactly 24,084, below every earth model's count"
    }
   ],
   "notes": {
-   "[24145.0] vs [24084.0]": 8
+   "traced: measures from the point of the element nearest in degrees of longitude and latitude, not the nearest in metres (at 60 degrees north a degree of longitude is half a degree of latitude), so it overstates distances: the same method on the generated data gives exactly 24,084, below every earth model's count": 8
   }
  },
  "join_signal_ne_20m/qlever": {
@@ -375,44 +375,39 @@
   "counts": {
    "match": 0,
    "tie": 0,
-   "mismatch": 8,
-   "method": 0,
+   "mismatch": 0,
+   "method": 8,
    "no_reference": 0
   },
   "examples": [
    {
     "index": 0,
-    "verdict": "mismatch",
-    "note": "[13282488.070671618] vs [13261308.97391]"
+    "verdict": "method",
+    "note": "method: the answer on a sphere of radius 6378137 m"
    },
    {
     "index": 1,
-    "verdict": "mismatch",
-    "note": "[13282488.070671652] vs [13261308.97391]"
+    "verdict": "method",
+    "note": "method: the answer on a sphere of radius 6378137 m"
    },
    {
     "index": 2,
-    "verdict": "mismatch",
-    "note": "[13282488.07067167] vs [13261308.97391]"
+    "verdict": "method",
+    "note": "method: the answer on a sphere of radius 6378137 m"
    },
    {
     "index": 3,
-    "verdict": "mismatch",
-    "note": "[13282488.070671652] vs [13261308.97391]"
+    "verdict": "method",
+    "note": "method: the answer on a sphere of radius 6378137 m"
    },
    {
     "index": 4,
-    "verdict": "mismatch",
-    "note": "[13282488.070671653] vs [13261308.97391]"
+    "verdict": "method",
+    "note": "method: the answer on a sphere of radius 6378137 m"
    }
   ],
   "notes": {
-   "[13282488.070671618] vs [13261308.97391]": 2,
-   "[13282488.070671652] vs [13261308.97391]": 2,
-   "[13282488.07067167] vs [13261308.97391]": 1,
-   "[13282488.070671653] vs [13261308.97391]": 1,
-   "[13282488.070671633] vs [13261308.97391]": 1,
-   "[13282488.070671622] vs [13261308.97391]": 1
+   "method: the answer on a sphere of radius 6378137 m": 8
   }
  },
  "agg_total_length/tripletrail": {

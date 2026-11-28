@@ -23,7 +23,16 @@ when one of these rules shows the reference is the odd one (tripletrail-bench#11
             source: "spheroid_knn" names the run whose k-th neighbour PostGIS's index KNN took by
             sphere distance and the neighbour that is k-th on the spheroid; "threshold_band" gives
             the rows of pairs within a band (1 cm) of a distance threshold, so a count that differs
-            from the reference by at most those rows agrees.
+            from the reference by at most those rows agrees; "models" gives the answers the same query
+            has under other earth models or projections (a sphere instead of the spheroid, polygon
+            edges straight in Web Mercator instead of in longitude and latitude), worked out by hand
+            from the data, and an answer equal to one of them (or, with "range", a count between the
+            reference and the furthest of them) agrees (tripletrail-bench#118). A query's entry can
+            be a list of such notes.
+  traced    a note's "errors" lists answers traced to a real error, with the reason: an answer equal
+            to one stays a mismatch, with that reason as its note.
+
+The rules look at answers only, never at which engine gave them.
 
 Without PostGIS (the scale suite, OSM runs without it), the reference of each run is the answer a
 strict majority of the engines that answered gave, and at least two of them: with two engines they
@@ -120,10 +129,41 @@ def cmp(kind, ref, got, tol):
 SHORTEST = {"route_bddijkstra": "route_dijkstra"}
 
 
-def method_rule(qid, index, ref, got, tol, shortest, notes):
+def same_answer(kind, ref, alt, got, tol):
+    """Whether got equals alt, an answer of the same query under another model. alt gives only
+    what differs from ref: "ids", "values", or "groups" (the groups whose value differs)."""
+    if "ids" in alt:
+        return "ids" in got and set(got["ids"]) == set(alt["ids"])
+    if "values" in alt:
+        g = got.get("values")
+        return g is not None and len(g) == len(alt["values"]) and all(rel_close(a, b, tol) for a, b in zip(alt["values"], g))
+    if "groups" in alt and "groups" in ref and "groups" in got:
+        want = {**ref["groups"], **alt["groups"]}
+        return set(want) == set(got["groups"]) and all(rel_close(want[k], got["groups"][k], tol) for k in want)
+    return False
+
+
+def traced_error(index, got, tol, notes):
+    """The reason of a traced real error (a note's "errors") that got equals, or None."""
+    for n in notes if isinstance(notes, list) else [notes] if notes else []:
+        for err in n.get("errors", []):
+            if "index" in err and err["index"] != index:
+                continue
+            if same_answer(None, {}, err["answer"], got, tol):
+                return err["why"]
+    return None
+
+
+def method_rule(qid, index, ref, got, tol, shortest, notes, kind=None):
     """The reason a differing answer is a method difference of the reference, or None.
     shortest: {index: pgr_dijkstra's result} for a SHORTEST query; notes: this query's entry of
-    reference_notes.json."""
+    reference_notes.json (one note or a list of them)."""
+    if isinstance(notes, list):
+        for n in notes:
+            why = method_rule(qid, index, ref, got, tol, shortest, n, kind)
+            if why:
+                return why
+        return None
     if qid in SHORTEST and index in shortest:
         best = shortest[index].get("total")
         if (best is not None and ref.get("total") is not None and got.get("total") is not None
@@ -141,6 +181,18 @@ def method_rule(qid, index, ref, got, tol, shortest, notes):
         r, g = ref.get("values"), got.get("values")
         if r and g and len(r) == len(g) == 1 and abs(r[0] - g[0]) <= notes["rows"]:
             return f"differs only by the {notes['rows']} rows of pairs within {notes['band_m'] * 100:g} cm of the threshold"
+    if rule == "models":
+        models = notes.get("runs", {}).get(str(index), {}).get("models", notes.get("models", {}))
+        for name, alt in models.items():
+            if same_answer(kind, ref, alt, got, tol):
+                return f"the answer {name}"
+        r, g = ref.get("values"), got.get("values")
+        alts = [a["values"][0] for a in models.values() if len(a.get("values", [])) == 1]
+        if notes.get("range") and r and g and len(r) == len(g) == 1 and alts:
+            lo, hi = min([r[0], *alts]), max([r[0], *alts])
+            if lo <= g[0] <= hi:
+                far = max(models, key=lambda m: abs(models[m]["values"][0] - r[0]) if len(models[m].get("values", [])) == 1 else -1)
+                return f"between the reference and the answer {far}"
     return None
 
 
@@ -261,9 +313,14 @@ def main():
                     continue
                 v, note = cmp(q["kind"], ref_runs[r["index"]], r["result"], q["tol"])
                 if v == "mismatch":
-                    why = method_rule(qid, r["index"], ref_runs[r["index"]], r["result"], q["tol"], shortest, qnotes)
+                    why = method_rule(qid, r["index"], ref_runs[r["index"]], r["result"], q["tol"], shortest, qnotes,
+                                      q["kind"])
                     if why:
                         v, note = "method", f"method: {why}"
+                    else:
+                        err = traced_error(r["index"], r["result"], q["tol"], qnotes)
+                        if err:
+                            note = f"traced: {err}"
                 counts[v] += 1
                 if note:
                     key = note if v != "match" else "match: " + note.split(":")[0]

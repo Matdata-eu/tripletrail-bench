@@ -1,5 +1,5 @@
 {
- "_about": "Method differences of the PostGIS reference, traced by hand; compare.py counts an answer they explain as \"method\", not as a mismatch (tripletrail-bench#113).",
+ "_about": "Method differences, traced by hand: of the PostGIS reference (tripletrail-bench#113) and of the engines (tripletrail-bench#118). compare.py counts an answer they explain as \"method\", not as a mismatch; an answer listed under \"errors\" stays a mismatch, with its reason.",
  "knn_ops": {
   "rule": "spheroid_knn",
   "source": "https://github.com/Matdata-eu/tripletrail/issues/417#issuecomment-7241823072",
@@ -21,5 +21,79 @@
     }
    }
   }
+ },
+ "sel_distance": {
+  "rule": "models",
+  "source": "https://github.com/Matdata-eu/tripletrail-bench/issues/118#issuecomment-7244807025",
+  "why": "Distances on a sphere instead of the WGS 84 spheroid (PostGIS geography): at 58-66 degrees north a sphere measures east-west distances about 0.3 % shorter, so a point just outside the radius on the spheroid is inside it on a sphere.",
+  "runs": {
+   "12": {
+    "models": {
+     "on a sphere": {
+      "ids": [
+       "http://example.org/rinf-synth/sig/9770",
+       "http://example.org/rinf-synth/sig/9771",
+       "http://example.org/rinf-synth/sig/9772",
+       "http://example.org/rinf-synth/sig/9773",
+       "http://example.org/rinf-synth/sig/9774",
+       "http://example.org/rinf-synth/sig/9775",
+       "http://example.org/rinf-synth/sig/9776",
+       "http://example.org/rinf-synth/sig/9777"
+      ]
+     }
+    },
+    "boundary": {
+     "id": "sig/9777",
+     "spheroid_m": 2004.277,
+     "sphere_m": 1997.026,
+     "radius_m": 2000
+    }
+   }
+  }
+ },
+ "agg_total_length": {
+  "rule": "models",
+  "source": "https://github.com/Matdata-eu/tripletrail-bench/issues/118#issuecomment-7244807025",
+  "why": "geof:metricLength on a sphere of radius 6378137 m (the WGS 84 equatorial radius) instead of the spheroid: worked out from the generated data, the sum is 13,261,308.97 m on that sphere, 13,246,488.15 m on a sphere of the mean radius 6371008.8 m, and 13,282,488.07 m on the spheroid (PostGIS's answer).",
+  "models": {
+   "on a sphere of radius 6378137 m": {
+    "values": [
+     13261308.974
+    ]
+   },
+   "on a sphere of the mean radius": {
+    "values": [
+     13246488.147
+    ]
+   }
+  }
+ },
+ "join_signal_ne_20m": {
+  "rule": "models",
+  "source": "https://github.com/Matdata-eu/tripletrail-bench/issues/118#issuecomment-7244807025",
+  "range": true,
+  "why": "Signal-element pairs within 20 m, worked out from the generated data: 24,145 on the spheroid (PostGIS's answer), 24,146 on a sphere of radius 6378137 m, 24,147 on a sphere of the mean radius. The pairs that differ lie within a few centimetres of 20 m, so a count in that range is a distance-model difference.",
+  "models": {
+   "on a sphere of radius 6378137 m": {
+    "values": [
+     24146.0
+    ]
+   },
+   "on a sphere of the mean radius": {
+    "values": [
+     24147.0
+    ]
+   }
+  },
+  "errors": [
+   {
+    "answer": {
+     "values": [
+      24084.0
+     ]
+    },
+    "why": "measures from the point of the element nearest in degrees of longitude and latitude, not the nearest in metres (at 60 degrees north a degree of longitude is half a degree of latitude), so it overstates distances: the same method on the generated data gives exactly 24,084, below every earth model's count"
+   }
+  ]
  }
 }

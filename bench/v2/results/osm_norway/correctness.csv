@@ -7,10 +7,10 @@ osm_track_landuse,graphdb,postgis,0,0,0,0,0,0,0,"failed: HTTP 503: Query interru
 "
 osm_track_landuse,jena,postgis,0,0,0,0,0,0,0,"failed: HTTP 503: Query timed out
 "
-osm_track_landuse,qlever,postgis,6,0,0,6,0,0,0,[6599.0] vs [6601.0] (x6)
+osm_track_landuse,qlever,postgis,6,0,0,0,6,0,0,method: differs only by the 3 rows of pairs within 0.1 cm of the threshold (x6)
 osm_track_landuse,tripletrail,postgis,6,6,0,0,0,0,0,
 osm_track_track_5m,graphdb,postgis,0,0,0,0,0,0,0,"failed: HTTP 503: Query interrupted: Query evaluation took too long
 "
-osm_track_track_5m,jena,postgis,6,0,0,6,0,0,0,[42326.0] vs [39689.0] (x6)
-osm_track_track_5m,qlever,postgis,6,0,0,6,0,0,0,[42326.0] vs [42346.0] (x6)
+osm_track_track_5m,jena,postgis,6,0,0,6,0,0,0,"traced: measures from the point of the way nearest in degrees of longitude and latitude, not the nearest in metres, so it overstates distances and misses pairs within 5 m on every earth model; the same method on the extract gives 39,692 (the 3 left may be rounding of the hand calculation) (x6)"
+osm_track_track_5m,qlever,postgis,6,0,0,0,6,0,0,method: between the reference and the answer on a sphere of the mean radius (x6)
 osm_track_track_5m,tripletrail,postgis,6,0,0,0,6,0,0,method: differs only by the 2 rows of pairs within 1 cm of the threshold (x6)

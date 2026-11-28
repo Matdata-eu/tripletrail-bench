@@ -22,7 +22,7 @@ small,1 selection,sel_bbox,tripletrail,ok,9.61,3.942,4.426,ok,,300
 small,1 selection,sel_distance,tripletrail,ok,3.868,3.39,4.159,ok,,300
 small,1 selection,sel_polygon,tripletrail,ok,3.589,3.158,3.589,ok,,300
 small,4 aggregate,agg_length_region,qlever,n/a,,,,ok,n/a: geof:intersection is not supported by QLever (HTTP 400 'not supported'),600
-small,4 aggregate,agg_total_length,qlever,wrong answer,75.852,58.716,67.949,mismatch,[13282488.070671618] vs [13261308.97391] (x2); [13282488.070671652] vs [13261308.97391] (x2); [13282488.07067167] vs [13261308.97391],600
+small,4 aggregate,agg_total_length,qlever,ok,75.852,58.716,67.949,ok,method: the answer on a sphere of radius 6378137 m (x8),600
 small,4 aggregate,agg_union_buffers,qlever,n/a,,,,ok,n/a: geof:buffer and geof:aggUnion are not supported by QLever,600
 small,6 routing,components,qlever,n/a,,,,ok,n/a: no routing,600
 small,6 routing,cost_matrix_100,qlever,n/a,,,,ok,n/a: no routing,600
@@ -41,7 +41,7 @@ small,6 routing,route_constrained,qlever,n/a,,,,ok,n/a: no routing,300
 small,6 routing,route_dijkstra,qlever,n/a,,,,ok,n/a: no routing,300
 small,6 routing,route_dijkstra_cost,qlever,n/a,,,,ok,n/a: no routing,300
 small,1 selection,sel_bbox,qlever,ok,39.796,27.196,31.038,ok,,300
-small,1 selection,sel_distance,qlever,wrong answer,15.696,23.397,25.978,mismatch,ref 7 got 8: 0 missing; 1 extra,300
+small,1 selection,sel_distance,qlever,ok,15.696,23.397,25.978,ok,method: the answer on a sphere,300
 small,1 selection,sel_polygon,qlever,ok,25.324,25.307,27.363,ok,,300
 small,4 aggregate,agg_length_region,jena,n/a,,,,ok,n/a: geof:metricLength / metricArea / aggUnion are not implemented by jena-geosparql 6.2 (they return no value; geof:intersection works),600
 small,4 aggregate,agg_total_length,jena,n/a,,,,ok,n/a: geof:metricLength / metricArea / aggUnion are not implemented by jena-geosparql 6.2 (they return no value; geof:intersection works),600
@@ -50,7 +50,7 @@ small,6 routing,components,jena,n/a,,,,ok,n/a: no routing,600
 small,6 routing,cost_matrix_100,jena,n/a,,,,ok,n/a: no routing,600
 small,6 routing,driving_distance_50km,jena,n/a,,,,ok,n/a: no routing,300
 small,3 join,join_op_region,jena,ok,603.454,226.914,248.05,ok,,600
-small,3 join,join_signal_ne_20m,jena,wrong answer,11066.343,7744.531,7938.452,mismatch,[24145.0] vs [24084.0] (x8),300
+small,3 join,join_signal_ne_20m,jena,wrong answer,11066.343,7744.531,7938.452,mismatch,traced: measures from the point of the element nearest in degrees of longitude and latitude; not the nearest in metres (at 60 degrees north a degree of longitude is half a degree of latitude); so it overstates distances: the same method on the generated data gives exactly 24;084; below every earth m,300
 small,2 knn,knn_ops,jena,ok,147.17,36.344,82.017,ok,match: same set; other order,300
 small,2 knn,knn_signals,jena,ok,1326.037,200.446,318.998,ok,,300
 small,6 routing,ksp5,jena,n/a,,,,ok,n/a: no routing,300
@@ -63,7 +63,7 @@ small,6 routing,route_constrained,jena,n/a,,,,ok,n/a: no routing,300
 small,6 routing,route_dijkstra,jena,n/a,,,,ok,n/a: no routing,300
 small,6 routing,route_dijkstra_cost,jena,n/a,,,,ok,n/a: no routing,300
 small,1 selection,sel_bbox,jena,ok,133.403,20.508,34.675,ok,,300
-small,1 selection,sel_distance,jena,wrong answer,49.515,24.143,34.714,mismatch,ref 7 got 8: 0 missing; 1 extra,300
+small,1 selection,sel_distance,jena,ok,49.515,24.143,34.714,ok,method: the answer on a sphere,300
 small,1 selection,sel_polygon,jena,ok,117.571,24.704,35.89,ok,,300
 small,4 aggregate,agg_length_region,graphdb,n/a,,,,ok,n/a: geof:metricLength / metricArea / aggUnion (GeoSPARQL 1.1) are unknown to GraphDB 10.8 (HTTP 500 'Unknown function'),600
 small,4 aggregate,agg_total_length,graphdb,n/a,,,,ok,n/a: geof:metricLength / metricArea / aggUnion (GeoSPARQL 1.1) are unknown to GraphDB 10.8 (HTTP 500 'Unknown function'),600
@@ -132,13 +132,13 @@ large,1 selection,sel_bbox,tripletrail,ok,229.768,4.254,5.506,ok,,300
 large,1 selection,sel_distance,tripletrail,ok,4.004,4.491,5.858,ok,,300
 large,1 selection,sel_polygon,tripletrail,ok,3.505,3.544,4.191,ok,,300
 large,4 aggregate,agg_length_region,qlever,n/a,,,,ok,n/a: geof:intersection is not supported by QLever (HTTP 400 'not supported'),600
-large,4 aggregate,agg_total_length,qlever,wrong answer,502.506,448.236,488.094,mismatch,[166293719.21746182] vs [165988198.3654]; [166293719.21746174] vs [165988198.3654]; [166293719.2174618] vs [165988198.3654],600
+large,4 aggregate,agg_total_length,qlever,ok,502.506,448.236,488.094,ok,method: the answer on a sphere of radius 6378137 m (x8),600
 large,4 aggregate,agg_union_buffers,qlever,n/a,,,,ok,n/a: geof:buffer and geof:aggUnion are not supported by QLever,600
 large,6 routing,components,qlever,n/a,,,,ok,n/a: no routing,600
 large,6 routing,cost_matrix_100,qlever,n/a,,,,ok,n/a: no routing,600
 large,6 routing,driving_distance_50km,qlever,n/a,,,,ok,n/a: no routing,300
-large,3 join,join_op_region,qlever,wrong answer,388.858,391.952,412.913,mismatch,4 groups differ; e.g. 0_3: 2588.0 vs 2589.0 (x8),600
-large,3 join,join_signal_ne_20m,qlever,wrong answer,2797.643,2919.357,3096.666,mismatch,[315812.0] vs [315829.0] (x8),300
+large,3 join,join_op_region,qlever,ok,388.858,391.952,412.913,ok,method: the answer with polygon edges straight in Web Mercator (x8),600
+large,3 join,join_signal_ne_20m,qlever,ok,2797.643,2919.357,3096.666,ok,method: between the reference and the answer on a sphere of the mean radius (x8),300
 large,2 knn,knn_ops,qlever,ok,76.71,40.663,55.509,ok,,300
 large,2 knn,knn_signals,qlever,ok,193.063,125.132,152.031,ok,match: same set; other order,300
 large,6 routing,ksp5,qlever,n/a,,,,ok,n/a: no routing,300
@@ -151,7 +151,7 @@ large,6 routing,route_constrained,qlever,n/a,,,,ok,n/a: no routing,300
 large,6 routing,route_dijkstra,qlever,n/a,,,,ok,n/a: no routing,300
 large,6 routing,route_dijkstra_cost,qlever,n/a,,,,ok,n/a: no routing,300
 large,1 selection,sel_bbox,qlever,ok,436.744,584.173,1073.017,ok,,300
-large,1 selection,sel_distance,qlever,wrong answer,154.869,144.395,725.224,mismatch,ref 6 got 7: 0 missing; 1 extra,300
+large,1 selection,sel_distance,qlever,ok,154.869,144.395,725.224,ok,method: the answer on a sphere,300
 large,1 selection,sel_polygon,qlever,ok,756.424,420.738,749.135,ok,,300
 large,4 aggregate,agg_length_region,jena,n/a,,,,ok,n/a: geof:metricLength / metricArea / aggUnion are not implemented by jena-geosparql 6.2 (they return no value; geof:intersection works),600
 large,4 aggregate,agg_total_length,jena,n/a,,,,ok,n/a: geof:metricLength / metricArea / aggUnion are not implemented by jena-geosparql 6.2 (they return no value; geof:intersection works),600
@@ -173,7 +173,7 @@ large,6 routing,route_constrained,jena,n/a,,,,ok,n/a: no routing,300
 large,6 routing,route_dijkstra,jena,n/a,,,,ok,n/a: no routing,300
 large,6 routing,route_dijkstra_cost,jena,n/a,,,,ok,n/a: no routing,300
 large,1 selection,sel_bbox,jena,ok,162.802,31.273,46.544,ok,,300
-large,1 selection,sel_distance,jena,wrong answer,37.206,33.316,54.641,mismatch,ref 6 got 7: 0 missing; 1 extra,300
+large,1 selection,sel_distance,jena,ok,37.206,33.316,54.641,ok,method: the answer on a sphere,300
 large,1 selection,sel_polygon,jena,ok,129.87,37.21,53.279,ok,,300
 large,4 aggregate,agg_length_region,graphdb,n/a,,,,ok,n/a: geof:metricLength / metricArea / aggUnion (GeoSPARQL 1.1) are unknown to GraphDB 10.8 (HTTP 500 'Unknown function'),600
 large,4 aggregate,agg_total_length,graphdb,n/a,,,,ok,n/a: geof:metricLength / metricArea / aggUnion (GeoSPARQL 1.1) are unknown to GraphDB 10.8 (HTTP 500 'Unknown function'),600
@@ -223,11 +223,11 @@ osm_norway,8 osm,osm_station_admin,tripletrail,ok,68.914,41.272,43.641,ok,,600
 osm_norway,8 osm,osm_track_landuse,tripletrail,ok,165.697,162.378,175.558,ok,,600
 osm_norway,8 osm,osm_track_track_5m,tripletrail,ok,81.479,41.161,44.591,ok,method: differs only by the 2 rows of pairs within 1 cm of the threshold (x6),600
 osm_norway,8 osm,osm_station_admin,qlever,ok,2804.006,2769.598,2782.545,ok,,600
-osm_norway,8 osm,osm_track_landuse,qlever,wrong answer,2222.312,2143.663,2158.448,mismatch,[6599.0] vs [6601.0] (x6),600
-osm_norway,8 osm,osm_track_track_5m,qlever,wrong answer,501.393,451.374,462.884,mismatch,[42326.0] vs [42346.0] (x6),600
+osm_norway,8 osm,osm_track_landuse,qlever,ok,2222.312,2143.663,2158.448,ok,method: differs only by the 3 rows of pairs within 0.1 cm of the threshold (x6),600
+osm_norway,8 osm,osm_track_track_5m,qlever,ok,501.393,451.374,462.884,ok,method: between the reference and the answer on a sphere of the mean radius (x6),600
 osm_norway,8 osm,osm_station_admin,jena,ok,6699.912,3947.839,4040.723,ok,,600
 osm_norway,8 osm,osm_track_landuse,jena,failed,,,,ok,failed: HTTP 503: Query timed out ,600
-osm_norway,8 osm,osm_track_track_5m,jena,wrong answer,99978.424,97557.992,97620.212,mismatch,[42326.0] vs [39689.0] (x6),600
+osm_norway,8 osm,osm_track_track_5m,jena,wrong answer,99978.424,97557.992,97620.212,mismatch,traced: measures from the point of the way nearest in degrees of longitude and latitude; not the nearest in metres; so it overstates distances and misses pairs within 5 m on every earth model; the same method on the extract gives 39;692 (the 3 left may be rounding of the hand calculation) (x6),600
 osm_norway,8 osm,osm_station_admin,graphdb,ok,204767.434,204261.684,204352.115,ok,,600
 osm_norway,8 osm,osm_track_landuse,graphdb,failed,,,,ok,failed: HTTP 503: Query interrupted: Query evaluation took too long ,600
 osm_norway,8 osm,osm_track_track_5m,graphdb,failed,,,,ok,failed: HTTP 503: Query interrupted: Query evaluation took too long ,600

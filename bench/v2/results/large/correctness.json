@@ -102,38 +102,38 @@
   "counts": {
    "match": 32,
    "tie": 0,
-   "mismatch": 1,
-   "method": 0,
+   "mismatch": 0,
+   "method": 1,
    "no_reference": 0
   },
   "examples": [
    {
     "index": 2,
-    "verdict": "mismatch",
-    "note": "ref 6 got 7: 0 missing, 1 extra"
+    "verdict": "method",
+    "note": "method: the answer on a sphere"
    }
   ],
   "notes": {
-   "ref 6 got 7: 0 missing, 1 extra": 1
+   "method: the answer on a sphere": 1
   }
  },
  "sel_distance/qlever": {
   "counts": {
    "match": 32,
    "tie": 0,
-   "mismatch": 1,
-   "method": 0,
+   "mismatch": 0,
+   "method": 1,
    "no_reference": 0
   },
   "examples": [
    {
     "index": 2,
-    "verdict": "mismatch",
-    "note": "ref 6 got 7: 0 missing, 1 extra"
+    "verdict": "method",
+    "note": "method: the answer on a sphere"
    }
   ],
   "notes": {
-   "ref 6 got 7: 0 missing, 1 extra": 1
+   "method: the answer on a sphere": 1
   }
  },
  "sel_distance/tripletrail": {
@@ -243,39 +243,39 @@
   "counts": {
    "match": 0,
    "tie": 0,
-   "mismatch": 8,
-   "method": 0,
+   "mismatch": 0,
+   "method": 8,
    "no_reference": 0
   },
   "examples": [
    {
     "index": 0,
-    "verdict": "mismatch",
-    "note": "[315812.0] vs [315829.0]"
+    "verdict": "method",
+    "note": "method: between the reference and the answer on a sphere of the mean radius"
    },
    {
     "index": 1,
-    "verdict": "mismatch",
-    "note": "[315812.0] vs [315829.0]"
+    "verdict": "method",
+    "note": "method: between the reference and the answer on a sphere of the mean radius"
    },
    {
     "index": 2,
-    "verdict": "mismatch",
-    "note": "[315812.0] vs [315829.0]"
+    "verdict": "method",
+    "note": "method: between the reference and the answer on a sphere of the mean radius"
    },
    {
     "index": 3,
-    "verdict": "mismatch",
-    "note": "[315812.0] vs [315829.0]"
+    "verdict": "method",
+    "note": "method: between the reference and the answer on a sphere of the mean radius"
    },
    {
     "index": 4,
-    "verdict": "mismatch",
-    "note": "[315812.0] vs [315829.0]"
+    "verdict": "method",
+    "note": "method: between the reference and the answer on a sphere of the mean radius"
    }
   ],
   "notes": {
-   "[315812.0] vs [315829.0]": 8
+   "method: between the reference and the answer on a sphere of the mean radius": 8
   }
  },
  "join_signal_ne_20m/tripletrail": {
@@ -315,39 +315,39 @@
   "counts": {
    "match": 0,
    "tie": 0,
-   "mismatch": 8,
-   "method": 0,
+   "mismatch": 0,
+   "method": 8,
    "no_reference": 0
   },
   "examples": [
    {
     "index": 0,
-    "verdict": "mismatch",
-    "note": "4 groups differ, e.g. 0_3: 2588.0 vs 2589.0"
+    "verdict": "method",
+    "note": "method: the answer with polygon edges straight in Web Mercator"
    },
    {
     "index": 1,
-    "verdict": "mismatch",
-    "note": "4 groups differ, e.g. 0_3: 2588.0 vs 2589.0"
+    "verdict": "method",
+    "note": "method: the answer with polygon edges straight in Web Mercator"
    },
    {
     "index": 2,
-    "verdict": "mismatch",
-    "note": "4 groups differ, e.g. 0_3: 2588.0 vs 2589.0"
+    "verdict": "method",
+    "note": "method: the answer with polygon edges straight in Web Mercator"
    },
    {
     "index": 3,
-    "verdict": "mismatch",
-    "note": "4 groups differ, e.g. 0_3: 2588.0 vs 2589.0"
+    "verdict": "method",
+    "note": "method: the answer with polygon edges straight in Web Mercator"
    },
    {
     "index": 4,
-    "verdict": "mismatch",
-    "note": "4 groups differ, e.g. 0_3: 2588.0 vs 2589.0"
+    "verdict": "method",
+    "note": "method: the answer with polygon edges straight in Web Mercator"
    }
   ],
   "notes": {
-   "4 groups differ, e.g. 0_3: 2588.0 vs 2589.0": 8
+   "method: the answer with polygon edges straight in Web Mercator": 8
   }
  },
  "join_op_region/tripletrail": {
@@ -376,46 +376,39 @@
   "counts": {
    "match": 0,
    "tie": 0,
-   "mismatch": 8,
-   "method": 0,
+   "mismatch": 0,
+   "method": 8,
    "no_reference": 0
   },
   "examples": [
    {
     "index": 0,
-    "verdict": "mismatch",
-    "note": "[166293719.21746182] vs [165988198.3654]"
+    "verdict": "method",
+    "note": "method: the answer on a sphere of radius 6378137 m"
    },
    {
     "index": 1,
-    "verdict": "mismatch",
-    "note": "[166293719.21746174] vs [165988198.3654]"
+    "verdict": "method",
+    "note": "method: the answer on a sphere of radius 6378137 m"
    },
    {
     "index": 2,
-    "verdict": "mismatch",
-    "note": "[166293719.2174618] vs [165988198.3654]"
+    "verdict": "method",
+    "note": "method: the answer on a sphere of radius 6378137 m"
    },
    {
     "index": 3,
-    "verdict": "mismatch",
-    "note": "[166293719.21746156] vs [165988198.3654]"
+    "verdict": "method",
+    "note": "method: the answer on a sphere of radius 6378137 m"
    },
    {
     "index": 4,
-    "verdict": "mismatch",
-    "note": "[166293719.21746135] vs [165988198.3654]"
+    "verdict": "method",
+    "note": "method: the answer on a sphere of radius 6378137 m"
    }
   ],
   "notes": {
-   "[166293719.21746182] vs [165988198.3654]": 1,
-   "[166293719.21746174] vs [165988198.3654]": 1,
-   "[166293719.2174618] vs [165988198.3654]": 1,
-   "[166293719.21746156] vs [165988198.3654]": 1,
-   "[166293719.21746135] vs [165988198.3654]": 1,
-   "[166293719.217462] vs [165988198.3654]": 1,
-   "[166293719.2174621] vs [165988198.3654]": 1,
-   "[166293719.2174614] vs [165988198.3654]": 1
+   "method: the answer on a sphere of radius 6378137 m": 8
   }
  },
  "agg_total_length/tripletrail": {
