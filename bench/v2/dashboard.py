@@ -23,10 +23,11 @@ Files (plain CSV, no quoted fields):
                          timeout_s is the query's timeout (workload.py), whose double the headline means
                          count for a query not answered (#98)
   rinfshapes_queries.csv RINF shapes: dataset,shape,query,control_of,engine,status,rows_ms,count_ms,rows,title
-  provenance.csv         suite,dataset,machine,cpus,commit,date,engines,budget,run: where and when each result ran,
-                         and the memory and cores every engine got (env.json's budget, #94); run is the
-                         run manifest's id (empty for results without one), so that comparisons stay
-                         within one run (#95)
+  provenance.csv         suite,dataset,machine,cpus,commit,date,engines,budget,run,extract: where and when each
+                         result ran, and the memory and cores every engine got (env.json's budget, #94); run
+                         is the run manifest's id (empty for results without one), so that comparisons stay
+                         within one run (#95); extract is the start of the SHA-256 of a scale job's OSM file
+                         (empty before it was kept), and engines are compared only on the same one
 """
 import csv
 import glob
@@ -285,7 +286,7 @@ def provenance(res):
     results), one row per run with the engines it stands for. The run that measured the most
     engines comes first. For results without a manifest, their env file (no date, no engines)."""
     rows, seen = [], set()
-    latest = {}  # (suite, dataset) -> engine -> manifest
+    latest = {}  # (suite, dataset) -> engine -> (manifest, the job's extract)
     for f in glob.glob(os.path.join(res, "runs", "*.json")):
         try:
             m = json.load(open(f))
@@ -295,19 +296,20 @@ def provenance(res):
             if j.get("status") != "ok":
                 continue
             per = latest.setdefault((j["suite"], j["dataset"]), {})
+            extract = (j.get("extract") or {}).get("sha256", "")[:12]
             for e in j.get("engines", []):
-                if e not in per or m.get("started", "") > per[e].get("started", ""):
-                    per[e] = m
+                if e not in per or m.get("started", "") > per[e][0].get("started", ""):
+                    per[e] = (m, extract)
     for (suite, ds), per in sorted(latest.items()):
         seen.add((suite, ds))
         by_run = {}
-        for e, m in per.items():
-            by_run.setdefault(m.get("run"), (m, []))[1].append(e)
-        for m, engines in sorted(by_run.values(), key=lambda x: (-len(x[1]), x[0].get("started", ""))):
+        for e, (m, extract) in per.items():
+            by_run.setdefault((m.get("run"), extract), (m, extract, []))[2].append(e)
+        for m, extract, engines in sorted(by_run.values(), key=lambda x: (-len(x[2]), x[0].get("started", ""))):
             env = m.get("env", {})
             rows.append([suite, ds, clean(m.get("machine", "")), env.get("cpus", ""),
                          m.get("commit", "")[:7], m.get("started", "")[:10], " ".join(sorted(engines)),
-                         budget(env), m.get("run", "")])
+                         budget(env), m.get("run", ""), extract])
 
     for suite, pattern, strip in [("sparqloscope", "env-*.json", "env-"), ("bsbm", "env-*.json", "env-"),
                                   ("trainmarks", "env-*.json", "env-"), ("rinfshapes", "env-*.json", "env-"),
@@ -327,7 +329,7 @@ def provenance(res):
             env = json.load(open(f))
             machine = "ccx43" if env.get("cpus") == 16 and "EPYC" in env.get("cpu", "") else f"{env.get('cpus', '?')} vCPU container"
             rows.append([suite, ds, machine, env.get("cpus", ""), env.get("tripletrail_commit", "")[:7], "", "",
-                         budget(env), ""])
+                         budget(env), "", ""])
     return sorted(rows, key=lambda r: (r[0], r[1]))  # stable: the widest run stays first
 
 
@@ -355,7 +357,7 @@ def main():
     write(out, "rinfshapes_queries.csv",
           ["dataset", "shape", "query", "control_of", "engine", "status", "rows_ms", "count_ms", "rows", "title"],
           rinfshapes(res))
-    write(out, "provenance.csv", ["suite", "dataset", "machine", "cpus", "commit", "date", "engines", "budget", "run"],
+    write(out, "provenance.csv", ["suite", "dataset", "machine", "cpus", "commit", "date", "engines", "budget", "run", "extract"],
           provenance(res))
     print(f"dashboard files written to {out}")
 

@@ -150,6 +150,15 @@ real-world tarballs into one N-Quads file, each dataset in the named graph the q
   means, and shows its cell as "other run" with the date. Its own numbers still show in the
   tab's tables and charts. Results with no run manifest (from before manifests) are compared as
   before.
+- **Same OSM extract only.** The scale suite downloads the newest OSM file, and does not keep it
+  (35 GB for Europe, more than a GitHub release holds). `run_scale.sh` records which file it was
+  instead: its URL, SHA-256 and the time of its data (`osmium fileinfo`'s replication
+  timestamp) go into the dataset's `data.json` and each engine's `load.json`, and `bench.sh`
+  copies them into the run manifest's job as `extract`. `provenance.csv` shows the start of the
+  SHA-256, and a run on another extract counts as another run, so its engines are never compared
+  with TripleTrail. `compare.py` takes an engine whose SHA-256 differs from the reference's as
+  being on another extract (`other_extract`), and falls back to the triple counts for results
+  from before the SHA-256 was kept.
 - **Query forms.** Each engine runs its own fastest correct form of the same question, in
   `bench/v2/queries/<engine>/`. TripleTrail and GraphDB use standard GeoSPARQL `FILTER` functions
   (GraphDB uses its indexed `geo:sfWithin` property form for the box and polygon selections).

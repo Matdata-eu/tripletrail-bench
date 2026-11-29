@@ -59,7 +59,8 @@ prepare() {
   [ -f "$nt" ] && [ -f "$meta" ] && return 0
   if [ ! -f "$PBF" ]; then
     echo "downloading $URL ($(date -Is))"
-    curl -sSfL --retry 3 -o "$PBF.part" "$URL" || { echo "!!! download of $URL failed"; return 1; }
+    # -R: the file's time is the server's (Geofabrik's, the extract's day), not the download's.
+    curl -sSfLR --retry 3 -o "$PBF.part" "$URL" || { echo "!!! download of $URL failed"; return 1; }
     mv "$PBF.part" "$PBF"
   fi
   rm -rf "$tmp"; mkdir -p "$tmp"
@@ -68,11 +69,18 @@ prepare() {
     osmium extract -b "$BBOX" -O -o "$tmp/region.osm.pbf" "$PBF" || return 1
     src=$tmp/region.osm.pbf
   fi
-  python3 - "$meta.part" "$PBF" "$BBOX" "$MAX" "$DS" <<'PY'
+  # Which extract this is (tripletrail-bench#95): the OSM file is not kept (35 GB for Europe,
+  # past what a GitHub release holds), so its SHA-256 and the time of its data name it, and
+  # compare.py and the dashboard compare engines only on the same one.
+  local sha date
+  sha=$(sha256sum "$PBF" | cut -d' ' -f1) || return 1
+  date=$(osmium fileinfo -g header.option.osmosis_replication_timestamp "$PBF" 2>/dev/null || true)
+  python3 - "$meta.part" "$PBF" "$BBOX" "$MAX" "$DS" "$URL" "$sha" "$date" <<'PY'
 import json, os, sys, time
-out, pbf, bbox, cap, ds = sys.argv[1:]
+out, pbf, bbox, cap, ds, url, sha, date = sys.argv[1:]
 st = os.stat(pbf)
-json.dump({"source": os.path.basename(pbf), "source_bytes": st.st_size,
+json.dump({"source": os.path.basename(pbf), "source_url": url, "source_sha256": sha,
+           "source_date": date.strip() or None, "source_bytes": st.st_size,
            "source_mtime": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(st.st_mtime)),
            "bbox_filter": bbox or None, "max_triples": int(cap) or None,
            "bbox": [float(v) for v in bbox.split(",")] if bbox else
@@ -144,6 +152,14 @@ for e in $ENGINES; do
     diagnose "$e"
     continue
   fi
+  # The extract this engine loaded, in its load.json: a later run of another engine replaces
+  # data.json (#95).
+  python3 - "$OUT/$e/load.json" "$OUT/data.json" <<'PY' || echo "!!! the extract of $e was not recorded"
+import json, sys
+load, data = (json.load(open(p)) for p in sys.argv[1:])
+load["extract"] = {k: data.get(f"source_{k}") for k in ("sha256", "date", "url")}
+json.dump(load, open(sys.argv[1], "w"), indent=1)
+PY
   python3 "$V2/run.py" query --engine "$e" --dataset "$DS" --warm-scale "${WARM_SCALE:-1}" ${ONLY:+--only "$ONLY"} \
     || { echo "!!! queries failed for $e"; FAILED=1; }
   if [ "$e" = tripletrail ]; then
