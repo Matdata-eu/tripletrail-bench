@@ -6,36 +6,36 @@
  "queries": {
   "q1_count": {
    "runs": [
-    4.833,
-    3.118,
-    2.464,
-    2.524,
-    2.339,
-    2.787,
-    2.373
+    3.907,
+    1.348,
+    1.204,
+    1.093,
+    1.083,
+    1.0,
+    1.077
    ],
    "rows": 1,
    "first_row": [
     "98000"
    ],
    "status": "ok",
-   "cold_ms": 4.833,
+   "cold_ms": 3.907,
    "warm": {
     "n": 5,
-    "median_ms": 2.464,
-    "min_ms": 2.339,
-    "max_ms": 2.787
+    "median_ms": 1.083,
+    "min_ms": 1.0,
+    "max_ms": 1.204
    }
   },
   "q2_customer_orders": {
    "runs": [
-    12.305,
-    9.691,
-    9.37,
-    10.632,
-    9.669,
-    9.513,
-    9.247
+    3.922,
+    3.373,
+    2.998,
+    3.319,
+    3.021,
+    3.082,
+    3.03
    ],
    "rows": 20,
    "first_row": [
@@ -44,23 +44,23 @@
     "295454.07"
    ],
    "status": "ok",
-   "cold_ms": 12.305,
+   "cold_ms": 3.922,
    "warm": {
     "n": 5,
-    "median_ms": 9.513,
-    "min_ms": 9.247,
-    "max_ms": 10.632
+    "median_ms": 3.03,
+    "min_ms": 2.998,
+    "max_ms": 3.319
    }
   },
   "q3_join_3_entities": {
    "runs": [
-    5.705,
-    5.399,
-    5.217,
-    5.679,
-    5.138,
-    5.135,
-    5.352
+    9.174,
+    2.49,
+    2.331,
+    2.335,
+    2.497,
+    2.31,
+    2.371
    ],
    "rows": 50,
    "first_row": [
@@ -70,23 +70,23 @@
     "completed"
    ],
    "status": "ok",
-   "cold_ms": 5.705,
+   "cold_ms": 9.174,
    "warm": {
     "n": 5,
-    "median_ms": 5.217,
-    "min_ms": 5.135,
-    "max_ms": 5.679
+    "median_ms": 2.335,
+    "min_ms": 2.31,
+    "max_ms": 2.497
    }
   },
   "q4_optional_aggregation": {
    "runs": [
-    9.008,
-    8.143,
-    8.374,
-    7.639,
-    7.957,
-    7.715,
-    7.84
+    3.505,
+    3.199,
+    2.966,
+    3.975,
+    3.285,
+    3.022,
+    3.028
    ],
    "rows": 50,
    "first_row": [
@@ -96,73 +96,117 @@
     "347"
    ],
    "status": "ok",
-   "cold_ms": 9.008,
+   "cold_ms": 3.505,
    "warm": {
     "n": 5,
-    "median_ms": 7.84,
-    "min_ms": 7.639,
-    "max_ms": 8.374
+    "median_ms": 3.028,
+    "min_ms": 2.966,
+    "max_ms": 3.975
    }
   },
   "q5_construct": {
    "runs": [
-    8.407,
-    7.947,
-    16.232,
-    16.863,
-    17.216,
-    19.274,
-    18.614
+    4.632,
+    4.884,
+    4.825,
+    5.109,
+    5.145,
+    5.336,
+    5.303
    ],
    "rows": 3878,
    "first_row": [
     "<http://benchmark.example/C000004> <http://benchmark.example/country> <http://benchmark.example/Norway> ."
    ],
    "status": "ok",
-   "cold_ms": 8.407,
+   "cold_ms": 4.632,
    "warm": {
     "n": 5,
-    "median_ms": 17.216,
-    "min_ms": 16.232,
-    "max_ms": 19.274
+    "median_ms": 5.145,
+    "min_ms": 4.825,
+    "max_ms": 5.336
    }
   },
   "q6_delete_insert": {
    "status": "ok",
-   "ms": 12.357
+   "ms": 5.102
   }
  },
  "load": {
   "engine": "tripletrail",
   "dataset": "trainmarks-medium",
-  "load_s": 0.613,
-  "start_s": 0.567,
-  "disk_bytes": 4873596,
+  "load_s": 0.567,
+  "start_s": 0.544,
+  "disk_bytes": 2723166,
   "disk_by_file": {
    "dict.idx": 180264,
    "LOCK": 0,
-   "gpos.seg": 375752,
+   "gpos.seg": 49056,
+   "namespaces.bin": 91,
    "geoms.bin": 40,
    "spog.seg": 796448,
    "TIMELINE": 33,
    "generation": 1,
-   "gpso.seg": 388808,
    "FORMAT": 2,
+   "gpso.seg": 49056,
    "wal.log": 0,
    "stats.bin": 12240,
-   "gosp.seg": 458456,
-   "RETIRED": 5,
-   "compact-keys": 0,
-   "checksums": 297,
+   "gosp.seg": 49056,
    "ospg.seg": 458456,
+   "checksums": 320,
+   "compact-keys": 0,
+   "RETIRED": 5,
    "render-wkt": 0,
-   "CURRENT": 2,
    "psog.seg": 388808,
-   "posg.seg": 375752,
-   "dict.bin": 641784,
-   "gspo.seg": 796448
+   "CURRENT": 2,
+   "gspo.seg": 49056,
+   "dict.bin": 314480,
+   "posg.seg": 375752
   },
-  "load_peak_rss_bytes": 244903936,
-  "load_peak_anon_bytes": 193490944
+  "load_peak_rss_bytes": 232624128,
+  "load_peak_anon_bytes": 189345792,
+  "rss_when_answering": "49 MiB (heap 23 MiB)",
+  "memory_when_answering": {
+   "rss_kb": 51992,
+   "anon_kb": 23536,
+   "file_kb": 28456,
+   "counted_bytes": 129803,
+   "counted": {
+    "dictionary": 91,
+    "geometries": 0,
+    "mapCaches": 0,
+    "quads": 0,
+    "rangeIndexes": 0,
+    "resultCache": 0,
+    "routingNetworks": 0,
+    "spatialIndex": 0,
+    "stringRanks": 129712,
+    "textIndex": 0,
+    "unionCopies": 0,
+    "vectorIndexes": 0
+   },
+   "mapped_bytes": 4533177
+  },
+  "memory_after_start": {
+   "rss_kb": 54156,
+   "anon_kb": 25700,
+   "file_kb": 28456,
+   "counted_bytes": 129803,
+   "counted": {
+    "dictionary": 91,
+    "geometries": 0,
+    "mapCaches": 0,
+    "quads": 0,
+    "rangeIndexes": 0,
+    "resultCache": 0,
+    "routingNetworks": 0,
+    "spatialIndex": 0,
+    "stringRanks": 129712,
+    "textIndex": 0,
+    "unionCopies": 0,
+    "vectorIndexes": 0
+   },
+   "mapped_bytes": 4533177
+  }
  }
 }
