@@ -6,132 +6,132 @@ One cold run per query after an engine restart (QLever's cache cleared before ea
 
 | | tripletrail | oxigraph | qlever | jena | graphdb | maplib |
 |---|---:|---:|---:|---:|---:|---:|
-| load (s) | 0.564 | 3.023 | 1.973 | 4.765 | 10.816 | 0.37 |
+| load (s) | 0.569 | 1.505 | 1.891 | 5.778 | 12.396 | 0.428 |
 | answered | 102 | 101 | 98 | 102 | 101 | 99 |
 | failed | 0 | 0 | 0 | 0 | 0 | 0 |
 | timed out | 0 | 1 | 0 | 0 | 0 | 0 |
 | wrong (not in the means) | 0 | 0 | 4 | 0 | 1 | 3 |
-| **geometric mean** | **3.1 ms** | **57.0 ms** | **5.8 ms** | **86.7 ms** | **54.8 ms** | **4.2 ms** |
-| join | 3.0 ms | 40.5 ms | 7.0 ms | 77.4 ms | 38.1 ms | 4.0 ms |
-| optional | 4.7 ms | 138.6 ms | 7.6 ms | 176.4 ms | 76.7 ms | 4.1 ms |
-| minus | 4.8 ms | 72.9 ms | 5.8 ms | 76.6 ms | 33.6 ms | 3.1 ms |
-| exists | 4.6 ms | 305.1 ms | 6.4 ms | 108.0 ms | 139.7 ms | 5.7 ms |
-| union | 4.9 ms | 212.5 ms | 5.6 ms | 235.2 ms | 95.7 ms | 3.6 ms |
-| group by / distinct | 3.6 ms | 32.4 ms | 3.6 ms | 70.2 ms | 52.2 ms | 3.3 ms |
-| property path | 1.6 ms | 20.4 ms | 3.3 ms | 52.3 ms | 11.9 ms | 9.5 ms |
-| regex / string | 1.5 ms | 10.1 ms | 16.2 ms | 21.0 ms | 28.3 ms | 2.5 ms |
-| result size | 12.6 ms | 45.3 ms | 78.0 ms | 151.6 ms | 96.0 ms | 26.4 ms |
-| numeric | 2.7 ms | 14.0 ms | 2.6 ms | 27.2 ms | 31.3 ms | 2.7 ms |
-| filter / language | 1.0 ms | 148.9 ms | 2.5 ms | 46.0 ms | 42.8 ms | 2.2 ms |
-| date | 2.6 ms | 25.8 ms | 2.9 ms | 147.1 ms | 74.5 ms | 2.3 ms |
-| count | 0.8 ms | 419.9 ms | 1.8 ms | 1.05 s | 265.0 ms | 10.4 ms |
+| **geometric mean** | **2.6 ms** | **64.0 ms** | **7.1 ms** | **101.3 ms** | **57.8 ms** | **5.7 ms** |
+| join | 2.8 ms | 45.6 ms | 8.9 ms | 78.7 ms | 40.3 ms | 5.4 ms |
+| optional | 2.6 ms | 155.0 ms | 9.5 ms | 194.9 ms | 81.4 ms | 5.7 ms |
+| minus | 2.3 ms | 87.1 ms | 6.8 ms | 74.9 ms | 36.5 ms | 4.5 ms |
+| exists | 2.4 ms | 344.2 ms | 7.4 ms | 120.7 ms | 150.4 ms | 8.0 ms |
+| union | 2.4 ms | 225.8 ms | 6.4 ms | 184.8 ms | 105.1 ms | 4.6 ms |
+| group by / distinct | 2.8 ms | 35.6 ms | 4.2 ms | 89.9 ms | 52.7 ms | 4.7 ms |
+| property path | 1.9 ms | 26.2 ms | 3.8 ms | 52.8 ms | 13.3 ms | 11.3 ms |
+| regex / string | 1.9 ms | 11.4 ms | 23.9 ms | 23.7 ms | 31.1 ms | 3.2 ms |
+| result size | 14.3 ms | 51.4 ms | 100.6 ms | 159.5 ms | 115.3 ms | 32.5 ms |
+| numeric | 3.6 ms | 15.2 ms | 3.1 ms | 72.1 ms | 32.2 ms | 3.9 ms |
+| filter / language | 1.3 ms | 160.6 ms | 3.1 ms | 84.8 ms | 36.8 ms | 2.9 ms |
+| date | 3.3 ms | 28.9 ms | 3.5 ms | 167.6 ms | 101.7 ms | 3.1 ms |
+| count | 1.0 ms | 452.9 ms | 2.2 ms | 1.11 s | 218.6 ms | 13.1 ms |
 
 <details><summary>Per query</summary>
 
 | query | tripletrail | oxigraph | qlever | jena | graphdb | maplib |
 |---|---:|---:|---:|---:|---:|---:|
-| join-2-small-large | 3.2 ms | 7.4 ms | 9.0 ms | 89.4 ms | 174.3 ms | 8.1 ms |
-| join-2-large-small | 1.2 ms | 2.9 ms | 5.5 ms | 18.6 ms | 15.9 ms | 3.9 ms |
-| join-2-large-large | 6.6 ms | 372.1 ms | 7.6 ms | 526.0 ms | 156.9 ms | 4.1 ms |
-| join-2-largest-result | 2.7 ms | 159.7 ms | 4.6 ms | 255.6 ms | 56.7 ms | 4.4 ms |
-| join-2-large-large-with-large-result | 2.7 ms | 155.9 ms | 4.5 ms | 239.0 ms | 48.3 ms | 4.3 ms |
-| join-2-large-large-with-small-result | 2.4 ms | 75.3 ms | 7.6 ms | 91.7 ms | 40.8 ms | 2.6 ms |
-| join-3-star-largest-sum-of-join-sizes | 4.2 ms | 454.8 ms | 8.2 ms | 473.5 ms | 94.6 ms | 6.0 ms |
-| join-3-chain-largest-sum-of-join-sizes | 3.0 ms | 274.1 ms | 7.2 ms | 154.1 ms | 55.7 ms | 4.3 ms |
-| join-xlarge-star-on-small-predicates | 1.4 ms | 4.5 ms | 10.0 ms | 9.7 ms | 8.3 ms | 5.2 ms |
-| join-xlarge-chain-on-small-predicates | 1.4 ms | 1.8 ms | 9.0 ms | 7.9 ms | 8.8 ms | 2.1 ms |
-| optional-join-small-large | 2.1 ms | 2.7 ms | 7.3 ms | 35.9 ms | 17.1 ms | 3.1 ms |
-| optional-join-large-small | 2.0 ms | 278.7 ms | 7.0 ms | 1.01 s | 189.9 ms | 3.3 ms |
-| optional-join-large-large | 8.9 ms | 314.6 ms | 6.7 ms | 273.0 ms | 129.7 ms | 3.8 ms |
-| optional-join-2-large-large-with-large-result | 4.1 ms | 166.0 ms | 4.8 ms | 129.8 ms | 95.9 ms | 4.6 ms |
-| optional-join-2-large-large-with-small-join-result-1 | 3.5 ms | 75.0 ms | 8.9 ms | 70.1 ms | 29.3 ms | 2.9 ms |
-| optional-join-2-large-large-with-small-join-result-2 | 4.5 ms | 70.1 ms | 9.2 ms | 62.5 ms | 27.1 ms | 2.6 ms |
-| optional-join-3-star-1 | 12.9 ms | 588.6 ms | 10.9 ms | 367.2 ms | 166.2 ms | 6.2 ms |
-| optional-join-3-star-2 | 9.3 ms | 255.4 ms | 7.9 ms | 370.7 ms | 151.6 ms | 7.6 ms |
-| optional-join-3-chain-1 | 5.2 ms | 289.5 ms | 7.7 ms | 181.4 ms | 95.4 ms | 4.4 ms |
-| optional-join-3-chain-2 | 3.5 ms | 288.2 ms | 7.7 ms | 210.7 ms | 91.2 ms | 4.7 ms |
-| minus-join-small-large | 2.6 ms | 58.1 ms | 4.4 ms | 56.9 ms | 34.4 ms | 2.6 ms |
-| minus-join-large-small | 2.5 ms | 20.5 ms | 5.7 ms | 52.9 ms | 36.8 ms | 3.1 ms |
-| minus-join-large-large | 8.2 ms | 89.7 ms | 5.6 ms | 101.6 ms | 31.2 ms | 3.1 ms |
-| minus-join-2-large-large-with-large-result | 3.8 ms | 58.6 ms | 3.6 ms | 59.9 ms | 22.4 ms | 2.3 ms |
-| minus-join-2-large-large-with-small-join-result-1 | 3.4 ms | 14.2 ms | 5.5 ms | 28.4 ms | 15.8 ms | 2.1 ms |
-| minus-join-2-large-large-with-small-join-result-2 | 3.8 ms | 12.2 ms | 5.5 ms | 27.6 ms | 11.3 ms | 2.2 ms |
-| minus-join-3-star-1 | 12.5 ms | 369.2 ms | 9.2 ms | 195.1 ms | 72.2 ms | 4.6 ms |
-| minus-join-3-star-2 | 10.4 ms | 200.5 ms | 7.1 ms | 135.5 ms | 64.9 ms | 5.0 ms |
-| minus-join-3-chain-1 | 5.5 ms | 203.9 ms | 6.3 ms | 121.7 ms | 42.8 ms | 3.8 ms |
-| minus-join-3-chain-2 | 3.7 ms | 256.0 ms | 6.3 ms | 150.3 ms | 57.4 ms | 3.3 ms |
-| exists-join-small-large | 2.6 ms | 3.6 ms | 4.2 ms | 15.6 ms | 17.6 ms | 3.8 ms |
-| exists-join-large-small | 2.5 ms | 274.3 ms | 5.5 ms | 167.0 ms | 308.7 ms | 4.3 ms |
-| exists-join-large-large | 7.2 ms | 308.3 ms | 7.1 ms | 157.2 ms | 266.3 ms | 6.2 ms |
-| exists-join-2-large-large-with-large-result | 4.2 ms | 149.2 ms | 4.1 ms | 100.4 ms | 155.9 ms | 7.8 ms |
-| exists-join-2-large-large-with-small-join-result-1 | 3.4 ms | 74.5 ms | 5.3 ms | 38.5 ms | 58.3 ms | 4.5 ms |
-| exists-join-2-large-large-with-small-join-result-2 | 4.0 ms | 70.5 ms | 5.1 ms | 39.6 ms | 73.2 ms | 3.7 ms |
-| exists-join-3-star-1 | 9.8 ms | 555.9 ms | 10.0 ms | 275.5 ms | 252.7 ms | 7.3 ms |
-| exists-join-3-star-2 | 8.9 ms | 527.3 ms | 9.5 ms | 245.6 ms | 292.4 ms | 8.0 ms |
-| exists-join-3-chain-1 | 5.0 ms | 277.5 ms | 7.9 ms | 151.4 ms | 184.0 ms | 6.5 ms |
-| exists-join-3-chain-2 | 3.7 ms | timeout | 8.4 ms | 337.6 ms | 216.3 ms | 7.0 ms |
-| union-no-constraint | 2.1 ms | 42.3 ms | 2.6 ms | 94.8 ms | 53.5 ms | 3.2 ms |
-| union-constraint-from-star | 8.9 ms | 330.4 ms | 5.6 ms | 740.8 ms | 192.6 ms | 4.6 ms |
-| union-constraint-small-join | 4.6 ms | 154.5 ms | 13.7 ms | 173.4 ms | 52.2 ms | 3.4 ms |
-| union-constraint-large-join | 13.4 ms | 318.6 ms | 6.1 ms | 777.0 ms | 156.0 ms | 4.9 ms |
-| union-constraint-filter-restrictive | 2.3 ms | 630.9 ms | 4.5 ms | 76.1 ms | ~~112.0 ms~~ wrong | 2.6 ms |
-| multicolumn-join-small | 2.3 ms | 6.2 ms | 5.3 ms | 11.8 ms | 9.3 ms | 2.4 ms |
-| multicolumn-join-large | 20.2 ms | 209.8 ms | 8.1 ms | 144.9 ms | 53.5 ms | 3.7 ms |
-| group-by-count-object-high-multiplicity | 2.4 ms | 14.4 ms | 3.0 ms | 177.0 ms | 46.5 ms | 2.3 ms |
-| group-by-count-object-low-multiplicity | 7.8 ms | 45.3 ms | 3.2 ms | 842.3 ms | 135.6 ms | 4.0 ms |
-| group-by-count-object-wrong-sort-order | 8.5 ms | 202.9 ms | 6.6 ms | 189.8 ms | 49.4 ms | 4.0 ms |
-| group-by-complex-aggregate | 12.1 ms | 373.0 ms | 7.9 ms | 205.7 ms | 261.2 ms | 5.1 ms |
-| group-by-implicit-numeric-baseline | 1.7 ms | 12.1 ms | 2.3 ms | 19.0 ms | 31.7 ms | 2.5 ms |
-| group-by-implicit-numeric-sum | 4.3 ms | 12.5 ms | 2.6 ms | 21.5 ms | 90.4 ms | 2.3 ms |
-| group-by-implicit-numeric-min | 3.3 ms | 12.2 ms | 2.3 ms | 21.5 ms | 30.7 ms | 2.3 ms |
-| group-by-implicit-numeric-max | 2.5 ms | 12.5 ms | 2.3 ms | 19.1 ms | 32.6 ms | 2.3 ms |
-| group-by-implicit-numeric-avg | 3.0 ms | 13.0 ms | 2.4 ms | 23.2 ms | 36.6 ms | 2.7 ms |
-| group-by-implicit-string-baseline | 1.1 ms | 6.9 ms | 1.8 ms | 277.3 ms | 10.9 ms | 2.0 ms |
-| group-by-implicit-string-min | 1.9 ms | 49.3 ms | 2.0 ms | 56.5 ms | 86.1 ms | ~~2.0 ms~~ wrong |
-| group-by-implicit-string-max | 2.1 ms | 46.7 ms | 2.1 ms | 44.7 ms | 77.2 ms | ~~2.0 ms~~ wrong |
-| group-by-string-groupconcat | 30.3 ms | 149.6 ms | 75.1 ms | 130.2 ms | 149.4 ms | 16.8 ms |
-| distinct-count-object-high-multiplicity | 2.5 ms | 12.7 ms | 2.6 ms | 22.7 ms | 26.8 ms | 3.6 ms |
-| distinct-count-object-low-multiplicity | 1.8 ms | 15.7 ms | 3.1 ms | 71.1 ms | 23.0 ms | 2.9 ms |
-| distinct-count-object-wrong-sort-order | 4.4 ms | 205.3 ms | 4.7 ms | 105.5 ms | 53.3 ms | 4.1 ms |
-| transitive-path-plus | 0.9 ms | 2.9 ms | 2.7 ms | 22.6 ms | 13.0 ms | 3.9 ms |
-| transitive-path-plus-fixed-subject | 0.9 ms | 1.1 ms | 2.6 ms | 6.8 ms | 6.4 ms | 3.5 ms |
-| transitive-path-large-join-and-plus | 2.6 ms | 232.6 ms | 4.2 ms | 244.8 ms | 19.6 ms | 26.0 ms |
-| transitive-path-small-join-and-plus | 3.0 ms | 233.8 ms | 4.0 ms | 197.8 ms | 12.2 ms | 23.2 ms |
-| regex-3-contains | 2.2 ms | 14.4 ms | 16.3 ms | 81.1 ms | 35.2 ms | 3.5 ms |
-| regex-3-fixed | 2.0 ms | 15.3 ms | 16.4 ms | 22.4 ms | 40.1 ms | 3.0 ms |
-| regex-3 | 2.1 ms | 10.7 ms | 16.5 ms | 20.0 ms | 29.0 ms | 2.7 ms |
-| regex-prefix-1 | 1.0 ms | 9.4 ms | ~~2.5 ms~~ wrong | 16.4 ms | 21.9 ms | 2.3 ms |
-| regex-prefix-2 | 1.1 ms | 9.2 ms | ~~2.4 ms~~ wrong | 15.0 ms | 25.4 ms | 2.1 ms |
-| regex-prefix-3 | 1.1 ms | 9.0 ms | ~~2.4 ms~~ wrong | 14.2 ms | 19.9 ms | 2.1 ms |
-| strlen | 1.3 ms | 8.8 ms | 15.2 ms | 12.9 ms | 26.2 ms | 2.3 ms |
-| strbefore | 1.5 ms | 9.3 ms | 17.1 ms | 20.8 ms | 37.5 ms | 2.6 ms |
-| strafter | 1.5 ms | 9.6 ms | 16.7 ms | 21.3 ms | 29.2 ms | 2.5 ms |
-| strstarts | 1.6 ms | 9.1 ms | 15.9 ms | 24.5 ms | 32.4 ms | 2.2 ms |
-| strends | 1.4 ms | 8.7 ms | 15.3 ms | 20.2 ms | 22.2 ms | 2.1 ms |
-| result-size-tiny | 0.9 ms | 0.9 ms | 2.2 ms | 6.9 ms | 4.6 ms | 1.8 ms |
-| result-size-small | 1.5 ms | 4.9 ms | 8.1 ms | 21.1 ms | 15.2 ms | 3.3 ms |
-| result-size-medium | 60.8 ms | 344.1 ms | 558.9 ms | 840.8 ms | 554.1 ms | 158.6 ms |
-| result-size-large | 61.2 ms | 350.4 ms | 549.3 ms | 812.5 ms | 460.1 ms | 126.1 ms |
-| result-size-xlarge | 61.2 ms | 346.8 ms | 541.0 ms | 805.9 ms | 457.2 ms | 110.1 ms |
-| numeric-baseline | 3.4 ms | 15.3 ms | 3.1 ms | 25.2 ms | 23.0 ms | 3.8 ms |
-| numeric-abs | 3.4 ms | 13.9 ms | 2.8 ms | 30.0 ms | 41.8 ms | 3.3 ms |
-| numeric-ceil | 2.7 ms | 13.5 ms | 2.5 ms | 23.1 ms | 33.0 ms | 2.4 ms |
-| numeric-floor | 2.4 ms | 13.7 ms | 2.4 ms | 21.7 ms | 36.8 ms | 2.3 ms |
-| numeric-round | 2.5 ms | 13.5 ms | 2.4 ms | 22.5 ms | 32.7 ms | 2.4 ms |
-| numeric-add | 3.2 ms | 14.9 ms | 2.3 ms | 33.2 ms | 56.3 ms | 2.5 ms |
-| numeric-greater | 1.6 ms | 13.2 ms | ~~2.6 ms~~ wrong | 38.6 ms | 13.8 ms | ~~2.5 ms~~ wrong |
-| filter-few-results | 0.9 ms | 259.3 ms | 2.6 ms | 20.1 ms | 53.5 ms | 2.3 ms |
-| filter-many-results | 0.9 ms | 260.2 ms | 3.4 ms | 124.3 ms | 41.7 ms | 2.4 ms |
-| filter-language-en | 1.3 ms | 49.0 ms | 1.8 ms | 38.9 ms | 35.0 ms | 1.9 ms |
-| date-year | 3.0 ms | 26.7 ms | 3.0 ms | 136.1 ms | 88.6 ms | 2.3 ms |
-| date-month | 2.5 ms | 25.2 ms | 2.9 ms | 155.8 ms | 68.2 ms | 2.3 ms |
-| date-day | 2.5 ms | 25.6 ms | 2.8 ms | 150.0 ms | 68.3 ms | 2.3 ms |
-| number-of-triples | 0.8 ms | 220.3 ms | 1.2 ms | 835.8 ms | 465.9 ms | 1.3 ms |
-| number-of-subjects | 0.7 ms | 252.9 ms | 1.1 ms | 858.7 ms | 548.1 ms | 19.3 ms |
-| number-of-predicates | 0.7 ms | 237.9 ms | 1.1 ms | 731.6 ms | 214.8 ms | 13.7 ms |
-| number-of-objects | 0.8 ms | 287.6 ms | 1.2 ms | 2.78 s | 200.6 ms | 87.4 ms |
-| number-of-literals | 0.8 ms | 1.14 s | 9.4 ms | 1.36 s | 219.1 ms | 9.6 ms |
-| number-of-blank-nodes | 0.8 ms | 1.26 s | 1.9 ms | 657.8 ms | 143.8 ms | 4.5 ms |
+| join-2-small-large | 4.0 ms | 8.6 ms | 11.6 ms | 84.4 ms | 179.5 ms | 9.4 ms |
+| join-2-large-small | 1.7 ms | 3.0 ms | 7.0 ms | 15.9 ms | 16.0 ms | 4.9 ms |
+| join-2-large-large | 5.9 ms | 426.1 ms | 9.1 ms | 577.3 ms | 152.2 ms | 5.2 ms |
+| join-2-largest-result | 3.9 ms | 176.0 ms | 6.2 ms | 289.7 ms | 64.0 ms | 6.1 ms |
+| join-2-large-large-with-large-result | 3.2 ms | 169.5 ms | 6.0 ms | 273.3 ms | 45.4 ms | 6.1 ms |
+| join-2-large-large-with-small-result | 3.0 ms | 91.6 ms | 9.6 ms | 105.2 ms | 42.4 ms | 3.8 ms |
+| join-3-star-largest-sum-of-join-sizes | 3.8 ms | 547.7 ms | 10.4 ms | 543.3 ms | 95.2 ms | 8.5 ms |
+| join-3-chain-largest-sum-of-join-sizes | 2.8 ms | 303.1 ms | 9.1 ms | 159.1 ms | 71.7 ms | 5.9 ms |
+| join-xlarge-star-on-small-predicates | 1.2 ms | 5.5 ms | 12.0 ms | 12.7 ms | 11.5 ms | 6.2 ms |
+| join-xlarge-chain-on-small-predicates | 1.1 ms | 1.9 ms | 11.4 ms | 9.4 ms | 7.9 ms | 3.1 ms |
+| optional-join-small-large | 1.5 ms | 3.1 ms | 9.3 ms | 49.4 ms | 16.5 ms | 4.1 ms |
+| optional-join-large-small | 1.4 ms | 310.8 ms | 8.7 ms | 1.39 s | 204.7 ms | 4.5 ms |
+| optional-join-large-large | 4.3 ms | 352.1 ms | 8.3 ms | 289.7 ms | 135.4 ms | 4.9 ms |
+| optional-join-2-large-large-with-large-result | 2.1 ms | 186.5 ms | 6.7 ms | 129.6 ms | 102.2 ms | 6.1 ms |
+| optional-join-2-large-large-with-small-join-result-1 | 1.7 ms | 85.2 ms | 10.5 ms | 68.3 ms | 32.7 ms | 4.4 ms |
+| optional-join-2-large-large-with-small-join-result-2 | 2.0 ms | 82.5 ms | 10.5 ms | 60.0 ms | 30.7 ms | 4.4 ms |
+| optional-join-3-star-1 | 6.6 ms | 627.0 ms | 13.3 ms | 391.0 ms | 174.1 ms | 8.6 ms |
+| optional-join-3-star-2 | 5.2 ms | 291.7 ms | 10.9 ms | 402.6 ms | 168.1 ms | 11.0 ms |
+| optional-join-3-chain-1 | 3.4 ms | 312.6 ms | 9.7 ms | 195.7 ms | 97.1 ms | 5.8 ms |
+| optional-join-3-chain-2 | 1.7 ms | 314.2 ms | 8.8 ms | 242.7 ms | 95.8 ms | 5.8 ms |
+| minus-join-small-large | 1.4 ms | 56.5 ms | 5.8 ms | 56.6 ms | 37.1 ms | 3.4 ms |
+| minus-join-large-small | 1.4 ms | 23.2 ms | 6.6 ms | 48.8 ms | 35.0 ms | 4.5 ms |
+| minus-join-large-large | 3.8 ms | 132.7 ms | 6.7 ms | 85.7 ms | 40.5 ms | 4.5 ms |
+| minus-join-2-large-large-with-large-result | 1.7 ms | 73.4 ms | 4.4 ms | 53.6 ms | 23.9 ms | 3.8 ms |
+| minus-join-2-large-large-with-small-join-result-1 | 1.7 ms | 19.1 ms | 6.3 ms | 28.4 ms | 16.8 ms | 3.5 ms |
+| minus-join-2-large-large-with-small-join-result-2 | 1.8 ms | 16.3 ms | 6.3 ms | 24.4 ms | 12.3 ms | 3.2 ms |
+| minus-join-3-star-1 | 4.5 ms | 446.4 ms | 10.9 ms | 209.7 ms | 79.1 ms | 6.6 ms |
+| minus-join-3-star-2 | 4.8 ms | 241.6 ms | 8.8 ms | 147.4 ms | 66.2 ms | 7.6 ms |
+| minus-join-3-chain-1 | 2.7 ms | 215.8 ms | 7.3 ms | 127.8 ms | 51.3 ms | 5.5 ms |
+| minus-join-3-chain-2 | 2.1 ms | 273.5 ms | 7.2 ms | 159.8 ms | 59.7 ms | 4.2 ms |
+| exists-join-small-large | 1.3 ms | 4.2 ms | 4.8 ms | 17.4 ms | 18.0 ms | 5.3 ms |
+| exists-join-large-small | 1.1 ms | 307.1 ms | 6.8 ms | 177.7 ms | 370.4 ms | 6.6 ms |
+| exists-join-large-large | 3.7 ms | 355.6 ms | 8.4 ms | 170.5 ms | 297.3 ms | 8.4 ms |
+| exists-join-2-large-large-with-large-result | 2.0 ms | 168.7 ms | 4.6 ms | 104.5 ms | 156.4 ms | 10.6 ms |
+| exists-join-2-large-large-with-small-join-result-1 | 1.6 ms | 87.5 ms | 6.0 ms | 44.3 ms | 65.4 ms | 6.3 ms |
+| exists-join-2-large-large-with-small-join-result-2 | 1.6 ms | 83.5 ms | 5.9 ms | 47.7 ms | 76.6 ms | 6.0 ms |
+| exists-join-3-star-1 | 4.3 ms | 622.1 ms | 13.8 ms | 305.8 ms | 272.8 ms | 9.7 ms |
+| exists-join-3-star-2 | 4.1 ms | 602.9 ms | 10.7 ms | 257.5 ms | 322.1 ms | 9.3 ms |
+| exists-join-3-chain-1 | 5.8 ms | 303.5 ms | 8.4 ms | 164.0 ms | 199.0 ms | 10.9 ms |
+| exists-join-3-chain-2 | 2.2 ms | timeout | 9.3 ms | 434.4 ms | 217.3 ms | 8.7 ms |
+| union-no-constraint | 1.1 ms | 47.0 ms | 2.9 ms | 108.3 ms | 60.3 ms | 4.3 ms |
+| union-constraint-from-star | 5.8 ms | 355.3 ms | 6.4 ms | 878.4 ms | 224.7 ms | 5.5 ms |
+| union-constraint-small-join | 2.3 ms | 167.7 ms | 15.4 ms | 191.9 ms | 55.0 ms | 4.3 ms |
+| union-constraint-large-join | 4.3 ms | 335.3 ms | 7.0 ms | 312.5 ms | 164.0 ms | 5.9 ms |
+| union-constraint-filter-restrictive | 1.3 ms | 624.6 ms | 5.2 ms | 37.7 ms | ~~80.9 ms~~ wrong | 3.5 ms |
+| multicolumn-join-small | 1.1 ms | 6.9 ms | 6.8 ms | 13.4 ms | 9.6 ms | 3.3 ms |
+| multicolumn-join-large | 9.1 ms | 229.0 ms | 9.9 ms | 62.7 ms | 57.5 ms | 5.3 ms |
+| group-by-count-object-high-multiplicity | 1.2 ms | 15.8 ms | 3.8 ms | 147.1 ms | 47.7 ms | 3.6 ms |
+| group-by-count-object-low-multiplicity | 4.2 ms | 51.7 ms | 3.6 ms | 936.1 ms | 132.9 ms | 5.8 ms |
+| group-by-count-object-wrong-sort-order | 3.9 ms | 229.8 ms | 7.4 ms | 203.3 ms | 53.1 ms | 5.5 ms |
+| group-by-complex-aggregate | 7.4 ms | 399.4 ms | 8.8 ms | 217.5 ms | 319.2 ms | 6.8 ms |
+| group-by-implicit-numeric-baseline | 1.3 ms | 13.5 ms | 2.5 ms | 54.6 ms | 24.8 ms | 3.0 ms |
+| group-by-implicit-numeric-sum | 2.7 ms | 14.1 ms | 2.7 ms | 41.1 ms | 70.4 ms | 3.2 ms |
+| group-by-implicit-numeric-min | 2.2 ms | 13.5 ms | 2.6 ms | 40.6 ms | 28.7 ms | 3.6 ms |
+| group-by-implicit-numeric-max | 2.2 ms | 13.7 ms | 2.6 ms | 52.2 ms | 22.4 ms | 3.0 ms |
+| group-by-implicit-numeric-avg | 2.4 ms | 14.0 ms | 2.8 ms | 28.2 ms | 33.7 ms | 5.7 ms |
+| group-by-implicit-string-baseline | 0.9 ms | 7.7 ms | 2.1 ms | 393.0 ms | 10.6 ms | 2.8 ms |
+| group-by-implicit-string-min | 1.8 ms | 51.8 ms | 2.4 ms | 57.8 ms | 103.9 ms | ~~2.9 ms~~ wrong |
+| group-by-implicit-string-max | 1.8 ms | 49.8 ms | 2.4 ms | 48.6 ms | 95.3 ms | ~~2.9 ms~~ wrong |
+| group-by-string-groupconcat | 32.0 ms | 159.3 ms | 100.5 ms | 119.8 ms | 200.6 ms | 21.2 ms |
+| distinct-count-object-high-multiplicity | 2.4 ms | 13.9 ms | 3.1 ms | 24.9 ms | 29.3 ms | 4.6 ms |
+| distinct-count-object-low-multiplicity | 3.4 ms | 17.3 ms | 3.6 ms | 63.1 ms | 24.5 ms | 3.8 ms |
+| distinct-count-object-wrong-sort-order | 3.7 ms | 232.0 ms | 5.3 ms | 106.9 ms | 57.4 ms | 5.2 ms |
+| transitive-path-plus | 1.1 ms | 4.1 ms | 3.2 ms | 21.4 ms | 14.4 ms | 5.3 ms |
+| transitive-path-plus-fixed-subject | 1.2 ms | 2.0 ms | 2.9 ms | 6.8 ms | 8.1 ms | 5.1 ms |
+| transitive-path-large-join-and-plus | 3.3 ms | 244.1 ms | 4.9 ms | 249.2 ms | 19.5 ms | 25.9 ms |
+| transitive-path-small-join-and-plus | 3.0 ms | 239.3 ms | 4.5 ms | 213.0 ms | 14.0 ms | 23.0 ms |
+| regex-3-contains | 2.4 ms | 14.5 ms | 23.0 ms | 111.7 ms | 51.9 ms | 3.8 ms |
+| regex-3-fixed | 3.2 ms | 11.6 ms | 23.7 ms | 23.1 ms | 36.6 ms | 3.3 ms |
+| regex-3 | 2.9 ms | 11.0 ms | 24.3 ms | 23.3 ms | 28.6 ms | 3.1 ms |
+| regex-prefix-1 | 1.5 ms | 10.1 ms | ~~3.2 ms~~ wrong | 17.0 ms | 25.0 ms | 2.7 ms |
+| regex-prefix-2 | 1.3 ms | 9.8 ms | ~~2.8 ms~~ wrong | 14.5 ms | 26.7 ms | 3.0 ms |
+| regex-prefix-3 | 1.4 ms | 9.7 ms | ~~2.9 ms~~ wrong | 13.1 ms | 23.9 ms | 3.2 ms |
+| strlen | 2.1 ms | 13.8 ms | 24.3 ms | 15.8 ms | 26.3 ms | 3.6 ms |
+| strbefore | 1.8 ms | 12.9 ms | 25.6 ms | 31.8 ms | 36.7 ms | 3.6 ms |
+| strafter | 1.8 ms | 12.3 ms | 24.9 ms | 23.1 ms | 29.5 ms | 3.1 ms |
+| strstarts | 2.1 ms | 10.9 ms | 23.1 ms | 28.8 ms | 37.9 ms | 3.0 ms |
+| strends | 1.5 ms | 9.9 ms | 22.5 ms | 20.9 ms | 28.1 ms | 3.1 ms |
+| result-size-tiny | 1.1 ms | 1.3 ms | 2.7 ms | 7.7 ms | 5.4 ms | 2.1 ms |
+| result-size-small | 1.7 ms | 5.5 ms | 10.5 ms | 22.0 ms | 17.9 ms | 4.1 ms |
+| result-size-medium | 69.2 ms | 366.4 ms | 727.4 ms | 834.0 ms | 637.1 ms | 183.7 ms |
+| result-size-large | 70.8 ms | 378.4 ms | 716.6 ms | 811.4 ms | 561.5 ms | 149.5 ms |
+| result-size-xlarge | 67.4 ms | 376.1 ms | 697.7 ms | 902.9 ms | 588.9 ms | 152.7 ms |
+| numeric-baseline | 4.3 ms | 17.2 ms | 3.6 ms | 64.5 ms | 23.0 ms | 5.2 ms |
+| numeric-abs | 4.1 ms | 15.2 ms | 3.5 ms | 71.5 ms | 46.2 ms | 4.6 ms |
+| numeric-ceil | 3.9 ms | 14.4 ms | 3.1 ms | 69.6 ms | 36.5 ms | 3.7 ms |
+| numeric-floor | 3.6 ms | 14.6 ms | 2.9 ms | 67.6 ms | 35.8 ms | 3.8 ms |
+| numeric-round | 3.3 ms | 14.2 ms | 2.8 ms | 66.8 ms | 35.8 ms | 3.1 ms |
+| numeric-add | 3.9 ms | 16.8 ms | 2.7 ms | 83.8 ms | 48.1 ms | 3.3 ms |
+| numeric-greater | 2.3 ms | 14.1 ms | ~~3.1 ms~~ wrong | 82.8 ms | 15.2 ms | ~~3.3 ms~~ wrong |
+| filter-few-results | 1.1 ms | 276.9 ms | 3.1 ms | 51.1 ms | 36.5 ms | 3.2 ms |
+| filter-many-results | 1.2 ms | 278.8 ms | 4.1 ms | 208.2 ms | 48.0 ms | 3.1 ms |
+| filter-language-en | 1.7 ms | 53.7 ms | 2.3 ms | 57.3 ms | 28.4 ms | 2.4 ms |
+| date-year | 3.2 ms | 30.2 ms | 3.5 ms | 181.6 ms | 111.2 ms | 3.2 ms |
+| date-month | 3.2 ms | 28.1 ms | 3.5 ms | 163.7 ms | 76.1 ms | 3.1 ms |
+| date-day | 3.5 ms | 28.5 ms | 3.3 ms | 158.3 ms | 124.2 ms | 3.1 ms |
+| number-of-triples | 1.1 ms | 237.9 ms | 1.5 ms | 838.9 ms | 195.8 ms | 1.6 ms |
+| number-of-subjects | 1.0 ms | 274.8 ms | 1.5 ms | 865.0 ms | 236.4 ms | 26.5 ms |
+| number-of-predicates | 0.9 ms | 257.5 ms | 1.5 ms | 758.7 ms | 223.9 ms | 19.0 ms |
+| number-of-objects | 0.9 ms | 321.2 ms | 1.4 ms | 3.42 s | 309.4 ms | 102.5 ms |
+| number-of-literals | 1.0 ms | 1.20 s | 11.7 ms | 1.41 s | 229.2 ms | 11.0 ms |
+| number-of-blank-nodes | 0.9 ms | 1.33 s | 2.0 ms | 702.0 ms | 148.5 ms | 5.5 ms |
 
 </details>
 
