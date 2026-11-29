@@ -7,7 +7,7 @@
   {
    "phase": "cold",
    "index": 0,
-   "ms": 20082.211,
+   "ms": 19405.11,
    "ok": true,
    "rows": 1,
    "result": {
@@ -20,7 +20,7 @@
   {
    "phase": "warmup",
    "index": 1,
-   "ms": 19725.034,
+   "ms": 19151.178,
    "ok": true,
    "rows": 1,
    "result": {
@@ -33,7 +33,7 @@
   {
    "phase": "warmup",
    "index": 2,
-   "ms": 19425.41,
+   "ms": 18380.799,
    "ok": true,
    "rows": 1,
    "result": {
@@ -46,7 +46,7 @@
   {
    "phase": "warm",
    "index": 3,
-   "ms": 20089.721,
+   "ms": 18770.207,
    "ok": true,
    "rows": 1,
    "result": {
@@ -59,7 +59,7 @@
   {
    "phase": "warm",
    "index": 4,
-   "ms": 20096.834,
+   "ms": 19241.257,
    "ok": true,
    "rows": 1,
    "result": {
@@ -72,7 +72,7 @@
   {
    "phase": "warm",
    "index": 5,
-   "ms": 19595.153,
+   "ms": 18601.05,
    "ok": true,
    "rows": 1,
    "result": {
@@ -85,7 +85,7 @@
   {
    "phase": "warm",
    "index": 6,
-   "ms": 19930.278,
+   "ms": 18645.531,
    "ok": true,
    "rows": 1,
    "result": {
@@ -98,7 +98,7 @@
   {
    "phase": "warm",
    "index": 7,
-   "ms": 19989.527,
+   "ms": 18783.593,
    "ok": true,
    "rows": 1,
    "result": {
@@ -111,7 +111,7 @@
   {
    "phase": "warm",
    "index": 8,
-   "ms": 19894.079,
+   "ms": 18725.106,
    "ok": true,
    "rows": 1,
    "result": {
@@ -124,7 +124,7 @@
   {
    "phase": "warm",
    "index": 9,
-   "ms": 20274.263,
+   "ms": 19292.328,
    "ok": true,
    "rows": 1,
    "result": {
@@ -137,7 +137,7 @@
   {
    "phase": "warm",
    "index": 10,
-   "ms": 20060.942,
+   "ms": 19072.271,
    "ok": true,
    "rows": 1,
    "result": {
@@ -150,7 +150,7 @@
   {
    "phase": "warm",
    "index": 11,
-   "ms": 19855.506,
+   "ms": 18947.047,
    "ok": true,
    "rows": 1,
    "result": {
@@ -163,7 +163,7 @@
   {
    "phase": "warm",
    "index": 12,
-   "ms": 19866.496,
+   "ms": 18648.139,
    "ok": true,
    "rows": 1,
    "result": {
@@ -175,15 +175,15 @@
   }
  ],
  "status": "ok",
- "cold_ms": 20082.211,
+ "cold_ms": 19405.11,
  "warm": {
   "n": 10,
-  "p50_ms": 19959.902,
-  "p95_ms": 20274.263,
-  "min_ms": 19595.153,
-  "max_ms": 20274.263,
-  "mean_ms": 19965.28
+  "p50_ms": 18776.9,
+  "p95_ms": 19292.328,
+  "min_ms": 18601.05,
+  "max_ms": 19292.328,
+  "mean_ms": 18872.653
  },
  "dataset": "large",
- "rss_after": "800 MiB (sum over backends, shared buffers counted per process)"
+ "rss_after": "923 MiB (sum over backends, shared buffers counted per process)"
 }
