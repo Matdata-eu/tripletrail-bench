@@ -1,0 +1,82 @@
+{
+ "run": "46236682088",
+ "request": "all sparqloscope",
+ "engines": "default",
+ "machine": "ccx43",
+ "commit": "1a042754956d766fbc43402890bf3634858d5897",
+ "started": "2026-11-29T07:16:46+00:00",
+ "finished": null,
+ "env": {
+  "cpu": "AMD EPYC-Milan Processor",
+  "cpus": 16,
+  "memory": "64291320 kB",
+  "kernel": "6.8.0-151-generic",
+  "disk_free": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1       338G  8.4G  316G   3% /",
+  "tripletrail_commit": "1a042754956d766fbc43402890bf3634858d5897",
+  "bench_commit": "ed620e5afe98ae04a0f7c3cd9970e5a6425fea5f",
+  "postgres": "psql (PostgreSQL) 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+  "postgis": "dpkg-query: no packages found matching postgresql-16-postgis-3\ndpkg-query: no packages found matching postgresql-16-pgrouting",
+  "postgis_server": "n/a (psql: error: connection to server on socket \"/var/run/postgresql/.s.PGSQL.5432\" failed: No such file or directory\n\tIs the server running locally and accepting connections on that socket?)",
+  "docker": "29.1.3",
+  "graphdb_image": {
+   "ref": "mirror.gcr.io/ontotext/graphdb:10.8.0",
+   "id": "not pulled"
+  },
+  "qlever_image": {
+   "ref": "mirror.gcr.io/adfreiburg/qlever:commit-ba7b74ccb0",
+   "id": "not pulled"
+  },
+  "oxigraph_image": {
+   "ref": "ghcr.io/oxigraph/oxigraph:0.5.13",
+   "id": "not pulled"
+  },
+  "postgis_image": {
+   "ref": "mirror.gcr.io/pgrouting/pgrouting:16-3.4-3.6.1",
+   "id": "not pulled"
+  },
+  "maplib_image": {
+   "ref": "bench-maplib:0.22.0",
+   "id": "not pulled",
+   "base": {
+    "ref": "mirror.gcr.io/library/python:3.12-slim",
+    "id": "not pulled"
+   }
+  },
+  "java_image": {
+   "ref": "mirror.gcr.io/library/eclipse-temurin:21-jre",
+   "id": "not pulled"
+  },
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-24.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)",
+  "jena_jar": "jena-fuseki-geosparql-6.2.0.jar",
+  "budget": {
+   "memory": "32G",
+   "cores": 16,
+   "engines": {
+    "tripletrail": "--memory-limit 32G",
+    "jena": "-Xmx32g",
+    "graphdb": "-Xmx32g",
+    "qlever": "-m 32G (index -m 32G)",
+    "postgis": "shared_buffers 8192MB, effective_cache_size 24576MB, 16 parallel workers"
+   }
+  }
+ },
+ "jobs": [
+  {
+   "suite": "sparqloscope",
+   "dataset": "bsbm-2785",
+   "engines": [
+    "tripletrail",
+    "oxigraph",
+    "qlever",
+    "jena",
+    "graphdb",
+    "maplib"
+   ],
+   "status": "ok",
+   "seconds": 403,
+   "finished": "2026-11-29T07:23:29+00:00",
+   "log": "46236682088-sparqloscope-bsbm-2785.log"
+  }
+ ],
+ "workflow_run": "https://github.com/Matdata-eu/tripletrail-bench/actions/runs/46236682088"
+}
