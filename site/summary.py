@@ -51,7 +51,8 @@ class Runs:
         self.by = {}
         for r in prov:
             engines = (r.get("engines") or "").split()
-            key = r.get("run") or f"{r.get('commit', '')} {r.get('date', '')}"
+            # Another OSM extract is another run, whatever the manifest (#95).
+            key = (r.get("run") or f"{r.get('commit', '')} {r.get('date', '')}") + "|" + (r.get("extract") or "")
             for e in engines:
                 self.by.setdefault((r["suite"], r["dataset"]), {})[e] = (key, r.get("date", ""))
 

@@ -59,8 +59,9 @@ class SpatialMeans(unittest.TestCase):
         self.assertEqual(summary.spatial_time(row("a", "jena", "ok", "3.5")), 3.5)
 
 
-def prov(suite, ds, run, date, engines):
-    return {"suite": suite, "dataset": ds, "run": run, "date": date, "commit": "c", "engines": engines}
+def prov(suite, ds, run, date, engines, extract=""):
+    return {"suite": suite, "dataset": ds, "run": run, "date": date, "commit": "c", "engines": engines,
+            "extract": extract}
 
 
 class SameRunOnly(unittest.TestCase):
@@ -95,6 +96,20 @@ class SameRunOnly(unittest.TestCase):
         [d] = summary.spatial_means(rows, runs)
         self.assertEqual(d["others"], {})
         self.assertEqual(d["other_runs"], {"qlever": {"date": "2026-11-21", "total": 1}})
+
+    def test_another_extract_is_another_run(self):
+        runs = summary.Runs([prov("scale", "osm_europe", "1", "2026-11-28", "qlever", "aaaaaaaaaaaa"),
+                             prov("scale", "osm_europe", "1", "2026-11-28", "tripletrail", "bbbbbbbbbbbb")])
+        [d] = summary.compare({"k": {"tripletrail": 1.0, "qlever": 2.0}}, "ms", runs=runs,
+                              where=lambda k: (("scale",), "osm_europe"))
+        self.assertEqual(d["others"], {})
+        self.assertEqual(d["other_runs"], {"qlever": {"value": 2.0, "date": "2026-11-28"}})
+
+    def test_the_same_extract_in_one_run_is_compared(self):
+        runs = summary.Runs([prov("scale", "osm_europe", "1", "2026-11-28", "qlever tripletrail", "aaaaaaaaaaaa")])
+        [d] = summary.compare({"k": {"tripletrail": 1.0, "qlever": 2.0}}, "ms", runs=runs,
+                              where=lambda k: (("scale",), "osm_europe"))
+        self.assertEqual(d["others"]["qlever"]["speedup"], 2.0)
 
 
 if __name__ == "__main__":

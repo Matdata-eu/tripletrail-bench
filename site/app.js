@@ -237,7 +237,8 @@ function runOf(prov, suites, ds, engine) {
     const ps = (prov || []).filter((r) => r.suite === s && r.dataset === ds && (r.engines || "").trim());
     if (!ps.length) continue;
     const p = ps.find((r) => r.engines.split(" ").includes(engine));
-    return p ? { key: p.run || `${p.commit} ${p.date}`, date: p.date } : null;
+    // Another OSM extract is another run, whatever the manifest (#95).
+    return p ? { key: `${p.run || `${p.commit} ${p.date}`}|${p.extract || ""}`, date: p.date } : null;
   }
   return null;
 }
@@ -861,6 +862,7 @@ function runs(D) {
         { label: "TripleTrail", l: true, get: (r) => commit(r.commit) }, { label: "Date", l: true, get: (r) => r.date },
         { label: "Engines", l: true, get: (r) => (r.engines || "").split(" ").filter(Boolean).map(name).join(", ") || "–" },
         { label: "Budget per engine", l: true, get: (r) => r.budget || "unequal (before #94)" },
+        { label: "OSM extract (SHA-256)", l: true, get: (r) => r.extract || "–" },
       ])) : null,
   ];
 }

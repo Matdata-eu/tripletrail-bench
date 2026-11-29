@@ -39,10 +39,12 @@ strict majority of the engines that answered gave, and at least two of them: wit
 must agree, and one engine alone is never the reference. A run without such a majority counts
 under no_reference, not as a mismatch of anyone (tripletrail-bench#96).
 
-An engine whose load.json names another triple count than the reference's ran on another extract
-(the scale suite downloads the newest OSM file): its differing answers are counted under
-other_extract instead of mismatch, since they say nothing about either engine. Without PostGIS
-the majority is taken among the engines on the extract most of them loaded.
+An engine whose load.json names another extract than the reference's ran on another one (the
+scale suite downloads the newest OSM file): its differing answers are counted under
+other_extract instead of mismatch, since they say nothing about either engine. The extract is
+the OSM file's SHA-256 that run_scale.sh writes into load.json (tripletrail-bench#95) when every
+engine's load.json has one, else the triple count it loaded. Without PostGIS the majority is
+taken among the engines on the extract most of them loaded.
 
 verdicts() reads correctness.csv back for report.py and dashboard.py, which mark a mismatching
 query and leave it out of means and speedups.
@@ -246,9 +248,28 @@ def majority(kind, answers, tol):
     return None, []
 
 
+def extracts(folder, loaded):
+    """The extract each engine loaded: the OSM file's SHA-256 in its load.json when every engine
+    in `loaded` has one (#95), else its triple count (results from before the SHA-256 was kept)."""
+    sha = {}
+    for e in loaded:
+        try:
+            x = json.load(open(os.path.join(folder, e, "load.json"))).get("extract") or {}
+        except (OSError, ValueError):
+            x = {}
+        if x.get("sha256"):
+            sha[e] = x["sha256"]
+    return sha if sha and len(sha) == len(loaded) else dict(loaded)
+
+
+def described(x):
+    """An extract as a note shows it: a triple count, or the start of a SHA-256."""
+    return f"{x:,} triples" if isinstance(x, int) else f"SHA-256 {x[:12]}"
+
+
 def main_extract(loaded):
-    """The triple count most engines of the dataset loaded (the larger one on a tie), or None
-    when they all loaded the same or say nothing."""
+    """The extract (as extracts() gives it) most engines of the dataset loaded (the larger one on
+    a tie), or None when they all loaded the same or say nothing."""
     by = {}
     for n in loaded.values():
         by[n] = by.get(n, 0) + 1
@@ -281,7 +302,7 @@ def references(q, ok, loaded):
 def main():
     folder = sys.argv[1]
     res = load(folder)
-    loaded = triples(folder)
+    loaded = extracts(folder, triples(folder))
     notes_of = reference_notes(folder)
     rows, details = [], {}
     for qid, q in QUERIES.items():
@@ -335,7 +356,7 @@ def main():
             if e in elsewhere or (e in loaded and ref_n is not None and loaded[e] != ref_n):
                 # Another extract: a differing answer says nothing about either engine.
                 theirs = ref_n if ref_n is not None else main_extract(loaded)
-                summary_note = (f"other extract ({loaded[e]:,} triples against {theirs:,}): "
+                summary_note = (f"other extract ({described(loaded[e])} against {described(theirs)}): "
                                 f"{counts['match'] + counts['tie']} agree, "
                                 f"{counts['mismatch'] + counts['no_reference']} differ") if theirs else "other extract"
                 counts = {"match": counts["match"], "tie": counts["tie"], "mismatch": 0, "method": counts["method"],

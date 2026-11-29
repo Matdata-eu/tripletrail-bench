@@ -21,16 +21,20 @@ import majority  # noqa: E402
 QID = "agg_total_length"  # a scalars query: one number per run
 
 
-def write(folder, answers, triples=None):
-    """answers: {engine: [value of run 0, value of run 1, ...]}; triples: {engine: n} for load.json."""
+def write(folder, answers, triples=None, sha=None):
+    """answers: {engine: [value of run 0, value of run 1, ...]}; triples: {engine: n} for load.json,
+    sha: {engine: the SHA-256 of its OSM file} there too."""
     for e, values in answers.items():
         os.makedirs(os.path.join(folder, e), exist_ok=True)
         runs = [{"index": i, "ok": True, "result": {"values": [v]}} for i, v in enumerate(values)]
         with open(os.path.join(folder, e, f"{QID}.json"), "w") as f:
             json.dump({"qid": QID, "status": "ok", "runs": runs}, f)
         if triples and e in triples:
+            load = {"triples": triples[e]}
+            if sha and e in sha:
+                load["extract"] = {"sha256": sha[e], "date": "2026-11-28T21:21:02Z", "url": "x"}
             with open(os.path.join(folder, e, "load.json"), "w") as f:
-                json.dump({"triples": triples[e]}, f)
+                json.dump(load, f)
 
 
 def rows(folder):
@@ -102,6 +106,32 @@ class ReferenceRule(unittest.TestCase):
         self.assertEqual((r["tripletrail"]["mismatch"], r["tripletrail"]["other_extract"]), ("0", "1"))
         self.assertIn("other extract", r["tripletrail"]["note"])
         self.assertEqual((r["qlever"]["match"], r["graphdb"]["match"]), ("1", "1"))
+
+    def test_the_extract_is_its_sha256_when_every_engine_has_one(self):
+        # The same triple count from another OSM file is another extract (#95).
+        write(self.dir, {"tripletrail": [10.0], "qlever": [11.0], "graphdb": [11.0]},
+              triples={"tripletrail": 200, "qlever": 200, "graphdb": 200},
+              sha={"tripletrail": "b" * 64, "qlever": "a" * 64, "graphdb": "a" * 64})
+        r = rows(self.dir)
+        self.assertEqual((r["tripletrail"]["mismatch"], r["tripletrail"]["other_extract"]), ("0", "1"))
+        self.assertIn("SHA-256 bbbbbbbbbbbb against SHA-256 aaaaaaaaaaaa", r["tripletrail"]["note"])
+
+    def test_one_sha256_is_one_extract_whatever_the_counts(self):
+        # An engine that counts a triple more on the same file still disagrees on its own.
+        write(self.dir, {"tripletrail": [10.0], "qlever": [11.0], "graphdb": [11.0]},
+              triples={"tripletrail": 201, "qlever": 200, "graphdb": 200},
+              sha={"tripletrail": "a" * 64, "qlever": "a" * 64, "graphdb": "a" * 64})
+        r = rows(self.dir)
+        self.assertEqual((r["tripletrail"]["mismatch"], r["tripletrail"]["other_extract"]), ("1", "0"))
+
+    def test_counts_decide_when_an_engine_has_no_sha256(self):
+        # Results from before the SHA-256 was kept: the triple counts, as before.
+        write(self.dir, {"tripletrail": [10.0], "qlever": [11.0], "graphdb": [11.0]},
+              triples={"tripletrail": 201, "qlever": 200, "graphdb": 200},
+              sha={"tripletrail": "a" * 64, "qlever": "a" * 64})
+        r = rows(self.dir)
+        self.assertEqual(r["tripletrail"]["other_extract"], "1")
+        self.assertIn("201 triples against 200 triples", r["tripletrail"]["note"])
 
 
 def write_runs(folder, qid, kind, answers):

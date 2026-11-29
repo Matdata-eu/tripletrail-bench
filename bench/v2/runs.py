@@ -3,12 +3,14 @@
 
   runs.py start  <manifest> --run R --request "all full" --engines E --machine M
   runs.py job    <manifest> --suite S --dataset D --engines E --status ok|failed|skipped
-                 [--reason TEXT] --seconds N [--log FILE]
+                 [--reason TEXT] --seconds N [--log FILE] [--extract data.json]
   runs.py finish <manifest>
   runs.py index  <results/runs>     results/runs/README.md: one row per run, newest first
 
 A manifest (results/runs/<run>.json) holds the commit, the machine (env.py) and one record per
-job in the order they ran, so results written by different suites can be tied to one run.
+job in the order they ran, so results written by different suites can be tied to one run. A
+scale job also records its OSM extract (`--extract`, the dataset's data.json: file, SHA-256 and
+the time of its data), as the file is not kept (tripletrail-bench#95).
 """
 import argparse
 import datetime
@@ -62,6 +64,15 @@ def cmd_job(a):
         rec["reason"] = a.reason
     if a.log:
         rec["log"] = a.log
+    if a.extract and os.path.exists(a.extract):
+        try:
+            d = load(a.extract)
+        except ValueError:
+            d = {}
+        if d.get("source_sha256"):
+            rec["extract"] = {"source": d.get("source"), "url": d.get("source_url"),
+                              "sha256": d["source_sha256"], "date": d.get("source_date"),
+                              "triples": d.get("triples")}
     m["jobs"].append(rec)
     save(a.manifest, m)
 
@@ -120,6 +131,7 @@ def main():
     j.add_argument("--engines", default="")
     j.add_argument("--reason")
     j.add_argument("--log")
+    j.add_argument("--extract", help="the dataset's data.json, for a job on an OSM extract (#95)")
     j.add_argument("--seconds", type=int, required=True)
     f = sub.add_parser("finish")
     f.add_argument("manifest")

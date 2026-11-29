@@ -216,8 +216,11 @@ while read -r suite ds extra; do
   # The suites note a failed engine with "!!! " and run_all.sh a failed load, and go on.
   grep -q '^!!! \|^load failed for ' "$LOG" && st=1
   status=ok; [ "$st" = 0 ] || { status=failed; FAILED=1; }
+  # A scale job's OSM extract (#95), which run_scale.sh wrote to the dataset's data.json.
+  extract=; [ "$suite" = scale ] && extract=$V2/results/$ds/data.json
   python3 "$V2/runs.py" job "$MANIFEST" --suite "$suite" --dataset "$ds" --engines "$es" --status $status \
-    ${note:+--reason "$note"} --seconds $(( $(date +%s) - t0 )) --log "$(basename "$LOG")"
+    ${note:+--reason "$note"} --seconds $(( $(date +%s) - t0 )) --log "$(basename "$LOG")" \
+    ${extract:+--extract "$extract"}
   [ -n "${BENCH_PUSH_PARTIAL:-}" ] && push_partial "$suite $ds"
 done <<<"$JOBS"
 python3 "$V2/runs.py" finish "$MANIFEST"
