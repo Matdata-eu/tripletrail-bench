@@ -150,11 +150,11 @@
    "dataset": "bsbm-2785",
    "machine": "ccx43",
    "cpus": "16",
-   "commit": "a9aae02",
-   "date": "2026-11-22",
+   "commit": "1a04275",
+   "date": "2026-11-29",
    "engines": "graphdb jena maplib oxigraph qlever tripletrail",
-   "budget": "",
-   "run": "45065789620",
+   "budget": "32G / 16 cores",
+   "run": "46236682088",
    "extract": ""
   },
   {
@@ -162,11 +162,11 @@
    "dataset": "rinf-0076",
    "machine": "ccx43",
    "cpus": "16",
-   "commit": "a9aae02",
-   "date": "2026-11-22",
+   "commit": "1a04275",
+   "date": "2026-11-29",
    "engines": "graphdb jena maplib oxigraph qlever tripletrail",
-   "budget": "",
-   "run": "45065789620",
+   "budget": "32G / 16 cores",
+   "run": "46236682088",
    "extract": ""
   },
   {
@@ -283,54 +283,54 @@
    {
     "dataset": "bsbm-2785",
     "metric": "geometric mean query time (ms)",
-    "tripletrail": 6.018,
+    "tripletrail": 3.092,
     "others": {
      "graphdb": {
-      "value": 72.799,
-      "speedup": 12.1
+      "value": 54.828,
+      "speedup": 17.73
      },
      "jena": {
-      "value": 106.741,
-      "speedup": 17.74
+      "value": 86.72,
+      "speedup": 28.05
      },
      "maplib": {
-      "value": 12.146,
-      "speedup": 2.02
+      "value": 4.241,
+      "speedup": 1.37
      },
      "oxigraph": {
-      "value": 76.42,
-      "speedup": 12.7
+      "value": 56.954,
+      "speedup": 18.42
      },
      "qlever": {
-      "value": 14.668,
-      "speedup": 2.44
+      "value": 5.83,
+      "speedup": 1.89
      }
     }
    },
    {
     "dataset": "rinf-0076",
     "metric": "geometric mean query time (ms)",
-    "tripletrail": 6.964,
+    "tripletrail": 2.963,
     "others": {
      "graphdb": {
-      "value": 96.313,
-      "speedup": 13.83
+      "value": 71.574,
+      "speedup": 24.16
      },
      "jena": {
-      "value": 126.444,
-      "speedup": 18.16
+      "value": 123.475,
+      "speedup": 41.67
      },
      "maplib": {
-      "value": 14.691,
-      "speedup": 2.11
+      "value": 6.032,
+      "speedup": 2.04
      },
      "oxigraph": {
-      "value": 111.095,
-      "speedup": 15.95
+      "value": 81.229,
+      "speedup": 27.41
      },
      "qlever": {
-      "value": 19.799,
-      "speedup": 2.84
+      "value": 10.434,
+      "speedup": 3.52
      }
     }
    }
@@ -1070,35 +1070,35 @@
      "key": "bsbm-2785",
      "cells": {
       "tripletrail": {
-       "value": 6.018,
+       "value": 3.092,
        "status": "ok",
        "answered": 102
       },
       "oxigraph": {
-       "value": 76.42,
+       "value": 56.954,
        "status": "ok",
        "answered": 101,
        "timed_out": 1
       },
       "qlever": {
-       "value": 14.668,
+       "value": 5.83,
        "status": "ok",
        "answered": 98,
        "wrong": 4
       },
       "jena": {
-       "value": 106.741,
+       "value": 86.72,
        "status": "ok",
        "answered": 102
       },
       "graphdb": {
-       "value": 72.799,
+       "value": 54.828,
        "status": "ok",
        "answered": 101,
        "wrong": 1
       },
       "maplib": {
-       "value": 12.146,
+       "value": 4.241,
        "status": "ok",
        "answered": 99,
        "wrong": 3
@@ -1109,35 +1109,35 @@
      "key": "rinf-0076",
      "cells": {
       "tripletrail": {
-       "value": 6.964,
+       "value": 2.963,
        "status": "ok",
        "answered": 102
       },
       "oxigraph": {
-       "value": 111.095,
+       "value": 81.229,
        "status": "ok",
        "answered": 101,
        "timed_out": 1
       },
       "qlever": {
-       "value": 19.799,
+       "value": 10.434,
        "status": "ok",
        "answered": 98,
        "wrong": 4
       },
       "jena": {
-       "value": 126.444,
+       "value": 123.475,
        "status": "ok",
        "answered": 102
       },
       "graphdb": {
-       "value": 96.313,
+       "value": 71.574,
        "status": "ok",
        "answered": 101,
        "wrong": 1
       },
       "maplib": {
-       "value": 14.691,
+       "value": 6.032,
        "status": "ok",
        "answered": 99,
        "wrong": 3
@@ -1147,10 +1147,10 @@
    ],
    "runs": [
     {
-     "run": "45065789620",
-     "date": "2026-11-22",
+     "run": "46236682088",
+     "date": "2026-11-29",
      "machine": "ccx43",
-     "commit": "a9aae02",
+     "commit": "1a04275",
      "engines": [
       "graphdb",
       "jena",
