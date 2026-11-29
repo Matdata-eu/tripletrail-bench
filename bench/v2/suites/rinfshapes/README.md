@@ -59,5 +59,25 @@ python3 bench/v2/suites/rinfshapes/test_queries.py                       # answe
   **Benchmarks** with suite `rinfshapes` and dataset `rinf-all` (or `rinf-<code>`), after
   approval. The results come back in the run's results commit, as for the other suites.
 
+## RINF Atlas's map requests
+
+`atlas_facets.py` times the facet requests that RINF Atlas's map sends against one TripleTrail
+build, each the first of its kind (tripletrail#470): all collections for three new boxes
+(Brussels, Ghent, Lyon), with `graph=` for three infrastructure managers, and unfiltered
+before and after a 99 MB graph `PUT`, then once the warm-up after the write has ended. The
+store holds RINF PROD's eight infrastructure managers (0080, 0087, 0081, 0085, 0088, 0084,
+0082, 0076), one named graph each, and the vocabulary graphs RINF Atlas loads; the pack is
+`shapes import-atlas` of RINF Atlas's `shapes/`. It writes every answer as JSON, to compare two
+builds, and the times to `times.json`:
+
+```
+BIN load --location DIR --dataset prod data.nq
+BIN shapes import-atlas --out PACK rinf-atlas/shapes
+atlas_facets.py --bin BIN --location DIR --pack PACK --put rinf-0088.nt --out OUT --label main
+```
+
+`fetch_rinf.py <code>` downloads each graph; `data.nq` is their triples with the graph added.
+The results of tripletrail#470 are on tripletrail#439 (a cloud container; not for quoting).
+
 Not yet: scaled copies of `rinf-all` (instance IRIs copied 2 and 4 times, with concepts and
 vocabulary shared) to show how each shape grows with size.
