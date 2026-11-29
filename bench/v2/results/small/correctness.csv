@@ -15,10 +15,10 @@ knn_signals,graphdb,postgis,33,33,0,0,0,0,0,
 knn_signals,jena,postgis,33,33,0,0,0,0,0,
 knn_signals,qlever,postgis,33,33,0,0,0,0,0,
 knn_signals,tripletrail,postgis,33,33,0,0,0,0,0,
-knn_ops,graphdb,postgis,33,32,0,0,1,0,0,method: PostGIS's index KNN takes the k-th neighbour by sphere distance; op/1393 is k-th on the spheroid
-knn_ops,jena,postgis,33,33,0,0,0,0,0,"match: same set, other order"
-knn_ops,qlever,postgis,33,33,0,0,0,0,0,"match: same set, other order"
-knn_ops,tripletrail,postgis,33,32,0,0,1,0,0,method: PostGIS's index KNN takes the k-th neighbour by sphere distance; op/1393 is k-th on the spheroid
+knn_ops,graphdb,postgis,33,33,0,0,0,0,0,
+knn_ops,jena,postgis,33,32,0,1,0,0,0,"match: same set, other order; 9/10 in common"
+knn_ops,qlever,postgis,33,32,0,1,0,0,0,"match: same set, other order; 9/10 in common"
+knn_ops,tripletrail,postgis,33,33,0,0,0,0,0,
 join_signal_ne_20m,graphdb,postgis,0,0,0,0,0,0,0,"failed: HTTP 503: Query interrupted: Query evaluation took too long
 "
 join_signal_ne_20m,jena,postgis,8,0,0,8,0,0,0,"traced: measures from the point of the element nearest in degrees of longitude and latitude, not the nearest in metres (at 60 degrees north a degree of longitude is half a degree of latitude), so it overstates distances: the same method on the generated data gives exactly 24,084, below every earth m"
