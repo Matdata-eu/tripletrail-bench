@@ -116,11 +116,11 @@
    "dataset": "osm_europe",
    "machine": "ccx43",
    "cpus": "16",
-   "commit": "13e940f",
-   "date": "2026-11-27",
+   "commit": "bb4b496",
+   "date": "2026-11-28",
    "engines": "tripletrail",
-   "budget": "",
-   "run": "45969184263"
+   "budget": "32G / 16 cores",
+   "run": "46199627269"
   },
   {
    "suite": "shacl",
@@ -226,10 +226,10 @@
    "dataset": "osm_europe",
    "machine": "ccx43",
    "cpus": "16",
-   "commit": "13e940f",
+   "commit": "bb4b496",
    "date": "",
    "engines": "",
-   "budget": "",
+   "budget": "32G / 16 cores",
    "run": ""
   },
   {
@@ -597,7 +597,7 @@
    {
     "dataset": "osm_europe",
     "metric": "load time (s)",
-    "tripletrail": 4374.383,
+    "tripletrail": 4257.029,
     "others": {},
     "other_runs": {
      "graphdb": {
