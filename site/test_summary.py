@@ -5,9 +5,12 @@ of that pair's mean (#96), and each mean says how many each engine answered.
 
     python3 site/test_summary.py
 """
+import csv
 import math
 import os
+import shutil
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -110,6 +113,72 @@ class SameRunOnly(unittest.TestCase):
         [d] = summary.compare({"k": {"tripletrail": 1.0, "qlever": 2.0}}, "ms", runs=runs,
                               where=lambda k: (("scale",), "osm_europe"))
         self.assertEqual(d["others"]["qlever"]["speedup"], 2.0)
+
+
+def write_csv(d, name, cols, rows_):
+    with open(os.path.join(d, name), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(cols)
+        w.writerows(rows_)
+
+
+PROV = ["suite", "dataset", "machine", "cpus", "commit", "date", "engines", "budget", "run", "extract"]
+
+
+class WebsiteTables(unittest.TestCase):
+    """tripletrail-website#21: the site's tables, from summary.json alone."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+
+    def tearDown(self):
+        shutil.rmtree(self.dir)
+
+    def tables(self):
+        prov = summary.rows(self.dir, "provenance.csv")
+        return summary.tables(self.dir, prov, summary.Runs(prov))
+
+    def test_a_cell_of_another_run_is_marked_and_the_runs_named(self):
+        write_csv(self.dir, "provenance.csv", PROV, [
+            ["bsbm", "2785", "ccx43", "16", "a9aae02", "2026-11-22", "jena", "", "1", ""],
+            ["bsbm", "2785", "ccx43", "16", "c875571", "2026-11-27", "tripletrail", "", "2", ""],
+            ["bsbm", "28480", "ccx43", "16", "a9aae02", "2026-11-22", "jena tripletrail", "", "1", ""]])
+        write_csv(self.dir, "bsbm_qmph.csv", ["scale", "usecase", "engine", "qmph", "note", "wrong"], [
+            ["bsbm-2785", "explore", "tripletrail", "200", "", ""], ["bsbm-2785", "explore", "jena", "10", "", ""],
+            ["bsbm-28480", "explore", "tripletrail", "50", "", ""],
+            ["bsbm-28480", "explore", "jena", "5", "skipped 2 of 12", "1"]])
+        t = self.tables()["bsbm_qmph"]
+        cells = {r["key"]: r["cells"] for r in t["rows"]}
+        self.assertEqual(cells["bsbm-2785 explore"]["jena"],
+                         {"value": 10.0, "status": "ok", "other_run": "2026-11-22"})
+        self.assertNotIn("other_run", cells["bsbm-28480 explore"]["jena"])
+        self.assertEqual(cells["bsbm-28480 explore"]["jena"]["status"], "wrong")
+        self.assertEqual(cells["bsbm-28480 explore"]["jena"]["note"], "skipped 2 of 12")
+        # Run 1 measured both scales: one entry, with both datasets.
+        self.assertEqual([(r["run"], r["date"], r["commit"], r["engines"], r["datasets"]) for r in t["runs"]],
+                         [("1", "2026-11-22", "a9aae02", ["jena", "tripletrail"], ["2785", "28480"]),
+                          ("2", "2026-11-27", "c875571", ["tripletrail"], ["2785"])])
+
+    def test_trainmarks_means_leave_out_the_update_and_an_incomplete_engine(self):
+        write_csv(self.dir, "trainmarks_queries.csv", ["scale", "query", "engine", "warm_ms", "cold_ms", "check"], [
+            ["medium", "q1", "tripletrail", "4", "", ""], ["medium", "q2", "tripletrail", "9", "", ""],
+            ["medium", summary.TRAINMARKS_UPDATE, "tripletrail", "1000", "", ""],
+            ["medium", "q1", "jena", "8", "", ""], ["medium", "q2", "jena", "", "", ""]])
+        cells = {r["key"]: r["cells"] for r in self.tables()["trainmarks"]["rows"]}
+        self.assertEqual(cells["medium queries"]["tripletrail"], {"value": 6.0, "status": "ok"})
+        self.assertEqual(cells["medium queries"]["jena"], {"value": None, "status": "failed"})
+
+    def test_geographica_and_failed_updates(self):
+        write_csv(self.dir, "geographica.csv", ["engine", "queries", "answered", "partial", "timeout", "error", "fastest"],
+                  [["tripletrail", "43", "40", "3", "0", "0", "34"]])
+        write_csv(self.dir, "updates.csv", ["dataset", "engine", "op", "size", "us_per_triple", "failed"], [
+            ["bsbm-28480", "oxigraph", "insert", "1000000", "", "1"],
+            ["bsbm-28480", "oxigraph", "insert", "10", "226.1", "0"]])
+        t = self.tables()
+        self.assertEqual({r["key"]: r["cells"]["tripletrail"]["value"] for r in t["geographica"]["rows"]}["fastest"], 34)
+        u = t["updates_us_per_triple"]["rows"]
+        self.assertEqual([r["key"] for r in u], ["bsbm-28480 insert 10", "bsbm-28480 insert 1000000"])
+        self.assertEqual(u[1]["cells"]["oxigraph"], {"value": None, "status": "failed"})
 
 
 if __name__ == "__main__":
