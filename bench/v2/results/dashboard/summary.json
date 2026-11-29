@@ -826,5 +826,2996 @@
     }
    }
   ]
+ },
+ "tables": {
+  "bsbm_qmph": {
+   "metric": "query mixes per hour",
+   "higher_is_better": true,
+   "rows": [
+    {
+     "key": "bsbm-2785 bi",
+     "cells": {
+      "tripletrail": {
+       "value": 71853.06,
+       "status": "ok"
+      },
+      "oxigraph": {
+       "value": 630.83,
+       "status": "ok",
+       "other_run": "2026-11-22"
+      },
+      "qlever": {
+       "value": 11255.14,
+       "status": "ok",
+       "other_run": "2026-11-22"
+      },
+      "jena": {
+       "value": 2906.87,
+       "status": "ok",
+       "other_run": "2026-11-22"
+      },
+      "graphdb": {
+       "value": 4734.54,
+       "status": "ok",
+       "other_run": "2026-11-22"
+      },
+      "maplib": {
+       "value": 10816.56,
+       "status": "ok",
+       "note": "BI Q5 skipped: maplib 0.22.0 rejects GROUP BY on a variable its subquery does not bind",
+       "other_run": "2026-11-22"
+      }
+     }
+    },
+    {
+     "key": "bsbm-2785 explore",
+     "cells": {
+      "tripletrail": {
+       "value": 199680.31,
+       "status": "ok"
+      },
+      "oxigraph": {
+       "value": 37379.67,
+       "status": "ok",
+       "other_run": "2026-11-22"
+      },
+      "qlever": {
+       "value": 4661.18,
+       "status": "ok",
+       "note": "explore: Q9 (DESCRIBE) and Q12 (CONSTRUCT) skipped: the test driver asks for RDF/XML; which QLever does not serve",
+       "other_run": "2026-11-22"
+      },
+      "jena": {
+       "value": 9749.36,
+       "status": "ok",
+       "other_run": "2026-11-22"
+      },
+      "graphdb": {
+       "value": 22448.22,
+       "status": "ok",
+       "other_run": "2026-11-22"
+      },
+      "maplib": {
+       "value": 4839.43,
+       "status": "ok",
+       "note": "explore: Q9 (DESCRIBE) and Q12 (CONSTRUCT) skipped: the test driver asks for RDF/XML; which the maplib endpoint does not serve",
+       "other_run": "2026-11-22"
+      }
+     }
+    },
+    {
+     "key": "bsbm-2785 update",
+     "cells": {
+      "tripletrail": {
+       "value": 112322.27,
+       "status": "ok"
+      },
+      "oxigraph": {
+       "value": 29194.27,
+       "status": "ok",
+       "other_run": "2026-11-22"
+      },
+      "qlever": {
+       "value": null,
+       "status": "n/a",
+       "other_run": "2026-11-22"
+      },
+      "jena": {
+       "value": 5808.25,
+       "status": "ok",
+       "other_run": "2026-11-22"
+      },
+      "graphdb": {
+       "value": 12641.38,
+       "status": "ok",
+       "other_run": "2026-11-22"
+      },
+      "maplib": {
+       "value": 2072.82,
+       "status": "ok",
+       "note": "explore-and-update: Q9 (DESCRIBE) and Q12 (CONSTRUCT) skipped: the test driver asks for RDF/XML; which the maplib endpoint does not serve",
+       "other_run": "2026-11-22"
+      }
+     }
+    },
+    {
+     "key": "bsbm-28480 bi",
+     "cells": {
+      "tripletrail": {
+       "value": 13542.12,
+       "status": "ok"
+      },
+      "oxigraph": {
+       "value": 52.31,
+       "status": "ok"
+      },
+      "qlever": {
+       "value": 3532.28,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 211.13,
+       "status": "ok"
+      },
+      "graphdb": {
+       "value": 611.12,
+       "status": "ok"
+      },
+      "maplib": {
+       "value": 9496.67,
+       "status": "ok",
+       "note": "BI Q5 skipped: maplib 0.22.0 rejects GROUP BY on a variable its subquery does not bind"
+      }
+     }
+    },
+    {
+     "key": "bsbm-28480 explore",
+     "cells": {
+      "tripletrail": {
+       "value": 46024.31,
+       "status": "ok"
+      },
+      "oxigraph": {
+       "value": 13243.41,
+       "status": "ok"
+      },
+      "qlever": {
+       "value": 4579.55,
+       "status": "ok",
+       "note": "explore: Q9 (DESCRIBE) and Q12 (CONSTRUCT) skipped: the test driver asks for RDF/XML; which QLever does not serve"
+      },
+      "jena": {
+       "value": 2002.55,
+       "status": "ok"
+      },
+      "graphdb": {
+       "value": 18230.74,
+       "status": "ok"
+      },
+      "maplib": {
+       "value": 3342.2,
+       "status": "ok",
+       "note": "explore: Q9 (DESCRIBE) and Q12 (CONSTRUCT) skipped: the test driver asks for RDF/XML; which the maplib endpoint does not serve"
+      }
+     }
+    },
+    {
+     "key": "bsbm-28480 update",
+     "cells": {
+      "tripletrail": {
+       "value": 33555.95,
+       "status": "ok"
+      },
+      "oxigraph": {
+       "value": 12595.69,
+       "status": "ok"
+      },
+      "qlever": {
+       "value": null,
+       "status": "n/a"
+      },
+      "jena": {
+       "value": 1760.3,
+       "status": "ok"
+      },
+      "graphdb": {
+       "value": 9730.14,
+       "status": "ok"
+      },
+      "maplib": {
+       "value": 714.72,
+       "status": "ok",
+       "note": "explore-and-update: Q9 (DESCRIBE) and Q12 (CONSTRUCT) skipped: the test driver asks for RDF/XML; which the maplib endpoint does not serve"
+      }
+     }
+    }
+   ],
+   "runs": [
+    {
+     "run": "45065789620",
+     "date": "2026-11-22",
+     "machine": "ccx43",
+     "commit": "a9aae02",
+     "engines": [
+      "graphdb",
+      "jena",
+      "maplib",
+      "oxigraph",
+      "qlever",
+      "tripletrail"
+     ],
+     "datasets": [
+      "2785",
+      "28480"
+     ]
+    },
+    {
+     "run": "46047628718",
+     "date": "2026-11-27",
+     "machine": "ccx43",
+     "commit": "c875571",
+     "engines": [
+      "tripletrail"
+     ],
+     "datasets": [
+      "2785"
+     ]
+    }
+   ]
+  },
+  "sparqloscope_geomean_ms": {
+   "metric": "geometric mean query time (ms)",
+   "rows": [
+    {
+     "key": "bsbm-2785",
+     "cells": {
+      "tripletrail": {
+       "value": 6.018,
+       "status": "ok",
+       "answered": 102
+      },
+      "oxigraph": {
+       "value": 76.42,
+       "status": "ok",
+       "answered": 101,
+       "timed_out": 1
+      },
+      "qlever": {
+       "value": 14.668,
+       "status": "ok",
+       "answered": 98,
+       "wrong": 4
+      },
+      "jena": {
+       "value": 106.741,
+       "status": "ok",
+       "answered": 102
+      },
+      "graphdb": {
+       "value": 72.799,
+       "status": "ok",
+       "answered": 101,
+       "wrong": 1
+      },
+      "maplib": {
+       "value": 12.146,
+       "status": "ok",
+       "answered": 99,
+       "wrong": 3
+      }
+     }
+    },
+    {
+     "key": "rinf-0076",
+     "cells": {
+      "tripletrail": {
+       "value": 6.964,
+       "status": "ok",
+       "answered": 102
+      },
+      "oxigraph": {
+       "value": 111.095,
+       "status": "ok",
+       "answered": 101,
+       "timed_out": 1
+      },
+      "qlever": {
+       "value": 19.799,
+       "status": "ok",
+       "answered": 98,
+       "wrong": 4
+      },
+      "jena": {
+       "value": 126.444,
+       "status": "ok",
+       "answered": 102
+      },
+      "graphdb": {
+       "value": 96.313,
+       "status": "ok",
+       "answered": 101,
+       "wrong": 1
+      },
+      "maplib": {
+       "value": 14.691,
+       "status": "ok",
+       "answered": 99,
+       "wrong": 3
+      }
+     }
+    }
+   ],
+   "runs": [
+    {
+     "run": "45065789620",
+     "date": "2026-11-22",
+     "machine": "ccx43",
+     "commit": "a9aae02",
+     "engines": [
+      "graphdb",
+      "jena",
+      "maplib",
+      "oxigraph",
+      "qlever",
+      "tripletrail"
+     ],
+     "datasets": [
+      "bsbm-2785",
+      "rinf-0076"
+     ]
+    }
+   ]
+  },
+  "trainmarks": {
+   "metric": "geometric mean of the warm medians of the read queries (ms); load in s",
+   "rows": [
+    {
+     "key": "large load",
+     "cells": {
+      "tripletrail": {
+       "value": 1.144,
+       "status": "ok"
+      },
+      "oxigraph": {
+       "value": 1.664,
+       "status": "ok"
+      },
+      "qlever": {
+       "value": 1.942,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 4.887,
+       "status": "ok"
+      },
+      "graphdb": {
+       "value": 13.21,
+       "status": "ok"
+      },
+      "maplib": {
+       "value": 0.353,
+       "status": "ok"
+      }
+     }
+    },
+    {
+     "key": "large queries",
+     "cells": {
+      "tripletrail": {
+       "value": 25.756,
+       "status": "ok"
+      },
+      "oxigraph": {
+       "value": 467.136,
+       "status": "ok"
+      },
+      "qlever": {
+       "value": 50.443,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 362.221,
+       "status": "ok"
+      },
+      "graphdb": {
+       "value": 358.54,
+       "status": "ok"
+      },
+      "maplib": {
+       "value": 23.246,
+       "status": "ok"
+      }
+     }
+    },
+    {
+     "key": "medium load",
+     "cells": {
+      "tripletrail": {
+       "value": 0.613,
+       "status": "ok"
+      },
+      "oxigraph": {
+       "value": 0.829,
+       "status": "ok"
+      },
+      "qlever": {
+       "value": 1.027,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 2.043,
+       "status": "ok"
+      },
+      "graphdb": {
+       "value": 7.06,
+       "status": "ok"
+      },
+      "maplib": {
+       "value": 0.109,
+       "status": "ok"
+      }
+     }
+    },
+    {
+     "key": "medium queries",
+     "cells": {
+      "tripletrail": {
+       "value": 6.975,
+       "status": "ok"
+      },
+      "oxigraph": {
+       "value": 38.468,
+       "status": "ok"
+      },
+      "qlever": {
+       "value": 19.636,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 49.354,
+       "status": "ok"
+      },
+      "graphdb": {
+       "value": 49.05,
+       "status": "ok"
+      },
+      "maplib": {
+       "value": 16.475,
+       "status": "ok"
+      }
+     }
+    },
+    {
+     "key": "xlarge load",
+     "cells": {
+      "tripletrail": {
+       "value": 3.765,
+       "status": "ok"
+      },
+      "oxigraph": {
+       "value": 13.136,
+       "status": "ok"
+      },
+      "qlever": {
+       "value": 10.233,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 26.275,
+       "status": "ok"
+      },
+      "graphdb": {
+       "value": 49.332,
+       "status": "ok"
+      },
+      "maplib": {
+       "value": 3.098,
+       "status": "ok"
+      }
+     }
+    },
+    {
+     "key": "xlarge queries",
+     "cells": {
+      "tripletrail": {
+       "value": 87.574,
+       "status": "ok"
+      },
+      "oxigraph": {
+       "value": 6056.918,
+       "status": "ok"
+      },
+      "qlever": {
+       "value": 233.886,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 3751.15,
+       "status": "ok"
+      },
+      "graphdb": {
+       "value": 2956.603,
+       "status": "ok"
+      },
+      "maplib": {
+       "value": 39.747,
+       "status": "ok"
+      }
+     }
+    }
+   ],
+   "runs": [
+    {
+     "run": "45065789620",
+     "date": "2026-11-22",
+     "machine": "ccx43",
+     "commit": "a9aae02",
+     "engines": [
+      "graphdb",
+      "jena",
+      "maplib",
+      "oxigraph",
+      "qlever",
+      "tripletrail"
+     ],
+     "datasets": [
+      "large",
+      "medium",
+      "xlarge"
+     ]
+    }
+   ]
+  },
+  "spatial": {
+   "metric": "warm median (p50) per query in ms; load in s; disk in GiB",
+   "rows": [
+    {
+     "key": "large agg_length_region",
+     "cells": {
+      "tripletrail": {
+       "value": 1585.23,
+       "status": "ok",
+       "family": "4 aggregate"
+      },
+      "qlever": {
+       "value": null,
+       "status": "n/a",
+       "family": "4 aggregate"
+      },
+      "jena": {
+       "value": null,
+       "status": "n/a",
+       "family": "4 aggregate"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "n/a",
+       "family": "4 aggregate"
+      },
+      "postgis": {
+       "value": 5462.866,
+       "status": "ok",
+       "family": "4 aggregate"
+      }
+     }
+    },
+    {
+     "key": "large agg_total_length",
+     "cells": {
+      "tripletrail": {
+       "value": 116.183,
+       "status": "ok",
+       "family": "4 aggregate"
+      },
+      "qlever": {
+       "value": 448.236,
+       "status": "ok",
+       "family": "4 aggregate"
+      },
+      "jena": {
+       "value": null,
+       "status": "n/a",
+       "family": "4 aggregate"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "n/a",
+       "family": "4 aggregate"
+      },
+      "postgis": {
+       "value": 256.152,
+       "status": "ok",
+       "family": "4 aggregate"
+      }
+     }
+    },
+    {
+     "key": "large agg_union_buffers",
+     "cells": {
+      "tripletrail": {
+       "value": 9.899,
+       "status": "ok",
+       "family": "4 aggregate"
+      },
+      "qlever": {
+       "value": null,
+       "status": "n/a",
+       "family": "4 aggregate"
+      },
+      "jena": {
+       "value": null,
+       "status": "n/a",
+       "family": "4 aggregate"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "n/a",
+       "family": "4 aggregate"
+      },
+      "postgis": {
+       "value": 5.626,
+       "status": "ok",
+       "family": "4 aggregate"
+      }
+     }
+    },
+    {
+     "key": "large components",
+     "cells": {
+      "tripletrail": {
+       "value": 297.771,
+       "status": "ok",
+       "family": "6 routing"
+      },
+      "qlever": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "jena": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "postgis": {
+       "value": 894.802,
+       "status": "ok",
+       "family": "6 routing"
+      }
+     }
+    },
+    {
+     "key": "large cost_matrix_100",
+     "cells": {
+      "tripletrail": {
+       "value": 461.906,
+       "status": "ok",
+       "family": "6 routing"
+      },
+      "qlever": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "jena": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "postgis": {
+       "value": 19959.902,
+       "status": "ok",
+       "family": "6 routing"
+      }
+     }
+    },
+    {
+     "key": "large disk",
+     "cells": {
+      "tripletrail": {
+       "value": 0.622,
+       "status": "ok"
+      },
+      "qlever": {
+       "value": 0.2,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 1.944,
+       "status": "ok"
+      },
+      "graphdb": {
+       "value": 1.07,
+       "status": "ok"
+      },
+      "postgis": {
+       "value": 0.873,
+       "status": "ok"
+      }
+     }
+    },
+    {
+     "key": "large driving_distance_50km",
+     "cells": {
+      "tripletrail": {
+       "value": 8.565,
+       "status": "ok",
+       "family": "6 routing"
+      },
+      "qlever": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "jena": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "postgis": {
+       "value": 1843.96,
+       "status": "ok",
+       "family": "6 routing"
+      }
+     }
+    },
+    {
+     "key": "large join_op_region",
+     "cells": {
+      "tripletrail": {
+       "value": 76.425,
+       "status": "ok",
+       "family": "3 join"
+      },
+      "qlever": {
+       "value": 391.952,
+       "status": "ok",
+       "family": "3 join"
+      },
+      "jena": {
+       "value": 7642.115,
+       "status": "ok",
+       "family": "3 join"
+      },
+      "graphdb": {
+       "value": 16529.891,
+       "status": "ok",
+       "family": "3 join"
+      },
+      "postgis": {
+       "value": 41.188,
+       "status": "ok",
+       "family": "3 join"
+      }
+     }
+    },
+    {
+     "key": "large join_signal_ne_20m",
+     "cells": {
+      "tripletrail": {
+       "value": 274.802,
+       "status": "ok",
+       "family": "3 join"
+      },
+      "qlever": {
+       "value": 2919.357,
+       "status": "ok",
+       "family": "3 join"
+      },
+      "jena": {
+       "value": null,
+       "status": "failed",
+       "family": "3 join"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "failed",
+       "family": "3 join"
+      },
+      "postgis": {
+       "value": 866.799,
+       "status": "ok",
+       "family": "3 join"
+      }
+     }
+    },
+    {
+     "key": "large knn_ops",
+     "cells": {
+      "tripletrail": {
+       "value": 24.859,
+       "status": "ok",
+       "family": "2 knn"
+      },
+      "qlever": {
+       "value": 40.663,
+       "status": "ok",
+       "family": "2 knn"
+      },
+      "jena": {
+       "value": 411.924,
+       "status": "ok",
+       "family": "2 knn"
+      },
+      "graphdb": {
+       "value": 589.419,
+       "status": "ok",
+       "family": "2 knn"
+      },
+      "postgis": {
+       "value": 1.037,
+       "status": "ok",
+       "family": "2 knn"
+      }
+     }
+    },
+    {
+     "key": "large knn_signals",
+     "cells": {
+      "tripletrail": {
+       "value": 12.658,
+       "status": "ok",
+       "family": "2 knn"
+      },
+      "qlever": {
+       "value": 125.132,
+       "status": "ok",
+       "family": "2 knn"
+      },
+      "jena": {
+       "value": 2370.742,
+       "status": "ok",
+       "family": "2 knn"
+      },
+      "graphdb": {
+       "value": 3162.82,
+       "status": "ok",
+       "family": "2 knn"
+      },
+      "postgis": {
+       "value": 0.674,
+       "status": "ok",
+       "family": "2 knn"
+      }
+     }
+    },
+    {
+     "key": "large ksp5",
+     "cells": {
+      "tripletrail": {
+       "value": 94.247,
+       "status": "ok",
+       "family": "6 routing"
+      },
+      "qlever": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "jena": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "postgis": {
+       "value": 12199.213,
+       "status": "ok",
+       "family": "6 routing"
+      }
+     }
+    },
+    {
+     "key": "large load",
+     "cells": {
+      "tripletrail": {
+       "value": 4.906,
+       "status": "ok"
+      },
+      "qlever": {
+       "value": 10.547,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 58.069,
+       "status": "ok"
+      },
+      "graphdb": {
+       "value": 50.086,
+       "status": "ok"
+      },
+      "postgis": {
+       "value": 35.279,
+       "status": "ok"
+      }
+     }
+    },
+    {
+     "key": "large lr_assets_between_km",
+     "cells": {
+      "tripletrail": {
+       "value": 5.212,
+       "status": "ok",
+       "family": "5 linear referencing"
+      },
+      "qlever": {
+       "value": 23.081,
+       "status": "ok",
+       "family": "5 linear referencing"
+      },
+      "jena": {
+       "value": 36.538,
+       "status": "ok",
+       "family": "5 linear referencing"
+      },
+      "graphdb": {
+       "value": 12.595,
+       "status": "ok",
+       "family": "5 linear referencing"
+      },
+      "postgis": {
+       "value": 0.292,
+       "status": "ok",
+       "family": "5 linear referencing"
+      }
+     }
+    },
+    {
+     "key": "large lr_km_to_point",
+     "cells": {
+      "tripletrail": {
+       "value": 10.88,
+       "status": "ok",
+       "family": "5 linear referencing"
+      },
+      "qlever": {
+       "value": null,
+       "status": "n/a",
+       "family": "5 linear referencing"
+      },
+      "jena": {
+       "value": null,
+       "status": "n/a",
+       "family": "5 linear referencing"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "n/a",
+       "family": "5 linear referencing"
+      },
+      "postgis": {
+       "value": 9.159,
+       "status": "ok",
+       "family": "5 linear referencing"
+      }
+     }
+    },
+    {
+     "key": "large mixed_route_signals",
+     "cells": {
+      "tripletrail": {
+       "value": 591.617,
+       "status": "ok",
+       "family": "7 mixed"
+      },
+      "qlever": {
+       "value": null,
+       "status": "n/a",
+       "family": "7 mixed"
+      },
+      "jena": {
+       "value": null,
+       "status": "n/a",
+       "family": "7 mixed"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "n/a",
+       "family": "7 mixed"
+      },
+      "postgis": {
+       "value": 816.987,
+       "status": "ok",
+       "family": "7 mixed"
+      }
+     }
+    },
+    {
+     "key": "large route_bddijkstra",
+     "cells": {
+      "tripletrail": {
+       "value": 43.025,
+       "status": "ok",
+       "family": "6 routing"
+      },
+      "qlever": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "jena": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "postgis": {
+       "value": 834.227,
+       "status": "ok",
+       "family": "6 routing"
+      }
+     }
+    },
+    {
+     "key": "large route_ch",
+     "cells": {
+      "tripletrail": {
+       "value": 9.121,
+       "status": "ok",
+       "family": "6 routing"
+      },
+      "qlever": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "jena": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "postgis": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      }
+     }
+    },
+    {
+     "key": "large route_constrained",
+     "cells": {
+      "tripletrail": {
+       "value": 41.804,
+       "status": "ok",
+       "family": "6 routing"
+      },
+      "qlever": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "jena": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "postgis": {
+       "value": 712.962,
+       "status": "ok",
+       "family": "6 routing"
+      }
+     }
+    },
+    {
+     "key": "large route_dijkstra",
+     "cells": {
+      "tripletrail": {
+       "value": 50.657,
+       "status": "ok",
+       "family": "6 routing"
+      },
+      "qlever": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "jena": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "postgis": {
+       "value": 836.502,
+       "status": "ok",
+       "family": "6 routing"
+      }
+     }
+    },
+    {
+     "key": "large route_dijkstra_cost",
+     "cells": {
+      "tripletrail": {
+       "value": 45.916,
+       "status": "ok",
+       "family": "6 routing"
+      },
+      "qlever": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "jena": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "postgis": {
+       "value": 830.407,
+       "status": "ok",
+       "family": "6 routing"
+      }
+     }
+    },
+    {
+     "key": "large sel_bbox",
+     "cells": {
+      "tripletrail": {
+       "value": 4.254,
+       "status": "ok",
+       "family": "1 selection"
+      },
+      "qlever": {
+       "value": 584.173,
+       "status": "ok",
+       "family": "1 selection"
+      },
+      "jena": {
+       "value": 31.273,
+       "status": "ok",
+       "family": "1 selection"
+      },
+      "graphdb": {
+       "value": 196.23,
+       "status": "ok",
+       "family": "1 selection"
+      },
+      "postgis": {
+       "value": 0.667,
+       "status": "ok",
+       "family": "1 selection"
+      }
+     }
+    },
+    {
+     "key": "large sel_distance",
+     "cells": {
+      "tripletrail": {
+       "value": 4.491,
+       "status": "ok",
+       "family": "1 selection"
+      },
+      "qlever": {
+       "value": 144.395,
+       "status": "ok",
+       "family": "1 selection"
+      },
+      "jena": {
+       "value": 33.316,
+       "status": "ok",
+       "family": "1 selection"
+      },
+      "graphdb": {
+       "value": 2075.501,
+       "status": "ok",
+       "family": "1 selection"
+      },
+      "postgis": {
+       "value": 1.636,
+       "status": "ok",
+       "family": "1 selection"
+      }
+     }
+    },
+    {
+     "key": "large sel_polygon",
+     "cells": {
+      "tripletrail": {
+       "value": 3.544,
+       "status": "ok",
+       "family": "1 selection"
+      },
+      "qlever": {
+       "value": 420.738,
+       "status": "ok",
+       "family": "1 selection"
+      },
+      "jena": {
+       "value": 37.21,
+       "status": "ok",
+       "family": "1 selection"
+      },
+      "graphdb": {
+       "value": 168.183,
+       "status": "ok",
+       "family": "1 selection"
+      },
+      "postgis": {
+       "value": 0.7,
+       "status": "ok",
+       "family": "1 selection"
+      }
+     }
+    },
+    {
+     "key": "osm_benelux disk",
+     "cells": {
+      "tripletrail": {
+       "value": 11.582,
+       "status": "ok"
+      },
+      "qlever": {
+       "value": 8.284,
+       "status": "ok",
+       "other_run": "2026-11-21"
+      },
+      "graphdb": {
+       "value": 41.062,
+       "status": "ok",
+       "other_run": "2026-11-21"
+      }
+     }
+    },
+    {
+     "key": "osm_benelux load",
+     "cells": {
+      "tripletrail": {
+       "value": 191.666,
+       "status": "ok"
+      },
+      "qlever": {
+       "value": 198.259,
+       "status": "ok",
+       "other_run": "2026-11-21"
+      },
+      "graphdb": {
+       "value": 906.583,
+       "status": "ok",
+       "other_run": "2026-11-21"
+      }
+     }
+    },
+    {
+     "key": "osm_benelux osm_station_admin",
+     "cells": {
+      "tripletrail": {
+       "value": 105.388,
+       "status": "ok",
+       "family": "8 osm"
+      },
+      "qlever": {
+       "value": 2419.764,
+       "status": "ok",
+       "family": "8 osm",
+       "other_run": "2026-11-21"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "failed",
+       "family": "8 osm",
+       "other_run": "2026-11-21"
+      }
+     }
+    },
+    {
+     "key": "osm_benelux osm_track_landuse",
+     "cells": {
+      "tripletrail": {
+       "value": 1374.922,
+       "status": "ok",
+       "family": "8 osm"
+      },
+      "qlever": {
+       "value": 16008.91,
+       "status": "ok",
+       "family": "8 osm",
+       "other_run": "2026-11-21"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "failed",
+       "family": "8 osm",
+       "other_run": "2026-11-21"
+      }
+     }
+    },
+    {
+     "key": "osm_benelux osm_track_track_5m",
+     "cells": {
+      "tripletrail": {
+       "value": 1204.308,
+       "status": "ok",
+       "family": "8 osm"
+      },
+      "qlever": {
+       "value": 2327.563,
+       "status": "ok",
+       "family": "8 osm",
+       "other_run": "2026-11-21"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "failed",
+       "family": "8 osm",
+       "other_run": "2026-11-21"
+      }
+     }
+    },
+    {
+     "key": "osm_benelux scale_building_kinds",
+     "cells": {
+      "tripletrail": {
+       "value": 8.114,
+       "status": "ok",
+       "family": "9 scale"
+      },
+      "qlever": {
+       "value": 15.64,
+       "status": "ok",
+       "family": "9 scale",
+       "other_run": "2026-11-21"
+      },
+      "graphdb": {
+       "value": 4383.779,
+       "status": "ok",
+       "family": "9 scale",
+       "other_run": "2026-11-21"
+      }
+     }
+    },
+    {
+     "key": "osm_benelux scale_class_counts",
+     "cells": {
+      "tripletrail": {
+       "value": 4.088,
+       "status": "ok",
+       "family": "9 scale"
+      },
+      "qlever": {
+       "value": 3.69,
+       "status": "ok",
+       "family": "9 scale",
+       "other_run": "2026-11-21"
+      },
+      "graphdb": {
+       "value": 12396.803,
+       "status": "ok",
+       "family": "9 scale",
+       "other_run": "2026-11-21"
+      }
+     }
+    },
+    {
+     "key": "osm_benelux scale_label_lookup",
+     "cells": {
+      "tripletrail": {
+       "value": 2.565,
+       "status": "ok",
+       "family": "9 scale"
+      },
+      "qlever": {
+       "value": 6.731,
+       "status": "ok",
+       "family": "9 scale",
+       "other_run": "2026-11-21"
+      },
+      "graphdb": {
+       "value": 3.493,
+       "status": "ok",
+       "family": "9 scale",
+       "other_run": "2026-11-21"
+      }
+     }
+    },
+    {
+     "key": "osm_benelux scale_named_stations",
+     "cells": {
+      "tripletrail": {
+       "value": 7.213,
+       "status": "ok",
+       "family": "9 scale"
+      },
+      "qlever": {
+       "value": 86.564,
+       "status": "ok",
+       "family": "9 scale",
+       "other_run": "2026-11-21"
+      },
+      "graphdb": {
+       "value": 19.09,
+       "status": "ok",
+       "family": "9 scale",
+       "other_run": "2026-11-21"
+      }
+     }
+    },
+    {
+     "key": "osm_europe disk",
+     "cells": {
+      "tripletrail": {
+       "value": 61.019,
+       "status": "ok"
+      },
+      "qlever": {
+       "value": 48.539,
+       "status": "ok",
+       "other_run": "2026-11-22"
+      },
+      "graphdb": {
+       "value": 234.918,
+       "status": "ok",
+       "other_run": "2026-11-22"
+      }
+     }
+    },
+    {
+     "key": "osm_europe load",
+     "cells": {
+      "tripletrail": {
+       "value": 4257.029,
+       "status": "ok"
+      },
+      "qlever": {
+       "value": 1623.029,
+       "status": "ok",
+       "other_run": "2026-11-22"
+      },
+      "graphdb": {
+       "value": 4747.255,
+       "status": "ok",
+       "other_run": "2026-11-22"
+      }
+     }
+    },
+    {
+     "key": "osm_europe osm_station_admin",
+     "cells": {
+      "tripletrail": {
+       "value": 3786.49,
+       "status": "ok",
+       "family": "8 osm"
+      },
+      "qlever": {
+       "value": 54997.941,
+       "status": "ok",
+       "family": "8 osm",
+       "other_run": "2026-11-22"
+      }
+     }
+    },
+    {
+     "key": "osm_europe osm_track_landuse",
+     "cells": {
+      "tripletrail": {
+       "value": null,
+       "status": "failed",
+       "family": "8 osm"
+      },
+      "qlever": {
+       "value": null,
+       "status": "failed",
+       "family": "8 osm",
+       "other_run": "2026-11-22"
+      }
+     }
+    },
+    {
+     "key": "osm_europe osm_track_track_5m",
+     "cells": {
+      "tripletrail": {
+       "value": 6833.295,
+       "status": "ok",
+       "family": "8 osm"
+      },
+      "qlever": {
+       "value": 22728.507,
+       "status": "ok",
+       "family": "8 osm",
+       "other_run": "2026-11-22"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "failed",
+       "family": "8 osm",
+       "other_run": "2026-11-22"
+      }
+     }
+    },
+    {
+     "key": "osm_europe scale_building_kinds",
+     "cells": {
+      "tripletrail": {
+       "value": 4.959,
+       "status": "ok",
+       "family": "9 scale"
+      },
+      "qlever": {
+       "value": 32.636,
+       "status": "ok",
+       "family": "9 scale",
+       "other_run": "2026-11-22"
+      },
+      "graphdb": {
+       "value": 19368.75,
+       "status": "ok",
+       "family": "9 scale",
+       "other_run": "2026-11-22"
+      }
+     }
+    },
+    {
+     "key": "osm_europe scale_class_counts",
+     "cells": {
+      "tripletrail": {
+       "value": 1.101,
+       "status": "ok",
+       "family": "9 scale"
+      },
+      "qlever": {
+       "value": 4.282,
+       "status": "ok",
+       "family": "9 scale",
+       "other_run": "2026-11-22"
+      },
+      "graphdb": {
+       "value": 62313.096,
+       "status": "ok",
+       "family": "9 scale",
+       "other_run": "2026-11-22"
+      }
+     }
+    },
+    {
+     "key": "osm_europe scale_label_lookup",
+     "cells": {
+      "tripletrail": {
+       "value": 0.931,
+       "status": "ok",
+       "family": "9 scale"
+      },
+      "qlever": {
+       "value": 8.23,
+       "status": "ok",
+       "family": "9 scale",
+       "other_run": "2026-11-22"
+      },
+      "graphdb": {
+       "value": 5.227,
+       "status": "ok",
+       "family": "9 scale",
+       "other_run": "2026-11-22"
+      }
+     }
+    },
+    {
+     "key": "osm_europe scale_named_stations",
+     "cells": {
+      "tripletrail": {
+       "value": 14.596,
+       "status": "ok",
+       "family": "9 scale"
+      },
+      "qlever": {
+       "value": 850.837,
+       "status": "ok",
+       "family": "9 scale",
+       "other_run": "2026-11-22"
+      },
+      "graphdb": {
+       "value": 307.569,
+       "status": "ok",
+       "family": "9 scale",
+       "other_run": "2026-11-22"
+      }
+     }
+    },
+    {
+     "key": "osm_norway disk",
+     "cells": {
+      "tripletrail": {
+       "value": 0.166,
+       "status": "ok"
+      },
+      "qlever": {
+       "value": 0.186,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 0.792,
+       "status": "ok"
+      },
+      "graphdb": {
+       "value": 1.011,
+       "status": "ok"
+      },
+      "postgis": {
+       "value": 0.796,
+       "status": "ok"
+      }
+     }
+    },
+    {
+     "key": "osm_norway load",
+     "cells": {
+      "tripletrail": {
+       "value": 1.742,
+       "status": "ok"
+      },
+      "qlever": {
+       "value": 7.255,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 14.868,
+       "status": "ok"
+      },
+      "graphdb": {
+       "value": 17.616,
+       "status": "ok"
+      },
+      "postgis": {
+       "value": 24.415,
+       "status": "ok"
+      }
+     }
+    },
+    {
+     "key": "osm_norway osm_station_admin",
+     "cells": {
+      "tripletrail": {
+       "value": 41.272,
+       "status": "ok",
+       "family": "8 osm"
+      },
+      "qlever": {
+       "value": 2769.598,
+       "status": "ok",
+       "family": "8 osm"
+      },
+      "jena": {
+       "value": 3947.839,
+       "status": "ok",
+       "family": "8 osm"
+      },
+      "graphdb": {
+       "value": 204261.684,
+       "status": "ok",
+       "family": "8 osm"
+      },
+      "postgis": {
+       "value": 160.098,
+       "status": "ok",
+       "family": "8 osm"
+      }
+     }
+    },
+    {
+     "key": "osm_norway osm_track_landuse",
+     "cells": {
+      "tripletrail": {
+       "value": 162.378,
+       "status": "ok",
+       "family": "8 osm"
+      },
+      "qlever": {
+       "value": 2143.663,
+       "status": "ok",
+       "family": "8 osm"
+      },
+      "jena": {
+       "value": null,
+       "status": "failed",
+       "family": "8 osm"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "failed",
+       "family": "8 osm"
+      },
+      "postgis": {
+       "value": 707.436,
+       "status": "ok",
+       "family": "8 osm"
+      }
+     }
+    },
+    {
+     "key": "osm_norway osm_track_track_5m",
+     "cells": {
+      "tripletrail": {
+       "value": 41.161,
+       "status": "ok",
+       "family": "8 osm"
+      },
+      "qlever": {
+       "value": 451.374,
+       "status": "ok",
+       "family": "8 osm"
+      },
+      "jena": {
+       "value": null,
+       "status": "wrong",
+       "family": "8 osm"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "failed",
+       "family": "8 osm"
+      },
+      "postgis": {
+       "value": 2735.476,
+       "status": "ok",
+       "family": "8 osm"
+      }
+     }
+    },
+    {
+     "key": "small agg_length_region",
+     "cells": {
+      "tripletrail": {
+       "value": 181.631,
+       "status": "ok",
+       "family": "4 aggregate"
+      },
+      "qlever": {
+       "value": null,
+       "status": "n/a",
+       "family": "4 aggregate"
+      },
+      "jena": {
+       "value": null,
+       "status": "n/a",
+       "family": "4 aggregate"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "n/a",
+       "family": "4 aggregate"
+      },
+      "postgis": {
+       "value": 425.148,
+       "status": "ok",
+       "family": "4 aggregate"
+      }
+     }
+    },
+    {
+     "key": "small agg_total_length",
+     "cells": {
+      "tripletrail": {
+       "value": 37.255,
+       "status": "ok",
+       "family": "4 aggregate"
+      },
+      "qlever": {
+       "value": 58.716,
+       "status": "ok",
+       "family": "4 aggregate"
+      },
+      "jena": {
+       "value": null,
+       "status": "n/a",
+       "family": "4 aggregate"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "n/a",
+       "family": "4 aggregate"
+      },
+      "postgis": {
+       "value": 48.797,
+       "status": "ok",
+       "family": "4 aggregate"
+      }
+     }
+    },
+    {
+     "key": "small agg_union_buffers",
+     "cells": {
+      "tripletrail": {
+       "value": 9.337,
+       "status": "ok",
+       "family": "4 aggregate"
+      },
+      "qlever": {
+       "value": null,
+       "status": "n/a",
+       "family": "4 aggregate"
+      },
+      "jena": {
+       "value": null,
+       "status": "n/a",
+       "family": "4 aggregate"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "n/a",
+       "family": "4 aggregate"
+      },
+      "postgis": {
+       "value": 5.656,
+       "status": "ok",
+       "family": "4 aggregate"
+      }
+     }
+    },
+    {
+     "key": "small components",
+     "cells": {
+      "tripletrail": {
+       "value": 19.831,
+       "status": "ok",
+       "family": "6 routing"
+      },
+      "qlever": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "jena": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "postgis": {
+       "value": 52.375,
+       "status": "ok",
+       "family": "6 routing"
+      }
+     }
+    },
+    {
+     "key": "small cost_matrix_100",
+     "cells": {
+      "tripletrail": {
+       "value": 31.606,
+       "status": "ok",
+       "family": "6 routing"
+      },
+      "qlever": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "jena": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "postgis": {
+       "value": 506.743,
+       "status": "ok",
+       "family": "6 routing"
+      }
+     }
+    },
+    {
+     "key": "small disk",
+     "cells": {
+      "tripletrail": {
+       "value": 0.047,
+       "status": "ok"
+      },
+      "qlever": {
+       "value": 0.015,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 0.31,
+       "status": "ok"
+      },
+      "graphdb": {
+       "value": 0.139,
+       "status": "ok"
+      },
+      "postgis": {
+       "value": 0.081,
+       "status": "ok"
+      }
+     }
+    },
+    {
+     "key": "small driving_distance_50km",
+     "cells": {
+      "tripletrail": {
+       "value": 6.679,
+       "status": "ok",
+       "family": "6 routing"
+      },
+      "qlever": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "jena": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "postgis": {
+       "value": 112.515,
+       "status": "ok",
+       "family": "6 routing"
+      }
+     }
+    },
+    {
+     "key": "small join_op_region",
+     "cells": {
+      "tripletrail": {
+       "value": 16.521,
+       "status": "ok",
+       "family": "3 join"
+      },
+      "qlever": {
+       "value": 76.745,
+       "status": "ok",
+       "family": "3 join"
+      },
+      "jena": {
+       "value": 226.914,
+       "status": "ok",
+       "family": "3 join"
+      },
+      "graphdb": {
+       "value": 465.827,
+       "status": "ok",
+       "family": "3 join"
+      },
+      "postgis": {
+       "value": 3.848,
+       "status": "ok",
+       "family": "3 join"
+      }
+     }
+    },
+    {
+     "key": "small join_signal_ne_20m",
+     "cells": {
+      "tripletrail": {
+       "value": 67.018,
+       "status": "ok",
+       "family": "3 join"
+      },
+      "qlever": {
+       "value": 325.55,
+       "status": "ok",
+       "family": "3 join"
+      },
+      "jena": {
+       "value": null,
+       "status": "wrong",
+       "family": "3 join"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "failed",
+       "family": "3 join"
+      },
+      "postgis": {
+       "value": 162.352,
+       "status": "ok",
+       "family": "3 join"
+      }
+     }
+    },
+    {
+     "key": "small knn_ops",
+     "cells": {
+      "tripletrail": {
+       "value": 11.606,
+       "status": "ok",
+       "family": "2 knn"
+      },
+      "qlever": {
+       "value": 17.311,
+       "status": "ok",
+       "family": "2 knn"
+      },
+      "jena": {
+       "value": 36.344,
+       "status": "ok",
+       "family": "2 knn"
+      },
+      "graphdb": {
+       "value": 78.525,
+       "status": "ok",
+       "family": "2 knn"
+      },
+      "postgis": {
+       "value": 0.803,
+       "status": "ok",
+       "family": "2 knn"
+      }
+     }
+    },
+    {
+     "key": "small knn_signals",
+     "cells": {
+      "tripletrail": {
+       "value": 6.184,
+       "status": "ok",
+       "family": "2 knn"
+      },
+      "qlever": {
+       "value": 17.864,
+       "status": "ok",
+       "family": "2 knn"
+      },
+      "jena": {
+       "value": 200.446,
+       "status": "ok",
+       "family": "2 knn"
+      },
+      "graphdb": {
+       "value": 311.297,
+       "status": "ok",
+       "family": "2 knn"
+      },
+      "postgis": {
+       "value": 0.859,
+       "status": "ok",
+       "family": "2 knn"
+      }
+     }
+    },
+    {
+     "key": "small ksp5",
+     "cells": {
+      "tripletrail": {
+       "value": 18.11,
+       "status": "ok",
+       "family": "6 routing"
+      },
+      "qlever": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "jena": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "postgis": {
+       "value": 244.256,
+       "status": "ok",
+       "family": "6 routing"
+      }
+     }
+    },
+    {
+     "key": "small load",
+     "cells": {
+      "tripletrail": {
+       "value": 1.155,
+       "status": "ok"
+      },
+      "qlever": {
+       "value": 2.501,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 6.226,
+       "status": "ok"
+      },
+      "graphdb": {
+       "value": 12.772,
+       "status": "ok"
+      },
+      "postgis": {
+       "value": 4.538,
+       "status": "ok"
+      }
+     }
+    },
+    {
+     "key": "small lr_assets_between_km",
+     "cells": {
+      "tripletrail": {
+       "value": 3.578,
+       "status": "ok",
+       "family": "5 linear referencing"
+      },
+      "qlever": {
+       "value": 15.599,
+       "status": "ok",
+       "family": "5 linear referencing"
+      },
+      "jena": {
+       "value": 18.687,
+       "status": "ok",
+       "family": "5 linear referencing"
+      },
+      "graphdb": {
+       "value": 11.233,
+       "status": "ok",
+       "family": "5 linear referencing"
+      },
+      "postgis": {
+       "value": 0.4,
+       "status": "ok",
+       "family": "5 linear referencing"
+      }
+     }
+    },
+    {
+     "key": "small lr_km_to_point",
+     "cells": {
+      "tripletrail": {
+       "value": 5.518,
+       "status": "ok",
+       "family": "5 linear referencing"
+      },
+      "qlever": {
+       "value": null,
+       "status": "n/a",
+       "family": "5 linear referencing"
+      },
+      "jena": {
+       "value": null,
+       "status": "n/a",
+       "family": "5 linear referencing"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "n/a",
+       "family": "5 linear referencing"
+      },
+      "postgis": {
+       "value": 2.78,
+       "status": "ok",
+       "family": "5 linear referencing"
+      }
+     }
+    },
+    {
+     "key": "small mixed_route_signals",
+     "cells": {
+      "tripletrail": {
+       "value": 79.854,
+       "status": "ok",
+       "family": "7 mixed"
+      },
+      "qlever": {
+       "value": null,
+       "status": "n/a",
+       "family": "7 mixed"
+      },
+      "jena": {
+       "value": null,
+       "status": "n/a",
+       "family": "7 mixed"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "n/a",
+       "family": "7 mixed"
+      },
+      "postgis": {
+       "value": 42.692,
+       "status": "ok",
+       "family": "7 mixed"
+      }
+     }
+    },
+    {
+     "key": "small route_bddijkstra",
+     "cells": {
+      "tripletrail": {
+       "value": 6.542,
+       "status": "ok",
+       "family": "6 routing"
+      },
+      "qlever": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "jena": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "postgis": {
+       "value": 35.745,
+       "status": "ok",
+       "family": "6 routing"
+      }
+     }
+    },
+    {
+     "key": "small route_ch",
+     "cells": {
+      "tripletrail": {
+       "value": 3.189,
+       "status": "ok",
+       "family": "6 routing"
+      },
+      "qlever": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "jena": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "postgis": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      }
+     }
+    },
+    {
+     "key": "small route_constrained",
+     "cells": {
+      "tripletrail": {
+       "value": 7.093,
+       "status": "ok",
+       "family": "6 routing"
+      },
+      "qlever": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "jena": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "postgis": {
+       "value": 31.473,
+       "status": "ok",
+       "family": "6 routing"
+      }
+     }
+    },
+    {
+     "key": "small route_dijkstra",
+     "cells": {
+      "tripletrail": {
+       "value": 7.55,
+       "status": "ok",
+       "family": "6 routing"
+      },
+      "qlever": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "jena": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "postgis": {
+       "value": 36.047,
+       "status": "ok",
+       "family": "6 routing"
+      }
+     }
+    },
+    {
+     "key": "small route_dijkstra_cost",
+     "cells": {
+      "tripletrail": {
+       "value": 5.379,
+       "status": "ok",
+       "family": "6 routing"
+      },
+      "qlever": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "jena": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "graphdb": {
+       "value": null,
+       "status": "n/a",
+       "family": "6 routing"
+      },
+      "postgis": {
+       "value": 35.179,
+       "status": "ok",
+       "family": "6 routing"
+      }
+     }
+    },
+    {
+     "key": "small sel_bbox",
+     "cells": {
+      "tripletrail": {
+       "value": 3.942,
+       "status": "ok",
+       "family": "1 selection"
+      },
+      "qlever": {
+       "value": 27.196,
+       "status": "ok",
+       "family": "1 selection"
+      },
+      "jena": {
+       "value": 20.508,
+       "status": "ok",
+       "family": "1 selection"
+      },
+      "graphdb": {
+       "value": 40.049,
+       "status": "ok",
+       "family": "1 selection"
+      },
+      "postgis": {
+       "value": 0.7,
+       "status": "ok",
+       "family": "1 selection"
+      }
+     }
+    },
+    {
+     "key": "small sel_distance",
+     "cells": {
+      "tripletrail": {
+       "value": 3.39,
+       "status": "ok",
+       "family": "1 selection"
+      },
+      "qlever": {
+       "value": 23.397,
+       "status": "ok",
+       "family": "1 selection"
+      },
+      "jena": {
+       "value": 24.143,
+       "status": "ok",
+       "family": "1 selection"
+      },
+      "graphdb": {
+       "value": 171.828,
+       "status": "ok",
+       "family": "1 selection"
+      },
+      "postgis": {
+       "value": 1.728,
+       "status": "ok",
+       "family": "1 selection"
+      }
+     }
+    },
+    {
+     "key": "small sel_polygon",
+     "cells": {
+      "tripletrail": {
+       "value": 3.158,
+       "status": "ok",
+       "family": "1 selection"
+      },
+      "qlever": {
+       "value": 25.307,
+       "status": "ok",
+       "family": "1 selection"
+      },
+      "jena": {
+       "value": 24.704,
+       "status": "ok",
+       "family": "1 selection"
+      },
+      "graphdb": {
+       "value": 29.423,
+       "status": "ok",
+       "family": "1 selection"
+      },
+      "postgis": {
+       "value": 0.562,
+       "status": "ok",
+       "family": "1 selection"
+      }
+     }
+    }
+   ],
+   "runs": [
+    {
+     "run": "44938601022",
+     "date": "2026-11-21",
+     "machine": "ccx43",
+     "commit": "cee8c3c",
+     "engines": [
+      "qlever"
+     ],
+     "datasets": [
+      "osm_benelux"
+     ]
+    },
+    {
+     "run": "44958878631",
+     "date": "2026-11-21",
+     "machine": "ccx43",
+     "commit": "5d76345",
+     "engines": [
+      "graphdb"
+     ],
+     "datasets": [
+      "osm_benelux"
+     ]
+    },
+    {
+     "run": "45004762850",
+     "date": "2026-11-22",
+     "machine": "ccx43",
+     "commit": "3a26643",
+     "engines": [
+      "graphdb"
+     ],
+     "datasets": [
+      "osm_europe"
+     ]
+    },
+    {
+     "run": "45065786454",
+     "date": "2026-11-22",
+     "machine": "ccx43",
+     "commit": "a9aae02",
+     "engines": [
+      "qlever"
+     ],
+     "datasets": [
+      "osm_europe"
+     ]
+    },
+    {
+     "run": "45065789620",
+     "date": "2026-11-22",
+     "machine": "ccx43",
+     "commit": "a9aae02",
+     "engines": [
+      "graphdb",
+      "jena",
+      "postgis",
+      "qlever",
+      "tripletrail"
+     ],
+     "datasets": [
+      "large",
+      "osm_norway",
+      "small"
+     ]
+    },
+    {
+     "run": "46078229895",
+     "date": "2026-11-27",
+     "machine": "ccx43",
+     "commit": "fed8e96",
+     "engines": [
+      "tripletrail"
+     ],
+     "datasets": [
+      "osm_benelux"
+     ]
+    },
+    {
+     "run": "46199627269",
+     "date": "2026-11-28",
+     "machine": "ccx43",
+     "commit": "bb4b496",
+     "engines": [
+      "tripletrail"
+     ],
+     "datasets": [
+      "osm_europe"
+     ]
+    }
+   ]
+  },
+  "geographica": {
+   "metric": "queries answered, answered with some values unbound, timed out, failed, and fastest complete answer",
+   "rows": [
+    {
+     "key": "queries",
+     "cells": {
+      "tripletrail": {
+       "value": 43,
+       "status": "ok"
+      },
+      "qlever": {
+       "value": 43,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 43,
+       "status": "ok"
+      },
+      "graphdb": {
+       "value": 43,
+       "status": "ok"
+      }
+     }
+    },
+    {
+     "key": "answered",
+     "cells": {
+      "tripletrail": {
+       "value": 40,
+       "status": "ok"
+      },
+      "qlever": {
+       "value": 25,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 31,
+       "status": "ok"
+      },
+      "graphdb": {
+       "value": 26,
+       "status": "ok"
+      }
+     }
+    },
+    {
+     "key": "partial",
+     "cells": {
+      "tripletrail": {
+       "value": 3,
+       "status": "ok"
+      },
+      "qlever": {
+       "value": 3,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 6,
+       "status": "ok"
+      },
+      "graphdb": {
+       "value": 3,
+       "status": "ok"
+      }
+     }
+    },
+    {
+     "key": "timeout",
+     "cells": {
+      "tripletrail": {
+       "value": 0,
+       "status": "ok"
+      },
+      "qlever": {
+       "value": 1,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 3,
+       "status": "ok"
+      },
+      "graphdb": {
+       "value": 11,
+       "status": "ok"
+      }
+     }
+    },
+    {
+     "key": "error",
+     "cells": {
+      "tripletrail": {
+       "value": 0,
+       "status": "ok"
+      },
+      "qlever": {
+       "value": 14,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 3,
+       "status": "ok"
+      },
+      "graphdb": {
+       "value": 3,
+       "status": "ok"
+      }
+     }
+    },
+    {
+     "key": "fastest",
+     "cells": {
+      "tripletrail": {
+       "value": 34,
+       "status": "ok"
+      },
+      "qlever": {
+       "value": 1,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 4,
+       "status": "ok"
+      },
+      "graphdb": {
+       "value": 1,
+       "status": "ok"
+      }
+     }
+    }
+   ],
+   "runs": [
+    {
+     "run": "45065789620",
+     "date": "2026-11-22",
+     "machine": "ccx43",
+     "commit": "a9aae02",
+     "engines": [
+      "graphdb",
+      "jena",
+      "qlever",
+      "tripletrail"
+     ],
+     "datasets": [
+      "all"
+     ]
+    }
+   ]
+  },
+  "updates_us_per_triple": {
+   "metric": "microseconds per triple over all batches of a size",
+   "rows": [
+    {
+     "key": "bsbm-28480 delete 10",
+     "cells": {
+      "graphdb": {
+       "value": 2695.55,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 3837.172,
+       "status": "ok"
+      },
+      "oxigraph": {
+       "value": 220.734,
+       "status": "ok"
+      },
+      "tripletrail": {
+       "value": 413.288,
+       "status": "ok"
+      }
+     }
+    },
+    {
+     "key": "bsbm-28480 delete 100",
+     "cells": {
+      "graphdb": {
+       "value": 249.559,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 671.928,
+       "status": "ok"
+      },
+      "oxigraph": {
+       "value": 31.974,
+       "status": "ok"
+      },
+      "tripletrail": {
+       "value": 59.891,
+       "status": "ok"
+      }
+     }
+    },
+    {
+     "key": "bsbm-28480 delete 1000",
+     "cells": {
+      "graphdb": {
+       "value": 101.835,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 169.832,
+       "status": "ok"
+      },
+      "oxigraph": {
+       "value": 10.586,
+       "status": "ok"
+      },
+      "tripletrail": {
+       "value": 21.321,
+       "status": "ok"
+      }
+     }
+    },
+    {
+     "key": "bsbm-28480 delete 10000",
+     "cells": {
+      "graphdb": {
+       "value": 66.976,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 113.873,
+       "status": "ok"
+      },
+      "oxigraph": {
+       "value": 8.403,
+       "status": "ok"
+      },
+      "tripletrail": {
+       "value": 12.335,
+       "status": "ok"
+      }
+     }
+    },
+    {
+     "key": "bsbm-28480 delete 100000",
+     "cells": {
+      "graphdb": {
+       "value": 27.526,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 80.49,
+       "status": "ok"
+      },
+      "oxigraph": {
+       "value": 9.229,
+       "status": "ok"
+      },
+      "tripletrail": {
+       "value": 10.159,
+       "status": "ok"
+      }
+     }
+    },
+    {
+     "key": "bsbm-28480 delete 1000000",
+     "cells": {
+      "graphdb": {
+       "value": 21.326,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 54.447,
+       "status": "ok"
+      },
+      "oxigraph": {
+       "value": null,
+       "status": "failed"
+      },
+      "tripletrail": {
+       "value": 5.787,
+       "status": "ok"
+      }
+     }
+    },
+    {
+     "key": "bsbm-28480 insert 10",
+     "cells": {
+      "graphdb": {
+       "value": 4915.906,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 4721.878,
+       "status": "ok"
+      },
+      "oxigraph": {
+       "value": 225.804,
+       "status": "ok"
+      },
+      "tripletrail": {
+       "value": 431.808,
+       "status": "ok"
+      }
+     }
+    },
+    {
+     "key": "bsbm-28480 insert 100",
+     "cells": {
+      "graphdb": {
+       "value": 558.808,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 847.384,
+       "status": "ok"
+      },
+      "oxigraph": {
+       "value": 34.357,
+       "status": "ok"
+      },
+      "tripletrail": {
+       "value": 62.864,
+       "status": "ok"
+      }
+     }
+    },
+    {
+     "key": "bsbm-28480 insert 1000",
+     "cells": {
+      "graphdb": {
+       "value": 238.858,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 196.943,
+       "status": "ok"
+      },
+      "oxigraph": {
+       "value": 18.887,
+       "status": "ok"
+      },
+      "tripletrail": {
+       "value": 24.58,
+       "status": "ok"
+      }
+     }
+    },
+    {
+     "key": "bsbm-28480 insert 10000",
+     "cells": {
+      "graphdb": {
+       "value": 175.368,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 119.611,
+       "status": "ok"
+      },
+      "oxigraph": {
+       "value": 12.388,
+       "status": "ok"
+      },
+      "tripletrail": {
+       "value": 12.509,
+       "status": "ok"
+      }
+     }
+    },
+    {
+     "key": "bsbm-28480 insert 100000",
+     "cells": {
+      "graphdb": {
+       "value": 64.059,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 82.902,
+       "status": "ok"
+      },
+      "oxigraph": {
+       "value": 13.932,
+       "status": "ok"
+      },
+      "tripletrail": {
+       "value": 13.104,
+       "status": "ok"
+      }
+     }
+    },
+    {
+     "key": "bsbm-28480 insert 1000000",
+     "cells": {
+      "graphdb": {
+       "value": 31.575,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 55.528,
+       "status": "ok"
+      },
+      "oxigraph": {
+       "value": null,
+       "status": "failed"
+      },
+      "tripletrail": {
+       "value": 5.118,
+       "status": "ok"
+      }
+     }
+    }
+   ],
+   "runs": [
+    {
+     "run": "45065789620",
+     "date": "2026-11-22",
+     "machine": "ccx43",
+     "commit": "a9aae02",
+     "engines": [
+      "graphdb",
+      "jena",
+      "oxigraph",
+      "tripletrail"
+     ],
+     "datasets": [
+      "bsbm-28480"
+     ]
+    }
+   ]
+  }
  }
 }

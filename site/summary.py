@@ -14,6 +14,12 @@ twice its timeout, as Sparqloscope's means do (#98), leave out a query either en
 wrongly (#96), and give how many of the queries each engine answered. TripleTrail is compared
 only with engines measured in the same run (provenance.csv's run, #95): an engine from another
 run is listed under `other_runs`, with its value and the date of its run but no speedup.
+
+`tables` holds the numbers of the website's benchmark tables (tripletrail-website#21), so the site
+builds them from this one file at a named commit of this repository: per table, one row per
+measured thing with a cell per engine (`value`, or a `status` of failed, timeout, wrong, n/a; and
+`other_run`, the date, when it comes from another run than TripleTrail's), and `runs`, the
+runs the table's numbers come from (date, machine, TripleTrail commit, engines).
 Standard library only.
 """
 
@@ -171,6 +177,132 @@ def spatial_means(qrows, runs=NO_RUNS):
     return out
 
 
+# The update query of Trainmarks, left out of its mean as the dashboard does.
+TRAINMARKS_UPDATE = "q6_delete_insert"
+
+
+def table_runs(prov, suites, datasets):
+    """The runs that measured a table's datasets: date, machine, TripleTrail commit, engines and
+    which of the datasets."""
+    out, seen = [], set()
+    for r in prov:
+        if r["suite"] in suites and r["dataset"] in datasets and (r.get("engines") or "").strip():
+            key = (r.get("run"), r.get("commit"), r.get("date"))
+            if key in seen:
+                # The same run on several datasets: one entry with all their engines.
+                for x in out:
+                    if (x["run"], x["commit"], x["date"]) == key:
+                        x["engines"] = sorted(set(x["engines"]) | set(r["engines"].split()))
+                        x["datasets"] = sorted(set(x["datasets"]) | {r["dataset"]})
+                continue
+            seen.add(key)
+            out.append({"run": r.get("run", ""), "date": r.get("date", ""), "machine": r.get("machine", ""),
+                        "commit": r.get("commit", ""), "engines": sorted(r["engines"].split()),
+                        "datasets": [r["dataset"]]})
+    return sorted(out, key=lambda x: (x["date"], x["run"]))
+
+
+def cell(value=None, status="ok", **more):
+    c = {"value": round(value, 3) if value is not None else None, "status": status}
+    c.update({k: v for k, v in more.items() if v})
+    return c
+
+
+def with_runs(rows_, runs, where):
+    """Marks each cell measured in another run than TripleTrail's (#95) with that run's date."""
+    for row in rows_:
+        suites, ds = where(row["key"])
+        for e, c in row["cells"].items():
+            if e != ENGINE:
+                date = runs.other(suites, ds, e)
+                if date:
+                    c["other_run"] = date
+    return rows_
+
+
+def tables(d, prov, runs):
+    """The website's tables (see the module's doc)."""
+    out = {}
+
+    by = {}
+    for r in rows(d, "bsbm_qmph.csv"):
+        key = f"{r['scale']} {r['usecase']}"
+        v = num(r["qmph"])
+        # No QMpH: the engine has no result for the workload (QLever has no update workload).
+        by.setdefault(key, {})[r["engine"]] = cell(v, "wrong" if r.get("wrong") else ("ok" if v else "n/a"),
+                                                   note=r.get("note"))
+    bsbm_where = lambda k: (("bsbm",), k.split()[0].removeprefix("bsbm-"))  # noqa: E731
+    out["bsbm_qmph"] = {"metric": "query mixes per hour", "higher_is_better": True,
+                        "rows": with_runs([{"key": k, "cells": c} for k, c in sorted(by.items())], runs, bsbm_where),
+                        "runs": table_runs(prov, ("bsbm",), {k.split()[0].removeprefix("bsbm-") for k in by})}
+
+    by = {}
+    for r in rows(d, "summary.csv"):
+        by.setdefault(r["dataset"], {})[r["engine"]] = cell(
+            num(r["geomean_ms"]), answered=int(r.get("answered") or 0), timed_out=int(r.get("timed_out") or 0),
+            failed=int(r.get("failed") or 0), wrong=int(r.get("wrong") or 0))
+    out["sparqloscope_geomean_ms"] = {
+        "metric": "geometric mean query time (ms)",
+        "rows": with_runs([{"key": k, "cells": c} for k, c in sorted(by.items())], runs, lambda k: (("sparqloscope",), k)),
+        "runs": table_runs(prov, ("sparqloscope",), set(by))}
+
+    times = {}
+    for r in rows(d, "trainmarks_queries.csv"):
+        if r["query"] != TRAINMARKS_UPDATE:
+            times.setdefault(r["scale"], {}).setdefault(r["engine"], {})[r["query"]] = num(r["warm_ms"])
+    by = {}
+    for scale, per in times.items():
+        queries = {q for e in per.values() for q in e}
+        for e, qs in per.items():
+            ok = len(qs) == len(queries) and all(qs.values())
+            by.setdefault(f"{scale} queries", {})[e] = cell(gmean(qs.values()) if ok else None, "ok" if ok else "failed")
+    for r in rows(d, "trainmarks_load.csv"):
+        v = num(r["load_s"])
+        by.setdefault(f"{r['scale']} load", {})[r["engine"]] = cell(v, "ok" if v else "failed")
+    out["trainmarks"] = {"metric": "geometric mean of the warm medians of the read queries (ms); load in s",
+                         "rows": with_runs([{"key": k, "cells": c} for k, c in sorted(by.items())], runs,
+                                           lambda k: (("trainmarks",), k.split()[0])),
+                         "runs": table_runs(prov, ("trainmarks",), set(times))}
+
+    by = {}
+    for r in rows(d, "spatial_queries.csv"):
+        status = r.get("status") or "ok"
+        status = {"wrong answer": "wrong"}.get(status, status)
+        by.setdefault(f"{r['dataset']} {r['query']}", {})[r["engine"]] = cell(
+            num(r.get("p50_ms")) if status == "ok" else None, status, family=r.get("family"))
+    for r in rows(d, "spatial_load.csv"):
+        by.setdefault(f"{r['dataset']} load", {})[r["engine"]] = cell(num(r["load_s"]))
+        by.setdefault(f"{r['dataset']} disk", {})[r["engine"]] = cell(num(r["disk_gib"]))
+    out["spatial"] = {"metric": "warm median (p50) per query in ms; load in s; disk in GiB",
+                      "rows": with_runs([{"key": k, "cells": c} for k, c in sorted(by.items())], runs,
+                                        lambda k: (SPATIAL_SUITES, k.split()[0])),
+                      "runs": table_runs(prov, SPATIAL_SUITES, {k.split()[0] for k in by})}
+
+    by = {}
+    for r in rows(d, "geographica.csv"):
+        for k in ("queries", "answered", "partial", "timeout", "error", "fastest"):
+            by.setdefault(k, {})[r["engine"]] = {"value": int(r[k]), "status": "ok"}
+    out["geographica"] = {"metric": "queries answered, answered with some values unbound, timed out, failed, "
+                                    "and fastest complete answer",
+                          "rows": with_runs([{"key": k, "cells": c} for k, c in by.items()], runs,
+                                            lambda k: (("geographica",), "all")),
+                          "runs": table_runs(prov, ("geographica",), {"all"})}
+
+    by = {}
+    for r in rows(d, "updates.csv"):
+        failed = int(r.get("failed") or 0)
+        v = num(r.get("us_per_triple"))
+        by.setdefault(f"{r['dataset']} {r['op']} {r['size']}", {})[r["engine"]] = cell(
+            v if not failed else None, "failed" if failed or not v else "ok")
+    out["updates_us_per_triple"] = {
+        "metric": "microseconds per triple over all batches of a size",
+        "rows": with_runs([{"key": k, "cells": c} for k, c in sorted(by.items(), key=lambda x: (
+            x[0].split()[0], x[0].split()[1], int(x[0].split()[2])))], runs,
+            lambda k: (("updates",), k.split()[0])),
+        "runs": table_runs(prov, ("updates",), {k.split()[0] for k in by})}
+    return out
+
+
 def main():
     d = sys.argv[1] if len(sys.argv) > 1 else "bench/v2/results/dashboard"
     suites = {}
@@ -210,7 +342,7 @@ def main():
 
     suites["spatial_queries_p50_ms"] = spatial_means(rows(d, "spatial_queries.csv"), runs)
 
-    out = {"engine": ENGINE, "provenance": prov, "suites": suites}
+    out = {"engine": ENGINE, "provenance": prov, "suites": suites, "tables": tables(d, prov, runs)}
     with open(os.path.join(d, "summary.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1)
         f.write("\n")

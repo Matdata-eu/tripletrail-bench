@@ -23,6 +23,9 @@ Files (plain CSV, no quoted fields):
                          timeout_s is the query's timeout (workload.py), whose double the headline means
                          count for a query not answered (#98)
   rinfshapes_queries.csv RINF shapes: dataset,shape,query,control_of,engine,status,rows_ms,count_ms,rows,title
+  geographica.csv        Geographica 2: engine,queries,answered,partial,timeout,error,fastest, counted as
+                         run_geographica.py's report counts them
+  updates.csv            update suite: dataset,engine,op,size,us_per_triple,failed (batches that failed)
   provenance.csv         suite,dataset,machine,cpus,commit,date,engines,budget,run,extract: where and when each
                          result ran, and the memory and cores every engine got (env.json's budget, #94); run
                          is the run manifest's id (empty for results without one), so that comparisons stay
@@ -271,6 +274,59 @@ def rinfshapes(res):
     return rows
 
 
+def geographica(res):
+    """Per engine of Geographica 2: how many of its queries it answered completely, answered
+    with some values unbound, timed out on or failed, and on how many its complete answer was
+    the fastest (best warm run), as run_geographica.py's report counts them."""
+    folder = os.path.join(res, "geographica")
+    runs = {os.path.basename(p)[:-5]: json.load(open(p)) for p in glob.glob(os.path.join(folder, "*.json"))}
+
+    def timed_out(r, limit):
+        # As run_geographica.py's is_timeout (which needs requests to import).
+        err = str(r.get("error", "")).lower()
+        return bool(r.get("timeout")) or r.get("ms", 0) >= limit * 1000 or any(
+            w in err for w in ("timeout", "too long", "cancel", "timed out"))
+
+    def status(q, limit):
+        r = q["runs"][0]
+        if not r["ok"]:
+            return "timeout" if timed_out(r, limit) else "error"
+        return "partial" if r.get("rows_with_unbound") else "answered"
+
+    def best(q):
+        warm = [x["ms"] for x in q["runs"][1:] if x["ok"]]
+        return min(warm) if warm else q["runs"][0]["ms"]
+
+    get = {e: {(x["workload"], x["n"]): x for x in r.get("queries", [])} for e, r in runs.items()}
+    limit = {e: r.get("timeout_s", 300) for e, r in runs.items()}
+    wins = {e: 0 for e in get}
+    for k in {k for g in get.values() for k in g}:
+        done = [(best(g[k]), e) for e, g in get.items() if k in g and status(g[k], limit[e]) == "answered"]
+        if done:
+            wins[min(done)[1]] += 1
+    rows = []
+    for e in ordered(get):
+        st = [status(q, limit[e]) for q in get[e].values()]
+        rows.append([e, len(st), st.count("answered"), st.count("partial"), st.count("timeout"), st.count("error"),
+                     wins[e]])
+    return rows
+
+
+def updates(res):
+    """Per dataset, engine, operation and batch size of the update suite: microseconds per
+    triple over all batches, and how many batches failed."""
+    rows = []
+    for p in sorted(glob.glob(os.path.join(res, "updates", "*", "*.json"))):
+        ds, engine = os.path.basename(os.path.dirname(p)), os.path.basename(p)[:-5]
+        r = json.load(open(p))
+        for size, by in sorted(r.get("sizes", {}).items(), key=lambda x: int(x[0])):
+            for op in ("insert", "delete"):
+                x = by.get(op) or {}
+                if "us_per_triple" in x or x.get("failed"):
+                    rows.append([ds, engine, op, int(size), num(x.get("us_per_triple")), x.get("failed", 0)])
+    return rows
+
+
 def budget(env):
     """The run's budget as one cell ("32G / 16 cores": no comma, as site/build.py writes the CSV
     as is); empty for runs from before #94, whose engines had unequal budgets."""
@@ -357,6 +413,9 @@ def main():
     write(out, "rinfshapes_queries.csv",
           ["dataset", "shape", "query", "control_of", "engine", "status", "rows_ms", "count_ms", "rows", "title"],
           rinfshapes(res))
+    write(out, "geographica.csv", ["engine", "queries", "answered", "partial", "timeout", "error", "fastest"],
+          geographica(res))
+    write(out, "updates.csv", ["dataset", "engine", "op", "size", "us_per_triple", "failed"], updates(res))
     write(out, "provenance.csv", ["suite", "dataset", "machine", "cpus", "commit", "date", "engines", "budget", "run", "extract"],
           provenance(res))
     print(f"dashboard files written to {out}")

@@ -63,5 +63,38 @@ class Extract(unittest.TestCase):
         self.assertEqual((r[6], r[9]), ("jena tripletrail", ""))
 
 
+class WebsiteCsvs(unittest.TestCase):
+    """geographica.csv and updates.csv (tripletrail-website#21)."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+
+    def tearDown(self):
+        shutil.rmtree(self.dir)
+
+    def test_geographica_counts_as_its_report(self):
+        os.makedirs(os.path.join(self.dir, "geographica", "load"))
+        run = lambda ms, ok=True, **x: dict({"ok": ok, "ms": ms, "rows": 1, "rows_with_unbound": 0}, **x)  # noqa: E731
+        q = lambda n, *runs: {"workload": "w", "n": n, "name": f"q{n}", "runs": list(runs)}  # noqa: E731
+        for e, qs in {"tripletrail": [q(1, run(5), run(4)), q(2, run(9, rows_with_unbound=2)), q(3, run(1), run(2))],
+                      "jena": [q(1, run(3), run(3)), q(2, run(300000, ok=False, error="")),
+                               q(3, run(5, ok=False, error="HTTP 500"))]}.items():
+            with open(os.path.join(self.dir, "geographica", f"{e}.json"), "w") as f:
+                json.dump({"engine": e, "timeout_s": 300, "queries": qs}, f)
+        rows = {r[0]: r[1:] for r in dashboard.geographica(self.dir)}
+        # queries, answered, partial, timeout, error, fastest
+        self.assertEqual(rows["tripletrail"], [3, 2, 1, 0, 0, 1])
+        self.assertEqual(rows["jena"], [3, 1, 0, 1, 1, 1])
+
+    def test_updates_keep_a_failed_batch(self):
+        os.makedirs(os.path.join(self.dir, "updates", "bsbm-28480"))
+        with open(os.path.join(self.dir, "updates", "bsbm-28480", "oxigraph.json"), "w") as f:
+            json.dump({"sizes": {"1000000": {"insert": {"failed": 1}}, "10": {"insert": {"us_per_triple": 226.0},
+                                                                              "delete": {"us_per_triple": 221.0}}}}, f)
+        self.assertEqual(dashboard.updates(self.dir), [
+            ["bsbm-28480", "oxigraph", "insert", 10, "226", 0], ["bsbm-28480", "oxigraph", "delete", 10, "221", 0],
+            ["bsbm-28480", "oxigraph", "insert", 1000000, "", 1]])
+
+
 if __name__ == "__main__":
     unittest.main()
