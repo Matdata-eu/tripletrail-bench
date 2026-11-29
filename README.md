@@ -257,6 +257,7 @@ bench/v2/bench.sh v2 small                       # benchmark v2 on the small syn
 bench/v2/bench.sh bsbm 2785 tripletrail qlever   # one suite, some engines
 bench/v2/bench.sh all full                       # everything of profiles/full.txt (a 64 GB machine)
 bench/v2/bench.sh all threads tripletrail tripletrail-1t  # all cores against one (profiles/threads.txt)
+bench/v2/bench.sh all sparqloscope              # Sparqloscope on both datasets of the full profile (profiles/sparqloscope.txt)
 ```
 
 Requirements: Linux, Docker (QLever, GraphDB, Oxigraph and the suites' tools run in
