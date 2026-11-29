@@ -146,7 +146,8 @@ class WebsiteTables(unittest.TestCase):
         write_csv(self.dir, "bsbm_qmph.csv", ["scale", "usecase", "engine", "qmph", "note", "wrong"], [
             ["bsbm-2785", "explore", "tripletrail", "200", "", ""], ["bsbm-2785", "explore", "jena", "10", "", ""],
             ["bsbm-28480", "explore", "tripletrail", "50", "", ""],
-            ["bsbm-28480", "explore", "jena", "5", "skipped 2 of 12", "1"]])
+            ["bsbm-28480", "explore", "jena", "5", "skipped 2 of 12", "1"],
+            ["bsbm-28480", "update", "qlever", "", "", ""]])
         t = self.tables()["bsbm_qmph"]
         cells = {r["key"]: r["cells"] for r in t["rows"]}
         self.assertEqual(cells["bsbm-2785 explore"]["jena"],
@@ -154,6 +155,7 @@ class WebsiteTables(unittest.TestCase):
         self.assertNotIn("other_run", cells["bsbm-28480 explore"]["jena"])
         self.assertEqual(cells["bsbm-28480 explore"]["jena"]["status"], "wrong")
         self.assertEqual(cells["bsbm-28480 explore"]["jena"]["note"], "skipped 2 of 12")
+        self.assertEqual(cells["bsbm-28480 update"]["qlever"], {"value": None, "status": "n/a"})
         # Run 1 measured both scales: one entry, with both datasets.
         self.assertEqual([(r["run"], r["date"], r["commit"], r["engines"], r["datasets"]) for r in t["runs"]],
                          [("1", "2026-11-22", "a9aae02", ["jena", "tripletrail"], ["2785", "28480"]),

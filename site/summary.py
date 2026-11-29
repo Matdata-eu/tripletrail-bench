@@ -228,7 +228,8 @@ def tables(d, prov, runs):
     for r in rows(d, "bsbm_qmph.csv"):
         key = f"{r['scale']} {r['usecase']}"
         v = num(r["qmph"])
-        by.setdefault(key, {})[r["engine"]] = cell(v, "wrong" if r.get("wrong") else ("ok" if v else "failed"),
+        # No QMpH: the engine has no result for the workload (QLever has no update workload).
+        by.setdefault(key, {})[r["engine"]] = cell(v, "wrong" if r.get("wrong") else ("ok" if v else "n/a"),
                                                    note=r.get("note"))
     bsbm_where = lambda k: (("bsbm",), k.split()[0].removeprefix("bsbm-"))  # noqa: E731
     out["bsbm_qmph"] = {"metric": "query mixes per hour", "higher_is_better": True,
