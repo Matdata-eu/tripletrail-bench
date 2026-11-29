@@ -7,7 +7,7 @@
   {
    "phase": "cold",
    "index": 0,
-   "ms": 51.396,
+   "ms": 14.057,
    "ok": true,
    "rows": 1,
    "result": {
@@ -19,7 +19,7 @@
   {
    "phase": "warmup",
    "index": 1,
-   "ms": 39.835,
+   "ms": 15.164,
    "ok": true,
    "rows": 1,
    "result": {
@@ -31,7 +31,7 @@
   {
    "phase": "warmup",
    "index": 2,
-   "ms": 36.245,
+   "ms": 18.496,
    "ok": true,
    "rows": 1,
    "result": {
@@ -43,7 +43,7 @@
   {
    "phase": "warm",
    "index": 3,
-   "ms": 36.68,
+   "ms": 15.21,
    "ok": true,
    "rows": 1,
    "result": {
@@ -55,7 +55,7 @@
   {
    "phase": "warm",
    "index": 4,
-   "ms": 37.255,
+   "ms": 14.729,
    "ok": true,
    "rows": 1,
    "result": {
@@ -67,7 +67,7 @@
   {
    "phase": "warm",
    "index": 5,
-   "ms": 40.6,
+   "ms": 15.042,
    "ok": true,
    "rows": 1,
    "result": {
@@ -79,7 +79,7 @@
   {
    "phase": "warm",
    "index": 6,
-   "ms": 38.129,
+   "ms": 14.605,
    "ok": true,
    "rows": 1,
    "result": {
@@ -91,7 +91,7 @@
   {
    "phase": "warm",
    "index": 7,
-   "ms": 34.724,
+   "ms": 14.585,
    "ok": true,
    "rows": 1,
    "result": {
@@ -102,15 +102,15 @@
   }
  ],
  "status": "ok",
- "cold_ms": 51.396,
+ "cold_ms": 14.057,
  "warm": {
   "n": 5,
-  "p50_ms": 37.255,
-  "p95_ms": 40.6,
-  "min_ms": 34.724,
-  "max_ms": 40.6,
-  "mean_ms": 37.478
+  "p50_ms": 14.729,
+  "p95_ms": 15.21,
+  "min_ms": 14.585,
+  "max_ms": 15.21,
+  "mean_ms": 14.834
  },
  "dataset": "small",
- "rss_after": "252 MiB (heap 178 MiB)"
+ "rss_after": "266 MiB (heap 209 MiB)"
 }

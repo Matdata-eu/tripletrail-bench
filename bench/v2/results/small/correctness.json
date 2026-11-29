@@ -193,25 +193,6 @@
  },
  "knn_ops/graphdb": {
   "counts": {
-   "match": 32,
-   "tie": 0,
-   "mismatch": 0,
-   "method": 1,
-   "no_reference": 0
-  },
-  "examples": [
-   {
-    "index": 32,
-    "verdict": "method",
-    "note": "method: PostGIS's index KNN takes the k-th neighbour by sphere distance; op/1393 is k-th on the spheroid"
-   }
-  ],
-  "notes": {
-   "method: PostGIS's index KNN takes the k-th neighbour by sphere distance; op/1393 is k-th on the spheroid": 1
-  }
- },
- "knn_ops/jena": {
-  "counts": {
    "match": 33,
    "tie": 0,
    "mismatch": 0,
@@ -219,12 +200,50 @@
    "no_reference": 0
   },
   "examples": [],
+  "notes": {}
+ },
+ "knn_ops/jena": {
+  "counts": {
+   "match": 32,
+   "tie": 0,
+   "mismatch": 1,
+   "method": 0,
+   "no_reference": 0
+  },
+  "examples": [
+   {
+    "index": 32,
+    "verdict": "mismatch",
+    "note": "9/10 in common"
+   }
+  ],
   "notes": {
-   "match: same set, other order": 1
+   "match: same set, other order": 1,
+   "9/10 in common": 1
   }
  },
  "knn_ops/qlever": {
   "counts": {
+   "match": 32,
+   "tie": 0,
+   "mismatch": 1,
+   "method": 0,
+   "no_reference": 0
+  },
+  "examples": [
+   {
+    "index": 32,
+    "verdict": "mismatch",
+    "note": "9/10 in common"
+   }
+  ],
+  "notes": {
+   "match: same set, other order": 1,
+   "9/10 in common": 1
+  }
+ },
+ "knn_ops/tripletrail": {
+  "counts": {
    "match": 33,
    "tie": 0,
    "mismatch": 0,
@@ -232,28 +251,7 @@
    "no_reference": 0
   },
   "examples": [],
-  "notes": {
-   "match: same set, other order": 1
-  }
- },
- "knn_ops/tripletrail": {
-  "counts": {
-   "match": 32,
-   "tie": 0,
-   "mismatch": 0,
-   "method": 1,
-   "no_reference": 0
-  },
-  "examples": [
-   {
-    "index": 32,
-    "verdict": "method",
-    "note": "method: PostGIS's index KNN takes the k-th neighbour by sphere distance; op/1393 is k-th on the spheroid"
-   }
-  ],
-  "notes": {
-   "method: PostGIS's index KNN takes the k-th neighbour by sphere distance; op/1393 is k-th on the spheroid": 1
-  }
+  "notes": {}
  },
  "join_signal_ne_20m/jena": {
   "counts": {
