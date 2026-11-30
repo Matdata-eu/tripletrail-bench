@@ -17,7 +17,6 @@ def out(*cmd):
 # QLever publishes no releases; its default image is pinned to one build (tripletrail-bench#99).
 # Keep in step with engines/qlever.sh.
 QLEVER_IMAGE = "mirror.gcr.io/adfreiburg/qlever:commit-ba7b74ccb0"
-FORMAT = "{{.Id}}|{{join .RepoTags \",\"}}|{{join .RepoDigests \",\"}}"
 
 
 def image(ref, base=None):
@@ -30,16 +29,21 @@ def image(ref, base=None):
         names.append("docker.io/" + path)
     rec = {"ref": ref, "id": "not pulled"}
     for n in names:
+        # The plain JSON, not a --format template: the Docker CLI on the ccx43 runners failed
+        # `{{join .RepoTags ","}}` with "wrong type for value" for every image (tripletrail-bench#133).
         try:
-            r = subprocess.run(["docker", "image", "inspect", "--format", FORMAT, n],
+            r = subprocess.run(["docker", "image", "inspect", n],
                                capture_output=True, text=True, timeout=60)
         except Exception as e:  # noqa: BLE001
             rec["id"] = f"n/a ({e})"
             break
         if r.returncode == 0 and r.stdout.strip():
-            i, tags, digests = (r.stdout.strip().split("|") + ["", ""])[:3]
-            rec = {"ref": n, "id": i, "tags": [t for t in tags.split(",") if t],
-                   "digests": [d for d in digests.split(",") if d]}
+            try:
+                i = json.loads(r.stdout)[0]
+                rec = {"ref": n, "id": i["Id"], "tags": i.get("RepoTags") or [],
+                       "digests": i.get("RepoDigests") or []}
+            except (ValueError, LookupError, TypeError) as e:
+                rec["id"] = f"n/a (docker image inspect: {e})"
             break
         if "No such image" not in r.stderr:
             rec["id"] = f"n/a ({r.stderr.strip()[-200:]})"
