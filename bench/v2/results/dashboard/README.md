@@ -18,9 +18,11 @@ Merging it republishes the dashboard (`.github/workflows/pages.yml`).
 | `spatial_load.csv` | dataset, engine, load_s, disk_gib, triples | bench v2 `<dataset>/<engine>/load.json` |
 | `spatial_queries.csv` | dataset, family, query, engine, status, cold_ms, p50_ms, p95_ms | bench v2 `<dataset>/<engine>/<query>.json` |
 | `rinfshapes_queries.csv` | dataset, shape, query, control_of, engine, status, rows_ms, count_ms, rows, title | `rinfshapes/*/*.json` and `suites/rinfshapes/queries.py` |
+| `shacl.csv` | dataset, profile, engine, status, wall_s, validate_s, peak_mib, results, agrees | `shacl/<dataset>/<profile>/<engine>.json`; status `wrong` when the result keys hash differently from the majority's; agrees `no majority` when the engines that finished differ and none has a majority |
 | `geographica.csv` | engine, queries, answered, partial, timeout, error, fastest | `geographica/*.json` |
 | `updates.csv` | dataset, engine, op, size, us_per_triple, failed | `updates/*/*.json` |
 | `provenance.csv` | suite, dataset, machine, cpus, commit, date, engines, budget, run, extract | `runs/*.json`: per engine the latest run that measured it, one row per run; else the env files (no date, no engines) |
+| `engine_versions.csv` | suite, dataset, engine, version, image | per engine the run that measured it (`runs/*.json`'s env, as `provenance.csv`), else the env files; for SHACL the version each result records |
 | `summary.json` | per suite and dataset: TripleTrail's number, each other engine's, and the speedup; and `tables`, every number of the website's benchmark tables, with the runs they come from | the CSV files above |
 
 By hand: `python3 bench/v2/dashboard.py && python3 site/summary.py bench/v2/results/dashboard`.

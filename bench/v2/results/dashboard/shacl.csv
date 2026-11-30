@@ -1,0 +1,55 @@
+dataset,profile,engine,status,wall_s,validate_s,peak_mib,results,agrees
+rinf-0076,core,tripletrail,ok,3.604,2.3,1088,1701,yes
+rinf-0076,core,jena,ok,24.227,,5704,1701,yes
+rinf-0076,core,graphdb,ok,70.667,24.323,32495,1701,yes
+rinf-0076,core,pyshacl,ok,216.631,,2301,1701,yes
+rinf-0076,core,rdf4j,wrong,3109.235,3106.8,1269,1019,no
+rinf-0076,core,topbraid,ok,32.232,,6486,1701,yes
+rinf-0076,era-local,tripletrail,ok,9.211,8,1841,31783,yes
+rinf-0076,era-local,jena,ok,47.847,,4232,31783,yes
+rinf-0076,era-local,graphdb,ok,222.225,182.941,44369,31783,yes
+rinf-0076,era-local,pyshacl,failed,201.12,,2434,,
+rinf-0076,era-local,rdf4j,failed,1.201,,251,,
+rinf-0076,era-local,topbraid,ok,55.246,,709,31783,yes
+rinf-0076,era,tripletrail,ok,9.413,8.1,1856,31783,yes
+rinf-0076,era,jena,ok,48.049,,419,31783,yes
+rinf-0076,era,graphdb,ok,225.626,184.799,44828,31783,yes
+rinf-0076,era,pyshacl,failed,71.877,,2719,,
+rinf-0076,era,rdf4j,failed,1.202,,286,,
+rinf-0076,era,topbraid,ok,55.061,,5664,31783,yes
+rinf-0080,core,tripletrail,ok,32.433,27.3,1745,281387,yes
+rinf-0080,core,jena,ok,73.249,,12843,281387,yes
+rinf-0080,core,graphdb,ok,374.517,246.234,52694,281387,yes
+rinf-0080,core,pyshacl,ok,2668.202,,1523,281387,yes
+rinf-0080,core,rdf4j,wrong,556.854,553.5,20978,2100,no
+rinf-0080,core,topbraid,ok,255.801,,14181,281387,yes
+rinf-0080,era-local,tripletrail,ok,179.534,174,11966,894300,yes
+rinf-0080,era-local,jena,ok,778.778,,12415,947629,yes
+rinf-0080,era-local,graphdb,failed,3198.972,3067.714,50695,,
+rinf-0080,era-local,pyshacl,skipped,,,,,
+rinf-0080,era-local,rdf4j,skipped,,,,,
+rinf-0080,era-local,topbraid,ok,1252.993,,11961,947629,yes
+rinf-0080,era,tripletrail,ok,203.758,198.4,12625,894300,yes
+rinf-0080,era,jena,ok,800.861,,12355,947629,yes
+rinf-0080,era,graphdb,failed,3136.008,3006.839,51908,,
+rinf-0080,era,pyshacl,skipped,,,,,
+rinf-0080,era,rdf4j,skipped,,,,,
+rinf-0080,era,topbraid,ok,1343.675,,11913,947629,yes
+rinf-all,core,tripletrail,ok,124.986,102.9,4786,923615,yes
+rinf-all,core,jena,ok,357.425,,24662,923615,yes
+rinf-all,core,graphdb,skipped,,,,,
+rinf-all,core,pyshacl,timed out,3603.775,,41767,,
+rinf-all,core,rdf4j,wrong,2459.8,2454.3,5031,15058,no
+rinf-all,core,topbraid,failed,977.526,,28745,,
+rinf-all,era-local,tripletrail,ok,601.367,578.6,36112,3626416,no majority
+rinf-all,era-local,jena,ok,2661.163,,32444,3804723,no majority
+rinf-all,era-local,graphdb,skipped,,,,,
+rinf-all,era-local,pyshacl,skipped,,,,,
+rinf-all,era-local,rdf4j,skipped,,,,,
+rinf-all,era-local,topbraid,timed out,3600.236,,101,,
+rinf-all,era,tripletrail,ok,662.015,639.4,36122,3626762,no majority
+rinf-all,era,jena,ok,2777.58,,35978,3805069,no majority
+rinf-all,era,graphdb,skipped,,,,,
+rinf-all,era,pyshacl,skipped,,,,,
+rinf-all,era,rdf4j,skipped,,,,,
+rinf-all,era,topbraid,skipped,,,,,
