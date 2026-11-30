@@ -226,7 +226,12 @@ real-world tarballs into one N-Quads file, each dataset in the named graph the q
   - `env.json` names each engine image with its id, tags and registry digest (`*_image`), and
     the PostgreSQL, PostGIS and pgRouting versions the server offers (`postgis_server`). Each
     suite writes it twice: before the engines run, and again after them, once their images are
-    pulled. The run manifest is captured again at the end the same way.
+    pulled. The run manifest is captured again at the end the same way. An image of an engine
+    that was not in the run says `"id": "not pulled"`. `env.py` reads the plain JSON of
+    `docker image inspect`, not a `--format` template.
+  - Results up to 29 November 2026 (bench#131 included) name no image id: the Docker CLI on
+    the ccx43 runners failed the template `env.py` used then, and the id reads
+    `n/a (template parsing error …)` (#133). Their `ref` still names the tag that was pulled.
   - Results from before #99 often name no image (they were captured before the pull), and
     QLever ran whatever `latest` was that day.
 - **Memory after start.** "RSS after start" is taken once the engine is ready to be timed: for

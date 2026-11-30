@@ -6,6 +6,7 @@
 import os
 import shutil
 import stat
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -15,16 +16,35 @@ sys.path.insert(0, HERE)
 import env  # noqa: E402
 
 # Knows one image, under its docker.io name only, as after engines/qlever.sh fell back to
-# Docker Hub; any other name is not pulled.
+# Docker Hub; any other name is not pulled. A --format template fails the way it did on the
+# ccx43 runners' Docker CLI (tripletrail-bench#133).
 FAKE = """#!/bin/sh
-for a; do last=$a; done
+for a; do
+  case $a in --format*) echo 'template parsing error: template: :1:15: executing "" at <.RepoTags>: wrong type for value; expected []string; got []interface {}' >&2; exit 1 ;; esac
+  last=$a
+done
 if [ "$last" = docker.io/adfreiburg/qlever:commit-ba7b74ccb0 ]; then
-  echo 'sha256:22ba|docker.io/adfreiburg/qlever:commit-ba7b74ccb0|docker.io/adfreiburg/qlever@sha256:22bada'
+  cat <<'J'
+[{"Id": "sha256:22ba", "RepoTags": ["docker.io/adfreiburg/qlever:commit-ba7b74ccb0"],
+  "RepoDigests": ["docker.io/adfreiburg/qlever@sha256:22bada"], "Os": "linux"}]
+J
   exit 0
 fi
+echo "[]"
 echo "Error response from daemon: No such image: $last" >&2
 exit 1
 """
+
+
+def real_docker_image():
+    """An image the local Docker daemon has, or None when there is no daemon or no image."""
+    try:
+        r = subprocess.run(["docker", "image", "ls", "--format", "{{.Repository}}:{{.Tag}}"],
+                           capture_output=True, text=True, timeout=30)
+    except Exception:  # noqa: BLE001
+        return None
+    names = [n for n in r.stdout.split() if "<none>" not in n] if r.returncode == 0 else []
+    return names[0] if names else None
 
 
 class ImageRecords(unittest.TestCase):
@@ -60,6 +80,25 @@ class ImageRecords(unittest.TestCase):
         with open(os.path.join(HERE, "engines", "qlever.sh")) as f:
             self.assertIn("QLEVER_IMAGE:-" + env.QLEVER_IMAGE + "}", f.read())
         self.assertNotIn(":latest", env.QLEVER_IMAGE)
+
+
+class RealDocker(unittest.TestCase):
+    """Against the real `docker image inspect` output, when a daemon with an image is here."""
+
+    def test_a_present_image_has_its_id_tags_and_digests(self):
+        name = real_docker_image()
+        if not name:
+            self.skipTest("no Docker daemon with an image here")
+        r = env.image(name)
+        self.assertTrue(r["id"].startswith("sha256:"), r)
+        self.assertIn(name, r["tags"])
+        self.assertIsInstance(r["digests"], list)
+
+    def test_a_missing_image_is_not_pulled(self):
+        if not real_docker_image():
+            self.skipTest("no Docker daemon with an image here")
+        r = env.image("bench-env-test-missing:0")
+        self.assertEqual(r, {"ref": "bench-env-test-missing:0", "id": "not pulled"})
 
 
 if __name__ == "__main__":
