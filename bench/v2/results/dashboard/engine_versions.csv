@@ -1,0 +1,93 @@
+suite,dataset,engine,version,image
+bsbm,2785,tripletrail,commit 1a04275,
+bsbm,2785,oxigraph,0.5.13,ghcr.io/oxigraph/oxigraph:0.5.13
+bsbm,2785,qlever,build ba7b74ccb0,mirror.gcr.io/adfreiburg/qlever:commit-ba7b74ccb0
+bsbm,2785,jena,6.2.0 (Fuseki GeoSPARQL),
+bsbm,2785,graphdb,10.8.0,mirror.gcr.io/ontotext/graphdb:10.8.0
+bsbm,2785,maplib,0.22.0,bench-maplib:0.22.0
+bsbm,28480,tripletrail,commit 1a04275,
+bsbm,28480,oxigraph,0.5.13,ghcr.io/oxigraph/oxigraph:0.5.13
+bsbm,28480,qlever,build ba7b74ccb0,mirror.gcr.io/adfreiburg/qlever:commit-ba7b74ccb0
+bsbm,28480,jena,6.2.0 (Fuseki GeoSPARQL),
+bsbm,28480,graphdb,10.8.0,mirror.gcr.io/ontotext/graphdb:10.8.0
+bsbm,28480,maplib,0.22.0,bench-maplib:0.22.0
+geographica,all,tripletrail,commit 1a04275,
+geographica,all,qlever,build ba7b74ccb0,mirror.gcr.io/adfreiburg/qlever:commit-ba7b74ccb0
+geographica,all,jena,6.2.0 (Fuseki GeoSPARQL),
+geographica,all,graphdb,10.8.0,mirror.gcr.io/ontotext/graphdb:10.8.0
+rinfshapes,rinf-all,tripletrail,commit b3f39d4,
+rinfshapes,rinf-all,oxigraph,0.5.13,ghcr.io/oxigraph/oxigraph:0.5.13 sha256:260454ee29c091d2cdb99dd156212594ff3127850627adb4cfdcd9b1e425d480
+rinfshapes,rinf-all,qlever,build 82cc0ef4f5,commit-82cc0ef4f5 sha256:a79b2ef883a273afbfaad67581787a09143fab092d40c48a39603f1b34de4402
+rinfshapes,rinf-all,jena,6.2.0 (Fuseki GeoSPARQL),
+scale,osm_benelux,tripletrail,commit fed8e96,
+scale,osm_benelux,qlever,build 6693492751,commit-6693492751 sha256:c19b86284ba8aefe5b35c515a6eaaf1de8dcd5f93e34a84d55d6385be6e9a77b
+scale,osm_benelux,graphdb,10.8.0,mirror.gcr.io/ontotext/graphdb:10.8.0 sha256:93bde2391ef4b68590da57b907ccd91429f12456cabad0f0032b7aac5b96bec2
+scale,osm_europe,tripletrail,commit bb4b496,
+scale,osm_europe,qlever,build ba7b74ccb0,commit-ba7b74ccb0 sha256:22bada6032ee54e80aabd94b745143f9e753ecc5921b2e2f3bd0796e75eb8c94
+scale,osm_europe,graphdb,10.8.0,mirror.gcr.io/ontotext/graphdb:10.8.0 sha256:93bde2391ef4b68590da57b907ccd91429f12456cabad0f0032b7aac5b96bec2
+shacl,rinf-0076,tripletrail,commit 99d1a36,
+shacl,rinf-0076,jena,6.2.0,
+shacl,rinf-0076,graphdb,10.8.0,
+shacl,rinf-0076,pyshacl,0.30.1,
+shacl,rinf-0076,rdf4j,5.3.2,
+shacl,rinf-0076,topbraid,1.5.0 (SHACL API),
+shacl,rinf-0080,tripletrail,commit 9f32d6c,
+shacl,rinf-0080,jena,6.2.0,
+shacl,rinf-0080,graphdb,10.8.0,
+shacl,rinf-0080,pyshacl,0.30.1,
+shacl,rinf-0080,rdf4j,5.3.2,
+shacl,rinf-0080,topbraid,1.5.0 (SHACL API),
+shacl,rinf-all,tripletrail,commit 63f3986,
+shacl,rinf-all,jena,6.2.0,
+shacl,rinf-all,pyshacl,0.30.1,
+shacl,rinf-all,rdf4j,5.3.2,
+shacl,rinf-all,topbraid,1.5.0 (SHACL API),
+sparqloscope,bsbm-2785,tripletrail,commit 1a04275,
+sparqloscope,bsbm-2785,oxigraph,0.5.13,ghcr.io/oxigraph/oxigraph:0.5.13
+sparqloscope,bsbm-2785,qlever,build ba7b74ccb0,mirror.gcr.io/adfreiburg/qlever:commit-ba7b74ccb0
+sparqloscope,bsbm-2785,jena,6.2.0 (Fuseki GeoSPARQL),
+sparqloscope,bsbm-2785,graphdb,10.8.0,mirror.gcr.io/ontotext/graphdb:10.8.0
+sparqloscope,bsbm-2785,maplib,0.22.0,bench-maplib:0.22.0
+sparqloscope,rinf-0076,tripletrail,commit 1a04275,
+sparqloscope,rinf-0076,oxigraph,0.5.13,ghcr.io/oxigraph/oxigraph:0.5.13
+sparqloscope,rinf-0076,qlever,build ba7b74ccb0,mirror.gcr.io/adfreiburg/qlever:commit-ba7b74ccb0
+sparqloscope,rinf-0076,jena,6.2.0 (Fuseki GeoSPARQL),
+sparqloscope,rinf-0076,graphdb,10.8.0,mirror.gcr.io/ontotext/graphdb:10.8.0
+sparqloscope,rinf-0076,maplib,0.22.0,bench-maplib:0.22.0
+trainmarks,large,tripletrail,commit 1a04275,
+trainmarks,large,oxigraph,0.5.13,ghcr.io/oxigraph/oxigraph:0.5.13
+trainmarks,large,qlever,build ba7b74ccb0,mirror.gcr.io/adfreiburg/qlever:commit-ba7b74ccb0
+trainmarks,large,jena,6.2.0 (Fuseki GeoSPARQL),
+trainmarks,large,graphdb,10.8.0,mirror.gcr.io/ontotext/graphdb:10.8.0
+trainmarks,large,maplib,0.22.0,bench-maplib:0.22.0
+trainmarks,medium,tripletrail,commit 1a04275,
+trainmarks,medium,oxigraph,0.5.13,ghcr.io/oxigraph/oxigraph:0.5.13
+trainmarks,medium,qlever,build ba7b74ccb0,mirror.gcr.io/adfreiburg/qlever:commit-ba7b74ccb0
+trainmarks,medium,jena,6.2.0 (Fuseki GeoSPARQL),
+trainmarks,medium,graphdb,10.8.0,mirror.gcr.io/ontotext/graphdb:10.8.0
+trainmarks,medium,maplib,0.22.0,bench-maplib:0.22.0
+trainmarks,xlarge,tripletrail,commit 1a04275,
+trainmarks,xlarge,oxigraph,0.5.13,ghcr.io/oxigraph/oxigraph:0.5.13
+trainmarks,xlarge,qlever,build ba7b74ccb0,mirror.gcr.io/adfreiburg/qlever:commit-ba7b74ccb0
+trainmarks,xlarge,jena,6.2.0 (Fuseki GeoSPARQL),
+trainmarks,xlarge,graphdb,10.8.0,mirror.gcr.io/ontotext/graphdb:10.8.0
+trainmarks,xlarge,maplib,0.22.0,bench-maplib:0.22.0
+updates,bsbm-28480,tripletrail,commit 1a04275,
+updates,bsbm-28480,oxigraph,0.5.13,ghcr.io/oxigraph/oxigraph:0.5.13
+updates,bsbm-28480,jena,6.2.0 (Fuseki GeoSPARQL),
+updates,bsbm-28480,graphdb,10.8.0,mirror.gcr.io/ontotext/graphdb:10.8.0
+v2,large,tripletrail,commit 1a04275,
+v2,large,qlever,build ba7b74ccb0,mirror.gcr.io/adfreiburg/qlever:commit-ba7b74ccb0
+v2,large,jena,6.2.0 (Fuseki GeoSPARQL),
+v2,large,graphdb,10.8.0,mirror.gcr.io/ontotext/graphdb:10.8.0
+v2,large,postgis,3.4.2 (PostgreSQL 16.2; pgRouting 3.6.1),mirror.gcr.io/pgrouting/pgrouting:16-3.4-3.6.1
+v2,osm_norway,tripletrail,commit 1a04275,
+v2,osm_norway,qlever,build ba7b74ccb0,mirror.gcr.io/adfreiburg/qlever:commit-ba7b74ccb0
+v2,osm_norway,jena,6.2.0 (Fuseki GeoSPARQL),
+v2,osm_norway,graphdb,10.8.0,mirror.gcr.io/ontotext/graphdb:10.8.0
+v2,osm_norway,postgis,3.4.2 (PostgreSQL 16.2; pgRouting 3.6.1),mirror.gcr.io/pgrouting/pgrouting:16-3.4-3.6.1
+v2,small,tripletrail,commit 1a04275,
+v2,small,qlever,build ba7b74ccb0,mirror.gcr.io/adfreiburg/qlever:commit-ba7b74ccb0
+v2,small,jena,6.2.0 (Fuseki GeoSPARQL),
+v2,small,graphdb,10.8.0,mirror.gcr.io/ontotext/graphdb:10.8.0
+v2,small,postgis,3.4.2 (PostgreSQL 16.2; pgRouting 3.6.1),mirror.gcr.io/pgrouting/pgrouting:16-3.4-3.6.1

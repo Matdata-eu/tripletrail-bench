@@ -22,7 +22,11 @@ Files (plain CSV, no quoted fields):
                          the status "wrong answer", so it counts as not answered everywhere (#96);
                          timeout_s is the query's timeout (workload.py), whose double the headline means
                          count for a query not answered (#98)
-  rinfshapes_queries.csv RINF shapes: dataset,shape,query,control_of,engine,status,rows_ms,count_ms,rows,title
+  rinfshapes_queries.csv RINF query shapes: dataset,shape,query,control_of,engine,status,rows_ms,count_ms,rows,title
+  shacl.csv              SHACL validation: dataset,profile,engine,status,wall_s,validate_s,peak_mib,results,
+                         agrees; status is ok, wrong (its results' hash differs from the majority's, majority.py),
+                         timed out, failed or skipped; agrees is yes, no, "no majority" (the engines that
+                         finished differ and none has a majority) or empty (only one finished)
   geographica.csv        Geographica 2: engine,queries,answered,partial,timeout,error,fastest, counted as
                          run_geographica.py's report counts them
   updates.csv            update suite: dataset,engine,op,size,us_per_triple,failed (batches that failed)
@@ -31,6 +35,9 @@ Files (plain CSV, no quoted fields):
                          is the run manifest's id (empty for results without one), so that comparisons stay
                          within one run (#95); extract is the start of the SHA-256 of a scale job's OSM file
                          (empty before it was kept), and engines are compared only on the same one
+  engine_versions.csv    suite,dataset,engine,version,image: the version of each engine whose results a suite
+                         and dataset show, from the run that measured them (as provenance.csv); image is the
+                         container image (with its id or digest when the run recorded one)
 """
 import csv
 import glob
@@ -274,6 +281,183 @@ def rinfshapes(res):
     return rows
 
 
+SHACL_PROFILES = ["core", "era-local", "era"]
+
+
+def shacl(res):
+    """SHACL validation suite: one row per dataset, profile and engine (the injected-violations
+    run is the suite's report's business). The time is the whole command's (median of its runs),
+    validate_s the engine's own validation time where it logs one. An engine whose sorted result
+    keys hash differently from the majority's is "wrong" and left out of the dashboard's means."""
+    rows = []
+    for d in sorted(glob.glob(os.path.join(res, "shacl", "*", ""))):
+        ds = os.path.basename(os.path.dirname(d))
+        for profile in SHACL_PROFILES:
+            recs = {}
+            for f in glob.glob(os.path.join(d, profile, "*.json")):
+                try:
+                    r = json.load(open(f))
+                except ValueError:
+                    continue
+                if isinstance(r, dict) and r.get("engine"):
+                    recs[r["engine"]] = r
+            done = {e: r.get("results_sha256") for e, r in recs.items()
+                    if "results" in r and not r.get("timed_out") and r.get("results_sha256")}
+            bad = off_majority(done) if len(done) > 1 else set()
+            agreed = len(done) > 1 and (bad or len(set(done.values())) == 1)
+            for e in ordered(recs):
+                r = recs[e]
+                if r.get("skipped"):
+                    status = "skipped"
+                elif r.get("timed_out") or r.get("error") == "timed out":
+                    status = "timed out"
+                elif "results" not in r:
+                    status = "failed"
+                else:
+                    status = "wrong" if e in bad else "ok"
+                peak = r.get("peak_rss_bytes")
+                rows.append([ds, profile, e, status, num(r.get("wall_s")), num(r.get("validate_s")),
+                             num(peak / 2**20, 0) if peak else "", r.get("results", ""),
+                             (("no" if e in bad else "yes") if agreed else "no majority") if e in done and len(done) > 1 else ""])
+    return rows
+
+
+def image_ref(v):
+    """The image reference in an env entry, in any of the forms env.py has written: {ref, id},
+    "<id> <ref>", "Error ...: No such image: <ref>" or the bare reference; "" when none."""
+    if isinstance(v, dict):
+        return v.get("ref", "")
+    if not isinstance(v, str) or not v.strip() or v.startswith("n/a"):
+        return ""
+    return v.split()[-1]
+
+
+def image_id(v):
+    """The image's digest or id where the run recorded one, else ""."""
+    if isinstance(v, dict):
+        if v.get("digests"):
+            return v["digests"][0].split("@")[-1]
+        return v["id"] if str(v.get("id", "")).startswith("sha256:") else ""
+    if isinstance(v, str) and v.startswith("sha256:"):
+        return v.split()[0]
+    return ""
+
+
+def tag(ref):
+    t = ref.rsplit("/", 1)[-1]
+    return t.split(":", 1)[1] if ":" in t else t
+
+
+def engine_version(engine, env, commit=""):
+    """(version, image) of an engine in a run's env, "" for what the run did not record."""
+    if engine == "tripletrail":
+        c = commit or env.get("tripletrail_commit", "")
+        return (f"commit {c[:7]}" if c and not c.startswith("n/a") else ""), ""
+    if engine == "jena":
+        m = re.search(r"(\d+(?:\.\d+)+)", env.get("jena_jar", ""))
+        return (f"{m.group(1)} (Fuseki GeoSPARQL)" if m else ""), ""
+    if engine == "postgis":
+        server = env.get("postgis_server", "")
+        img = env.get("postgis_image")
+        ref = image_ref(img)
+        m = re.search(r"PostgreSQL ([\d.]+).*pgrouting ([\d.]+), postgis ([\d.]+)", server or "")
+        if m:
+            return f"{m.group(3)} (PostgreSQL {m.group(1)}; pgRouting {m.group(2)})", ref
+        m = re.fullmatch(r"(\d+)-([\d.]+)-([\d.]+)", tag(ref)) if ref else None
+        if m:
+            return f"{m.group(2)} (PostgreSQL {m.group(1)}; pgRouting {m.group(3)})", ref
+        return "", ref
+    v = env.get(f"{engine}_image")
+    ref = image_ref(v)
+    if not ref:
+        return "", ""
+    t = tag(ref)
+    if t == "latest":
+        t = "latest (build not recorded)"
+    elif t.startswith("commit-"):
+        t = f"build {t[len('commit-'):]}"
+    ident = image_id(v)
+    return t, f"{ref} {ident}".strip()
+
+
+def latest_runs(res):
+    """(suite, dataset) -> engine -> (manifest, extract): the latest ok run that measured it."""
+    latest = {}
+    for f in glob.glob(os.path.join(res, "runs", "*.json")):
+        try:
+            m = json.load(open(f))
+        except ValueError:
+            continue
+        for j in m.get("jobs", []):
+            if j.get("status") != "ok":
+                continue
+            per = latest.setdefault((j["suite"], j["dataset"]), {})
+            extract = (j.get("extract") or {}).get("sha256", "")[:12]
+            for e in j.get("engines", []):
+                if e not in per or m.get("started", "") > per[e][0].get("started", ""):
+                    per[e] = (m, extract)
+    return latest
+
+
+def engine_versions(res):
+    """Per suite, dataset and engine the version its results were measured with. The SHACL suite
+    records each engine's version in its results (its Jena is the plain distribution, not the
+    Fuseki jar); otherwise the run manifest that measured the engine (provenance.csv's run), else
+    the suite's env file."""
+    rows, seen = [], set()
+    for f in sorted(glob.glob(os.path.join(res, "shacl", "*", "*", "*.json"))):
+        ds = os.path.basename(os.path.dirname(os.path.dirname(f)))
+        try:
+            r = json.load(open(f))
+        except ValueError:
+            continue
+        e = r.get("engine") if isinstance(r, dict) else None
+        # TripleTrail's is a cargo version, not the commit the run measured: the manifest says that.
+        if not e or e == "tripletrail" or not r.get("version") or ("shacl", ds, e) in seen:
+            continue
+        seen.add(("shacl", ds, e))
+        n = re.search(r"(\d+(?:\.\d+)+)$", r["version"])
+        v = n.group(1) if n else r["version"]
+        rows.append(["shacl", ds, e, clean(f"{v} (SHACL API)" if e == "topbraid" else v), ""])
+    for (suite, ds), per in sorted(latest_runs(res).items()):
+        for e in ordered(per):
+            if (suite, ds, e) in seen:
+                continue
+            m = per[e][0]
+            v, img = engine_version(e, m.get("env", {}), m.get("commit", ""))
+            seen.add((suite, ds, e))
+            if v:
+                rows.append([suite, ds, e, clean(v), clean(img)])
+    # Results without a run manifest: the suite's env file, for the engines whose results are there.
+    for suite, pattern in [("sparqloscope", "env-*.json"), ("bsbm", "env-*.json"), ("trainmarks", "env-*.json"),
+                           ("rinfshapes", "env-*.json"), ("shacl", "env-*.json"), ("v2", "*/env.json")]:
+        for f in sorted(glob.glob(os.path.join(res, suite if suite != "v2" else "", pattern))):
+            if suite == "v2":
+                ds = os.path.basename(os.path.dirname(f))
+                folder = os.path.join(res, ds)
+                if ds in ("sparqloscope", "bsbm", "trainmarks", "rinfshapes", "shacl", "geographica", "runs", "updates"):
+                    continue
+            else:
+                ds = os.path.basename(f)[len("env-"):-5]
+                folder = os.path.join(res, suite, f"bsbm-{ds}" if suite == "bsbm" else ds)
+                if ".only-" in ds:
+                    continue
+            # The scale jobs measure bench v2's OSM datasets: their manifests stand for v2's env.
+            if any(k[:2] in ((suite, ds), ("scale" if suite == "v2" else suite, ds)) and (suite != "shacl" or k[2] == "tripletrail")
+                   for k in seen):
+                continue
+            names = " ".join(n for _, dirs, files in os.walk(folder) for n in dirs + files)
+            try:
+                env = json.load(open(f))
+            except ValueError:
+                continue
+            for e in ["tripletrail"] if suite == "shacl" else ENGINES:
+                v, img = engine_version(e, env)
+                if v and e in names:
+                    rows.append([suite, ds, e, clean(v), clean(img)])
+    return sorted(rows, key=lambda r: (r[0], r[1], ENGINES.index(r[2]) if r[2] in ENGINES else 99, r[2]))
+
+
 def geographica(res):
     """Per engine of Geographica 2: how many of its queries it answered completely, answered
     with some values unbound, timed out on or failed, and on how many its complete answer was
@@ -342,20 +526,7 @@ def provenance(res):
     results), one row per run with the engines it stands for. The run that measured the most
     engines comes first. For results without a manifest, their env file (no date, no engines)."""
     rows, seen = [], set()
-    latest = {}  # (suite, dataset) -> engine -> (manifest, the job's extract)
-    for f in glob.glob(os.path.join(res, "runs", "*.json")):
-        try:
-            m = json.load(open(f))
-        except ValueError:
-            continue
-        for j in m.get("jobs", []):
-            if j.get("status") != "ok":
-                continue
-            per = latest.setdefault((j["suite"], j["dataset"]), {})
-            extract = (j.get("extract") or {}).get("sha256", "")[:12]
-            for e in j.get("engines", []):
-                if e not in per or m.get("started", "") > per[e][0].get("started", ""):
-                    per[e] = (m, extract)
+    latest = latest_runs(res)
     for (suite, ds), per in sorted(latest.items()):
         seen.add((suite, ds))
         by_run = {}
@@ -369,7 +540,7 @@ def provenance(res):
 
     for suite, pattern, strip in [("sparqloscope", "env-*.json", "env-"), ("bsbm", "env-*.json", "env-"),
                                   ("trainmarks", "env-*.json", "env-"), ("rinfshapes", "env-*.json", "env-"),
-                                  ("v2", "*/env.json", None)]:
+                                  ("shacl", "env-*.json", "env-"), ("v2", "*/env.json", None)]:
         for f in sorted(glob.glob(os.path.join(res, suite if suite != "v2" else "", pattern))):
             if strip:
                 ds = os.path.basename(f)[len(strip):-5]
@@ -377,7 +548,7 @@ def provenance(res):
                     continue
             else:
                 ds = os.path.basename(os.path.dirname(f))
-                if ds in ("sparqloscope", "bsbm", "trainmarks", "rinfshapes", "geographica", "runs"):
+                if ds in ("sparqloscope", "bsbm", "trainmarks", "rinfshapes", "shacl", "geographica", "runs"):
                     continue
             if (suite, ds) in seen:
                 continue
@@ -413,11 +584,14 @@ def main():
     write(out, "rinfshapes_queries.csv",
           ["dataset", "shape", "query", "control_of", "engine", "status", "rows_ms", "count_ms", "rows", "title"],
           rinfshapes(res))
+    write(out, "shacl.csv", ["dataset", "profile", "engine", "status", "wall_s", "validate_s", "peak_mib", "results",
+                             "agrees"], shacl(res))
     write(out, "geographica.csv", ["engine", "queries", "answered", "partial", "timeout", "error", "fastest"],
           geographica(res))
     write(out, "updates.csv", ["dataset", "engine", "op", "size", "us_per_triple", "failed"], updates(res))
     write(out, "provenance.csv", ["suite", "dataset", "machine", "cpus", "commit", "date", "engines", "budget", "run", "extract"],
           provenance(res))
+    write(out, "engine_versions.csv", ["suite", "dataset", "engine", "version", "image"], engine_versions(res))
     print(f"dashboard files written to {out}")
 
 

@@ -62,14 +62,18 @@
       <dd>DataTreehouse/trainmarks data and queries run over HTTP; its own site times libraries in-process, so its numbers are not directly comparable.</dd>
       <dt>Spatial</dt>
       <dd>TripleTrail's own bench v2: GeoSPARQL selections, nearest neighbours, spatial joins, aggregates, linear referencing, routing and OSM queries, the same questions asked of PostGIS/pgRouting in SQL. Warm figures are medians of several runs after one cold run.</dd>
-      <dt>RINF shapes</dt>
-      <dd>Queries on public RINF data grouped by shape: facets, top-k, stars, chains, wide tables and anti-joins, each in a rows form and a count form, with ablation controls that repeat a query with patterns taken out. Warm figures are medians after a cold run and two warm-ups.</dd>
+      <dt>RINF query shapes</dt>
+      <dd>SPARQL queries on public RINF data grouped by shape: facets, top-k, stars, chains, wide tables and anti-joins, each in a rows form and a count form, with ablation controls that repeat a query with patterns taken out. Warm figures are medians after a cold run and two warm-ups.</dd>
+      <dt>SHACL validation</dt>
+      <dd>The ERA's published RINF shapes validated against RINF data by each engine, in three profiles: SHACL Core only; the ERA shapes without the few ERA marks as global, which need the whole network (ERA, local); and the shapes as published. Time is the whole command, median of three runs when under 300 s. An engine whose validation results (the sorted keys of focus node, path, constraint and severity) differ from the majority's is counted as wrong and left out of the means.</dd>
+      <dt>Engine versions</dt>
+      <dd>Each tab names the version of every engine it shows, as the run recorded it (the container image's tag, the Jena jar, the PostGIS server); the Runs tab lists them all, from <a href="data/engine_versions.csv">engine_versions.csv</a>.</dd>
     </dl>
   </details>
 </main>
 <footer class="wrap">
   <p>Engines: <a href="https://github.com/Matdata-eu/tripletrail">TripleTrail</a>, PostGIS, QLever,
-    Apache Jena, GraphDB, Oxigraph and maplib, each with the settings in
+    Apache Jena, GraphDB, Oxigraph and maplib, and for SHACL also TopBraid's SHACL API, RDF4J and pySHACL, each with the settings in
     <a href="https://github.com/Matdata-eu/tripletrail-bench/tree/main/bench/v2/engines">bench/v2/engines</a>.
     Data files: <a href="data/">data/</a> (CSV), <a href="data/summary.json">summary.json</a>.</p>
 </footer>

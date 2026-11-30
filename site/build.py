@@ -63,9 +63,10 @@ def core_version(core, commit):
     return tag if n == "0" else f"{tag}+{n}"
 
 
-def provenance_rows(results, commit, manifests_dir_files):
-    """provenance.csv of a snapshot, rewritten by today's bench/v2/dashboard.py from that
-    commit's run manifests and env files, so every snapshot names its runs the same way."""
+def provenance_rows(results, commit, manifests_dir_files, what="provenance"):
+    """provenance.csv (or, with what="engine_versions", engine_versions.csv) of a snapshot,
+    rewritten by today's bench/v2/dashboard.py from that commit's run manifests and env files,
+    so every snapshot names its runs and engine versions the same way."""
     spec = importlib.util.spec_from_file_location("dashboard", os.path.join(HERE, "..", "bench", "v2", "dashboard.py"))
     dashboard = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(dashboard)
@@ -75,7 +76,7 @@ def provenance_rows(results, commit, manifests_dir_files):
             os.makedirs(os.path.join(tmp, os.path.dirname(rel)), exist_ok=True)
             with open(os.path.join(tmp, rel), "wb") as f:
                 f.write(subprocess.run(["git", "show", f"{commit}:{n}"], capture_output=True, check=True).stdout)
-        return dashboard.provenance(tmp)
+        return getattr(dashboard, what)(tmp)
 
 
 def newest_commit(manifests):
@@ -126,6 +127,10 @@ def history(results, data, core, latest_runs):
             with open(os.path.join(out, "provenance.csv"), "w", encoding="utf-8") as f:
                 f.write("suite,dataset,machine,cpus,commit,date,engines,budget\n")
                 for row in provenance_rows(results, c, files):
+                    f.write(",".join(str(x) for x in row) + "\n")
+            with open(os.path.join(out, "engine_versions.csv"), "w", encoding="utf-8") as f:
+                f.write("suite,dataset,engine,version,image\n")
+                for row in provenance_rows(results, c, files, "engine_versions"):
                     f.write(",".join(str(x) for x in row) + "\n")
             path = f"data/v/{c[:7]}/"
         tt = newest_commit(manifests)

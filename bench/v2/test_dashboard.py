@@ -96,5 +96,62 @@ class WebsiteCsvs(unittest.TestCase):
             ["bsbm-28480", "oxigraph", "insert", 1000000, "", 1]])
 
 
+class Versions(unittest.TestCase):
+    """engine_versions.csv and shacl.csv (tripletrail-bench#137)."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        os.makedirs(os.path.join(self.dir, "runs"))
+
+    def tearDown(self):
+        shutil.rmtree(self.dir)
+
+    def test_image_entries_in_every_form_env_py_wrote(self):
+        ref = "mirror.gcr.io/ontotext/graphdb:10.8.0"
+        for v in [{"ref": ref, "id": "n/a (template parsing error)"}, ref, f"sha256:{'a' * 64} {ref}",
+                  f"Error response from daemon: No such image: {ref}"]:
+            self.assertEqual(dashboard.engine_version("graphdb", {"graphdb_image": v})[0], "10.8.0")
+        self.assertEqual(dashboard.engine_version("qlever", {"qlever_image": "x/qlever:commit-ba7b74ccb0"})[0], "build ba7b74ccb0")
+        self.assertEqual(dashboard.engine_version("qlever", {"qlever_image": "x/qlever:latest"})[0], "latest (build not recorded)")
+        self.assertEqual(dashboard.engine_version("jena", {"jena_jar": "jena-fuseki-geosparql-6.2.0.jar"})[0],
+                         "6.2.0 (Fuseki GeoSPARQL)")
+        self.assertEqual(dashboard.engine_version("postgis", {
+            "postgis_server": "PostgreSQL 16.2 (Debian) on x86_64 | pgrouting 3.6.1, postgis 3.4.2"})[0],
+            "3.4.2 (PostgreSQL 16.2; pgRouting 3.6.1)")
+        self.assertEqual(dashboard.engine_version("postgis", {"postgis_server": "n/a (no server)",
+                                                              "postgis_image": "x/pgrouting:16-3.4-3.6.1"})[0],
+                         "3.4 (PostgreSQL 16; pgRouting 3.6.1)")
+        self.assertEqual(dashboard.engine_version("oxigraph", {"oxigraph_image": "n/a (docker missing)"}), ("", ""))
+
+    def test_versions_come_from_the_run_that_measured_each_engine(self):
+        old = {"oxigraph_image": "ghcr.io/oxigraph/oxigraph:0.5.12"}
+        new = {"oxigraph_image": {"ref": "ghcr.io/oxigraph/oxigraph:0.5.13", "id": "sha256:" + "b" * 64,
+                                  "digests": ["ghcr.io/oxigraph/oxigraph@sha256:" + "c" * 64]}}
+        for run, started, env, engines in [("1", "2026-11-21", old, ["oxigraph", "tripletrail"]),
+                                           ("2", "2026-11-28", new, ["oxigraph"])]:
+            with open(os.path.join(self.dir, "runs", f"{run}.json"), "w") as f:
+                json.dump({"run": run, "started": started, "commit": "abcdef0123", "env": env,
+                           "jobs": [{"suite": "bsbm", "dataset": "2785", "status": "ok", "engines": engines}]}, f)
+        self.assertEqual(dashboard.engine_versions(self.dir), [
+            ["bsbm", "2785", "tripletrail", "commit abcdef0", ""],
+            ["bsbm", "2785", "oxigraph", "0.5.13", "ghcr.io/oxigraph/oxigraph:0.5.13 sha256:" + "c" * 64]])
+
+    def test_shacl_rows_flag_results_that_differ_from_the_majority(self):
+        d = os.path.join(self.dir, "shacl", "rinf-0076", "core")
+        os.makedirs(d)
+        for e, h, extra in [("tripletrail", "x", {}), ("jena", "x", {}), ("rdf4j", "y", {}),
+                            ("pyshacl", None, {"timed_out": True}), ("graphdb", None, {"skipped": "profile"})]:
+            r = {"engine": e, "version": f"{e} 1.0", **extra}
+            if h:
+                r.update(results=10, results_sha256=h, wall_s=2.5, peak_rss_bytes=2**30)
+            with open(os.path.join(d, f"{e}.json"), "w") as f:
+                json.dump(r, f)
+        rows = {r[2]: (r[3], r[8]) for r in dashboard.shacl(self.dir)}
+        self.assertEqual(rows, {"tripletrail": ("ok", "yes"), "jena": ("ok", "yes"), "rdf4j": ("wrong", "no"),
+                                "pyshacl": ("timed out", ""), "graphdb": ("skipped", "")})
+        self.assertEqual([r[2:4] for r in dashboard.engine_versions(self.dir)],
+                         [["jena", "1.0"], ["graphdb", "1.0"], ["pyshacl", "1.0"], ["rdf4j", "1.0"]])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -4,10 +4,10 @@
 "use strict";
 
 const OURS = "tripletrail";
-const ENGINES = ["tripletrail", "oxigraph", "qlever", "jena", "graphdb", "maplib", "postgis"];
+const ENGINES = ["tripletrail", "oxigraph", "qlever", "jena", "graphdb", "maplib", "postgis", "topbraid", "rdf4j", "pyshacl"];
 const NAMES = {
   tripletrail: "TripleTrail", oxigraph: "Oxigraph", qlever: "QLever", jena: "Jena",
-  graphdb: "GraphDB", maplib: "maplib", postgis: "PostGIS",
+  graphdb: "GraphDB", maplib: "maplib", postgis: "PostGIS", topbraid: "TopBraid", rdf4j: "RDF4J", pyshacl: "pySHACL",
 };
 const name = (e) => NAMES[e] || e;
 const color = (e) => ENGINES.includes(e) ? `var(--e-${e})` : "var(--e-other)";
@@ -293,6 +293,22 @@ function provLine(prov, suite, dataset) {
   return el("p", { class: "prov" }, "Ran on ", b(machines.join(", ")), ".", ...parts.flat());
 }
 
+// "Versions: Oxigraph 0.5.13 · QLever build ba7b74ccb0 · …" for the other engines a tab shows,
+// from engine_versions.csv: each from the run that measured it (TripleTrail's commit is in the
+// line above). suites: as runOf's, the first that has a row wins; hover for the image.
+function versionsLine(D, suites, ds, engines) {
+  const items = ordered(engines, ENGINES).filter((e) => e !== OURS).map((e) => {
+    for (const s of suites) {
+      const r = D.ver.find((x) => x.suite === s && x.dataset === ds && x.engine === e);
+      if (r) return r;
+    }
+    return null;
+  }).filter(Boolean);
+  if (!items.length) return null;
+  return el("p", { class: "prov" }, "Versions: ",
+    items.flatMap((r, i) => [i ? " · " : "", el("span", { title: r.image || null }, b(name(r.engine)), ` ${r.version}`)]), ".");
+}
+
 // ---------------------------------------------------------------------------------------------
 // Suites. Each returns {label, sizes: [[value, label]], build(size) -> nodes} or null.
 
@@ -302,8 +318,9 @@ const TM_SIZES = { medium: "Medium (98K triples)", large: "Large (1M)", xlarge: 
 const SP_SIZES = { small: "Small (0.8M, synthetic rail)", large: "Large (10.5M, synthetic rail)",
   osm_norway: "OSM Norway (1.5M)", osm_benelux: "OSM Benelux", osm_europe: "OSM Europe (1B)" };
 const RS_SIZES = { "rinf-all": "RINF, all countries" };
+const SH_SIZES = { "rinf-0076": "RINF Norway (1.7M triples)", "rinf-0080": "RINF Germany (11.8M)", "rinf-all": "RINF, all countries (43M)" };
 // The size each tab opens on: the main dataset of each suite.
-const DEFAULT_SIZE = { sparqloscope: "bsbm-2785", bsbm: "bsbm-2785", trainmarks: "large", spatial: "large", routing: "large", rinfshapes: "rinf-all" };
+const DEFAULT_SIZE = { sparqloscope: "bsbm-2785", bsbm: "bsbm-2785", trainmarks: "large", spatial: "large", routing: "large", rinfshapes: "rinf-all", shacl: "rinf-all" };
 const sizeList = (values, labels) => ordered(values, Object.keys(labels)).map((v) => [v, labels[v] || v.replace(/^bsbm-(\d+)$/, "$1 products")]);
 
 function sparqloscope(D) {
@@ -326,6 +343,7 @@ function sparqloscope(D) {
           otherRunsNote(D.prov, ["sparqloscope"], ds, rows.map((r) => r.engine)),
           "Lower is better."),
         provLine(D.prov, "sparqloscope", ds),
+        versionsLine(D, ["sparqloscope"], ds, rows.map((r) => r.engine)),
         grid("three",
           card("sq-geomean", "Geometric mean per engine", "All queries, cold, ms.",
             bars(rows.map((r) => ({ ...r, v: r.geomean_ms })), { label: (r) => `${fmt(r.v)} ms`, tip: tipLines })),
@@ -385,6 +403,7 @@ function bsbm(D) {
           otherRunsNote(D.prov, ["bsbm"], bsbmRun.ds, uniq(D.qmph.filter((r) => r.scale === scale).map((r) => r.engine))),
           "Higher is better; engines that skipped templates (marked *) are left out of this comparison."),
         provLine(D.prov, "bsbm", scale.replace(/^bsbm-/, "")),
+        versionsLine(D, ["bsbm"], bsbmRun.ds, uniq(D.qmph.filter((r) => r.scale === scale).map((r) => r.engine))),
         grid("three",
           card("bsbm-explore", "Explore", "Query mixes per hour, higher is better. * = ran without some templates; hover for why.", qmphBars("explore")),
           card("bsbm-bi", "Business intelligence", "Query mixes per hour, higher is better.", qmphBars("bi")),
@@ -474,6 +493,7 @@ function trainmarks(D) {
           otherRunsNote(D.prov, ["trainmarks"], scale, loads.map((r) => r.engine)),
           "Lower is better."),
         provLine(D.prov, "trainmarks", scale),
+        versionsLine(D, ["trainmarks"], scale, [...loads.map((r) => r.engine), ...q.map((r) => r.engine)]),
         grid("",
           card("tm-geo", "Geometric mean of query times", "Warm medians of the read queries, ms. * = did not answer all of them.",
             bars(geo.map((r) => ({ ...r, v: r.geomean_ms })), { label: (r) => `${fmt(r.v)} ms${r.answered < r.of ? " *" : ""}`,
@@ -563,6 +583,7 @@ function spatial(D) {
           otherRunsNote(D.prov, SP_SUITES, ds, engines),
           "Lower is better."),
         provLine(D.prov, "v2", ds),
+        versionsLine(D, SP_SUITES, ds, engines),
         grid("three",
           card("sp-geomean", "Geometric mean per engine", `Warm medians, ms, over the ${nCommon} every engine answered.`,
             bars(geo.map((r) => ({ ...r, v: r.geomean_ms })), { label: (r) => `${fmt(r.v)} ms`, empty: "No query every engine answered",
@@ -620,6 +641,12 @@ function routing(D) {
       const ms = (v) => v ? `${fmt(v)} ms` : "–";
       const perQuery = spOk(q).map((r) => ({ group: r.query, engine: r.engine, v: num(r.p50_ms),
         extra: num(r.cold_ms) ? ` (cold ${fmt(num(r.cold_ms))})` : "" }));
+      // Geometric means over the queries both answered (cold: both also have a cold time).
+      const geoBars = (list, key, what) => bars(list.length ? [
+        { engine: OURS, v: gmean(list.map((r) => r[`t_${key}`])), n: list.length },
+        { engine: "postgis", v: gmean(list.map((r) => r[`p_${key}`])), n: list.length },
+      ] : [], { label: (r) => `${fmt(r.v)} ms`, empty: "No query both answered",
+        tip: (r) => [[null, `Geometric mean, ${what}`, `${fmt(r.v)} ms`], [null, "Over queries", String(r.n)]] });
       return [
         el("p", { class: "lead" },
           "TripleTrail's routing functions against PostGIS with pgRouting, on the same track graph and the same route pairs; the RDF engines have no routing. ",
@@ -631,6 +658,12 @@ function routing(D) {
           "TripleTrail builds a named network once, on the first routing query after a restart, and keeps it in memory: that build is in TripleTrail's cold time, not in its warm times. ",
           "route_ch uses contraction hierarchies, which pgRouting does not have; it has no pgRouting time."),
         provLine(D.prov, "v2", ds),
+        versionsLine(D, SP_SUITES, ds, ["postgis"]),
+        grid("",
+          card("rt-geo-warm", "Geometric mean, warm", `Warm medians, ms, over the ${plural(both.length, "query", "queries")} both answered. pgRouting stands for PostGIS with pgRouting.`,
+            geoBars(both, "warm", "warm")),
+          card("rt-geo-cold", "Geometric mean, cold first run", `Cold first runs, ms, over the ${plural(bc.length, "query", "queries")} both answered. TripleTrail's includes building the network.`,
+            geoBars(bc, "cold", "cold"))),
         card("rt-table", "Per query", "Warm median and cold first run, ms. The ratio compares the warm medians.",
           table(rows, [
             { label: "Query", l: true, get: (r) => r.query },
@@ -647,7 +680,7 @@ function routing(D) {
   };
 }
 
-// RINF shapes: the suite's queries grouped by shape, each ablation control right after the
+// RINF query shapes: the suite's queries grouped by shape, each ablation control right after the
 // query it controls.
 const RS_SHAPES = {
   facet: "Facet over a big class", topk: "Top-k over a star", star: "Star with combined filters",
@@ -673,7 +706,7 @@ function rsQueries(q) {
 function rinfshapes(D) {
   if (!D.rs.length) return null;
   return {
-    id: "rinfshapes", label: "RINF shapes", toggleLabel: "Dataset",
+    id: "rinfshapes", label: "RINF query shapes", toggleLabel: "Dataset",
     sizes: sizeList(D.rs.map((r) => r.dataset), RS_SIZES),
     build(ds) {
       const q = D.rs.filter((r) => r.dataset === ds);
@@ -709,6 +742,10 @@ function rinfshapes(D) {
           nDiffer ? ["The engines return different rows on ", b(plural(nDiffer, "query", "queries")), " (flagged in the table). "] : null,
           "Lower is better."),
         provLine(D.prov, "rinfshapes", ds),
+        versionsLine(D, ["rinfshapes"], ds, engines),
+        card("rs-geomean", "Geometric mean per engine", `Warm medians of the rows form, ms, over the ${plural(common.length, "query", "queries")} every engine answered.`,
+          bars(geo, { label: (r) => `${fmt(r.v)} ms`, empty: "No query every engine answered",
+            tip: (r) => [[null, "Geometric mean", `${fmt(r.v)} ms`], [null, "Over queries", String(r.n)]] })),
         card("rs-queries", "Time per query", "Warm median of the rows form, ms, log scale; hover for the count form. ↳ marks an ablation control, under the query it repeats with patterns taken out.",
           dots(perQuery, uniq(queries.map(label)), "ms")),
         card("rs-table", "Rows and count form per query", "Warm medians, ms: the rows form (the answer as a client gets it) / the count form (the same solutions counted on the server). * = the two forms count different solutions.",
@@ -722,6 +759,67 @@ function rinfshapes(D) {
                 : (rowsOf(r.query)[0] ? Number(rowsOf(r.query)[0].rows).toLocaleString("en") : "–"),
               cls: (r) => differ(r.query) ? "down" : null },
           ])),
+      ];
+    },
+  };
+}
+
+// SHACL validation: the ERA RINF shapes, three profiles per dataset. An engine's mean is over
+// the profiles it validated with the majority's results; the lead compares only engines that
+// did all of them.
+const SH_PROFILES = { core: "SHACL Core", "era-local": "ERA shapes, local", era: "ERA shapes, as published" };
+function shacl(D) {
+  if (!D.sh.length) return null;
+  return {
+    id: "shacl", label: "SHACL validation", toggleLabel: "Dataset",
+    sizes: sizeList(D.sh.map((r) => r.dataset), SH_SIZES),
+    build(ds) {
+      const q = D.sh.filter((r) => r.dataset === ds);
+      const engines = ordered(q.map((r) => r.engine), ENGINES);
+      const profiles = ordered(q.map((r) => r.profile), Object.keys(SH_PROFILES));
+      const ok = q.filter((r) => r.status === "ok" && num(r.wall_s));
+      const geo = inOrder(engines.map((e) => {
+        const rs = ok.filter((r) => r.engine === e);
+        return { engine: e, v: gmean(rs.map((r) => num(r.wall_s))), n: rs.length, of: profiles.length,
+          mem: Math.max(0, ...rs.map((r) => num(r.peak_mib) || 0)) / 1024 || null };
+      }).filter((r) => r.v != null));
+      const cell = (p, e) => q.find((r) => r.profile === p && r.engine === e);
+      const wrong = q.filter((r) => r.status === "wrong");
+      const split = profiles.filter((p) => q.some((r) => r.profile === p && r.agrees === "no majority"));
+      const time = (r) => {
+        if (!r) return "–";
+        if (r.status === "ok") return `${fmt(num(r.wall_s))} s`;
+        if (r.status === "wrong") return `${fmt(num(r.wall_s))} s, wrong`;
+        return r.status;
+      };
+      const perProfile = ok.map((r) => ({ group: SH_PROFILES[r.profile] || r.profile, engine: r.engine, v: num(r.wall_s),
+        extra: [num(r.validate_s) ? ` (validation ${fmt(num(r.validate_s))} s)` : "", num(r.peak_mib) ? `, ${fmt(num(r.peak_mib) / 1024)} GiB` : ""].join("") }));
+      return [
+        el("p", { class: "lead" },
+          versus(geo.filter((r) => r.n === r.of), { field: "v", unit: "s", what: `Geometric mean of the validation times over the ${plural(profiles.length, "profile", "profiles")}:`,
+            run: { prov: D.prov, suites: ["shacl"], ds } }),
+          otherRunsNote(D.prov, ["shacl"], ds, engines),
+          wrong.length ? ["Results that differ from the majority's, left out of the means: ",
+            wrong.flatMap((r, i) => [i ? ", " : "", `${name(r.engine)} (${SH_PROFILES[r.profile] || r.profile})`]), ". "] : null,
+          split.length ? ["On ", split.map((p) => SH_PROFILES[p] || p).join(" and "), " the engines that finished report different sets of results and none has a majority, so they are compared as they are; the ",
+            el("a", { href: "https://github.com/Matdata-eu/tripletrail-bench/blob/main/bench/v2/results/shacl/report.md", text: "suite's report" }), " has every count. "] : null,
+          "Lower is better."),
+        provLine(D.prov, "shacl", ds),
+        versionsLine(D, ["shacl"], ds, engines),
+        grid("",
+          card("sh-geomean", "Geometric mean per engine", "Whole validation command, seconds, over the profiles each engine validated right. * = not all of them.",
+            bars(geo, { label: (r) => `${fmt(r.v)} s${r.n < r.of ? " *" : ""}`,
+              tip: (r) => [[null, "Geometric mean", `${fmt(r.v)} s`], [null, "Profiles", `${r.n} of ${r.of}`]] })),
+          card("sh-memory", "Peak memory", "Largest peak resident memory over those profiles, GiB.",
+            bars(geo.map((r) => ({ ...r, v: r.mem })), { label: (r) => `${fmt(r.v)} GiB` }))),
+        card("sh-table", "Per profile", "Seconds; wrong = results differ from the majority's. Not run: left out of this dataset by the run's profile.",
+            table(engines.map((e) => ({ engine: e })), [
+              { label: "Engine", l: true, get: (r) => name(r.engine) },
+              ...profiles.map((p) => ({ label: SH_PROFILES[p] || p, get: (r) => time(cell(p, r.engine)).replace("skipped", "not run"),
+                cls: (r) => (cell(p, r.engine) || {}).status === "wrong" ? "down" : null })),
+            ])),
+        card("sh-profiles", "Time per profile", "Whole validation command, seconds, log scale; hover for the engine's own validation time and peak memory.",
+          dots(perProfile, profiles.map((p) => SH_PROFILES[p] || p), "s")),
       ];
     },
   };
@@ -743,7 +841,7 @@ const SUITES = {
   spatial_queries_p50_ms: ["Spatial, query time", "spatial", (d) => d],
   spatial_load_s: ["Spatial, load", "spatial", (d) => d],
 };
-const LABELS = { sparqloscope: SQ_SIZES, bsbm: BSBM_SIZES, trainmarks: TM_SIZES, spatial: SP_SIZES, rinfshapes: RS_SIZES };
+const LABELS = { sparqloscope: SQ_SIZES, bsbm: BSBM_SIZES, trainmarks: TM_SIZES, spatial: SP_SIZES, rinfshapes: RS_SIZES, shacl: SH_SIZES };
 
 // Splits an engine map into those of TripleTrail's run and other_runs: {engine: {date}} (#95).
 function splitRuns(D, suites, ds, others) {
@@ -864,6 +962,12 @@ function runs(D) {
         { label: "Budget per engine", l: true, get: (r) => r.budget || "unequal (before #94)" },
         { label: "OSM extract (SHA-256)", l: true, get: (r) => r.extract || "–" },
       ])) : null,
+    D.ver.length ? card("versions", "Engine versions", "The version of each engine whose results a suite and dataset show, as the run that measured them recorded it; hover for the container image.",
+      table(D.ver, [
+        { label: "Suite", l: true, get: (r) => r.suite }, { label: "Dataset", l: true, get: (r) => r.dataset },
+        { label: "Engine", l: true, get: (r) => name(r.engine) },
+        { label: "Version", l: true, get: (r) => el("span", { title: r.image || null, text: r.version }) },
+      ])) : null,
   ];
 }
 
@@ -921,18 +1025,19 @@ async function chooseVersion() {
 
 async function main() {
   await chooseVersion();
-  const [summary, sq, cats, qmph, aqet, tload, tq, sload, squeries, rs, prov, runList] = await Promise.all([
+  const [summary, sq, cats, qmph, aqet, tload, tq, sload, squeries, rs, sh, prov, ver, runList] = await Promise.all([
     load("summary.json"), load("summary.csv"), load("categories.csv"), load("bsbm_qmph.csv"), load("bsbm_aqet.csv"),
     load("trainmarks_load.csv"), load("trainmarks_queries.csv"), load("spatial_load.csv"),
-    load("spatial_queries.csv"), load("rinfshapes_queries.csv"), load("provenance.csv"), load("runs.json"),
+    load("spatial_queries.csv"), load("rinfshapes_queries.csv"), load("shacl.csv"), load("provenance.csv"),
+    load("engine_versions.csv"), load("runs.json"),
   ]);
-  const D = { sq, cats, qmph, aqet, tload, tq, sload, squeries, rs, prov, runs: runList };
+  const D = { sq, cats, qmph, aqet, tload, tq, sload, squeries, rs, sh, prov, ver, runs: runList };
 
-  const legendEngines = ordered([sq, qmph, tload, sload, squeries, rs].flat().map((r) => r.engine).filter(Boolean), ENGINES);
+  const legendEngines = ordered([sq, qmph, tload, sload, squeries, rs, sh].flat().map((r) => r.engine).filter(Boolean), ENGINES);
   document.getElementById("legend").append(...legendEngines.map((e) =>
     el("li", { class: e === OURS ? "ours" : null }, el("span", { class: "sw", style: `background:${color(e)}` }), name(e))));
 
-  const suites = [sparqloscope(D), bsbm(D), trainmarks(D), spatial(D), routing(D), rinfshapes(D)].filter(Boolean);
+  const suites = [sparqloscope(D), bsbm(D), trainmarks(D), spatial(D), routing(D), rinfshapes(D), shacl(D)].filter(Boolean);
   const tabs = [];
   const ov = summary && summary.suites ? overview(summary, D) : null;
   if (ov) tabs.push({ id: "overview", label: "Overview", build: () => ov });
