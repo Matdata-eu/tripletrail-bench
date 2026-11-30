@@ -7,31 +7,7 @@
   {
    "phase": "cold",
    "index": 0,
-   "ms": 55.31,
-   "ok": true,
-   "rows": 1,
-   "result": {
-    "values": [
-     13282488.070671627
-    ]
-   }
-  },
-  {
-   "phase": "warmup",
-   "index": 1,
-   "ms": 51.795,
-   "ok": true,
-   "rows": 1,
-   "result": {
-    "values": [
-     13282488.070671648
-    ]
-   }
-  },
-  {
-   "phase": "warmup",
-   "index": 2,
-   "ms": 51.414,
+   "ms": 65.06,
    "ok": true,
    "rows": 1,
    "result": {
@@ -41,33 +17,9 @@
    }
   },
   {
-   "phase": "warm",
-   "index": 3,
-   "ms": 50.946,
-   "ok": true,
-   "rows": 1,
-   "result": {
-    "values": [
-     13282488.07067163
-    ]
-   }
-  },
-  {
-   "phase": "warm",
-   "index": 4,
-   "ms": 52.04,
-   "ok": true,
-   "rows": 1,
-   "result": {
-    "values": [
-     13282488.07067161
-    ]
-   }
-  },
-  {
-   "phase": "warm",
-   "index": 5,
-   "ms": 52.678,
+   "phase": "warmup",
+   "index": 1,
+   "ms": 59.58,
    "ok": true,
    "rows": 1,
    "result": {
@@ -77,39 +29,87 @@
    }
   },
   {
-   "phase": "warm",
-   "index": 6,
-   "ms": 51.709,
+   "phase": "warmup",
+   "index": 2,
+   "ms": 58.885,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     13282488.070671614
+     13282488.070671652
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 3,
+   "ms": 48.187,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     13282488.070671644
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 4,
+   "ms": 47.92,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     13282488.070671672
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 5,
+   "ms": 63.131,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     13282488.070671653
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 6,
+   "ms": 49.138,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     13282488.070671648
     ]
    }
   },
   {
    "phase": "warm",
    "index": 7,
-   "ms": 52.515,
+   "ms": 48.659,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     13282488.070671622
+     13282488.070671655
     ]
    }
   }
  ],
  "status": "ok",
- "cold_ms": 55.31,
+ "cold_ms": 65.06,
  "warm": {
   "n": 5,
-  "p50_ms": 52.04,
-  "p95_ms": 52.678,
-  "min_ms": 50.946,
-  "max_ms": 52.678,
-  "mean_ms": 51.978
+  "p50_ms": 48.659,
+  "p95_ms": 63.131,
+  "min_ms": 47.92,
+  "max_ms": 63.131,
+  "mean_ms": 51.407
  },
  "dataset": "small",
  "rss_after": "299 MiB (sum over backends, shared buffers counted per process)"
