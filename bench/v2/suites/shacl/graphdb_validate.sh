@@ -10,7 +10,8 @@
 # conform, 0 when it does, 2 on an error. Env: GRAPHDB_IMAGE, GRAPHDB_HEAP (default 8g), JAVA_STACK (default 1g).
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
-IMAGE=${GRAPHDB_IMAGE:-mirror.gcr.io/ontotext/graphdb:10.8.0}
+. "$HERE/../../versions.env"
+IMAGE=${GRAPHDB_IMAGE:-mirror.gcr.io/ontotext/graphdb:$GRAPHDB_VERSION}
 HEAP=${GRAPHDB_HEAP:-8g}
 NAME=shacl-graphdb
 PORT=${GRAPHDB_PORT:-7201}

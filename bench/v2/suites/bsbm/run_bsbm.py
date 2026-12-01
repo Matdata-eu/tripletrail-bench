@@ -37,7 +37,7 @@ USECASES = {"explore": "explore", "bi": "bi", "update": "exploreAndUpdate"}
 # The test driver asks for RDF/XML for DESCRIBE (explore Q9) and CONSTRUCT (Q12), which QLever
 # does not serve (HTTP 406): QLever runs the mixes without them, so its QMpH is not comparable.
 # maplib's endpoint (engines/maplib_server.py) answers CONSTRUCT as N-Triples and has no
-# DESCRIBE, so it runs the explore mixes without them too. maplib (still 0.22.0) also rejects BI Q5
+# DESCRIBE, so it runs the explore mixes without them too. maplib 0.22.0 also rejected BI Q5 (not rechecked on later releases)
 # ("Tried grouping on a variable `?country` that is not defined in the inner query": the query
 # groups by a variable its subquery does not bind, which SPARQL allows).
 # Per engine and use case: (query numbers to leave out, note).

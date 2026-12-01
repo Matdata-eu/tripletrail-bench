@@ -51,6 +51,11 @@ on:
         description: "Hetzner only: an extra volume of this many GB for the work directory (0 for none; a run with OSM Europe gets 600 when left at 0)"
         required: false
         default: "0"
+      stale_versions_ok:
+        description: "Run even when an engine pin in bench/v2/versions.env is not the latest release (say why in the run)"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -66,6 +71,24 @@ jobs:
       core_sha: ${{ steps.ref.outputs.sha }}
     steps:
       - run: echo "approved by ${{ github.actor }}"
+      # Every engine runs its latest release (tripletrail-bench#140): check the pins before a
+      # server is rented.
+      - uses: actions/checkout@v4
+      - name: Check that every engine pin is the latest release
+        env:
+          STALE_OK: ${{ inputs.stale_versions_ok }}
+        run: |
+          set -uo pipefail
+          python3 bench/v2/check_versions.py --markdown | tee -a "$GITHUB_STEP_SUMMARY"
+          rc=${PIPESTATUS[0]}
+          if [ "$rc" != 0 ]; then
+            if [ "$STALE_OK" = true ]; then
+              echo "::warning::an engine pin is not the latest release; running anyway (stale_versions_ok)"
+            else
+              echo "::error::an engine pin is not the latest release: bump bench/v2/versions.env (check_versions.py --write), or rerun with stale_versions_ok"
+              exit 1
+            fi
+          fi
       # actions/checkout fetches a tag, a branch or a full commit id, but not a short one
       # (e36d3ba), so resolve core_ref here, before a server is rented: a ref that does not
       # exist fails now instead of on the server.
@@ -226,9 +249,10 @@ jobs:
           echo "TripleTrail ${{ inputs.core_ref }} = $(git rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Fetch the Jena jar
         run: |
+          . bench/v2/versions.env
           mkdir -p "$BENCH_WORK/jena"
-          f="$BENCH_WORK/jena/jena-fuseki-geosparql-6.2.0.jar"
-          [ -f "$f" ] || curl -sSfL -o "$f" https://repo1.maven.org/maven2/org/apache/jena/jena-fuseki-geosparql/6.2.0/jena-fuseki-geosparql-6.2.0.jar
+          f="$BENCH_WORK/jena/jena-fuseki-geosparql-$JENA_VERSION.jar"
+          [ -f "$f" ] || curl -sSfL -o "$f" "https://repo1.maven.org/maven2/org/apache/jena/jena-fuseki-geosparql/$JENA_VERSION/jena-fuseki-geosparql-$JENA_VERSION.jar"
       - name: Fetch the pinned inputs (OSM Norway, Geographica 2)
         if: inputs.suite == 'all' || inputs.suite == 'v2' || inputs.suite == 'geographica'
         env:

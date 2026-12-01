@@ -62,7 +62,7 @@ class ImageRecords(unittest.TestCase):
         shutil.rmtree(self.dir)
 
     def test_the_docker_io_fallback_is_found_with_its_digest(self):
-        r = env.image(env.QLEVER_IMAGE)
+        r = env.image("mirror.gcr.io/adfreiburg/qlever:commit-ba7b74ccb0")
         self.assertEqual(r["ref"], "docker.io/adfreiburg/qlever:commit-ba7b74ccb0")
         self.assertEqual(r["id"], "sha256:22ba")
         self.assertEqual(r["digests"], ["docker.io/adfreiburg/qlever@sha256:22bada"])
@@ -76,9 +76,11 @@ class ImageRecords(unittest.TestCase):
         self.assertEqual(r["id"], "not pulled")
         self.assertEqual(r["base"]["ref"], "mirror.gcr.io/library/python:3.12-slim")
 
-    def test_qlever_is_pinned_the_same_in_its_engine_script(self):
+    def test_qlever_is_pinned_from_versions_env_like_its_engine_script(self):
         with open(os.path.join(HERE, "engines", "qlever.sh")) as f:
-            self.assertIn("QLEVER_IMAGE:-" + env.QLEVER_IMAGE + "}", f.read())
+            self.assertIn("QLEVER_IMAGE:-mirror.gcr.io/adfreiburg/qlever:$QLEVER_BUILD}", f.read())
+        if "QLEVER_BUILD" not in os.environ:
+            self.assertEqual(env.QLEVER_IMAGE, "mirror.gcr.io/adfreiburg/qlever:" + env.read_versions()["QLEVER_BUILD"])
         self.assertNotIn(":latest", env.QLEVER_IMAGE)
 
 
