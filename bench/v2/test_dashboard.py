@@ -111,6 +111,8 @@ class Versions(unittest.TestCase):
         for v in [{"ref": ref, "id": "n/a (template parsing error)"}, ref, f"sha256:{'a' * 64} {ref}",
                   f"Error response from daemon: No such image: {ref}"]:
             self.assertEqual(dashboard.engine_version("graphdb", {"graphdb_image": v})[0], "10.8.0")
+            self.assertEqual(dashboard.engine_version("graphdb", {"graphdb_image": v, "graphdb_note": "Free licence: 1 CPU core"})[0],
+                             "10.8.0 (Free licence: 1 CPU core)")
         self.assertEqual(dashboard.engine_version("qlever", {"qlever_image": "x/qlever:commit-ba7b74ccb0"})[0], "build ba7b74ccb0")
         self.assertEqual(dashboard.engine_version("qlever", {"qlever_image": "x/qlever:latest"})[0], "latest (build not recorded)")
         self.assertEqual(dashboard.engine_version("jena", {"jena_jar": "jena-fuseki-geosparql-6.2.0.jar"})[0],
