@@ -6,7 +6,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*)
     AS ?count) WHERE { ?s era:hasEmergencyPlan ?o1 . ?s rdf:type ?o2 }'
   runtime_info:
-    client_time: 0.010746315998403588
+    client_time: 0.016967090999969514
   result_size: 1
   results:
   - - '3896'
@@ -16,7 +16,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*)
     AS ?count) WHERE { ?s rdf:type ?o1 . ?s era:hasEmergencyPlan ?o2 }'
   runtime_info:
-    client_time: 0.006037418999767397
+    client_time: 0.012423279000358889
   result_size: 1
   results:
   - - '3896'
@@ -26,7 +26,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*)
     AS ?count) WHERE { ?s rdf:type ?o1 . ?s era:hasTopoCoordinate ?o2 }'
   runtime_info:
-    client_time: 0.006460288001107983
+    client_time: 0.013957836999907158
   result_size: 1
   results:
   - - '108276'
@@ -36,7 +36,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
     SELECT (COUNT(*) AS ?count) WHERE { ?s rdfs:label ?o1 . ?s rdf:type ?o2 }'
   runtime_info:
-    client_time: 0.007905409998784307
+    client_time: 0.016927271000895416
   result_size: 1
   results:
   - - '257569'
@@ -46,7 +46,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
     SELECT (COUNT(*) AS ?count) WHERE { ?s rdfs:label ?o1 . ?s rdf:type ?o2 }'
   runtime_info:
-    client_time: 0.007557172000815626
+    client_time: 0.018303988999832654
   result_size: 1
   results:
   - - '257569'
@@ -56,7 +56,7 @@ queries:
   sparql: 'PREFIX geo: <http://www.opengis.net/ont/geosparql#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*) AS
     ?count) WHERE { ?s era:hasSequence ?o1 . ?s geo:hasGeometry ?o2 }'
   runtime_info:
-    client_time: 0.004561657002341235
+    client_time: 0.009049263997439994
   result_size: 1
   results:
   - - '4349'
@@ -67,7 +67,7 @@ queries:
     PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*) AS ?count) WHERE { ?s rdfs:label ?o1 . ?s rdf:type ?o2 . ?s
     era:validity ?o3 . }'
   runtime_info:
-    client_time: 0.010842526000487851
+    client_time: 0.02217989199925796
   result_size: 1
   results:
   - - '256760'
@@ -77,7 +77,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*)
     AS ?count) WHERE { ?a era:hasTopoCoordinate ?b . ?b era:onLinearElement ?c . ?c rdf:type ?d . }'
   runtime_info:
-    client_time: 0.011222934001125395
+    client_time: 0.02349404000051436
   result_size: 1
   results:
   - - '209316'
@@ -92,7 +92,7 @@ queries:
     ?o19 . ?s era:hasExternalCleaning ?o20 . ?s era:hasWaterRestocking ?o21 . ?s era:hasToiletDischarge ?o22 . ?s <http://www.w3.org/2006/time#hasBeginning>
     ?o23 . ?s <http://www.w3.org/2006/time#inXSDDateTimeStamp> ?o24 . }'
   runtime_info:
-    client_time: 0.01620519900097861
+    client_time: 0.03963038399888319
   result_size: 1
   results:
   - - '0'
@@ -108,7 +108,7 @@ queries:
     ?v23 . ?v23 <http://www.w3.org/2006/time#hasBeginning> ?v24 . ?v24 <http://www.w3.org/2006/time#inXSDDateTimeStamp> ?v25
     . }'
   runtime_info:
-    client_time: 0.009214313999109436
+    client_time: 0.026242126001307042
   result_size: 1
   results:
   - - '0'
@@ -118,7 +118,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*)
     AS ?count) WHERE { ?s era:hasEmergencyPlan ?o1 OPTIONAL { ?s rdf:type ?o2 } }'
   runtime_info:
-    client_time: 0.005073813998023979
+    client_time: 0.009746482999617001
   result_size: 1
   results:
   - - '3896'
@@ -128,7 +128,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*)
     AS ?count) WHERE { ?s rdf:type ?o1 OPTIONAL { ?s era:hasEmergencyPlan ?o2 } }'
   runtime_info:
-    client_time: 0.006614796999201644
+    client_time: 0.011814380002761027
   result_size: 1
   results:
   - - '528699'
@@ -138,7 +138,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*)
     AS ?count) WHERE { ?s rdf:type ?o1 OPTIONAL { ?s era:hasTopoCoordinate ?o2 } }'
   runtime_info:
-    client_time: 0.007270374000654556
+    client_time: 0.015231383000354981
   result_size: 1
   results:
   - - '528699'
@@ -148,7 +148,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
     SELECT (COUNT(*) AS ?count) WHERE { ?s rdfs:label ?o1 . OPTIONAL { ?s rdf:type ?o2 } }'
   runtime_info:
-    client_time: 0.007414972998958547
+    client_time: 0.014447985002334462
   result_size: 1
   results:
   - - '257569'
@@ -158,7 +158,7 @@ queries:
   sparql: 'PREFIX geo: <http://www.opengis.net/ont/geosparql#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*) AS
     ?count) WHERE { ?s era:hasSequence ?o1 . OPTIONAL { ?s geo:hasGeometry ?o2 } }'
   runtime_info:
-    client_time: 0.004825336000067182
+    client_time: 0.009964482000214048
   result_size: 1
   results:
   - - '24234'
@@ -168,7 +168,7 @@ queries:
   sparql: 'PREFIX geo: <http://www.opengis.net/ont/geosparql#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*) AS
     ?count) WHERE { ?s geo:hasGeometry ?o1 . OPTIONAL { ?s era:hasSequence ?o2 } }'
   runtime_info:
-    client_time: 0.004382518000056734
+    client_time: 0.01031166200118605
   result_size: 1
   results:
   - - '67438'
@@ -179,7 +179,7 @@ queries:
     PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*) AS ?count) WHERE { ?s rdfs:label ?o1 . ?s rdf:type ?o2 . OPTIONAL
     { ?s era:validity ?o3 . } }'
   runtime_info:
-    client_time: 0.009651021002355264
+    client_time: 0.019158667000738205
   result_size: 1
   results:
   - - '257569'
@@ -190,7 +190,7 @@ queries:
     PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*) AS ?count) WHERE { ?s rdfs:label ?o1 . OPTIONAL { ?s rdf:type
     ?o2 . ?s era:validity ?o3 . } }'
   runtime_info:
-    client_time: 0.009360883002955234
+    client_time: 0.018858008003007853
   result_size: 1
   results:
   - - '257569'
@@ -200,7 +200,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*)
     AS ?count) WHERE { ?a era:hasTopoCoordinate ?b . ?b era:onLinearElement ?c . OPTIONAL { ?c rdf:type ?d . } }'
   runtime_info:
-    client_time: 0.011126924000564031
+    client_time: 0.023016931998427026
   result_size: 1
   results:
   - - '209316'
@@ -210,7 +210,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*)
     AS ?count) WHERE { ?a era:hasTopoCoordinate ?b . OPTIONAL { ?b era:onLinearElement ?c . ?c rdf:type ?d . } }'
   runtime_info:
-    client_time: 0.011462312999356072
+    client_time: 0.024935317000199575
   result_size: 1
   results:
   - - '209316'
@@ -220,7 +220,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*)
     AS ?count) WHERE { ?s era:hasEmergencyPlan ?o1 MINUS { ?s rdf:type ?o2 } }'
   runtime_info:
-    client_time: 0.004837155996938236
+    client_time: 0.013459287001751363
   result_size: 1
   results:
   - - '0'
@@ -230,7 +230,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*)
     AS ?count) WHERE { ?s rdf:type ?o1 MINUS { ?s era:hasEmergencyPlan ?o2 } }'
   runtime_info:
-    client_time: 0.005768331000581384
+    client_time: 0.011464950999652501
   result_size: 1
   results:
   - - '524803'
@@ -240,7 +240,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*)
     AS ?count) WHERE { ?s rdf:type ?o1 MINUS { ?s era:hasTopoCoordinate ?o2 } }'
   runtime_info:
-    client_time: 0.005731500998081174
+    client_time: 0.012763417998939985
   result_size: 1
   results:
   - - '420423'
@@ -250,7 +250,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
     SELECT (COUNT(*) AS ?count) WHERE { ?s rdfs:label ?o1 . MINUS { ?s rdf:type ?o2 } }'
   runtime_info:
-    client_time: 0.005336232999979984
+    client_time: 0.011000071001035394
   result_size: 1
   results:
   - - '0'
@@ -260,7 +260,7 @@ queries:
   sparql: 'PREFIX geo: <http://www.opengis.net/ont/geosparql#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*) AS
     ?count) WHERE { ?s era:hasSequence ?o1 . MINUS { ?s geo:hasGeometry ?o2 } }'
   runtime_info:
-    client_time: 0.003990821001934819
+    client_time: 0.008595205999881728
   result_size: 1
   results:
   - - '19885'
@@ -270,7 +270,7 @@ queries:
   sparql: 'PREFIX geo: <http://www.opengis.net/ont/geosparql#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*) AS
     ?count) WHERE { ?s geo:hasGeometry ?o1 . MINUS { ?s era:hasSequence ?o2 } }'
   runtime_info:
-    client_time: 0.00449032799951965
+    client_time: 0.010156103002373129
   result_size: 1
   results:
   - - '63089'
@@ -281,7 +281,7 @@ queries:
     PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*) AS ?count) WHERE { ?s rdfs:label ?o1 . ?s rdf:type ?o2 . MINUS
     { ?s era:validity ?o3 . } }'
   runtime_info:
-    client_time: 0.00780058099917369
+    client_time: 0.0169971909999731
   result_size: 1
   results:
   - - '809'
@@ -292,7 +292,7 @@ queries:
     PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*) AS ?count) WHERE { ?s rdfs:label ?o1 . MINUS { ?s rdf:type ?o2
     . ?s era:validity ?o3 . } }'
   runtime_info:
-    client_time: 0.007008335000136867
+    client_time: 0.014542004999384517
   result_size: 1
   results:
   - - '809'
@@ -302,7 +302,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*)
     AS ?count) WHERE { ?a era:hasTopoCoordinate ?b . ?b era:onLinearElement ?c . MINUS { ?c rdf:type ?d . } }'
   runtime_info:
-    client_time: 0.00644877800004906
+    client_time: 0.01477704499848187
   result_size: 1
   results:
   - - '0'
@@ -312,7 +312,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*)
     AS ?count) WHERE { ?a era:hasTopoCoordinate ?b . MINUS { ?b era:onLinearElement ?c . ?c rdf:type ?d . } }'
   runtime_info:
-    client_time: 0.008423767998465337
+    client_time: 0.017502239999885205
   result_size: 1
   results:
   - - '0'
@@ -322,7 +322,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*)
     AS ?count) WHERE { ?s era:hasEmergencyPlan ?o1 FILTER EXISTS { ?s rdf:type ?o2 } }'
   runtime_info:
-    client_time: 0.006081588999222731
+    client_time: 0.01276659799987101
   result_size: 1
   results:
   - - '974'
@@ -332,7 +332,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*)
     AS ?count) WHERE { ?s rdf:type ?o1 FILTER EXISTS { ?s era:hasEmergencyPlan ?o2 } }'
   runtime_info:
-    client_time: 0.00755659200149239
+    client_time: 0.01553721299933386
   result_size: 1
   results:
   - - '3896'
@@ -342,7 +342,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*)
     AS ?count) WHERE { ?s rdf:type ?o1 FILTER EXISTS { ?s era:hasTopoCoordinate ?o2 } }'
   runtime_info:
-    client_time: 0.010291647999110864
+    client_time: 0.022203071999683743
   result_size: 1
   results:
   - - '108276'
@@ -352,7 +352,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
     SELECT (COUNT(*) AS ?count) WHERE { ?s rdfs:label ?o1 . FILTER EXISTS { ?s rdf:type ?o2 } }'
   runtime_info:
-    client_time: 0.009929660001944285
+    client_time: 0.021564361999480752
   result_size: 1
   results:
   - - '66074'
@@ -362,7 +362,7 @@ queries:
   sparql: 'PREFIX geo: <http://www.opengis.net/ont/geosparql#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*) AS
     ?count) WHERE { ?s era:hasSequence ?o1 . FILTER EXISTS { ?s geo:hasGeometry ?o2 } }'
   runtime_info:
-    client_time: 0.00611326999933226
+    client_time: 0.011475139999674866
   result_size: 1
   results:
   - - '4349'
@@ -372,7 +372,7 @@ queries:
   sparql: 'PREFIX geo: <http://www.opengis.net/ont/geosparql#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*) AS
     ?count) WHERE { ?s geo:hasGeometry ?o1 . FILTER EXISTS { ?s era:hasSequence ?o2 } }'
   runtime_info:
-    client_time: 0.0063895480016071815
+    client_time: 0.013348306998523185
   result_size: 1
   results:
   - - '4349'
@@ -383,7 +383,7 @@ queries:
     PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*) AS ?count) WHERE { ?s rdfs:label ?o1 . ?s rdf:type ?o2 . FILTER
     EXISTS { ?s era:validity ?o3 . } }'
   runtime_info:
-    client_time: 0.01356262199988123
+    client_time: 0.029411640000034822
   result_size: 1
   results:
   - - '256760'
@@ -394,7 +394,7 @@ queries:
     PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*) AS ?count) WHERE { ?s rdfs:label ?o1 . FILTER EXISTS { ?s rdf:type
     ?o2 . ?s era:validity ?o3 . } }'
   runtime_info:
-    client_time: 0.011893769999005599
+    client_time: 0.02698860300006345
   result_size: 1
   results:
   - - '65265'
@@ -404,7 +404,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*)
     AS ?count) WHERE { ?a era:hasTopoCoordinate ?b . ?b era:onLinearElement ?c . FILTER EXISTS { ?c rdf:type ?d . } }'
   runtime_info:
-    client_time: 0.013974239998788107
+    client_time: 0.03215397500025574
   result_size: 1
   results:
   - - '69772'
@@ -414,7 +414,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*)
     AS ?count) WHERE { ?a era:hasTopoCoordinate ?b . FILTER EXISTS { ?b era:onLinearElement ?c . ?c rdf:type ?d . } }'
   runtime_info:
-    client_time: 0.014493628001218894
+    client_time: 0.033114213998487685
   result_size: 1
   results:
   - - '69772'
@@ -424,7 +424,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*)
     AS ?count) WHERE { { ?s rdf:type ?o } UNION { ?s era:hasTopoCoordinate ?o } }'
   runtime_info:
-    client_time: 0.005712311998649966
+    client_time: 0.010852292001800379
   result_size: 1
   results:
   - - '598471'
@@ -435,7 +435,7 @@ queries:
     PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*) AS ?count) WHERE { { ?s rdfs:label ?o1 } UNION { ?s rdf:type
     ?o1 } ?s era:validity ?o2 }'
   runtime_info:
-    client_time: 0.00665073699929053
+    client_time: 0.014267646001826506
   result_size: 1
   results:
   - - '230392'
@@ -445,7 +445,7 @@ queries:
   sparql: 'PREFIX geo: <http://www.opengis.net/ont/geosparql#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*) AS
     ?count) WHERE { { ?s era:startsAt ?o1 } UNION { ?s era:hasWalkway ?o1 } ?s geo:hasGeometry ?o2 }'
   runtime_info:
-    client_time: 0.004847914999118075
+    client_time: 0.010701171002438059
   result_size: 1
   results:
   - - '5373'
@@ -456,7 +456,7 @@ queries:
     PREFIX geo: <http://www.opengis.net/ont/geosparql#> SELECT (COUNT(*) AS ?count) WHERE { { ?s rdf:type ?o1 } UNION { ?s
     geo:hasGeometry ?o1 } ?s rdfs:label ?o2 }'
   runtime_info:
-    client_time: 0.006939555001736153
+    client_time: 0.013657686002261471
   result_size: 1
   results:
   - - '320958'
@@ -466,7 +466,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*)
     AS ?count) WHERE { { ?s rdf:type ?o } UNION { ?s era:hasTopoCoordinate ?o } FILTER (?s = ?o) }'
   runtime_info:
-    client_time: 0.0032144840006367303
+    client_time: 0.0067115589990862645
   result_size: 1
   results:
   - - '0'
@@ -476,7 +476,7 @@ queries:
   sparql: 'PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*) AS ?count) WHERE { ?s era:complianceInfTsi ?o . ?s era:dieselThermalAllowed
     ?o }'
   runtime_info:
-    client_time: 0.0032095540009322576
+    client_time: 0.00920204399881186
   result_size: 1
   results:
   - - '1024'
@@ -486,7 +486,7 @@ queries:
   sparql: 'PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*) AS ?count) WHERE { ?s era:notYetAvailable ?o . ?s era:notApplicable
     ?o }'
   runtime_info:
-    client_time: 0.0029065449998597614
+    client_time: 0.006892737997986842
   result_size: 1
   results:
   - - '0'
@@ -496,7 +496,7 @@ queries:
   sparql: 'PREFIX era: <http://data.europa.eu/949/> SELECT ?object (COUNT(?subject) AS ?count) { ?subject era:infrastructureManager
     ?object . } GROUP BY ?object ORDER BY DESC(?count) LIMIT 10'
   runtime_info:
-    client_time: 0.003208823996828869
+    client_time: 0.00615184999696794
   result_size: 1
   results:
   - - http://data.europa.eu/949/body/organisation/organisationRole/0076_IM
@@ -507,26 +507,26 @@ queries:
   sparql: 'PREFIX era: <http://data.europa.eu/949/> SELECT ?object (COUNT(?subject) AS ?count) { ?subject era:hasTopoCoordinate
     ?object . } GROUP BY ?object ORDER BY DESC(?count) LIMIT 10'
   runtime_info:
-    client_time: 0.005385052998462925
+    client_time: 0.0108632609990309
   result_size: 10
   results:
-  - - https://data.banenor.no/data/_topological_coordinate__netelement_2b394d21-733f-4b91-93ef-2f1209ec6b5f_0.0_0.49188876
+  - - https://data.banenor.no/data/_topological_coordinate__netelement_64059018-07f7-4fd8-bb7e-c8fcb467666a_0.0_0.50317561
     - '3'
-  - - https://data.banenor.no/data/_topological_coordinate__netelement_aa990a1d-9451-47d8-a195-f6abd45bc3c2_0.05151125_0.41174564
+  - - https://data.banenor.no/data/_topological_coordinate__netelement_bffa4bbf-0bd3-4736-8837-4a60a70b8e5b_0.0_0.72941507
     - '3'
-  - - https://data.banenor.no/data/_topological_coordinate__netelement_a4d9cdf3-cfb1-49c8-bca2-fd03bfd12b4d_0.0_1.0
+  - - https://data.banenor.no/data/_topological_coordinate__netelement_7759a25c-1a69-4aea-933d-cbdcf8edac87_0.0_0.54487856
     - '3'
-  - - https://data.banenor.no/data/_topological_coordinate__netelement_3d8657b1-21ec-4d89-bf15-cbd784e92422_0.0_0.58454591
+  - - https://data.banenor.no/data/_topological_coordinate__netelement_f633c2b3-f9d4-404b-b533-d57311ccd0b9_0.0_0.7524611
     - '3'
-  - - https://data.banenor.no/data/_topological_coordinate__netelement_79247568-1d73-4cae-99d1-36bedc42ea34_0.0_0.49826786
+  - - https://data.banenor.no/data/_topological_coordinate__netelement_8dc72768-ef50-42a7-92c6-e3935b010490_0.0_0.68595041
     - '3'
-  digest: cd6de4bcedbd022892fc16fea3d3546dcb2ccb30fe025c47874edd77b04fe3ad
+  digest: 4bddae347311b7305548d91e131a6f0929f469e3e2c94378b258394a876bccce
   long_query: GROUP BY with COUNT, for object with low multiplicity
 - query: group-by-count-object-wrong-sort-order
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX era: <http://data.europa.eu/949/> SELECT ?o1 (COUNT(?s)
     AS ?count) { ?s era:inCountry ?o1 . ?s rdf:type ?o2 . } GROUP BY ?o1 ORDER BY DESC(?count) LIMIT 10'
   runtime_info:
-    client_time: 0.02040697800111957
+    client_time: 0.045187872001406504
   result_size: 1
   results:
   - - http://publications.europa.eu/resource/authority/country/NOR
@@ -538,20 +538,20 @@ queries:
     AS ?count) (MIN(?s) AS ?min) (MAX(?s) AS ?max) (SAMPLE(?s) AS ?sample) { ?s era:inCountry ?o1 . ?s rdf:type ?o2 . } GROUP
     BY ?o1 ORDER BY DESC(?count) LIMIT 10'
   runtime_info:
-    client_time: 0.020990936001908267
+    client_time: 0.04978003499854822
   result_size: 1
   results:
   - - http://publications.europa.eu/resource/authority/country/NOR
     - '117377'
-    - https://data.banenor.no/data/_overcrossing_e29881b5-68d3-4b88-a239-9409c47a8064
-    - https://data.banenor.no/data/_track_KO-SPO-003413_2023-07-07
-    - https://data.banenor.no/data/_level_crossing_c3af77c3-f0c5-4526-bf72-6dfb7e927ef8
-  digest: 530b0707beca438959d5ddc02cc3bbbfbbc71994583825ae7d15be63f0e7a7ea
+    - https://data.banenor.no/data/_platform_edge_2c18d1cd-55f4-4fb9-9443-fb84d8c374d0
+    - https://data.banenor.no/data/_undercrossing_0e48f234-1213-4232-838c-adc4f1ea6fb4
+    - https://data.banenor.no/data/_kilometer_post_3b9a2878-f125-465d-88c7-3d8274d5b476
+  digest: 2f68282c19696e4bbb5ca277fdedd3d6dfc4657c162b26f39895d121d0e26ac5
   long_query: GROUP BY with COUNT and MIN and MAX and SAMPLE
 - query: group-by-implicit-numeric-baseline
   sparql: 'PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(?o) AS ?count) { ?s era:crossSectionArea ?o. }'
   runtime_info:
-    client_time: 0.0027599259992712177
+    client_time: 0.006750368997018086
   result_size: 1
   results:
   - - '959'
@@ -560,7 +560,7 @@ queries:
 - query: group-by-implicit-numeric-sum
   sparql: 'PREFIX era: <http://data.europa.eu/949/> SELECT (SUM(?o) AS ?sum) { ?s era:crossSectionArea ?o. }'
   runtime_info:
-    client_time: 0.002432647997920867
+    client_time: 0.0055355609983962495
   result_size: 1
   results:
   - - '41106'
@@ -569,7 +569,7 @@ queries:
 - query: group-by-implicit-numeric-min
   sparql: 'PREFIX era: <http://data.europa.eu/949/> SELECT (MIN(?o) AS ?min) { ?s era:crossSectionArea ?o. }'
   runtime_info:
-    client_time: 0.0024728169992158655
+    client_time: 0.005095631000585854
   result_size: 1
   results:
   - - '0'
@@ -578,7 +578,7 @@ queries:
 - query: group-by-implicit-numeric-max
   sparql: 'PREFIX era: <http://data.europa.eu/949/> SELECT (MAX(?o) AS ?max) { ?s era:crossSectionArea ?o. }'
   runtime_info:
-    client_time: 0.002659056000993587
+    client_time: 0.0046121920022415
   result_size: 1
   results:
   - - '110'
@@ -587,7 +587,7 @@ queries:
 - query: group-by-implicit-numeric-avg
   sparql: 'PREFIX era: <http://data.europa.eu/949/> SELECT (AVG(?o) AS ?avg) { ?s era:crossSectionArea ?o. }'
   runtime_info:
-    client_time: 0.0025204670018865727
+    client_time: 0.004963750998285832
   result_size: 1
   results:
   - - '42.863399374348276'
@@ -596,7 +596,7 @@ queries:
 - query: group-by-implicit-string-baseline
   sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT (COUNT(?o) AS ?count) { ?s rdfs:label ?o. }'
   runtime_info:
-    client_time: 0.0029781850025756285
+    client_time: 0.006485399997472996
   result_size: 1
   results:
   - - '66074'
@@ -605,7 +605,7 @@ queries:
 - query: group-by-implicit-string-min
   sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT (MIN(?o) AS ?min) { ?s rdfs:label ?o. }'
   runtime_info:
-    client_time: 0.003018115003214916
+    client_time: 0.0068377690004126634
   result_size: 1
   results:
   - - None
@@ -614,7 +614,7 @@ queries:
 - query: group-by-implicit-string-max
   sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT (MAX(?o) AS ?max) { ?s rdfs:label ?o. }'
   runtime_info:
-    client_time: 0.0028618559990718495
+    client_time: 0.006739409000147134
   result_size: 1
   results:
   - - None
@@ -624,7 +624,7 @@ queries:
   sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT (SUM(STRLEN(?cat)) AS ?sum) { { SELECT (GROUP_CONCAT(?o;
     SEPARATOR=" ") AS ?cat) { ?s rdfs:label ?o. } GROUP BY ?s } }'
   runtime_info:
-    client_time: 0.023166633996879682
+    client_time: 0.051006333000259474
   result_size: 1
   results:
   - - '849533'
@@ -634,7 +634,7 @@ queries:
   sparql: 'PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(DISTINCT ?object) AS ?count) { ?subject era:infrastructureManager
     ?object . }'
   runtime_info:
-    client_time: 0.0034908820016426034
+    client_time: 0.008239975999458693
   result_size: 1
   results:
   - - '1'
@@ -644,7 +644,7 @@ queries:
   sparql: 'PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(DISTINCT ?object) AS ?count) { ?subject era:hasTopoCoordinate
     ?object . }'
   runtime_info:
-    client_time: 0.004590487998939352
+    client_time: 0.008882515001459979
   result_size: 1
   results:
   - - '69266'
@@ -654,7 +654,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(DISTINCT
     ?o1) AS ?count) { ?s era:inCountry ?o1 . ?s rdf:type ?o2 . }'
   runtime_info:
-    client_time: 0.017147624002973316
+    client_time: 0.03741223699762486
   result_size: 1
   results:
   - - '1'
@@ -663,7 +663,7 @@ queries:
 - query: transitive-path-plus
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT (COUNT(*) AS ?count) { ?s rdf:rest+ ?o }'
   runtime_info:
-    client_time: 0.022405667998100398
+    client_time: 0.0653771789984603
   result_size: 1
   results:
   - - '55955'
@@ -673,7 +673,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT (COUNT(*) AS ?count) { <https://data.banenor.no/data/_linearlocation_track_KO-SPO-000053_2019-01-01_sequence_0>
     rdf:rest+ ?o }'
   runtime_info:
-    client_time: 0.010233078999590361
+    client_time: 0.022490372000902425
   result_size: 1
   results:
   - - '20'
@@ -683,7 +683,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*)
     AS ?count) { ?s era:hasSequence/rdf:rest+ ?o }'
   runtime_info:
-    client_time: 0.036337848996481625
+    client_time: 0.09718883399909828
   result_size: 1
   results:
   - - '27742'
@@ -693,7 +693,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX era: <http://data.europa.eu/949/> SELECT (COUNT(*)
     AS ?count) { ?s era:includes/rdf:rest+ ?o }'
   runtime_info:
-    client_time: 0.029144975000235718
+    client_time: 0.08085785300136195
   result_size: 1
   results:
   - - '5076'
@@ -703,7 +703,7 @@ queries:
   sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT (COUNT(*) AS ?count) WHERE { ?s rdfs:label ?o FILTER
     CONTAINS(?o, "com") }'
   runtime_info:
-    client_time: 0.004722066001704661
+    client_time: 0.008053747002122691
   result_size: 1
   results:
   - - '0'
@@ -713,7 +713,7 @@ queries:
   sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT (COUNT(*) AS ?count) WHERE { ?s rdfs:label ?o FILTER
     REGEX(?o, "com") }'
   runtime_info:
-    client_time: 0.004273028996976791
+    client_time: 0.007606326998939039
   result_size: 1
   results:
   - - '0'
@@ -723,7 +723,7 @@ queries:
   sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT (COUNT(*) AS ?count) WHERE { ?s rdfs:label ?o FILTER
     REGEX(?o, "c.m") }'
   runtime_info:
-    client_time: 0.0049434360007580835
+    client_time: 0.009082504999241792
   result_size: 1
   results:
   - - '3'
@@ -733,7 +733,7 @@ queries:
   sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT (COUNT(*) AS ?count) WHERE { ?s rdfs:label ?o FILTER
     REGEX(?o, "^C") }'
   runtime_info:
-    client_time: 0.00417852900136495
+    client_time: 0.007926195998152252
   result_size: 1
   results:
   - - '55'
@@ -743,7 +743,7 @@ queries:
   sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT (COUNT(*) AS ?count) WHERE { ?s rdfs:label ?object
     FILTER REGEX(?object, "^Co") }'
   runtime_info:
-    client_time: 0.0034776930006046314
+    client_time: 0.007441066998580936
   result_size: 1
   results:
   - - '0'
@@ -753,7 +753,7 @@ queries:
   sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT (COUNT(*) AS ?count) WHERE { ?s rdfs:label ?object
     FILTER REGEX(?object, "^Com") }'
   runtime_info:
-    client_time: 0.003577272000256926
+    client_time: 0.007434708000801038
   result_size: 1
   results:
   - - '0'
@@ -763,7 +763,7 @@ queries:
   sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT (SUM(STRLEN(?o)) AS ?checksum) { ?s rdfs:label ?o .
     }'
   runtime_info:
-    client_time: 0.003886190999764949
+    client_time: 0.007776895999995759
   result_size: 1
   results:
   - - '817008'
@@ -773,7 +773,7 @@ queries:
   sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT (SUM(STRLEN(STRBEFORE(?o, "a"))) AS ?checksum) { ?s
     rdfs:label ?o . }'
   runtime_info:
-    client_time: 0.015155593999224948
+    client_time: 0.031121986998186912
   result_size: 1
   results:
   - - '92299'
@@ -783,7 +783,7 @@ queries:
   sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT (SUM(STRLEN(STRAFTER(?o, "a"))) AS ?checksum) { ?s
     rdfs:label ?o . }'
   runtime_info:
-    client_time: 0.01317277400085004
+    client_time: 0.029959609997604275
   result_size: 1
   results:
   - - '216892'
@@ -793,7 +793,7 @@ queries:
   sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT (SUM(xsd:integer(STRSTARTS(?o,
     "a"))) AS ?count) { ?s rdfs:label ?o . }'
   runtime_info:
-    client_time: 0.003708582000399474
+    client_time: 0.008513164997566491
   result_size: 1
   results:
   - - '0'
@@ -803,7 +803,7 @@ queries:
   sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT (SUM(xsd:integer(STRENDS(?o,
     "a"))) AS ?count) { ?s rdfs:label ?o . }'
   runtime_info:
-    client_time: 0.003656111999589484
+    client_time: 0.008299326000269502
   result_size: 1
   results:
   - - '1282'
@@ -812,7 +812,7 @@ queries:
 - query: result-size-tiny
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT ?s ?o WHERE { ?s rdf:type ?o } LIMIT 10'
   runtime_info:
-    client_time: 0.002223468996817246
+    client_time: 0.005605329999525566
   result_size: 10
   results:
   - - http://data.europa.eu/949/body/organisation/organisationRole/0076_IM
@@ -830,7 +830,7 @@ queries:
 - query: result-size-small
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT ?s ?o WHERE { ?s rdf:type ?o } LIMIT 1000'
   runtime_info:
-    client_time: 0.003703061000123853
+    client_time: 0.0099429930014594
   result_size: 1000
   results:
   - - http://data.europa.eu/949/body/organisation/organisationRole/0076_IM
@@ -848,7 +848,7 @@ queries:
 - query: result-size-medium
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT ?s ?o WHERE { ?s rdf:type ?o } LIMIT 100000'
   runtime_info:
-    client_time: 0.22458008900139248
+    client_time: 0.28162577300099656
   result_size: 100000
   results:
   - - http://data.europa.eu/949/body/organisation/organisationRole/0076_IM
@@ -866,7 +866,7 @@ queries:
 - query: result-size-large
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT ?s ?o WHERE { ?s rdf:type ?o } LIMIT 1000000'
   runtime_info:
-    client_time: 1.1150658139995357
+    client_time: 1.1297055510003702
   result_size: 528699
   results:
   - - http://data.europa.eu/949/body/organisation/organisationRole/0076_IM
@@ -884,7 +884,7 @@ queries:
 - query: result-size-xlarge
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT ?s ?o WHERE { ?s rdf:type ?o } LIMIT 10000000'
   runtime_info:
-    client_time: 0.9680572520010173
+    client_time: 1.0096938440001395
   result_size: 528699
   results:
   - - http://data.europa.eu/949/body/organisation/organisationRole/0076_IM
@@ -902,7 +902,7 @@ queries:
 - query: numeric-baseline
   sparql: 'PREFIX era: <http://data.europa.eu/949/> SELECT (SUM(?o) AS ?sum) WHERE { ?s era:crossSectionArea ?o }'
   runtime_info:
-    client_time: 0.004613387001882074
+    client_time: 0.00719345800098381
   result_size: 1
   results:
   - - '41106'
@@ -911,7 +911,7 @@ queries:
 - query: numeric-abs
   sparql: 'PREFIX era: <http://data.europa.eu/949/> SELECT (SUM(ABS(?o)) AS ?sum) WHERE { ?s era:crossSectionArea ?o }'
   runtime_info:
-    client_time: 0.004280039000150282
+    client_time: 0.005620040999929188
   result_size: 1
   results:
   - - '41106'
@@ -920,7 +920,7 @@ queries:
 - query: numeric-ceil
   sparql: 'PREFIX era: <http://data.europa.eu/949/> SELECT (SUM(CEIL(?o)) AS ?sum) WHERE { ?s era:crossSectionArea ?o }'
   runtime_info:
-    client_time: 0.0030028549990674946
+    client_time: 0.004896800997812534
   result_size: 1
   results:
   - - '41106'
@@ -929,7 +929,7 @@ queries:
 - query: numeric-floor
   sparql: 'PREFIX era: <http://data.europa.eu/949/> SELECT (SUM(FLOOR(?o)) AS ?sum) WHERE { ?s era:crossSectionArea ?o }'
   runtime_info:
-    client_time: 0.0021890889984206297
+    client_time: 0.0067214290029369295
   result_size: 1
   results:
   - - '41106'
@@ -938,7 +938,7 @@ queries:
 - query: numeric-round
   sparql: 'PREFIX era: <http://data.europa.eu/949/> SELECT (SUM(ROUND(?o)) AS ?sum) WHERE { ?s era:crossSectionArea ?o }'
   runtime_info:
-    client_time: 0.0020366199969430454
+    client_time: 0.00484169099945575
   result_size: 1
   results:
   - - '41106'
@@ -947,7 +947,7 @@ queries:
 - query: numeric-add
   sparql: 'PREFIX era: <http://data.europa.eu/949/> SELECT (SUM(?o + ?o) AS ?sum) WHERE { ?s era:crossSectionArea ?o }'
   runtime_info:
-    client_time: 0.002189388997066999
+    client_time: 0.004342823001934448
   result_size: 1
   results:
   - - '82212'
@@ -956,7 +956,7 @@ queries:
 - query: numeric-greater
   sparql: 'PREFIX era: <http://data.europa.eu/949/> SELECT (SUM(?o > 0) AS ?sum) WHERE { ?s era:crossSectionArea ?o }'
   runtime_info:
-    client_time: 0.002187928999774158
+    client_time: 0.005247081000561593
   result_size: 1
   results:
   - - '958'
@@ -966,7 +966,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT (COUNT(?s) AS ?count) { ?s rdf:type ?o . FILTER
     (?s = ?o) }'
   runtime_info:
-    client_time: 0.002800255999318324
+    client_time: 0.005263871000352083
   result_size: 1
   results:
   - - '0'
@@ -976,7 +976,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT (COUNT(?s) AS ?count) { ?s rdf:type ?o . FILTER
     (?s != ?o) }'
   runtime_info:
-    client_time: 0.0030229149997467175
+    client_time: 0.005732950998208253
   result_size: 1
   results:
   - - '528699'
@@ -986,7 +986,7 @@ queries:
   sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT (COUNT(?s) AS ?count) { ?s rdfs:label ?o . FILTER(LANG(?o)
     = "en") }'
   runtime_info:
-    client_time: 0.003631102001236286
+    client_time: 0.007082127998728538
   result_size: 1
   results:
   - - '33549'
@@ -995,7 +995,7 @@ queries:
 - query: date-year
   sparql: SELECT (SUM(YEAR(?o)) AS ?sum) WHERE { ?s <http://www.w3.org/2006/time#inXSDDate> ?o }
   runtime_info:
-    client_time: 0.0022526880020450335
+    client_time: 0.005294031001540134
   result_size: 1
   results:
   - - '407673'
@@ -1004,7 +1004,7 @@ queries:
 - query: date-month
   sparql: SELECT (SUM(MONTH(?o)) AS ?sum) WHERE { ?s <http://www.w3.org/2006/time#inXSDDate> ?o }
   runtime_info:
-    client_time: 0.002456436999636935
+    client_time: 0.005022790999646531
   result_size: 1
   results:
   - - '1529'
@@ -1013,7 +1013,7 @@ queries:
 - query: date-day
   sparql: SELECT (SUM(DAY(?o)) AS ?sum) WHERE { ?s <http://www.w3.org/2006/time#inXSDDate> ?o }
   runtime_info:
-    client_time: 0.0021677790027752053
+    client_time: 0.0036102630001551006
   result_size: 1
   results:
   - - '2529'
@@ -1022,7 +1022,7 @@ queries:
 - query: number-of-triples
   sparql: SELECT (COUNT(?s) AS ?count) WHERE { ?s ?p ?o }
   runtime_info:
-    client_time: 0.0015455020002264064
+    client_time: 0.0026121869996131863
   result_size: 1
   results:
   - - '1594395'
@@ -1031,7 +1031,7 @@ queries:
 - query: number-of-subjects
   sparql: SELECT (COUNT(DISTINCT ?s) AS ?count) WHERE { ?s ?p ?o }
   runtime_info:
-    client_time: 0.048542226999416016
+    client_time: 0.09127180499854148
   result_size: 1
   results:
   - - '360904'
@@ -1040,7 +1040,7 @@ queries:
 - query: number-of-predicates
   sparql: SELECT (COUNT(DISTINCT ?p) AS ?count) WHERE { ?s ?p ?o }
   runtime_info:
-    client_time: 0.03994082999997772
+    client_time: 0.09561125799882575
   result_size: 1
   results:
   - - '124'
@@ -1049,7 +1049,7 @@ queries:
 - query: number-of-objects
   sparql: SELECT (COUNT(DISTINCT ?o) AS ?count) WHERE { ?s ?p ?o }
   runtime_info:
-    client_time: 0.2458867499990447
+    client_time: 0.3686067919989
   result_size: 1
   results:
   - - '467302'
@@ -1058,7 +1058,7 @@ queries:
 - query: number-of-literals
   sparql: SELECT (COUNT(?o) AS ?count) WHERE { ?s ?p ?o FILTER ISLITERAL(?o) }
   runtime_info:
-    client_time: 0.025684481999633135
+    client_time: 0.044254224998439895
   result_size: 1
   results:
   - - '311870'
@@ -1067,7 +1067,7 @@ queries:
 - query: number-of-blank-nodes
   sparql: SELECT (COUNT(?s) AS ?count) WHERE { ?s ?p ?o FILTER ISBLANK(?s) }
   runtime_info:
-    client_time: 0.020452937998925336
+    client_time: 0.022944560998439556
   result_size: 1
   results:
   - - '0'
@@ -1076,8 +1076,8 @@ queries:
 load:
   engine: maplib
   dataset: rinf-0076
-  load_s: 0.836
-  start_s: 0.477
+  load_s: 0.851
+  start_s: 0.737
   disk_bytes: 0
-  load_peak_rss_bytes: 1147412480
+  load_peak_rss_bytes: 1158803456
   in_memory: true

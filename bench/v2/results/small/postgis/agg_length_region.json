@@ -7,7 +7,7 @@
   {
    "phase": "cold",
    "index": 0,
-   "ms": 418.271,
+   "ms": 471.555,
    "ok": true,
    "rows": 9,
    "result": {
@@ -27,7 +27,7 @@
   {
    "phase": "warmup",
    "index": 1,
-   "ms": 369.251,
+   "ms": 416.398,
    "ok": true,
    "rows": 9,
    "result": {
@@ -47,7 +47,7 @@
   {
    "phase": "warmup",
    "index": 2,
-   "ms": 374.293,
+   "ms": 419.057,
    "ok": true,
    "rows": 9,
    "result": {
@@ -67,7 +67,7 @@
   {
    "phase": "warm",
    "index": 3,
-   "ms": 373.865,
+   "ms": 419.131,
    "ok": true,
    "rows": 9,
    "result": {
@@ -87,7 +87,7 @@
   {
    "phase": "warm",
    "index": 4,
-   "ms": 367.782,
+   "ms": 417.621,
    "ok": true,
    "rows": 9,
    "result": {
@@ -107,7 +107,7 @@
   {
    "phase": "warm",
    "index": 5,
-   "ms": 368.838,
+   "ms": 417.979,
    "ok": true,
    "rows": 9,
    "result": {
@@ -127,7 +127,7 @@
   {
    "phase": "warm",
    "index": 6,
-   "ms": 375.885,
+   "ms": 419.848,
    "ok": true,
    "rows": 9,
    "result": {
@@ -147,7 +147,7 @@
   {
    "phase": "warm",
    "index": 7,
-   "ms": 379.498,
+   "ms": 417.311,
    "ok": true,
    "rows": 9,
    "result": {
@@ -166,14 +166,14 @@
   }
  ],
  "status": "ok",
- "cold_ms": 418.271,
+ "cold_ms": 471.555,
  "warm": {
   "n": 5,
-  "p50_ms": 373.865,
-  "p95_ms": 379.498,
-  "min_ms": 367.782,
-  "max_ms": 379.498,
-  "mean_ms": 373.174
+  "p50_ms": 417.979,
+  "p95_ms": 419.848,
+  "min_ms": 417.311,
+  "max_ms": 419.848,
+  "mean_ms": 418.378
  },
  "dataset": "small",
  "rss_after": "293 MiB (sum over backends, shared buffers counted per process)"

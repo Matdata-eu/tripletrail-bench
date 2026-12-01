@@ -8,6 +8,7 @@ the older ones.
 
 | Run | Started | Commit | Machine | Request | Jobs ok / failed / skipped | Time |
 |---|---|---|---|---|---|---|
+| [46525781303](https://github.com/Matdata-eu/tripletrail-bench/actions/runs/46525781303) | 2026-11-30T22:25 | `e70e4290` | ccx43 | all full | 12 / 0 / 0 | 8.0 h |
 | [46239914867](https://github.com/Matdata-eu/tripletrail-bench/actions/runs/46239914867) | 2026-11-29T07:59 | `1a042754` | ccx43 | all full | 12 / 0 / 0 | 7.6 h |
 | [46236682088](https://github.com/Matdata-eu/tripletrail-bench/actions/runs/46236682088) | 2026-11-29T07:16 | `1a042754` | ccx43 | all sparqloscope | 2 / 0 / 0 | 15 min |
 | [46199627269](https://github.com/Matdata-eu/tripletrail-bench/actions/runs/46199627269) | 2026-11-28T23:09 | `bb4b496d` | ccx43 | scale osm_europe | 1 / 0 / 0 | 2.8 h |

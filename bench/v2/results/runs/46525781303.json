@@ -1,0 +1,293 @@
+{
+ "run": "46525781303",
+ "request": "all full",
+ "engines": "default",
+ "machine": "ccx43",
+ "commit": "e70e42906c0072b956812466805fb38ea0f8b0be",
+ "started": "2026-11-30T22:25:59+00:00",
+ "finished": "2026-12-01T06:24:55+00:00",
+ "env": {
+  "cpu": "AMD EPYC-Milan Processor",
+  "cpus": 16,
+  "memory": "64291324 kB",
+  "kernel": "6.8.0-151-generic",
+  "disk_free": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1       338G   24G  301G   8% /",
+  "tripletrail_commit": "e70e42906c0072b956812466805fb38ea0f8b0be",
+  "bench_commit": "5436874b839a7dc58d58f6c9af733b43a2b87c60",
+  "postgres": "psql (PostgreSQL) 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+  "postgis": "dpkg-query: no packages found matching postgresql-16-postgis-3\ndpkg-query: no packages found matching postgresql-16-pgrouting",
+  "postgis_server": "PostgreSQL 16.2 (Debian 16.2-1.pgdg110+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit | pgrouting 3.6.1, postgis 3.4.2",
+  "docker": "29.1.3",
+  "graphdb_image": {
+   "ref": "mirror.gcr.io/ontotext/graphdb:10.8.0",
+   "id": "sha256:93bde2391ef4b68590da57b907ccd91429f12456cabad0f0032b7aac5b96bec2",
+   "tags": [
+    "mirror.gcr.io/ontotext/graphdb:10.8.0"
+   ],
+   "digests": [
+    "mirror.gcr.io/ontotext/graphdb@sha256:93bde2391ef4b68590da57b907ccd91429f12456cabad0f0032b7aac5b96bec2"
+   ]
+  },
+  "qlever_image": {
+   "ref": "mirror.gcr.io/adfreiburg/qlever:commit-ba7b74ccb0",
+   "id": "sha256:22bada6032ee54e80aabd94b745143f9e753ecc5921b2e2f3bd0796e75eb8c94",
+   "tags": [
+    "mirror.gcr.io/adfreiburg/qlever:commit-ba7b74ccb0"
+   ],
+   "digests": [
+    "mirror.gcr.io/adfreiburg/qlever@sha256:22bada6032ee54e80aabd94b745143f9e753ecc5921b2e2f3bd0796e75eb8c94"
+   ]
+  },
+  "oxigraph_image": {
+   "ref": "ghcr.io/oxigraph/oxigraph:0.5.13",
+   "id": "sha256:260454ee29c091d2cdb99dd156212594ff3127850627adb4cfdcd9b1e425d480",
+   "tags": [
+    "ghcr.io/oxigraph/oxigraph:0.5.13"
+   ],
+   "digests": [
+    "ghcr.io/oxigraph/oxigraph@sha256:260454ee29c091d2cdb99dd156212594ff3127850627adb4cfdcd9b1e425d480"
+   ]
+  },
+  "postgis_image": {
+   "ref": "mirror.gcr.io/pgrouting/pgrouting:16-3.4-3.6.1",
+   "id": "sha256:40ab96510c284ca753958bb41d39962a076be779dda73426c814e496afe3594d",
+   "tags": [
+    "mirror.gcr.io/pgrouting/pgrouting:16-3.4-3.6.1"
+   ],
+   "digests": [
+    "mirror.gcr.io/pgrouting/pgrouting@sha256:40ab96510c284ca753958bb41d39962a076be779dda73426c814e496afe3594d"
+   ]
+  },
+  "maplib_image": {
+   "ref": "bench-maplib:0.22.0",
+   "id": "sha256:fec0e5853082983699e8d387d9d9c9c8f4892efb6c143228509ec93939fc3f2a",
+   "tags": [
+    "bench-maplib:0.22.0"
+   ],
+   "digests": [
+    "bench-maplib@sha256:fec0e5853082983699e8d387d9d9c9c8f4892efb6c143228509ec93939fc3f2a"
+   ],
+   "base": {
+    "ref": "mirror.gcr.io/library/python:3.12-slim",
+    "id": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+    "tags": [
+     "mirror.gcr.io/library/python:3.12-slim"
+    ],
+    "digests": [
+     "mirror.gcr.io/library/python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+    ]
+   }
+  },
+  "java_image": {
+   "ref": "mirror.gcr.io/library/eclipse-temurin:21-jre",
+   "id": "sha256:efbdac94c75eb3fb454923e1e312e3b4756a737bc2fc195b5d4d49f288c498b3",
+   "tags": [
+    "mirror.gcr.io/library/eclipse-temurin:21-jre"
+   ],
+   "digests": [
+    "mirror.gcr.io/library/eclipse-temurin@sha256:efbdac94c75eb3fb454923e1e312e3b4756a737bc2fc195b5d4d49f288c498b3"
+   ]
+  },
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-24.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)",
+  "jena_jar": "jena-fuseki-geosparql-6.2.0.jar",
+  "budget": {
+   "memory": "32G",
+   "cores": 16,
+   "engines": {
+    "tripletrail": "--memory-limit 32G",
+    "jena": "-Xmx32g",
+    "graphdb": "-Xmx32g",
+    "qlever": "-m 32G (index -m 32G)",
+    "postgis": "shared_buffers 8192MB, effective_cache_size 24576MB, 16 parallel workers"
+   }
+  }
+ },
+ "jobs": [
+  {
+   "suite": "v2",
+   "dataset": "small",
+   "engines": [
+    "postgis",
+    "tripletrail",
+    "qlever",
+    "jena",
+    "graphdb"
+   ],
+   "status": "ok",
+   "seconds": 866,
+   "finished": "2026-11-30T22:40:36+00:00",
+   "log": "46525781303-v2-small.log"
+  },
+  {
+   "suite": "v2",
+   "dataset": "large",
+   "engines": [
+    "postgis",
+    "tripletrail",
+    "qlever",
+    "jena",
+    "graphdb"
+   ],
+   "status": "ok",
+   "seconds": 6824,
+   "finished": "2026-12-01T00:34:22+00:00",
+   "log": "46525781303-v2-large.log"
+  },
+  {
+   "suite": "v2",
+   "dataset": "osm_norway",
+   "engines": [
+    "postgis",
+    "tripletrail",
+    "qlever",
+    "jena",
+    "graphdb"
+   ],
+   "status": "ok",
+   "seconds": 3752,
+   "finished": "2026-12-01T01:36:56+00:00",
+   "log": "46525781303-v2-osm_norway.log"
+  },
+  {
+   "suite": "geographica",
+   "dataset": "all",
+   "engines": [
+    "tripletrail",
+    "qlever",
+    "jena",
+    "graphdb"
+   ],
+   "status": "ok",
+   "seconds": 6992,
+   "finished": "2026-12-01T03:33:29+00:00",
+   "log": "46525781303-geographica-all.log"
+  },
+  {
+   "suite": "bsbm",
+   "dataset": "2785",
+   "engines": [
+    "tripletrail",
+    "oxigraph",
+    "qlever",
+    "jena",
+    "graphdb",
+    "maplib"
+   ],
+   "status": "ok",
+   "seconds": 944,
+   "finished": "2026-12-01T03:49:15+00:00",
+   "log": "46525781303-bsbm-2785.log"
+  },
+  {
+   "suite": "bsbm",
+   "dataset": "28480",
+   "engines": [
+    "tripletrail",
+    "oxigraph",
+    "qlever",
+    "jena",
+    "graphdb",
+    "maplib"
+   ],
+   "status": "ok",
+   "seconds": 6628,
+   "finished": "2026-12-01T05:39:45+00:00",
+   "log": "46525781303-bsbm-28480.log"
+  },
+  {
+   "suite": "sparqloscope",
+   "dataset": "bsbm-2785",
+   "engines": [
+    "tripletrail",
+    "oxigraph",
+    "qlever",
+    "jena",
+    "graphdb",
+    "maplib"
+   ],
+   "status": "ok",
+   "seconds": 388,
+   "finished": "2026-12-01T05:46:15+00:00",
+   "log": "46525781303-sparqloscope-bsbm-2785.log"
+  },
+  {
+   "suite": "sparqloscope",
+   "dataset": "rinf-0076",
+   "engines": [
+    "tripletrail",
+    "oxigraph",
+    "qlever",
+    "jena",
+    "graphdb",
+    "maplib"
+   ],
+   "status": "ok",
+   "seconds": 570,
+   "finished": "2026-12-01T05:55:47+00:00",
+   "log": "46525781303-sparqloscope-rinf-0076.log"
+  },
+  {
+   "suite": "trainmarks",
+   "dataset": "medium",
+   "engines": [
+    "tripletrail",
+    "oxigraph",
+    "qlever",
+    "jena",
+    "graphdb",
+    "maplib"
+   ],
+   "status": "ok",
+   "seconds": 104,
+   "finished": "2026-12-01T05:57:33+00:00",
+   "log": "46525781303-trainmarks-medium.log"
+  },
+  {
+   "suite": "trainmarks",
+   "dataset": "large",
+   "engines": [
+    "tripletrail",
+    "oxigraph",
+    "qlever",
+    "jena",
+    "graphdb",
+    "maplib"
+   ],
+   "status": "ok",
+   "seconds": 133,
+   "finished": "2026-12-01T05:59:48+00:00",
+   "log": "46525781303-trainmarks-large.log"
+  },
+  {
+   "suite": "trainmarks",
+   "dataset": "xlarge",
+   "engines": [
+    "tripletrail",
+    "oxigraph",
+    "qlever",
+    "jena",
+    "graphdb",
+    "maplib"
+   ],
+   "status": "ok",
+   "seconds": 886,
+   "finished": "2026-12-01T06:14:35+00:00",
+   "log": "46525781303-trainmarks-xlarge.log"
+  },
+  {
+   "suite": "updates",
+   "dataset": "bsbm-28480",
+   "engines": [
+    "tripletrail",
+    "oxigraph",
+    "jena",
+    "graphdb"
+   ],
+   "status": "ok",
+   "seconds": 616,
+   "finished": "2026-12-01T06:24:53+00:00",
+   "log": "46525781303-updates-bsbm-28480.log"
+  }
+ ],
+ "workflow_run": "https://github.com/Matdata-eu/tripletrail-bench/actions/runs/46525781303"
+}

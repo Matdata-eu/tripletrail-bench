@@ -7,7 +7,7 @@
   {
    "phase": "cold",
    "index": 0,
-   "ms": 1020.306,
+   "ms": 479.443,
    "ok": true,
    "rows": 1,
    "result": {
@@ -20,7 +20,7 @@
   {
    "phase": "warmup",
    "index": 1,
-   "ms": 675.064,
+   "ms": 496.193,
    "ok": true,
    "rows": 1,
    "result": {
@@ -33,7 +33,7 @@
   {
    "phase": "warmup",
    "index": 2,
-   "ms": 478.009,
+   "ms": 464.886,
    "ok": true,
    "rows": 1,
    "result": {
@@ -46,7 +46,7 @@
   {
    "phase": "warm",
    "index": 3,
-   "ms": 503.482,
+   "ms": 566.208,
    "ok": true,
    "rows": 1,
    "result": {
@@ -59,7 +59,7 @@
   {
    "phase": "warm",
    "index": 4,
-   "ms": 560.031,
+   "ms": 637.284,
    "ok": true,
    "rows": 1,
    "result": {
@@ -72,7 +72,7 @@
   {
    "phase": "warm",
    "index": 5,
-   "ms": 501.239,
+   "ms": 518.836,
    "ok": true,
    "rows": 1,
    "result": {
@@ -85,7 +85,7 @@
   {
    "phase": "warm",
    "index": 6,
-   "ms": 489.875,
+   "ms": 475.502,
    "ok": true,
    "rows": 1,
    "result": {
@@ -98,7 +98,7 @@
   {
    "phase": "warm",
    "index": 7,
-   "ms": 461.176,
+   "ms": 489.581,
    "ok": true,
    "rows": 1,
    "result": {
@@ -111,7 +111,7 @@
   {
    "phase": "warm",
    "index": 8,
-   "ms": 494.036,
+   "ms": 482.046,
    "ok": true,
    "rows": 1,
    "result": {
@@ -124,7 +124,7 @@
   {
    "phase": "warm",
    "index": 9,
-   "ms": 495.613,
+   "ms": 472.006,
    "ok": true,
    "rows": 1,
    "result": {
@@ -137,7 +137,7 @@
   {
    "phase": "warm",
    "index": 10,
-   "ms": 527.412,
+   "ms": 486.546,
    "ok": true,
    "rows": 1,
    "result": {
@@ -150,7 +150,7 @@
   {
    "phase": "warm",
    "index": 11,
-   "ms": 529.526,
+   "ms": 493.997,
    "ok": true,
    "rows": 1,
    "result": {
@@ -163,7 +163,7 @@
   {
    "phase": "warm",
    "index": 12,
-   "ms": 463.339,
+   "ms": 481.844,
    "ok": true,
    "rows": 1,
    "result": {
@@ -175,15 +175,15 @@
   }
  ],
  "status": "ok",
- "cold_ms": 1020.306,
+ "cold_ms": 479.443,
  "warm": {
   "n": 10,
-  "p50_ms": 498.426,
-  "p95_ms": 560.031,
-  "min_ms": 461.176,
-  "max_ms": 560.031,
-  "mean_ms": 502.573
+  "p50_ms": 488.063,
+  "p95_ms": 637.284,
+  "min_ms": 472.006,
+  "max_ms": 637.284,
+  "mean_ms": 510.385
  },
  "dataset": "small",
- "rss_after": "392 MiB (sum over backends, shared buffers counted per process)"
+ "rss_after": "394 MiB (sum over backends, shared buffers counted per process)"
 }
