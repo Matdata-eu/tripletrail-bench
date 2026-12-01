@@ -253,6 +253,45 @@ def perf_stop(handle, outdir, qid):
     os.remove(data)
 
 
+def proc_io(engine):
+    """What the engine's server process has read and holds so far (tripletrail#341): from
+    /proc/<pid>/io the bytes fetched from storage (`read_bytes`, page faults of mapped files
+    included) and read through calls (`rchar`), major page faults from /proc/<pid>/stat, and
+    resident and anonymous KB from /proc/<pid>/status. None for an engine script without a
+    `pid` command, or a process /proc does not show."""
+    try:
+        pid = sh(engine, "pid").split()[0]
+        out = {}
+        with open(f"/proc/{pid}/io") as f:
+            for line in f:
+                k, _, v = line.partition(":")
+                if k in ("rchar", "read_bytes"):
+                    out[k] = int(v)
+        with open(f"/proc/{pid}/stat") as f:
+            # The fields after the command name, which may hold spaces: majflt is field 12.
+            out["majflt"] = int(f.read().rsplit(")", 1)[1].split()[9])
+        with open(f"/proc/{pid}/status") as f:
+            for line in f:
+                k, _, v = line.partition(":")
+                if k in ("VmRSS", "RssAnon"):
+                    out["rss_kb" if k == "VmRSS" else "anon_kb"] = int(v.split()[0])
+        return out
+    except Exception:  # noqa: BLE001 - not every engine script or system has these
+        return None
+
+
+def io_delta(before, after):
+    """What the cold run read (tripletrail#341): the growth of the counters of [`proc_io`], and
+    the memory before and after it."""
+    if not before or not after:
+        return None
+    out = {k: after[k] - before[k] for k in ("read_bytes", "rchar", "majflt") if k in before and k in after}
+    for k in ("rss_kb", "anon_kb"):
+        if k in before and k in after:
+            out[f"{k}_before"], out[f"{k}_after"] = before[k], after[k]
+    return out
+
+
 def run_query(engine, cl, q, meta, warm_scale, budget_s, outdir=None, restart=None):
     """Times one query. After a failed run (a timeout, an error) `restart` is called, when given:
     a server that does not cancel a timed-out query would otherwise go on with it while the next
@@ -275,6 +314,7 @@ def run_query(engine, cl, q, meta, warm_scale, budget_s, outdir=None, restart=No
         params = q["params"](qid, idx, meta)
         text = fill(tpl, params)
         run = {"phase": phase, "index": idx}
+        io_before = proc_io(engine) if phase == "cold" else None
         try:
             cl.before_run()
             dt, rows = cl.query(text, q["timeout"])
@@ -284,6 +324,10 @@ def run_query(engine, cl, q, meta, warm_scale, budget_s, outdir=None, restart=No
         except Exception as e:  # noqa: BLE001 - recorded, not hidden
             msg = str(e)
             run.update(ok=False, error=("timeout: " if "timeout" in msg.lower() or "cancel" in msg.lower() else "") + msg[:800])
+        # Where the cold run's time goes (tripletrail#341): what it read from disk, as a server
+        # just started has little of the store in its page cache.
+        if io_before is not None:
+            run["io"] = io_delta(io_before, proc_io(engine))
         rec["runs"].append(run)
         if not run["ok"] and restart:
             cl = restart()
@@ -320,6 +364,8 @@ def cmd_query(a):
         key = fam.split()[1] if " " in fam else fam
         sp = os.path.join(queries_of(a.engine), f"setup_{key}.ru")
 
+        started_io = [None]
+
         def fresh(why):
             """Restarts the engine (unless --no-restart) and runs the family's setup again: a
             client for the fresh server, and the setup's time in ms (None without one)."""
@@ -327,6 +373,8 @@ def cmd_query(a):
                 t = time.perf_counter()
                 sh(a.engine, "start", a.dataset)
                 print(f"[{a.engine}] restarted {why} in {time.perf_counter() - t:.1f} s", flush=True)
+                # The memory of the fresh server, for the cold runs' growth (tripletrail#341).
+                started_io[0] = proc_io(a.engine)
             c = client(a.engine, a.dataset)
             ms = None
             if os.path.exists(sp):
@@ -348,6 +396,8 @@ def cmd_query(a):
             if rec.get("restarted_after"):
                 cl = client(a.engine, a.dataset)  # the server the next query runs on
             rec["dataset"] = a.dataset
+            if started_io[0] and q in runnable:
+                rec["after_start"] = started_io[0]
             if setup is not None:
                 rec["family_setup_ms"] = setup
             if q in runnable:

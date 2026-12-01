@@ -292,6 +292,13 @@ variables: `BENCH_WORK`, `BENCH_MEMORY`, `BENCH_CORES`, `WARM_SCALE`, `ONLY` (qu
 `GRAPHDB_HEAP`, `QLEVER_IMAGE`, `QLEVER_MEMORY`, `QLEVER_INDEX_MEMORY`, `QLEVER_CACHE`, `PG_DSN_BASE`, `PG_CONTAINER`,
 `GEOGRAPHICA_TIMEOUT`, `PERF_QUERIES` (query ids to profile on TripleTrail with `perf` during their warm runs: `perf-<qid>.txt` beside their results).
 
+For engines whose script has a `pid` command (TripleTrail's), each query's result records what
+its cold run read and how memory grew (tripletrail#341): `runs[0].io` holds the growth of the
+server's `read_bytes` (bytes fetched from disk, page faults of mapped store files included),
+`rchar` and major page faults (`majflt`) over the cold run, with resident and anonymous KB
+before and after it, and `after_start` holds the same counters of the server just after its
+restart for the query's family.
+
 ## Licence
 
 The harness is under the Apache License 2.0 ([LICENSE](LICENSE)). The suites' own tools and
