@@ -259,6 +259,19 @@ jobs:
           GH_TOKEN: ${{ secrets.BENCH_DATA_TOKEN || github.token }}
           BENCH_DATA_REPO: ${{ vars.BENCH_DATA_REPO }}
         run: bench/v2/data/fetch_inputs.sh
+      # GraphDB 11 and later need a licence file, the free edition included: the base64 of it in
+      # the GRAPHDB_LICENSE secret. The server is deleted after the run, with the file.
+      - name: Write the GraphDB licence
+        env:
+          GRAPHDB_LICENSE_B64: ${{ secrets.GRAPHDB_LICENSE }}
+        run: |
+          set -euo pipefail
+          [ -n "$GRAPHDB_LICENSE_B64" ] || { echo "no GRAPHDB_LICENSE secret"; exit 0; }
+          f="$RUNNER_TEMP/graphdb.license"
+          # Readable by the GraphDB container's own user too (the SHACL suite does not run it as
+          # the runner's); the rented server has no other users.
+          printf '%s' "$GRAPHDB_LICENSE_B64" | base64 -d >"$f" && chmod 644 "$f"
+          echo "GRAPHDB_LICENSE=$f" >>"$GITHUB_ENV"
       - name: Run ${{ inputs.suite }} ${{ inputs.dataset }}
         env:
           BENCH_PUSH_PARTIAL: "1"

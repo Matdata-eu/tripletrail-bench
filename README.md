@@ -230,7 +230,10 @@ real-world tarballs into one N-Quads file, each dataset in the named graph the q
   - A `# hold` line in `versions.env` keeps an engine on an older major version when the newest
     cannot run here, with the reason; the check lists the newer release next to it. GraphDB is
     held at 10.x: GraphDB 11 answers every query with "No license was set" unless it is given
-    a licence file, the free edition included.
+    a licence file, the free edition included. `GRAPHDB_LICENSE` names that file for
+    `engines/graphdb.sh` and the SHACL suite; the Benchmarks workflow writes it from the
+    repository secret `GRAPHDB_LICENSE` (the file in base64). With the secret in place, remove
+    the hold line and run `check_versions.py --write`.
   - Results up to 1 December 2026 ran older pins: GraphDB 10.8.0, Jena 6.2.0, maplib 0.22.0,
     PostGIS 3.4 with pgRouting 3.6.1 on PostgreSQL 16, and QLever `commit-ba7b74ccb0` (the
     2026-11-21 build). Each result's `env.json` names its own.
