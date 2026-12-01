@@ -1,38 +1,38 @@
 dataset,family,query,engine,status,cold_ms,p50_ms,p95_ms,check,check_note,timeout_s
-small,4 aggregate,agg_length_region,tripletrail,ok,64.165,57.64,68.213,ok,,600
-small,4 aggregate,agg_total_length,tripletrail,ok,14.057,14.729,15.21,ok,,600
-small,4 aggregate,agg_union_buffers,tripletrail,ok,8.646,3.484,5.511,ok,,600
-small,6 routing,components,tripletrail,ok,36.124,17.06,19.861,ok,,600
-small,6 routing,cost_matrix_100,tripletrail,ok,37.129,31.956,35.557,ok,,600
-small,6 routing,driving_distance_50km,tripletrail,ok,1.773,3.075,4.55,ok,,300
-small,3 join,join_op_region,tripletrail,ok,7.239,5.98,6.473,ok,,600
-small,3 join,join_signal_ne_20m,tripletrail,ok,51.15,28.214,32.95,ok,,300
-small,2 knn,knn_ops,tripletrail,ok,5.869,4.869,8.375,ok,,300
-small,2 knn,knn_signals,tripletrail,ok,9.285,2.876,4.448,ok,,300
-small,6 routing,ksp5,tripletrail,ok,6.253,7.342,17.644,ok,,300
-small,5 linear referencing,lr_assets_between_km,tripletrail,ok,27.614,1.25,1.546,ok,,300
-small,5 linear referencing,lr_km_to_point,tripletrail,ok,5.35,2.367,3.043,ok,match: 0.000 m (x21); match: 0.001 m (x12),300
-small,7 mixed,mixed_route_signals,tripletrail,ok,72.624,53.42,61.827,ok,,300
-small,6 routing,route_bddijkstra,tripletrail,ok,2.566,2.961,5.705,ok,match: no path (x64); method: pgr_bdDijkstra costs more than pgr_dijkstra; this answer has pgr_dijkstra's cost (x13); same cost; other edges (98 vs 98),300
-small,6 routing,route_ch,tripletrail,ok,83.689,2.017,2.984,unchecked,1003 runs without a majority answer,300
-small,6 routing,route_constrained,tripletrail,ok,513.671,3.029,4.42,ok,match: no path (x90),300
-small,6 routing,route_dijkstra,tripletrail,ok,234.162,3.423,5.479,ok,match: no path (x64),300
-small,6 routing,route_dijkstra_cost,tripletrail,ok,2.973,2.589,3.928,ok,,300
-small,1 selection,sel_bbox,tripletrail,ok,8.024,1.482,1.858,ok,,300
-small,1 selection,sel_distance,tripletrail,ok,1.779,1.324,1.672,ok,,300
-small,1 selection,sel_polygon,tripletrail,ok,1.449,1.188,1.304,ok,,300
+small,4 aggregate,agg_length_region,tripletrail,ok,126.752,95.237,129.15,ok,,600
+small,4 aggregate,agg_total_length,tripletrail,ok,35.709,43.703,46.812,ok,,600
+small,4 aggregate,agg_union_buffers,tripletrail,ok,19.584,9.01,14.038,ok,,600
+small,6 routing,components,tripletrail,ok,37.092,18.554,45.415,ok,,600
+small,6 routing,cost_matrix_100,tripletrail,ok,67.381,31.654,34.865,ok,,600
+small,6 routing,driving_distance_50km,tripletrail,ok,3.623,5.768,9.106,ok,,300
+small,3 join,join_op_region,tripletrail,ok,17.927,15.049,16.698,ok,,600
+small,3 join,join_signal_ne_20m,tripletrail,ok,79.969,67.234,78.659,ok,,300
+small,2 knn,knn_ops,tripletrail,ok,14.935,11.889,17.277,ok,,300
+small,2 knn,knn_signals,tripletrail,ok,19.543,6.78,10.746,ok,,300
+small,6 routing,ksp5,tripletrail,ok,13.333,17.771,43.967,ok,,300
+small,5 linear referencing,lr_assets_between_km,tripletrail,ok,53.275,3.028,3.552,ok,,300
+small,5 linear referencing,lr_km_to_point,tripletrail,ok,8.821,4.581,5.721,ok,match: 0.000 m (x21); match: 0.001 m (x12),300
+small,7 mixed,mixed_route_signals,tripletrail,ok,119.869,84.111,93.898,ok,,300
+small,6 routing,route_bddijkstra,tripletrail,ok,5.297,6.246,11.932,ok,match: no path (x64); method: pgr_bdDijkstra costs more than pgr_dijkstra; this answer has pgr_dijkstra's cost (x13); same cost; other edges (98 vs 98),300
+small,6 routing,route_ch,tripletrail,ok,108.951,3.394,5.572,unchecked,1003 runs without a majority answer,300
+small,6 routing,route_constrained,tripletrail,ok,539.736,6.536,9.59,ok,match: no path (x90),300
+small,6 routing,route_dijkstra,tripletrail,ok,295.646,7.407,11.833,ok,match: no path (x64),300
+small,6 routing,route_dijkstra_cost,tripletrail,ok,5.189,5.683,8.546,ok,,300
+small,1 selection,sel_bbox,tripletrail,ok,21.944,3.424,4.275,ok,,300
+small,1 selection,sel_distance,tripletrail,ok,3.462,2.978,3.935,ok,,300
+small,1 selection,sel_polygon,tripletrail,ok,3.336,2.481,2.973,ok,,300
 small,4 aggregate,agg_length_region,qlever,n/a,,,,ok,n/a: geof:intersection is not supported by QLever (HTTP 400 'not supported'),600
-small,4 aggregate,agg_total_length,qlever,ok,44.143,39.289,39.52,ok,method: the answer on a sphere of radius 6378137 m (x8),600
+small,4 aggregate,agg_total_length,qlever,ok,73.782,45.981,69.638,ok,method: the answer on a sphere of radius 6378137 m (x8),600
 small,4 aggregate,agg_union_buffers,qlever,n/a,,,,ok,n/a: geof:buffer and geof:aggUnion are not supported by QLever,600
 small,6 routing,components,qlever,n/a,,,,ok,n/a: no routing,600
 small,6 routing,cost_matrix_100,qlever,n/a,,,,ok,n/a: no routing,600
 small,6 routing,driving_distance_50km,qlever,n/a,,,,ok,n/a: no routing,300
-small,3 join,join_op_region,qlever,ok,48.421,48.094,49.496,ok,,600
-small,3 join,join_signal_ne_20m,qlever,ok,200.796,189.194,189.563,ok,,300
-small,2 knn,knn_ops,qlever,wrong answer,7.854,6.594,7.23,mismatch,match: same set; other order; 9/10 in common,300
-small,2 knn,knn_signals,qlever,ok,20.199,12.32,14.838,ok,,300
+small,3 join,join_op_region,qlever,ok,99.079,95.614,101.367,ok,,600
+small,3 join,join_signal_ne_20m,qlever,ok,340.42,311.521,324.2,ok,,300
+small,2 knn,knn_ops,qlever,wrong answer,18.796,10.631,17.839,mismatch,match: same set; other order; 9/10 in common,300
+small,2 knn,knn_signals,qlever,ok,46.665,16.601,19.853,ok,,300
 small,6 routing,ksp5,qlever,n/a,,,,ok,n/a: no routing,300
-small,5 linear referencing,lr_assets_between_km,qlever,ok,11.623,6.097,7.552,ok,,300
+small,5 linear referencing,lr_assets_between_km,qlever,ok,26.772,15.598,16.732,ok,,300
 small,5 linear referencing,lr_km_to_point,qlever,n/a,,,,ok,n/a: no linear-referencing functions,300
 small,7 mixed,mixed_route_signals,qlever,n/a,,,,ok,n/a: no routing,300
 small,6 routing,route_bddijkstra,qlever,n/a,,,,ok,n/a: no routing,300
@@ -40,21 +40,21 @@ small,6 routing,route_ch,qlever,n/a,,,,ok,n/a: no routing,300
 small,6 routing,route_constrained,qlever,n/a,,,,ok,n/a: no routing,300
 small,6 routing,route_dijkstra,qlever,n/a,,,,ok,n/a: no routing,300
 small,6 routing,route_dijkstra_cost,qlever,n/a,,,,ok,n/a: no routing,300
-small,1 selection,sel_bbox,qlever,ok,17.57,10.908,12.55,ok,,300
-small,1 selection,sel_distance,qlever,ok,10.291,9.914,10.811,ok,method: the answer on a sphere,300
-small,1 selection,sel_polygon,qlever,ok,10.704,10.96,13.012,ok,,300
+small,1 selection,sel_bbox,qlever,ok,40.439,27.617,29.047,ok,,300
+small,1 selection,sel_distance,qlever,ok,25.131,22.534,26.342,ok,method: the answer on a sphere,300
+small,1 selection,sel_polygon,qlever,ok,25.644,18.604,27.339,ok,,300
 small,4 aggregate,agg_length_region,jena,n/a,,,,ok,n/a: geof:metricLength / metricArea / aggUnion are not implemented by jena-geosparql 6.2 (they return no value; geof:intersection works),600
 small,4 aggregate,agg_total_length,jena,n/a,,,,ok,n/a: geof:metricLength / metricArea / aggUnion are not implemented by jena-geosparql 6.2 (they return no value; geof:intersection works),600
 small,4 aggregate,agg_union_buffers,jena,n/a,,,,ok,n/a: geof:metricLength / metricArea / aggUnion are not implemented by jena-geosparql 6.2 (they return no value; geof:intersection works),600
 small,6 routing,components,jena,n/a,,,,ok,n/a: no routing,600
 small,6 routing,cost_matrix_100,jena,n/a,,,,ok,n/a: no routing,600
 small,6 routing,driving_distance_50km,jena,n/a,,,,ok,n/a: no routing,300
-small,3 join,join_op_region,jena,ok,478.005,242.041,577.201,ok,,600
-small,3 join,join_signal_ne_20m,jena,wrong answer,10991.315,8786.102,12872.288,mismatch,traced: measures from the point of the element nearest in degrees of longitude and latitude; not the nearest in metres (at 60 degrees north a degree of longitude is half a degree of latitude); so it overstates distances: the same method on the generated data gives exactly 24;084; below every earth m,300
-small,2 knn,knn_ops,jena,wrong answer,139.427,41.621,49.45,mismatch,match: same set; other order; 9/10 in common,300
-small,2 knn,knn_signals,jena,ok,1349.645,194.956,359.281,ok,,300
+small,3 join,join_op_region,jena,ok,574.672,245.858,285.638,ok,,600
+small,3 join,join_signal_ne_20m,jena,wrong answer,10992.773,9553.176,12319.157,mismatch,traced: measures from the point of the element nearest in degrees of longitude and latitude; not the nearest in metres (at 60 degrees north a degree of longitude is half a degree of latitude); so it overstates distances: the same method on the generated data gives exactly 24;084; below every earth m,300
+small,2 knn,knn_ops,jena,wrong answer,156.555,37.759,57.955,mismatch,match: same set; other order; 9/10 in common,300
+small,2 knn,knn_signals,jena,ok,1289.94,189.191,328.416,ok,,300
 small,6 routing,ksp5,jena,n/a,,,,ok,n/a: no routing,300
-small,5 linear referencing,lr_assets_between_km,jena,ok,128.134,18.895,28.227,ok,,300
+small,5 linear referencing,lr_assets_between_km,jena,ok,185.093,15.364,27.272,ok,,300
 small,5 linear referencing,lr_km_to_point,jena,n/a,,,,ok,n/a: no linear-referencing functions,300
 small,7 mixed,mixed_route_signals,jena,n/a,,,,ok,n/a: no routing,300
 small,6 routing,route_bddijkstra,jena,n/a,,,,ok,n/a: no routing,300
@@ -62,21 +62,21 @@ small,6 routing,route_ch,jena,n/a,,,,ok,n/a: no routing,300
 small,6 routing,route_constrained,jena,n/a,,,,ok,n/a: no routing,300
 small,6 routing,route_dijkstra,jena,n/a,,,,ok,n/a: no routing,300
 small,6 routing,route_dijkstra_cost,jena,n/a,,,,ok,n/a: no routing,300
-small,1 selection,sel_bbox,jena,ok,144.676,13.428,26.821,ok,,300
-small,1 selection,sel_distance,jena,ok,24.689,13.545,18.765,ok,method: the answer on a sphere,300
-small,1 selection,sel_polygon,jena,ok,105.596,22.46,32.42,ok,,300
+small,1 selection,sel_bbox,jena,ok,191.916,19.433,37.267,ok,,300
+small,1 selection,sel_distance,jena,ok,49.765,13.235,26.115,ok,method: the answer on a sphere,300
+small,1 selection,sel_polygon,jena,ok,88.292,36.733,47.337,ok,,300
 small,4 aggregate,agg_length_region,graphdb,n/a,,,,ok,n/a: geof:metricLength / metricArea / aggUnion (GeoSPARQL 1.1) are unknown to GraphDB 10.8 (HTTP 500 'Unknown function'),600
 small,4 aggregate,agg_total_length,graphdb,n/a,,,,ok,n/a: geof:metricLength / metricArea / aggUnion (GeoSPARQL 1.1) are unknown to GraphDB 10.8 (HTTP 500 'Unknown function'),600
 small,4 aggregate,agg_union_buffers,graphdb,n/a,,,,ok,n/a: geof:metricLength / metricArea / aggUnion (GeoSPARQL 1.1) are unknown to GraphDB 10.8 (HTTP 500 'Unknown function'),600
 small,6 routing,components,graphdb,n/a,,,,ok,n/a: no routing,600
 small,6 routing,cost_matrix_100,graphdb,n/a,,,,ok,n/a: no routing,600
 small,6 routing,driving_distance_50km,graphdb,n/a,,,,ok,n/a: no routing,300
-small,3 join,join_op_region,graphdb,ok,982.666,451.503,463.956,ok,,600
+small,3 join,join_op_region,graphdb,ok,988.8,466.602,501.282,ok,,600
 small,3 join,join_signal_ne_20m,graphdb,failed,,,,ok,failed: HTTP 503: Query interrupted: Query evaluation took too long ,300
-small,2 knn,knn_ops,graphdb,ok,124.508,70.026,165.278,ok,,300
-small,2 knn,knn_signals,graphdb,ok,874.453,319.49,767.619,ok,,300
+small,2 knn,knn_ops,graphdb,ok,130.485,129.736,169.174,ok,,300
+small,2 knn,knn_signals,graphdb,ok,882.061,337.719,683.969,ok,,300
 small,6 routing,ksp5,graphdb,n/a,,,,ok,n/a: no routing,300
-small,5 linear referencing,lr_assets_between_km,graphdb,ok,229.398,10.934,19.414,ok,,300
+small,5 linear referencing,lr_assets_between_km,graphdb,ok,242.208,8.039,17.889,ok,,300
 small,5 linear referencing,lr_km_to_point,graphdb,n/a,,,,ok,n/a: no linear-referencing functions,300
 small,7 mixed,mixed_route_signals,graphdb,n/a,,,,ok,n/a: no routing,300
 small,6 routing,route_bddijkstra,graphdb,n/a,,,,ok,n/a: no routing,300
@@ -84,65 +84,65 @@ small,6 routing,route_ch,graphdb,n/a,,,,ok,n/a: no routing,300
 small,6 routing,route_constrained,graphdb,n/a,,,,ok,n/a: no routing,300
 small,6 routing,route_dijkstra,graphdb,n/a,,,,ok,n/a: no routing,300
 small,6 routing,route_dijkstra_cost,graphdb,n/a,,,,ok,n/a: no routing,300
-small,1 selection,sel_bbox,graphdb,ok,506.19,41.107,62.932,ok,,300
-small,1 selection,sel_distance,graphdb,ok,359.719,173.089,188.114,ok,,300
-small,1 selection,sel_polygon,graphdb,ok,35.436,28.642,31.291,ok,,300
-small,4 aggregate,agg_length_region,postgis,ok,418.271,373.865,379.498,,,600
-small,4 aggregate,agg_total_length,postgis,ok,55.31,52.04,52.678,,,600
-small,4 aggregate,agg_union_buffers,postgis,ok,12.56,5.406,9.503,,,600
-small,6 routing,components,postgis,ok,56.034,52.636,53.15,,,600
-small,6 routing,cost_matrix_100,postgis,ok,1020.306,498.426,560.031,,,600
-small,6 routing,driving_distance_50km,postgis,ok,45.084,93.142,120.516,,,300
-small,3 join,join_op_region,postgis,ok,6.14,3.685,3.726,,,600
-small,3 join,join_signal_ne_20m,postgis,ok,178.316,151.991,153.472,,,300
-small,2 knn,knn_ops,postgis,ok,0.794,0.368,0.476,,,300
-small,2 knn,knn_signals,postgis,ok,18.393,0.416,0.512,,,300
-small,6 routing,ksp5,postgis,ok,138.784,249.442,647.337,,,300
-small,5 linear referencing,lr_assets_between_km,postgis,ok,0.877,0.158,0.177,,,300
-small,5 linear referencing,lr_km_to_point,postgis,ok,21.282,2.635,3.294,,,300
-small,7 mixed,mixed_route_signals,postgis,ok,87.064,42.052,51.348,,,300
-small,6 routing,route_bddijkstra,postgis,ok,39.54,43.044,50.435,,,300
+small,1 selection,sel_bbox,graphdb,ok,544.27,49.847,73.065,ok,,300
+small,1 selection,sel_distance,graphdb,ok,398.948,184.068,209.589,ok,,300
+small,1 selection,sel_polygon,graphdb,ok,62.384,39.308,60.206,ok,,300
+small,4 aggregate,agg_length_region,postgis,ok,471.555,417.979,419.848,,,600
+small,4 aggregate,agg_total_length,postgis,ok,66.34,60.423,62.726,,,600
+small,4 aggregate,agg_union_buffers,postgis,ok,12.09,5.595,9.447,,,600
+small,6 routing,components,postgis,ok,52.1,51.104,51.274,,,600
+small,6 routing,cost_matrix_100,postgis,ok,479.443,488.063,637.284,,,600
+small,6 routing,driving_distance_50km,postgis,ok,35.398,109.076,158.476,,,300
+small,3 join,join_op_region,postgis,ok,5.901,3.852,3.88,,,600
+small,3 join,join_signal_ne_20m,postgis,ok,214.373,160.199,172.507,,,300
+small,2 knn,knn_ops,postgis,ok,1.539,1.073,1.32,,,300
+small,2 knn,knn_signals,postgis,ok,34.156,0.831,1.063,,,300
+small,6 routing,ksp5,postgis,ok,137.504,246.723,637.218,,,300
+small,5 linear referencing,lr_assets_between_km,postgis,ok,0.991,0.412,0.497,,,300
+small,5 linear referencing,lr_km_to_point,postgis,ok,29.965,2.792,3.509,,,300
+small,7 mixed,mixed_route_signals,postgis,ok,97.533,39.746,49.197,,,300
+small,6 routing,route_bddijkstra,postgis,ok,34.15,35.048,40.117,,,300
 small,6 routing,route_ch,postgis,n/a,,,,ok,n/a: pgRouting has no contraction-hierarchy query (pgr_contraction only contracts),300
-small,6 routing,route_constrained,postgis,ok,39.189,36.882,41.396,,,300
-small,6 routing,route_dijkstra,postgis,ok,65.813,36.619,42.84,,,300
-small,6 routing,route_dijkstra_cost,postgis,ok,38.51,36.15,42.9,,,300
-small,1 selection,sel_bbox,postgis,ok,9.861,0.231,0.757,,,300
-small,1 selection,sel_distance,postgis,ok,10.973,1.793,2.004,,,300
-small,1 selection,sel_polygon,postgis,ok,0.252,0.181,0.212,,,300
-large,4 aggregate,agg_length_region,tripletrail,ok,636.013,666.754,688.487,ok,,600
-large,4 aggregate,agg_total_length,tripletrail,ok,94.16,80.161,103.6,ok,,600
-large,4 aggregate,agg_union_buffers,tripletrail,ok,17.58,3.93,10.444,ok,,600
-large,6 routing,components,tripletrail,ok,566.894,245.566,247.305,ok,,600
-large,6 routing,cost_matrix_100,tripletrail,ok,504.867,547.084,576.245,ok,,600
-large,6 routing,driving_distance_50km,tripletrail,ok,5.464,4.862,8.449,ok,,300
-large,3 join,join_op_region,tripletrail,ok,45.311,38.655,46.49,ok,,600
-large,3 join,join_signal_ne_20m,tripletrail,ok,241.733,215.729,225.197,ok,,300
-large,2 knn,knn_ops,tripletrail,ok,7.201,9.941,13.031,ok,,300
-large,2 knn,knn_signals,tripletrail,ok,60.472,6.333,9.676,ok,,300
-large,6 routing,ksp5,tripletrail,ok,137.336,77.259,180.151,ok,6 runs without a majority answer,300
-large,5 linear referencing,lr_assets_between_km,tripletrail,ok,373.215,1.9,2.266,ok,,300
-large,5 linear referencing,lr_km_to_point,tripletrail,ok,7.997,5.206,6.262,ok,match: 0.000 m (x26); match: 0.001 m (x7),300
-large,7 mixed,mixed_route_signals,tripletrail,ok,1040.329,563.801,632.557,ok,,300
-large,6 routing,route_bddijkstra,tripletrail,ok,58.881,23.194,54.793,ok,method: pgr_bdDijkstra costs more than pgr_dijkstra; this answer has pgr_dijkstra's cost (x2); match: no path (x23),300
-large,6 routing,route_ch,tripletrail,ok,3327.735,5.024,8.273,unchecked,1003 runs without a majority answer,300
-large,6 routing,route_constrained,tripletrail,ok,7297.441,24.426,46.205,ok,match: no path (x74),300
-large,6 routing,route_dijkstra,tripletrail,ok,4026.187,31.171,57.81,ok,match: no path (x23),300
-large,6 routing,route_dijkstra_cost,tripletrail,ok,55.694,27.757,52.22,ok,,300
-large,1 selection,sel_bbox,tripletrail,ok,20.104,2.438,3.289,ok,,300
-large,1 selection,sel_distance,tripletrail,ok,1.767,1.869,3.108,ok,,300
-large,1 selection,sel_polygon,tripletrail,ok,2.553,1.466,1.862,ok,,300
+small,6 routing,route_constrained,postgis,ok,30.657,30.825,33.381,,,300
+small,6 routing,route_dijkstra,postgis,ok,80.83,35.724,40.903,,,300
+small,6 routing,route_dijkstra_cost,postgis,ok,33.02,34.305,38.719,,,300
+small,1 selection,sel_bbox,postgis,ok,20.449,0.721,0.794,,,300
+small,1 selection,sel_distance,postgis,ok,25.416,1.787,4.464,,,300
+small,1 selection,sel_polygon,postgis,ok,0.883,0.589,0.664,,,300
+large,4 aggregate,agg_length_region,tripletrail,ok,778.324,644.519,691.883,ok,,600
+large,4 aggregate,agg_total_length,tripletrail,ok,145.986,151.648,173.303,ok,,600
+large,4 aggregate,agg_union_buffers,tripletrail,ok,40.473,10.568,17.212,ok,,600
+large,6 routing,components,tripletrail,ok,548.192,296.888,356.01,ok,,600
+large,6 routing,cost_matrix_100,tripletrail,ok,570.25,606.803,628.665,ok,,600
+large,6 routing,driving_distance_50km,tripletrail,ok,6.624,9.889,13.266,ok,,300
+large,3 join,join_op_region,tripletrail,ok,105.895,90.616,94.893,ok,,600
+large,3 join,join_signal_ne_20m,tripletrail,ok,327.224,313.883,372.713,ok,,300
+large,2 knn,knn_ops,tripletrail,ok,16.2,24.328,33.573,ok,,300
+large,2 knn,knn_signals,tripletrail,ok,70.14,15.104,22.155,ok,,300
+large,6 routing,ksp5,tripletrail,ok,170.237,99.909,214.518,ok,2 runs without a majority answer,300
+large,5 linear referencing,lr_assets_between_km,tripletrail,ok,365.878,4.806,6.508,ok,,300
+large,5 linear referencing,lr_km_to_point,tripletrail,ok,33.949,12.601,16.797,ok,match: 0.000 m (x26); match: 0.001 m (x7),300
+large,7 mixed,mixed_route_signals,tripletrail,ok,1123.829,603.777,675.789,ok,,300
+large,6 routing,route_bddijkstra,tripletrail,ok,84.618,41.542,79.398,ok,method: pgr_bdDijkstra costs more than pgr_dijkstra; this answer has pgr_dijkstra's cost (x2); match: no path (x23),300
+large,6 routing,route_ch,tripletrail,ok,3497.818,8.614,16.403,unchecked,1003 runs without a majority answer,300
+large,6 routing,route_constrained,tripletrail,ok,7609.222,42.592,68.748,ok,match: no path (x74),300
+large,6 routing,route_dijkstra,tripletrail,ok,4029.771,49.439,78.92,ok,match: no path (x23),300
+large,6 routing,route_dijkstra_cost,tripletrail,ok,76.203,46.195,75.188,ok,,300
+large,1 selection,sel_bbox,tripletrail,ok,53.644,4.351,5.643,ok,,300
+large,1 selection,sel_distance,tripletrail,ok,3.141,4.859,7.376,ok,,300
+large,1 selection,sel_polygon,tripletrail,ok,5.409,3.056,3.685,ok,,300
 large,4 aggregate,agg_length_region,qlever,n/a,,,,ok,n/a: geof:intersection is not supported by QLever (HTTP 400 'not supported'),600
-large,4 aggregate,agg_total_length,qlever,ok,448.899,436.524,437.283,ok,method: the answer on a sphere of radius 6378137 m (x8),600
+large,4 aggregate,agg_total_length,qlever,ok,466.191,439.022,469.021,ok,method: the answer on a sphere of radius 6378137 m (x8),600
 large,4 aggregate,agg_union_buffers,qlever,n/a,,,,ok,n/a: geof:buffer and geof:aggUnion are not supported by QLever,600
 large,6 routing,components,qlever,n/a,,,,ok,n/a: no routing,600
 large,6 routing,cost_matrix_100,qlever,n/a,,,,ok,n/a: no routing,600
 large,6 routing,driving_distance_50km,qlever,n/a,,,,ok,n/a: no routing,300
-large,3 join,join_op_region,qlever,ok,264.768,252.158,258.19,ok,method: the answer with polygon edges straight in Web Mercator (x8),600
-large,3 join,join_signal_ne_20m,qlever,ok,2964.293,2729.87,3002.935,ok,method: between the reference and the answer on a sphere of the mean radius (x8),300
-large,2 knn,knn_ops,qlever,ok,38.234,29.564,30.999,ok,,300
-large,2 knn,knn_signals,qlever,ok,144.886,110.231,124.883,ok,match: same set; other order,300
+large,3 join,join_op_region,qlever,ok,406.214,395.149,405.043,ok,method: the answer with polygon edges straight in Web Mercator (x8),600
+large,3 join,join_signal_ne_20m,qlever,ok,3342.448,3110.666,3161.123,ok,method: between the reference and the answer on a sphere of the mean radius (x8),300
+large,2 knn,knn_ops,qlever,ok,72.488,41.657,67.248,ok,,300
+large,2 knn,knn_signals,qlever,ok,172.867,125.215,149.295,ok,match: same set; other order,300
 large,6 routing,ksp5,qlever,n/a,,,,ok,n/a: no routing,300
-large,5 linear referencing,lr_assets_between_km,qlever,ok,18.362,9.175,12.417,ok,,300
+large,5 linear referencing,lr_assets_between_km,qlever,ok,36.51,23.68,34.177,ok,,300
 large,5 linear referencing,lr_km_to_point,qlever,n/a,,,,ok,n/a: no linear-referencing functions,300
 large,7 mixed,mixed_route_signals,qlever,n/a,,,,ok,n/a: no routing,300
 large,6 routing,route_bddijkstra,qlever,n/a,,,,ok,n/a: no routing,300
@@ -150,21 +150,21 @@ large,6 routing,route_ch,qlever,n/a,,,,ok,n/a: no routing,300
 large,6 routing,route_constrained,qlever,n/a,,,,ok,n/a: no routing,300
 large,6 routing,route_dijkstra,qlever,n/a,,,,ok,n/a: no routing,300
 large,6 routing,route_dijkstra_cost,qlever,n/a,,,,ok,n/a: no routing,300
-large,1 selection,sel_bbox,qlever,ok,78.989,62.398,66.334,ok,,300
-large,1 selection,sel_distance,qlever,ok,69.514,68.185,71.058,ok,method: the answer on a sphere,300
-large,1 selection,sel_polygon,qlever,ok,66.919,60.457,65.316,ok,,300
+large,1 selection,sel_bbox,qlever,ok,157.86,105.744,111.467,ok,,300
+large,1 selection,sel_distance,qlever,ok,134.819,107.795,112.325,ok,method: the answer on a sphere,300
+large,1 selection,sel_polygon,qlever,ok,135.921,104.876,110.983,ok,,300
 large,4 aggregate,agg_length_region,jena,n/a,,,,ok,n/a: geof:metricLength / metricArea / aggUnion are not implemented by jena-geosparql 6.2 (they return no value; geof:intersection works),600
 large,4 aggregate,agg_total_length,jena,n/a,,,,ok,n/a: geof:metricLength / metricArea / aggUnion are not implemented by jena-geosparql 6.2 (they return no value; geof:intersection works),600
 large,4 aggregate,agg_union_buffers,jena,n/a,,,,ok,n/a: geof:metricLength / metricArea / aggUnion are not implemented by jena-geosparql 6.2 (they return no value; geof:intersection works),600
 large,6 routing,components,jena,n/a,,,,ok,n/a: no routing,600
 large,6 routing,cost_matrix_100,jena,n/a,,,,ok,n/a: no routing,600
 large,6 routing,driving_distance_50km,jena,n/a,,,,ok,n/a: no routing,300
-large,3 join,join_op_region,jena,ok,10758.419,7015.044,7114.715,ok,,600
+large,3 join,join_op_region,jena,ok,10666.956,7211.264,8245.879,ok,,600
 large,3 join,join_signal_ne_20m,jena,failed,,,,ok,failed: HTTP 503: Query timed out ,300
-large,2 knn,knn_ops,jena,ok,1749.614,469.823,494.176,ok,,300
-large,2 knn,knn_signals,jena,ok,11521.132,2442.66,5897.93,ok,match: same set; other order,300
+large,2 knn,knn_ops,jena,ok,1623.822,419.662,460.321,ok,,300
+large,2 knn,knn_signals,jena,ok,11432.776,2261.822,4828.362,ok,match: same set; other order,300
 large,6 routing,ksp5,jena,n/a,,,,ok,n/a: no routing,300
-large,5 linear referencing,lr_assets_between_km,jena,ok,159.281,28.785,57.867,ok,,300
+large,5 linear referencing,lr_assets_between_km,jena,ok,238.959,42.328,52.072,ok,,300
 large,5 linear referencing,lr_km_to_point,jena,n/a,,,,ok,n/a: no linear-referencing functions,300
 large,7 mixed,mixed_route_signals,jena,n/a,,,,ok,n/a: no routing,300
 large,6 routing,route_bddijkstra,jena,n/a,,,,ok,n/a: no routing,300
@@ -172,21 +172,21 @@ large,6 routing,route_ch,jena,n/a,,,,ok,n/a: no routing,300
 large,6 routing,route_constrained,jena,n/a,,,,ok,n/a: no routing,300
 large,6 routing,route_dijkstra,jena,n/a,,,,ok,n/a: no routing,300
 large,6 routing,route_dijkstra_cost,jena,n/a,,,,ok,n/a: no routing,300
-large,1 selection,sel_bbox,jena,ok,163.405,24.988,32.693,ok,,300
-large,1 selection,sel_distance,jena,ok,27.996,25.993,41.732,ok,method: the answer on a sphere,300
-large,1 selection,sel_polygon,jena,ok,111.033,32.879,43.62,ok,,300
+large,1 selection,sel_bbox,jena,ok,201.754,30.845,55.262,ok,,300
+large,1 selection,sel_distance,jena,ok,40.627,28.541,59.21,ok,method: the answer on a sphere,300
+large,1 selection,sel_polygon,jena,ok,127.447,34.689,54.269,ok,,300
 large,4 aggregate,agg_length_region,graphdb,n/a,,,,ok,n/a: geof:metricLength / metricArea / aggUnion (GeoSPARQL 1.1) are unknown to GraphDB 10.8 (HTTP 500 'Unknown function'),600
 large,4 aggregate,agg_total_length,graphdb,n/a,,,,ok,n/a: geof:metricLength / metricArea / aggUnion (GeoSPARQL 1.1) are unknown to GraphDB 10.8 (HTTP 500 'Unknown function'),600
 large,4 aggregate,agg_union_buffers,graphdb,n/a,,,,ok,n/a: geof:metricLength / metricArea / aggUnion (GeoSPARQL 1.1) are unknown to GraphDB 10.8 (HTTP 500 'Unknown function'),600
 large,6 routing,components,graphdb,n/a,,,,ok,n/a: no routing,600
 large,6 routing,cost_matrix_100,graphdb,n/a,,,,ok,n/a: no routing,600
 large,6 routing,driving_distance_50km,graphdb,n/a,,,,ok,n/a: no routing,300
-large,3 join,join_op_region,graphdb,ok,17860.526,15420.503,15661.944,ok,,600
+large,3 join,join_op_region,graphdb,ok,17920.714,15471.508,15743.184,ok,,600
 large,3 join,join_signal_ne_20m,graphdb,failed,,,,ok,failed: HTTP 503: Query interrupted: Query evaluation took too long ,300
-large,2 knn,knn_ops,graphdb,ok,628.714,653.966,791.511,ok,,300
-large,2 knn,knn_signals,graphdb,ok,4892.235,3800.407,6347.566,ok,,300
+large,2 knn,knn_ops,graphdb,ok,579.8,600.197,692.79,ok,,300
+large,2 knn,knn_signals,graphdb,ok,4312.629,3345.113,4358.151,ok,,300
 large,6 routing,ksp5,graphdb,n/a,,,,ok,n/a: no routing,300
-large,5 linear referencing,lr_assets_between_km,graphdb,ok,243.988,12.885,19.404,ok,,300
+large,5 linear referencing,lr_assets_between_km,graphdb,ok,273.509,16.47,24.193,ok,,300
 large,5 linear referencing,lr_km_to_point,graphdb,n/a,,,,ok,n/a: no linear-referencing functions,300
 large,7 mixed,mixed_route_signals,graphdb,n/a,,,,ok,n/a: no routing,300
 large,6 routing,route_bddijkstra,graphdb,n/a,,,,ok,n/a: no routing,300
@@ -194,46 +194,46 @@ large,6 routing,route_ch,graphdb,n/a,,,,ok,n/a: no routing,300
 large,6 routing,route_constrained,graphdb,n/a,,,,ok,n/a: no routing,300
 large,6 routing,route_dijkstra,graphdb,n/a,,,,ok,n/a: no routing,300
 large,6 routing,route_dijkstra_cost,graphdb,n/a,,,,ok,n/a: no routing,300
-large,1 selection,sel_bbox,graphdb,ok,647.042,154.468,293.331,ok,,300
-large,1 selection,sel_distance,graphdb,ok,2476.15,2255.092,4053.219,ok,,300
-large,1 selection,sel_polygon,graphdb,ok,153.765,147.557,153.789,ok,,300
-large,4 aggregate,agg_length_region,postgis,ok,5331.765,4919.237,4983.866,,,600
-large,4 aggregate,agg_total_length,postgis,ok,306.977,268.864,270.696,,,600
-large,4 aggregate,agg_union_buffers,postgis,ok,12.548,5.492,12.685,,,600
-large,6 routing,components,postgis,ok,904.628,901.113,914.516,,,600
-large,6 routing,cost_matrix_100,postgis,ok,19405.11,18776.9,19292.328,,,600
-large,6 routing,driving_distance_50km,postgis,ok,1096.191,1599.85,2199.693,,,300
-large,3 join,join_op_region,postgis,ok,58.402,45.808,48.844,,,600
-large,3 join,join_signal_ne_20m,postgis,ok,922.361,842.678,858.427,,,300
-large,2 knn,knn_ops,postgis,ok,1.242,0.578,0.716,,,300
-large,2 knn,knn_signals,postgis,ok,20.564,0.5,0.617,,,300
-large,6 routing,ksp5,postgis,ok,53617.576,12762.584,54675.694,,,300
-large,5 linear referencing,lr_assets_between_km,postgis,ok,0.915,0.148,0.178,,,300
-large,5 linear referencing,lr_km_to_point,postgis,ok,27.373,8.869,11.429,,,300
-large,7 mixed,mixed_route_signals,postgis,ok,1357.531,818.447,946.992,,,300
-large,6 routing,route_bddijkstra,postgis,ok,891.261,829.67,922.512,,,300
+large,1 selection,sel_bbox,graphdb,ok,703.727,198.746,358.212,ok,,300
+large,1 selection,sel_distance,graphdb,ok,2374.101,2154.966,3030.161,ok,,300
+large,1 selection,sel_polygon,graphdb,ok,201.423,185.053,196.522,ok,,300
+large,4 aggregate,agg_length_region,postgis,ok,5678.831,5363.545,5382.007,,,600
+large,4 aggregate,agg_total_length,postgis,ok,299.012,259.022,263.915,,,600
+large,4 aggregate,agg_union_buffers,postgis,ok,12.155,5.589,12.401,,,600
+large,6 routing,components,postgis,ok,920.087,898.868,905.208,,,600
+large,6 routing,cost_matrix_100,postgis,ok,18767.375,18814.768,19667.959,,,600
+large,6 routing,driving_distance_50km,postgis,ok,1132.781,1737.435,2231.278,,,300
+large,3 join,join_op_region,postgis,ok,55.912,43.879,44.2,,,600
+large,3 join,join_signal_ne_20m,postgis,ok,955.839,859.773,868.991,,,300
+large,2 knn,knn_ops,postgis,ok,1.053,0.698,0.832,,,300
+large,2 knn,knn_signals,postgis,ok,25.459,0.633,0.722,,,300
+large,6 routing,ksp5,postgis,ok,51307.126,11921.483,52965.619,,,300
+large,5 linear referencing,lr_assets_between_km,postgis,ok,0.948,0.278,0.335,,,300
+large,5 linear referencing,lr_km_to_point,postgis,ok,43.931,9.034,11.857,,,300
+large,7 mixed,mixed_route_signals,postgis,ok,1289.254,780.66,891.736,,,300
+large,6 routing,route_bddijkstra,postgis,ok,843.65,764.034,846.563,,,300
 large,6 routing,route_ch,postgis,n/a,,,,ok,n/a: pgRouting has no contraction-hierarchy query (pgr_contraction only contracts),300
-large,6 routing,route_constrained,postgis,ok,700.258,722.98,790.178,,,300
-large,6 routing,route_dijkstra,postgis,ok,1289.609,843.577,928.662,,,300
-large,6 routing,route_dijkstra_cost,postgis,ok,922.405,831.81,918.189,,,300
-large,1 selection,sel_bbox,postgis,ok,10.143,0.273,0.344,,,300
-large,1 selection,sel_distance,postgis,ok,11.336,1.728,1.828,,,300
-large,1 selection,sel_polygon,postgis,ok,0.401,0.231,0.278,,,300
-osm_norway,8 osm,osm_station_admin,tripletrail,ok,31.998,17.277,18.005,ok,,600
-osm_norway,8 osm,osm_track_landuse,tripletrail,ok,90.706,91.238,98.838,ok,,600
-osm_norway,8 osm,osm_track_track_5m,tripletrail,ok,51.771,48.108,48.453,ok,method: differs only by the 2 rows of pairs within 1 cm of the threshold (x6),600
-osm_norway,8 osm,osm_station_admin,qlever,ok,2663.371,2654.96,2692.571,ok,,600
-osm_norway,8 osm,osm_track_landuse,qlever,ok,2129.349,2073.797,2097.222,ok,method: differs only by the 3 rows of pairs within 0.1 cm of the threshold (x6),600
-osm_norway,8 osm,osm_track_track_5m,qlever,ok,367.232,353.385,357.303,ok,method: between the reference and the answer on a sphere of the mean radius (x6),600
-osm_norway,8 osm,osm_station_admin,jena,ok,5695.558,6180.671,9185.565,ok,,600
+large,6 routing,route_constrained,postgis,ok,689.973,681.38,739.628,,,300
+large,6 routing,route_dijkstra,postgis,ok,1237.011,774.65,852.451,,,300
+large,6 routing,route_dijkstra_cost,postgis,ok,840.984,774.534,849.65,,,300
+large,1 selection,sel_bbox,postgis,ok,21.169,0.81,0.905,,,300
+large,1 selection,sel_distance,postgis,ok,23.446,1.664,3.83,,,300
+large,1 selection,sel_polygon,postgis,ok,1,0.717,0.847,,,300
+osm_norway,8 osm,osm_station_admin,tripletrail,ok,82.327,44.633,44.905,ok,,600
+osm_norway,8 osm,osm_track_landuse,tripletrail,ok,176.235,188.632,199.91,ok,,600
+osm_norway,8 osm,osm_track_track_5m,tripletrail,ok,85.526,47.663,47.698,ok,method: differs only by the 2 rows of pairs within 1 cm of the threshold (x6),600
+osm_norway,8 osm,osm_station_admin,qlever,ok,2804.766,2746.27,2760.635,ok,,600
+osm_norway,8 osm,osm_track_landuse,qlever,ok,2180.96,2140.665,2206.269,ok,method: differs only by the 3 rows of pairs within 0.1 cm of the threshold (x6),600
+osm_norway,8 osm,osm_track_track_5m,qlever,ok,492.263,478.465,490.886,ok,method: between the reference and the answer on a sphere of the mean radius (x6),600
+osm_norway,8 osm,osm_station_admin,jena,ok,5727.692,3763.91,6501.931,ok,,600
 osm_norway,8 osm,osm_track_landuse,jena,failed,,,,ok,failed: HTTP 503: Query timed out ,600
-osm_norway,8 osm,osm_track_track_5m,jena,wrong answer,103452.346,89467.633,89811.968,mismatch,traced: measures from the point of the way nearest in degrees of longitude and latitude; not the nearest in metres; so it overstates distances and misses pairs within 5 m on every earth model; the same method on the extract gives 39;692 (the 3 left may be rounding of the hand calculation) (x6),600
-osm_norway,8 osm,osm_station_admin,graphdb,ok,174957.879,162827.002,163046.84,ok,,600
+osm_norway,8 osm,osm_track_track_5m,jena,wrong answer,110391.729,99176.805,99651.849,mismatch,traced: measures from the point of the way nearest in degrees of longitude and latitude; not the nearest in metres; so it overstates distances and misses pairs within 5 m on every earth model; the same method on the extract gives 39;692 (the 3 left may be rounding of the hand calculation) (x6),600
+osm_norway,8 osm,osm_station_admin,graphdb,ok,195508.221,187648.499,187702.284,ok,,600
 osm_norway,8 osm,osm_track_landuse,graphdb,failed,,,,ok,failed: HTTP 503: Query interrupted: Query evaluation took too long ,600
 osm_norway,8 osm,osm_track_track_5m,graphdb,failed,,,,ok,failed: HTTP 503: Query interrupted: Query evaluation took too long ,600
-osm_norway,8 osm,osm_station_admin,postgis,ok,205.308,165.244,166.621,,,600
-osm_norway,8 osm,osm_track_landuse,postgis,ok,819.297,685.211,685.759,,,600
-osm_norway,8 osm,osm_track_track_5m,postgis,ok,2764.661,2730.864,2742.621,,,600
+osm_norway,8 osm,osm_station_admin,postgis,ok,208.475,155.76,156.102,,,600
+osm_norway,8 osm,osm_track_landuse,postgis,ok,831.095,703.861,709.065,,,600
+osm_norway,8 osm,osm_track_track_5m,postgis,ok,2753.356,2734.085,2772.698,,,600
 osm_benelux,8 osm,osm_station_admin,tripletrail,ok,173.94,105.388,118.873,unchecked,other extract (201;152;412 triples against 201;065;992): 0 agree; 6 differ,600
 osm_benelux,8 osm,osm_track_landuse,tripletrail,ok,1416.517,1374.922,1398.491,unchecked,other extract (201;152;412 triples against 201;065;992): 0 agree; 6 differ,600
 osm_benelux,8 osm,osm_track_track_5m,tripletrail,ok,1237.039,1204.308,1219.937,unchecked,other extract (201;152;412 triples against 201;065;992): 0 agree; 6 differ,600

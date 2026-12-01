@@ -1,0 +1,56 @@
+=== trainmarks large on tripletrail (2026-12-01T05:57:36+00:00)
+loading trainmarks-large into tripletrail
+tripletrail large q1_count: 2.718 ms
+tripletrail large q2_customer_orders: 34.241 ms
+tripletrail large q3_join_3_entities: 23.905 ms
+tripletrail large q4_optional_aggregation: 44.545 ms
+tripletrail large q5_construct: 79.917 ms
+tripletrail large q6_delete_insert: {'status': 'ok', 'ms': 58.457}
+/home/gha/runner/_work/tripletrail-bench/tripletrail-bench/bench/v2/results/trainmarks/large/tripletrail.json
+=== trainmarks large on oxigraph (2026-12-01T05:57:42+00:00)
+loading trainmarks-large into oxigraph
+oxigraph large q1_count: 294.877 ms
+oxigraph large q2_customer_orders: 1022.523 ms
+oxigraph large q3_join_3_entities: 250.691 ms
+oxigraph large q4_optional_aggregation: 814.465 ms
+oxigraph large q5_construct: 402.375 ms
+oxigraph large q6_delete_insert: {'status': 'ok', 'ms': 63.893}
+/home/gha/runner/_work/tripletrail-bench/tripletrail-bench/bench/v2/results/trainmarks/large/oxigraph.json
+=== trainmarks large on qlever (2026-12-01T05:58:06+00:00)
+loading trainmarks-large into qlever
+qlever large q1_count: 5.334 ms
+qlever large q2_customer_orders: 85.334 ms
+qlever large q3_join_3_entities: 75.763 ms
+qlever large q4_optional_aggregation: 77.635 ms
+qlever large q5_construct: 287.542 ms
+qlever large q6_delete_insert: {'status': 'ok', 'ms': 26.36}
+/home/gha/runner/_work/tripletrail-bench/tripletrail-bench/bench/v2/results/trainmarks/large/qlever.json
+=== trainmarks large on jena (2026-12-01T05:58:15+00:00)
+loading trainmarks-large into jena
+jena large q1_count: 166.412 ms
+jena large q2_customer_orders: 744.777 ms
+jena large q3_join_3_entities: 264.97 ms
+jena large q4_optional_aggregation: 1392.97 ms
+jena large q5_construct: 179.571 ms
+jena large q6_delete_insert: {'status': 'ok', 'ms': 243.881}
+/home/gha/runner/_work/tripletrail-bench/tripletrail-bench/bench/v2/results/trainmarks/large/jena.json
+=== trainmarks large on graphdb (2026-12-01T05:58:47+00:00)
+loading trainmarks-large into graphdb
+graphdb large q1_count: 188.671 ms
+graphdb large q2_customer_orders: 486.715 ms
+graphdb large q3_join_3_entities: 84.015 ms
+graphdb large q4_optional_aggregation: 537.934 ms
+graphdb large q5_construct: 406.708 ms
+graphdb large q6_delete_insert: {'status': 'ok', 'ms': 431.03}
+/home/gha/runner/_work/tripletrail-bench/tripletrail-bench/bench/v2/results/trainmarks/large/graphdb.json
+=== trainmarks large on maplib (2026-12-01T05:59:43+00:00)
+loading trainmarks-large into maplib
+maplib large q1_count: 3.915 ms
+maplib large q2_customer_orders: 16.575 ms
+maplib large q3_join_3_entities: 27.016 ms
+maplib large q4_optional_aggregation: 26.635 ms
+maplib large q5_construct: 104.32 ms
+maplib large q6_delete_insert: {'status': 'ok', 'ms': 21.95}
+/home/gha/runner/_work/tripletrail-bench/tripletrail-bench/bench/v2/results/trainmarks/large/maplib.json
+/home/gha/runner/_work/tripletrail-bench/tripletrail-bench/bench/v2/results/trainmarks/report.md
+=== done (2026-12-01T05:59:48+00:00)
