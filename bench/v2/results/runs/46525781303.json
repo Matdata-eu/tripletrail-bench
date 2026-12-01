@@ -105,6 +105,20 @@
    "seconds": 3752,
    "finished": "2026-12-01T01:36:56+00:00",
    "log": "46525781303-v2-osm_norway.log"
+  },
+  {
+   "suite": "geographica",
+   "dataset": "all",
+   "engines": [
+    "tripletrail",
+    "qlever",
+    "jena",
+    "graphdb"
+   ],
+   "status": "ok",
+   "seconds": 6992,
+   "finished": "2026-12-01T03:33:29+00:00",
+   "log": "46525781303-geographica-all.log"
   }
  ],
  "workflow_run": "https://github.com/Matdata-eu/tripletrail-bench/actions/runs/46525781303"
