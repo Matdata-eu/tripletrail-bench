@@ -90,6 +90,21 @@
    "seconds": 6824,
    "finished": "2026-12-01T00:34:22+00:00",
    "log": "46525781303-v2-large.log"
+  },
+  {
+   "suite": "v2",
+   "dataset": "osm_norway",
+   "engines": [
+    "postgis",
+    "tripletrail",
+    "qlever",
+    "jena",
+    "graphdb"
+   ],
+   "status": "ok",
+   "seconds": 3752,
+   "finished": "2026-12-01T01:36:56+00:00",
+   "log": "46525781303-v2-osm_norway.log"
   }
  ],
  "workflow_run": "https://github.com/Matdata-eu/tripletrail-bench/actions/runs/46525781303"
