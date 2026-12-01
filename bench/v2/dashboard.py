@@ -377,7 +377,8 @@ def engine_version(engine, env, commit=""):
     elif t.startswith("commit-"):
         t = f"build {t[len('commit-'):]}"
     ident = image_id(v)
-    return t, f"{ref} {ident}".strip()
+    note = env.get(f"{engine}_note")
+    return (f"{t} ({note})" if note else t), f"{ref} {ident}".strip()
 
 
 def latest_runs(res):

@@ -28,7 +28,7 @@ class Parsing(unittest.TestCase):
         script = f'. "{cv.VERSIONS}"; ' + "; ".join(f'echo "{n}=${n}"' for n in names)
         env = {k: v for k, v in os.environ.items() if k not in names}
         out = subprocess.run(["bash", "-c", script], capture_output=True, text=True, env=env, check=True).stdout
-        self.assertEqual(dict(line.split("=", 1) for line in out.split()), cv.read())
+        self.assertEqual(dict(line.split("=", 1) for line in out.splitlines()), cv.read())
 
     def test_an_environment_variable_overrides_a_pin(self):
         out = subprocess.run(["bash", "-c", f'. "{cv.VERSIONS}"; echo $MAPLIB_VERSION'], capture_output=True,

@@ -111,6 +111,8 @@ def main():
         # Each engine image's id, tag and registry digest (tripletrail-bench#99). The engine
         # scripts pull mirror.gcr.io images from docker.io when the mirror has no copy, so both
         # names are looked up.
+        # what the GraphDB licence allows (versions.env GRAPHDB_NOTE), shown with its version
+        "graphdb_note": V.get("GRAPHDB_NOTE", ""),
         "graphdb_image": image(os.environ.get("GRAPHDB_IMAGE", "mirror.gcr.io/ontotext/graphdb:" + V["GRAPHDB_VERSION"])),
         "qlever_image": image(os.environ.get("QLEVER_IMAGE", QLEVER_IMAGE)),
         "oxigraph_image": image(os.environ.get("OXIGRAPH_IMAGE", "ghcr.io/oxigraph/oxigraph:" + V["OXIGRAPH_VERSION"])),

@@ -228,14 +228,16 @@ real-world tarballs into one N-Quads file, each dataset in the named graph the q
     before a paid run: a major release can need changes in its wrapper (PostgreSQL 18 images
     want their volume one level up, at `/var/lib/postgresql`).
   - A `# hold` line in `versions.env` keeps an engine on an older major version when the newest
-    cannot run here, with the reason; the check lists the newer release next to it. GraphDB is
-    held at 10.x: GraphDB 11 answers every query with "No license was set" unless it is given
-    a licence file, the free edition included, and the free licence caps it at one CPU core
-    (four concurrent queries run one after the other), while every other engine gets all cores. `GRAPHDB_LICENSE` names that file for
-    `engines/graphdb.sh` and the SHACL suite; the Benchmarks workflow writes it from the
-    repository secret `GRAPHDB_LICENSE` (the file in base64). The secret is set; the hold
-    goes when GraphDB can run on all cores (a licence without the cap).
-  - Results up to 1 December 2026 ran older pins: GraphDB 10.8.0, Jena 6.2.0, maplib 0.22.0,
+    cannot run here, with the reason; the check lists the newer release next to it.
+  - GraphDB 11 answers every query with "No license was set" unless it is given a licence file,
+    the free edition included. `GRAPHDB_LICENSE` names that file for `engines/graphdb.sh` and
+    the SHACL suite; the Benchmarks workflow writes it from the repository secret
+    `GRAPHDB_LICENSE` (the file in base64). The free licence caps GraphDB at one CPU core (four
+    concurrent queries run one after the other) while every other engine gets all cores;
+    Mathias chose GraphDB 11 at one core over 10.x (2026-12-01). `GRAPHDB_NOTE` in
+    `versions.env` records that in each run's `env.json`, and the dashboard shows it next to
+    GraphDB's version.
+  - Results up to 1 December 2026 ran older pins: GraphDB 10.8.0 (all cores), Jena 6.2.0, maplib 0.22.0,
     PostGIS 3.4 with pgRouting 3.6.1 on PostgreSQL 16, and QLever `commit-ba7b74ccb0` (the
     2026-11-21 build). Each result's `env.json` names its own.
   - `env.json` names each engine image with its id, tags and registry digest (`*_image`), and
