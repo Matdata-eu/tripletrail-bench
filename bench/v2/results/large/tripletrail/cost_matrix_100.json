@@ -7,7 +7,7 @@
   {
    "phase": "cold",
    "index": 0,
-   "ms": 504.867,
+   "ms": 570.25,
    "ok": true,
    "rows": 1,
    "result": {
@@ -20,7 +20,7 @@
   {
    "phase": "warmup",
    "index": 1,
-   "ms": 521.265,
+   "ms": 559.883,
    "ok": true,
    "rows": 1,
    "result": {
@@ -33,7 +33,7 @@
   {
    "phase": "warmup",
    "index": 2,
-   "ms": 515.12,
+   "ms": 551.654,
    "ok": true,
    "rows": 1,
    "result": {
@@ -46,7 +46,7 @@
   {
    "phase": "warm",
    "index": 3,
-   "ms": 548.812,
+   "ms": 581.101,
    "ok": true,
    "rows": 1,
    "result": {
@@ -59,7 +59,7 @@
   {
    "phase": "warm",
    "index": 4,
-   "ms": 547.692,
+   "ms": 563.696,
    "ok": true,
    "rows": 1,
    "result": {
@@ -72,7 +72,7 @@
   {
    "phase": "warm",
    "index": 5,
-   "ms": 520.525,
+   "ms": 571.595,
    "ok": true,
    "rows": 1,
    "result": {
@@ -85,7 +85,7 @@
   {
    "phase": "warm",
    "index": 6,
-   "ms": 560.192,
+   "ms": 596.423,
    "ok": true,
    "rows": 1,
    "result": {
@@ -98,7 +98,7 @@
   {
    "phase": "warm",
    "index": 7,
-   "ms": 529.286,
+   "ms": 614.199,
    "ok": true,
    "rows": 1,
    "result": {
@@ -111,7 +111,7 @@
   {
    "phase": "warm",
    "index": 8,
-   "ms": 527.275,
+   "ms": 606.5,
    "ok": true,
    "rows": 1,
    "result": {
@@ -124,7 +124,7 @@
   {
    "phase": "warm",
    "index": 9,
-   "ms": 561.828,
+   "ms": 612.772,
    "ok": true,
    "rows": 1,
    "result": {
@@ -137,7 +137,7 @@
   {
    "phase": "warm",
    "index": 10,
-   "ms": 576.245,
+   "ms": 611.588,
    "ok": true,
    "rows": 1,
    "result": {
@@ -150,7 +150,7 @@
   {
    "phase": "warm",
    "index": 11,
-   "ms": 546.477,
+   "ms": 628.665,
    "ok": true,
    "rows": 1,
    "result": {
@@ -163,7 +163,7 @@
   {
    "phase": "warm",
    "index": 12,
-   "ms": 534.448,
+   "ms": 607.105,
    "ok": true,
    "rows": 1,
    "result": {
@@ -175,16 +175,16 @@
   }
  ],
  "status": "ok",
- "cold_ms": 504.867,
+ "cold_ms": 570.25,
  "warm": {
   "n": 10,
-  "p50_ms": 547.084,
-  "p95_ms": 576.245,
-  "min_ms": 520.525,
-  "max_ms": 576.245,
-  "mean_ms": 545.278
+  "p50_ms": 606.803,
+  "p95_ms": 628.665,
+  "min_ms": 563.696,
+  "max_ms": 628.665,
+  "mean_ms": 599.364
  },
  "dataset": "large",
- "family_setup_ms": 5.363,
- "rss_after": "3550 MiB (heap 3138 MiB)"
+ "family_setup_ms": 30.245,
+ "rss_after": "4302 MiB (heap 3887 MiB)"
 }
