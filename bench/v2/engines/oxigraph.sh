@@ -4,11 +4,12 @@
 # suites/trainmarks), not by the spatial workload.
 #   oxigraph.sh load <dataset>   `oxigraph load` into an on-disk store + start; prints JSON
 #   oxigraph.sh start <dataset> | stop | endpoint | rss
-# Env: BENCH_WORK, OXIGRAPH_IMAGE (default ghcr.io/oxigraph/oxigraph:0.5.13).
+# Env: BENCH_WORK, OXIGRAPH_IMAGE (default ghcr.io/oxigraph/oxigraph:$OXIGRAPH_VERSION, ../versions.env).
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 W=${BENCH_WORK:-$HERE/../work}
-IMAGE=${OXIGRAPH_IMAGE:-ghcr.io/oxigraph/oxigraph:0.5.13}
+. "$HERE/../versions.env"
+IMAGE=${OXIGRAPH_IMAGE:-ghcr.io/oxigraph/oxigraph:$OXIGRAPH_VERSION}
 NAME=bench-oxigraph
 PORT=7879
 EP=http://localhost:$PORT/query

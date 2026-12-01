@@ -4,6 +4,7 @@ import json
 import os
 import platform
 import subprocess
+import sys
 
 
 def out(*cmd):
@@ -14,9 +15,12 @@ def out(*cmd):
         return f"n/a ({e})"
 
 
-# QLever publishes no releases; its default image is pinned to one build (tripletrail-bench#99).
-# Keep in step with engines/qlever.sh.
-QLEVER_IMAGE = "mirror.gcr.io/adfreiburg/qlever:commit-ba7b74ccb0"
+# The engine versions of versions.env (tripletrail-bench#140), unless the environment overrides one,
+# as in the engine scripts. QLever publishes no releases; its image is pinned to one build (#99).
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from check_versions import read as read_versions  # noqa: E402
+V = {**read_versions(), **{k: v for k, v in os.environ.items() if k in read_versions()}}
+QLEVER_IMAGE = "mirror.gcr.io/adfreiburg/qlever:" + V["QLEVER_BUILD"]
 
 
 def image(ref, base=None):
@@ -107,18 +111,18 @@ def main():
         # Each engine image's id, tag and registry digest (tripletrail-bench#99). The engine
         # scripts pull mirror.gcr.io images from docker.io when the mirror has no copy, so both
         # names are looked up.
-        "graphdb_image": image(os.environ.get("GRAPHDB_IMAGE", "mirror.gcr.io/ontotext/graphdb:10.8.0")),
+        "graphdb_image": image(os.environ.get("GRAPHDB_IMAGE", "mirror.gcr.io/ontotext/graphdb:" + V["GRAPHDB_VERSION"])),
         "qlever_image": image(os.environ.get("QLEVER_IMAGE", QLEVER_IMAGE)),
-        "oxigraph_image": image(os.environ.get("OXIGRAPH_IMAGE", "ghcr.io/oxigraph/oxigraph:0.5.13")),
+        "oxigraph_image": image(os.environ.get("OXIGRAPH_IMAGE", "ghcr.io/oxigraph/oxigraph:" + V["OXIGRAPH_VERSION"])),
         # bench.sh's PostGIS container, on a machine without a local cluster
-        "postgis_image": image(os.environ.get("POSTGIS_IMAGE", "mirror.gcr.io/pgrouting/pgrouting:16-3.4-3.6.1")),
-        "maplib_image": image("bench-maplib:" + os.environ.get("MAPLIB_VERSION", "0.22.0"),
+        "postgis_image": image(os.environ.get("POSTGIS_IMAGE", "mirror.gcr.io/pgrouting/pgrouting:" + V["POSTGIS_TAG"])),
+        "maplib_image": image("bench-maplib:" + V["MAPLIB_VERSION"],
                               os.environ.get("MAPLIB_PY_IMAGE", "mirror.gcr.io/library/python:3.12-slim")),
         # used only by hosts without java (engines/jena.sh) and by BSBM's tools
         "java_image": image(os.environ.get("JENA_JAVA_IMAGE", "mirror.gcr.io/library/eclipse-temurin:21-jre")),
         # the last lines only: JAVA_TOOL_OPTIONS (proxy settings) is echoed first
         "java": "\n".join(out("java", "-version").splitlines()[-3:]),
-        "jena_jar": "jena-fuseki-geosparql-6.2.0.jar",
+        "jena_jar": os.path.basename(os.environ.get("JENA_JAR", f"jena-fuseki-geosparql-{V['JENA_VERSION']}.jar")),
         # The memory and cores every engine was given (engines/budget.sh, #94).
         "budget": budget(here),
     }

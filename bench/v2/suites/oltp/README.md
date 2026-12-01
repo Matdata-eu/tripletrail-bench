@@ -45,8 +45,8 @@ TRIPLETRAIL_RESULT_CACHE_MB=0 tripletrail serve --location work/mg --dataset ds 
 ./report.py                  # writes ../../results/oltp/report.md
 ```
 
-Oxigraph: `oxigraph load` + `optimize` + `serve` (docker image ghcr.io/oxigraph/oxigraph:0.5.13).
-Fuseki: `tdb2.tdbloader` then `jena-fuseki-server-6.2.0.jar --tdb2 --loc DB --update /ds`
+Oxigraph: `oxigraph load` + `optimize` + `serve` (docker image ghcr.io/oxigraph/oxigraph:$OXIGRAPH_VERSION, from `../../versions.env`).
+Fuseki: `tdb2.tdbloader` then `jena-fuseki-server-$JENA_VERSION.jar --tdb2 --loc DB --update /ds`
 (4 GB heap). Restart from a fresh copy of the store between scenarios: the write workloads
 add data. Never run this in GitHub-hosted CI.
 

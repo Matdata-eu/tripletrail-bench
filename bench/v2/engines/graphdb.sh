@@ -2,13 +2,24 @@
 # GraphDB (docker image ontotext/graphdb) for benchmark v2.
 #   graphdb.sh load <dataset>   offline preload (importrdf) + start + GeoSPARQL index; prints JSON
 #   graphdb.sh start <dataset> | stop | endpoint | rss
-# Env: BENCH_WORK (default bench/v2/work), GRAPHDB_IMAGE, GRAPHDB_HEAP (default BENCH_MEMORY, see budget.sh).
+# Env: BENCH_WORK (default bench/v2/work), GRAPHDB_IMAGE (default GRAPHDB_VERSION in ../versions.env),
+# GRAPHDB_LICENSE (licence file, needed from GraphDB 11), GRAPHDB_HEAP (default BENCH_MEMORY, see budget.sh).
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 W=${BENCH_WORK:-$HERE/../work}
 . "$HERE/budget.sh"
-IMAGE=${GRAPHDB_IMAGE:-mirror.gcr.io/ontotext/graphdb:10.8.0}
+. "$HERE/../versions.env"
+IMAGE=${GRAPHDB_IMAGE:-mirror.gcr.io/ontotext/graphdb:$GRAPHDB_VERSION}
 HEAP=${GRAPHDB_HEAP:-${BENCH_MEMORY_GIB}g}
+# GraphDB 11 and later answer no query without a licence file, the free edition included:
+# GRAPHDB_LICENSE names one (the Benchmarks workflow writes it from the GRAPHDB_LICENSE secret).
+LIC=(); LIC_OPT=""
+if [ -n "${GRAPHDB_LICENSE:-}" ]; then
+  LIC=(-v "$(realpath "$GRAPHDB_LICENSE"):/opt/graphdb/license/graphdb.license:ro")
+  LIC_OPT=" -Dgraphdb.license.file=/opt/graphdb/license/graphdb.license"
+elif [ "$(echo "${IMAGE##*:}" | cut -d. -f1)" -ge 11 ] 2>/dev/null; then
+  echo "GraphDB ${IMAGE##*:} needs a licence file: set GRAPHDB_LICENSE (README, Engine versions)" >&2; exit 1
+fi
 NAME=bench-graphdb
 PORT=7200
 EP=http://localhost:$PORT/repositories/bench
@@ -41,8 +52,8 @@ start() {
   ensure_image
   docker rm -f $NAME >/dev/null 2>&1 || true
   docker run -d --name $NAME -p $PORT:7200 "${AS_ME[@]}" \
-    -v "$W/graphdb/$ds:/opt/graphdb/home" \
-    -e GDB_JAVA_OPTS="-Xms$HEAP -Xmx$HEAP -Dgraphdb.home=/opt/graphdb/home" \
+    -v "$W/graphdb/$ds:/opt/graphdb/home" "${LIC[@]}" \
+    -e GDB_JAVA_OPTS="-Xms$HEAP -Xmx$HEAP -Dgraphdb.home=/opt/graphdb/home$LIC_OPT" \
     "$IMAGE" >/dev/null
   wait_up
 }
@@ -55,8 +66,8 @@ case "$1" in
     ensure_image
     t0=$(date +%s.%N)
     docker run --rm "${AS_ME[@]}" -v "$W/graphdb/$ds:/opt/graphdb/home" -v "$W/data:/data:ro" \
-      -v "$HERE/graphdb-repo.ttl:/repo.ttl:ro" -e GDB_HEAP_SIZE="$HEAP" \
-      -e GDB_JAVA_OPTS="-Xms$HEAP -Xmx$HEAP -Dgraphdb.home=/opt/graphdb/home" \
+      -v "$HERE/graphdb-repo.ttl:/repo.ttl:ro" -e GDB_HEAP_SIZE="$HEAP" "${LIC[@]}" \
+      -e GDB_JAVA_OPTS="-Xms$HEAP -Xmx$HEAP -Dgraphdb.home=/opt/graphdb/home$LIC_OPT" \
       --entrypoint /opt/graphdb/dist/bin/importrdf "$IMAGE" preload -f -c /repo.ttl "/data/$(basename "$IN")" >"$W/graphdb/$ds.load.log" 2>&1 \
       || { echo "graphdb load failed:" >&2; tail -n 30 "$W/graphdb/$ds.load.log" >&2; exit 1; }
     t1=$(date +%s.%N)

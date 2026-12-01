@@ -7,11 +7,21 @@
 # then adds the shapes to RDF4J's shapes graph in one transaction: GraphDB (RDF4J's ShaclSail
 # inside) validates all the data then, and refuses the transaction with the report when the data
 # does not conform. Writes the report (or a conforming one) and exits 1 when it does not
-# conform, 0 when it does, 2 on an error. Env: GRAPHDB_IMAGE, GRAPHDB_HEAP (default 8g), JAVA_STACK (default 1g).
+# conform, 0 when it does, 2 on an error. Env: GRAPHDB_IMAGE, GRAPHDB_LICENSE (see engines/graphdb.sh), GRAPHDB_HEAP (default 8g), JAVA_STACK (default 1g).
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
-IMAGE=${GRAPHDB_IMAGE:-mirror.gcr.io/ontotext/graphdb:10.8.0}
+. "$HERE/../../versions.env"
+IMAGE=${GRAPHDB_IMAGE:-mirror.gcr.io/ontotext/graphdb:$GRAPHDB_VERSION}
 HEAP=${GRAPHDB_HEAP:-8g}
+# GraphDB 11 and later answer no query without a licence file, the free edition included:
+# GRAPHDB_LICENSE names one (the Benchmarks workflow writes it from the GRAPHDB_LICENSE secret).
+LIC=(); LIC_OPT=""
+if [ -n "${GRAPHDB_LICENSE:-}" ]; then
+  LIC=(-v "$(realpath "$GRAPHDB_LICENSE"):/opt/graphdb/license/graphdb.license:ro")
+  LIC_OPT=" -Dgraphdb.license.file=/opt/graphdb/license/graphdb.license"
+elif [ "$(echo "${IMAGE##*:}" | cut -d. -f1)" -ge 11 ] 2>/dev/null; then
+  echo "GraphDB ${IMAGE##*:} needs a licence file: set GRAPHDB_LICENSE (README, Engine versions)" >&2; exit 2
+fi
 NAME=shacl-graphdb
 PORT=${GRAPHDB_PORT:-7201}
 BASE=http://localhost:$PORT
@@ -19,8 +29,8 @@ DATA=$(realpath "$1") SHAPES=$(realpath "$2") REPORT=$3
 
 case "$DATA" in *.nt) TYPE=application/n-triples ;; *) TYPE=text/turtle ;; esac
 docker rm -f $NAME >/dev/null 2>&1 || true
-docker run -d --name $NAME -p $PORT:7200 \
-  -e GDB_JAVA_OPTS="-Xms$HEAP -Xmx$HEAP -Xss${JAVA_STACK:-1g}" "$IMAGE" >/dev/null
+docker run -d --name $NAME -p $PORT:7200 "${LIC[@]}" \
+  -e GDB_JAVA_OPTS="-Xms$HEAP -Xmx$HEAP -Xss${JAVA_STACK:-1g}$LIC_OPT" "$IMAGE" >/dev/null
 trap 'docker rm -f $NAME >/dev/null 2>&1 || true' EXIT
 for _ in $(seq 1 300); do curl -sf "$BASE/rest/repositories" >/dev/null 2>&1 && break; sleep 1; done
 curl -sSf -X POST "$BASE/rest/repositories" -F "config=@$HERE/graphdb-repo.ttl" >/dev/null || exit 2

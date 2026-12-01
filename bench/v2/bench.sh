@@ -26,6 +26,8 @@ W=${BENCH_WORK:-$V2/work}
 export BENCH_WORK=$W
 # One memory and core budget for every engine of the run (engines/budget.sh, #94).
 . "$V2/engines/budget.sh" || exit 1
+# The engine versions (the latest release of each, tripletrail-bench#140).
+. "$V2/versions.env"
 SUITE=$1; DS=$2; shift 2
 REQ=${*:-default}; [ "$REQ" = default ] && REQ=""
 RUN=${GITHUB_RUN_ID:-local-$(date -u +%Y%m%dT%H%M%S)}
@@ -100,14 +102,14 @@ postgis_ready() {
   [ -n "${PG_DSN_BASE:-}" ] && return 0
   # A local cluster (postgis.sh drives it with pg_ctlcluster), unless POSTGIS_CONTAINER=1.
   [ -z "${POSTGIS_CONTAINER:-}" ] && [ -d "/etc/postgresql/${PGVER:-16}/main" ] && return 0
-  local img=${POSTGIS_IMAGE:-mirror.gcr.io/pgrouting/pgrouting:16-3.4-3.6.1}
+  local img=${POSTGIS_IMAGE:-mirror.gcr.io/pgrouting/pgrouting:$POSTGIS_TAG}
   docker image inspect "$img" >/dev/null 2>&1 || docker pull -q "$img" >/dev/null 2>&1 \
     || { img=docker.io/${img#mirror.gcr.io/}; docker pull -q "$img" >/dev/null 2>&1; } \
     || { PG_WHY="could not pull the PostGIS image"; return 1; }
   docker rm -f bench-postgis >/dev/null 2>&1
   docker volume rm bench-postgis >/dev/null 2>&1
   docker run -d --name bench-postgis -e POSTGRES_PASSWORD=bench -p 127.0.0.1:5432:5432 \
-    --shm-size "${PG_SHM:-$((BENCH_MEMORY_GIB / 4 + 2))g}" -v bench-postgis:/var/lib/postgresql/data "$img" \
+    --shm-size "${PG_SHM:-$((BENCH_MEMORY_GIB / 4 + 2))g}" -v bench-postgis:/var/lib/postgresql "$img" \
     postgres -c shared_buffers="${PG_SHARED_BUFFERS:-$(pg_shared_buffers)}" -c work_mem=256MB -c maintenance_work_mem=1GB \
     -c effective_cache_size="${PG_EFFECTIVE_CACHE:-$(pg_effective_cache)}" -c max_parallel_workers_per_gather="$BENCH_CORES" \
     -c max_worker_processes="$(pg_worker_processes)" -c max_parallel_workers="$BENCH_CORES" -c random_page_cost=1.1 -c jit=off \

@@ -44,7 +44,9 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 V2 = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
+sys.path.insert(0, V2)
 import inject  # noqa: E402
+from check_versions import read as read_versions  # noqa: E402
 import run_phase0  # noqa: E402
 
 W = os.environ.get("BENCH_WORK", os.path.join(V2, "work"))
@@ -57,9 +59,12 @@ INJECT_SEED = int(os.environ.get("SHACL_INJECT_SEED", "31"))
 INJECT_RATE = float(os.environ.get("SHACL_INJECT_RATE", "0.01"))
 INJECT_PROFILE = "era-local"
 
-# Pinned downloads (SHA-256 checked).
-JENA = ("apache-jena-6.2.0", "https://archive.apache.org/dist/jena/binaries/apache-jena-6.2.0.tar.gz",
-        "14c12ef4aa2f0078a473be4b10b015e0e0b85e767d6867e8581679de8fec3f6e")
+# Pinned downloads, checked against their digest: Jena's version and Apache's SHA-512 of it come
+# from versions.env (the latest release, tripletrail-bench#140), TopBraid's SHA-256 is pinned here.
+_V = {**read_versions(), **{k: v for k, v in os.environ.items() if k in ("JENA_VERSION", "JENA_DIST_SHA512")}}
+JENA = (f"apache-jena-{_V['JENA_VERSION']}",
+        f"https://archive.apache.org/dist/jena/binaries/apache-jena-{_V['JENA_VERSION']}.tar.gz",
+        _V["JENA_DIST_SHA512"])
 TOPBRAID = ("shacl-1.5.0", "https://repo1.maven.org/maven2/org/topbraid/shacl/1.5.0/shacl-1.5.0-bin.zip",
             "d09f945c1108cca20aca6110089c3078e762e0c45acaf3c9cd6ac2b08830da71")
 PIP = ["rdflib==7.6.0", "pyshacl==0.30.1", "requests"]
@@ -75,9 +80,10 @@ def fetch(url, sha, out):
     if not os.path.exists(out):
         sh(["curl", "-sSfL", "--retry", "4", "-o", out + ".part", url])
         os.replace(out + ".part", out)
-    got = subprocess.run(["sha256sum", out], capture_output=True, text=True).stdout.split()[0]
+    algo = "sha512" if len(sha) == 128 else "sha256"
+    got = subprocess.run([algo + "sum", out], capture_output=True, text=True).stdout.split()[0]
     if got != sha:
-        sys.exit(f"{out}: SHA-256 {got}, expected {sha}")
+        sys.exit(f"{out}: {algo.upper()} {got}, expected {sha}")
 
 
 def setup():

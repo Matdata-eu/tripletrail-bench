@@ -1,0 +1,54 @@
+name: Engine versions
+
+# The benchmarks measure the latest release of every engine (tripletrail-bench#140). Every Monday
+# this compares bench/v2/versions.env with PyPI, Maven Central, ghcr.io and Docker Hub, and opens
+# an issue (or updates the open one) when a pin is behind. Bumping a pin is a pull request that
+# runs check_versions.py --write and the engine's suites locally; benchmarks never run in CI.
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare the pins with the latest releases
+        id: check
+        run: |
+          set -uo pipefail
+          python3 bench/v2/check_versions.py --markdown >table.md
+          echo "status=$?" >>"$GITHUB_OUTPUT"
+          cat table.md | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Open or update the issue
+        if: steps.check.outputs.status != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: "chore(bench): engine versions behind their latest release"
+        run: |
+          set -euo pipefail
+          {
+            echo "The weekly check found an engine pin in \`bench/v2/versions.env\` that is not the latest release (or a registry it could not reach)."
+            echo
+            cat table.md
+            echo
+            echo "To bump: \`python3 bench/v2/check_versions.py --write\`, run the engine's suites locally (a major release can need wrapper changes), then a pull request. The next paid run measures the new versions."
+            echo
+            echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          } >body.md
+          n=$(gh api "repos/${{ github.repository }}/issues?state=open&per_page=100" \
+            --jq "[.[] | select(.title == \"$TITLE\" and (.pull_request | not))][0].number // empty")
+          if [ -n "$n" ]; then
+            gh api -X PATCH "repos/${{ github.repository }}/issues/$n" -F body=@body.md >/dev/null
+            echo "updated #$n"
+          else
+            gh api "repos/${{ github.repository }}/issues" -f title="$TITLE" -F body=@body.md -f type=Task --jq '"opened #\(.number)"' \
+              || gh api "repos/${{ github.repository }}/issues" -f title="$TITLE" -F body=@body.md --jq '"opened #\(.number)"'
+          fi

@@ -214,15 +214,29 @@ real-world tarballs into one N-Quads file, each dataset in the named graph the q
     `PG_EFFECTIVE_CACHE`) still overrides it.
   - Results from before #94 ran with unequal budgets: Jena, GraphDB and QLever had 8 GB,
     TripleTrail had no limit, and PostgreSQL had 4 parallel workers.
-- **Engine versions.** Every engine runs a fixed version, and every run records the one it ran
-  (tripletrail-bench#99).
-  - The defaults: GraphDB `ontotext/graphdb:10.8.0`, Oxigraph `oxigraph/oxigraph:0.5.13`,
-    Jena Fuseki GeoSPARQL 6.2.0, maplib 0.22.0, PostGIS + pgRouting
-    `pgrouting/pgrouting:16-3.4-3.6.1` (or the machine's PostgreSQL 16 packages), and QLever
-    `adfreiburg/qlever:commit-ba7b74ccb0`. QLever publishes no releases, so its image is pinned
-    to one build rather than `latest`, which changes daily: the 2026-11-21 build that most of the
-    committed QLever results (v2 small, large and OSM Norway, BSBM, Sparqloscope, Trainmarks)
-    ran on.
+- **Engine versions.** Every engine runs the latest release, pinned, and every run records the
+  one it ran (tripletrail-bench#99, #140).
+  - The pins are in [`bench/v2/versions.env`](bench/v2/versions.env), the one place the engine
+    scripts, `env.py` and the Benchmarks workflow read them from (an environment variable of the
+    same name overrides one for a single run). QLever publishes no releases, so its pin is the
+    newest `commit-<id>` build, the one `latest` points at, rather than `latest` itself, which
+    changes daily.
+  - `python3 bench/v2/check_versions.py` compares the pins with PyPI, Maven Central, ghcr.io and
+    Docker Hub, and `--write` updates them. The Engine versions workflow runs the check every
+    Monday and opens an issue when a pin is behind; the Benchmarks workflow refuses to start a
+    run on a stale pin unless `stale_versions_ok` is set. Run a new version's suites locally
+    before a paid run: a major release can need changes in its wrapper (PostgreSQL 18 images
+    want their volume one level up, at `/var/lib/postgresql`).
+  - A `# hold` line in `versions.env` keeps an engine on an older major version when the newest
+    cannot run here, with the reason; the check lists the newer release next to it. GraphDB is
+    held at 10.x: GraphDB 11 answers every query with "No license was set" unless it is given
+    a licence file, the free edition included. `GRAPHDB_LICENSE` names that file for
+    `engines/graphdb.sh` and the SHACL suite; the Benchmarks workflow writes it from the
+    repository secret `GRAPHDB_LICENSE` (the file in base64). With the secret in place, remove
+    the hold line and run `check_versions.py --write`.
+  - Results up to 1 December 2026 ran older pins: GraphDB 10.8.0, Jena 6.2.0, maplib 0.22.0,
+    PostGIS 3.4 with pgRouting 3.6.1 on PostgreSQL 16, and QLever `commit-ba7b74ccb0` (the
+    2026-11-21 build). Each result's `env.json` names its own.
   - `env.json` names each engine image with its id, tags and registry digest (`*_image`), and
     the PostgreSQL, PostGIS and pgRouting versions the server offers (`postgis_server`). Each
     suite writes it twice: before the engines run, and again after them, once their images are
@@ -255,8 +269,9 @@ git clone https://github.com/Matdata-eu/tripletrail-bench && cd tripletrail-benc
 git clone https://github.com/Matdata-eu/tripletrail core
 (cd core && cargo build --release -p tripletrail-server)        # core/target/release/tripletrail
 export BENCH_WORK=$PWD/bench/v2/work                            # stores and data; gitignored
-mkdir -p $BENCH_WORK/jena && curl -o $BENCH_WORK/jena/jena-fuseki-geosparql-6.2.0.jar \
-  https://repo1.maven.org/maven2/org/apache/jena/jena-fuseki-geosparql/6.2.0/jena-fuseki-geosparql-6.2.0.jar
+. bench/v2/versions.env                                         # the engine versions
+mkdir -p $BENCH_WORK/jena && curl -o $BENCH_WORK/jena/jena-fuseki-geosparql-$JENA_VERSION.jar \
+  https://repo1.maven.org/maven2/org/apache/jena/jena-fuseki-geosparql/$JENA_VERSION/jena-fuseki-geosparql-$JENA_VERSION.jar
 
 bench/v2/bench.sh v2 small                       # benchmark v2 on the small synthetic set, all engines
 bench/v2/bench.sh bsbm 2785 tripletrail qlever   # one suite, some engines

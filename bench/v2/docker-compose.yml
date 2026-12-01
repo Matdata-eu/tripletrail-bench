@@ -9,7 +9,7 @@
 # (about 1/4 and 2/3 of it).
 services:
   postgis:
-    image: pgrouting/pgrouting:16-3.4-3.6.1
+    image: pgrouting/pgrouting:18-3.6-4.0.1  # POSTGIS_TAG in versions.env (check_versions.py --write keeps it in step)
     container_name: bench-postgis
     environment:
       POSTGRES_PASSWORD: bench

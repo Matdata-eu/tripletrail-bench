@@ -37,6 +37,14 @@ TIMEOUT = int(os.environ.get("SHACL_TIMEOUT", "3600"))
 SH = "http://www.w3.org/ns/shacl#"
 
 
+
+def graphdb_version():
+    """GRAPHDB_VERSION, from the environment or ../../versions.env (tripletrail-bench#140)."""
+    sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
+    from check_versions import read
+    return os.environ.get("GRAPHDB_VERSION") or read()["GRAPHDB_VERSION"]
+
+
 def commands(data, shapes, report):
     tt = os.environ.get("TRIPLETRAIL_BIN", "tripletrail")
     jena = os.environ.get("JENA_HOME", "apache-jena")
@@ -63,7 +71,7 @@ def version(engine):
         if engine == "jena":
             return os.path.basename(os.path.realpath(os.environ.get("JENA_HOME", "")))
         if engine == "graphdb":
-            return os.environ.get("GRAPHDB_IMAGE", "mirror.gcr.io/ontotext/graphdb:10.8.0").rsplit("/", 1)[-1]
+            return os.environ.get("GRAPHDB_IMAGE", "ontotext/graphdb:" + graphdb_version()).rsplit("/", 1)[-1]
         if engine == "rdf4j":
             return "rdf4j 5.3.2"
         if engine == "topbraid":
