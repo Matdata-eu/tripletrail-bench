@@ -231,6 +231,20 @@
    "seconds": 886,
    "finished": "2026-12-01T06:14:35+00:00",
    "log": "46525781303-trainmarks-xlarge.log"
+  },
+  {
+   "suite": "updates",
+   "dataset": "bsbm-28480",
+   "engines": [
+    "tripletrail",
+    "oxigraph",
+    "jena",
+    "graphdb"
+   ],
+   "status": "ok",
+   "seconds": 616,
+   "finished": "2026-12-01T06:24:53+00:00",
+   "log": "46525781303-updates-bsbm-28480.log"
   }
  ],
  "workflow_run": "https://github.com/Matdata-eu/tripletrail-bench/actions/runs/46525781303"
