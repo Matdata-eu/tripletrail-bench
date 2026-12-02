@@ -42,7 +42,9 @@ def restart(engine, dataset):
     t0 = time.monotonic()
     script = os.path.join(V2, "engines", f"{engine}.sh")
     subprocess.run([script, "stop"], check=False, capture_output=True)
-    subprocess.run([script, "start", dataset], check=True, capture_output=True)
+    r = subprocess.run([script, "start", dataset], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"{engine}.sh start {dataset} failed: {(r.stderr or r.stdout)[-300:]}")
     return time.monotonic() - t0
 
 
@@ -74,7 +76,11 @@ class Proxy:
         t.start()
         t.join(self.timeout)
         if t.is_alive():
-            took = self.on_timeout()
+            try:
+                took = self.on_timeout()
+            except Exception as e:  # noqa: BLE001 - logged; run_bsbm.py marks the use case failed
+                self.log({"time": time.time(), "path": path[:200], "restart_failed": str(e)[-500:]})
+                return None
             self.log({"time": time.time(), "path": path[:200], "restart_s": round(took, 3)})
             return None
         if "error" in result:

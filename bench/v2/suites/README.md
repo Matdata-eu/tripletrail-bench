@@ -63,7 +63,9 @@ suite on one dataset, on a Hetzner server it rents for the run and deletes after
   `BSBM_TIMEOUT_MS`, and stops and starts the engine before the next one; a query that waited
   for the restart past the timeout is not sent, as the test driver has given up on it. Each
   restart is recorded with its use case, and the queries not sent are counted, both shown with
-  ‡ in the report. The query after a restart includes
+  ‡ in the report and in the dashboard's `bsbm_qmph.csv` note. After a restart the engine is
+  cold: the queries after it read from disk again, as after the load. A restart that fails
+  marks the use case failed. The query after a restart includes
   the restart's time, and the proxy adds a local hop to every query, so it is off by default
   and needs one client. The generator holds back
   10 % of the products as the update stream. QLever has no update run (the test driver cannot

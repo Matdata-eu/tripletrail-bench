@@ -151,7 +151,7 @@ def sparqloscope(res):
 
 def bsbm(res):
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "suites", "bsbm"))
-    from run_bsbm import WRONG_CAUSE, note_of, wrong_counts
+    from run_bsbm import WRONG_CAUSE, note_of, restart_note, wrong_counts
     # An engine with wrong result counts in a use case has them in its QMpH: the mix cannot be
     # split, so the row says which templates (column wrong) and summary.py leaves it out; their
     # average times are left out of bsbm_aqet.csv (#96).
@@ -165,6 +165,10 @@ def bsbm(res):
             for e in ordered(recs):
                 u = recs[e].get("usecases", {}).get(uc)
                 note = note_of(recs[e].get("engine", e), uc, u)
+                # A use case left out of the run, and the restarts after timed-out queries (#149).
+                if u and u.get("status") == "skipped":
+                    note = "; ".join(filter(None, [note, f"skipped: {u.get('reason', '')}"]))
+                note = "; ".join(filter(None, [note, restart_note(u)]))
                 if e in wrong:
                     note = "; ".join(filter(None, [note, f"wrong result counts on {' '.join(wrong[e])}"
                                                          + (f" ({WRONG_CAUSE[e]})" if e in WRONG_CAUSE else "")]))

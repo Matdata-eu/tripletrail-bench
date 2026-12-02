@@ -93,6 +93,24 @@ class Report(unittest.TestCase):
                       "past the timeout were not sent", md)
 
 
+class FailedRestart(unittest.TestCase):
+    def test_a_restart_that_fails_is_logged_and_nothing_counts_as_a_restart(self):
+        logged = []
+
+        def restart():
+            raise RuntimeError("oxigraph.sh start bsbm-1000 failed: no space left")
+
+        engine = http.server.ThreadingHTTPServer(("127.0.0.1", 0), SlowEngine)
+        threading.Thread(target=engine.serve_forever, daemon=True).start()
+        proxy = restart_proxy.Proxy(f"http://127.0.0.1:{engine.server_address[1]}", 200, restart, logged.append)
+        try:
+            self.assertIsNone(proxy.forward("GET", "/slow?q=1", {}, None))
+            self.assertIn("no space left", logged[0]["restart_failed"])
+            self.assertEqual(run_bsbm.restarts_in(logged), [])
+        finally:
+            engine.shutdown()
+
+
 class SlowEngine(http.server.BaseHTTPRequestHandler):
     """Answers /slow after 2 s and anything else at once."""
     protocol_version = "HTTP/1.1"

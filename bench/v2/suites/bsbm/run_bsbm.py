@@ -251,7 +251,12 @@ def cmd_run(a):
                 proxy_idle(port)
                 lines = proxy_log(restart_log, before)
                 res["restarts"] = restarts_in(lines)
-                res["not_sent"] = len(lines) - len(res["restarts"])
+                res["not_sent"] = sum(1 for l in lines if l.get("not_sent"))
+                failed = [l["restart_failed"] for l in lines if "restart_failed" in l]
+                if failed:
+                    # Later queries ran against an engine that was not up: not a measurement.
+                    res = {"status": "failed", "reason": f"restart after a timed-out query failed: {failed[0]}"[:1500],
+                           "restarts": res["restarts"], "not_sent": res["not_sent"]}
             rec["usecases"][uc] = res
             json.dump(rec, open(path, "w"), indent=1)
             print(f"  QMpH {res.get('qmph')}", flush=True)
@@ -320,19 +325,23 @@ def settings_line(recs, es):
     return "; ".join(f"{e}: {texts[e]}" for e in es) + "."
 
 
+def restart_note(u):
+    """What a use case's restarts after timed-out queries were, or "" (the report and the
+    dashboard both say it)."""
+    n = len((u or {}).get("restarts") or [])
+    if not n:
+        return ""
+    ns = u.get("not_sent") or 0
+    return (f"the engine was restarted {n} time{'s' if n > 1 else ''} after a timed-out query; the query "
+            "after each restart includes the restart's time"
+            + (f", and {ns} quer{'ies' if ns > 1 else 'y'} that waited for a restart past the timeout "
+               f"{'were' if ns > 1 else 'was'} not sent" if ns else ""))
+
+
 def restart_notes(recs, es):
-    """"‡ e: restarted N times ..." for each engine and use case whose run restarted the engine."""
-    out = []
-    for e in es:
-        for uc, u in recs[e].get("usecases", {}).items():
-            n = len(u.get("restarts") or [])
-            if n:
-                ns = u.get("not_sent") or 0
-                out.append(f"‡ {e}: {uc}: the engine was restarted {n} time{'s' if n > 1 else ''} after a "
-                           "timed-out query; the query after each restart includes the restart's time"
-                           + (f", and {ns} quer{'ies' if ns > 1 else 'y'} that waited for a restart past the "
-                              f"timeout {'were' if ns > 1 else 'was'} not sent" if ns else ""))
-    return out
+    """"‡ e: uc: the engine was restarted ..." for each engine and use case whose run restarted it."""
+    return [f"‡ {e}: {uc}: {restart_note(u)}" for e in es for uc, u in recs[e].get("usecases", {}).items()
+            if restart_note(u)]
 
 
 def fmt_ms(s):
