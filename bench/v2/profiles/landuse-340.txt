@@ -1,0 +1,5 @@
+# One diagnostic job for tripletrail#340 (osm_track_landuse times out at 1B): workflow suite=all
+# dataset=landuse-340 engines=tripletrail volume_gb=600, with TripleTrail at or after PR #790's
+# slow-join logging. The map warm-up is off, so the join runs as on a cold start; the two other
+# joins are the regression check. The slow-join lines land in results/osm_europe/tripletrail-slow-joins.log.
+scale osm_europe ONLY=osm_track_landuse,osm_track_track_5m,osm_station_admin TRIPLETRAIL_SERVE_ARGS=--no-warm-up
