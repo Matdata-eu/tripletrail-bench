@@ -184,6 +184,22 @@
    "seconds": 573,
    "finished": "2026-12-02T05:35:40+00:00",
    "log": "46759314610-sparqloscope-rinf-0076.log"
+  },
+  {
+   "suite": "trainmarks",
+   "dataset": "medium",
+   "engines": [
+    "tripletrail",
+    "oxigraph",
+    "qlever",
+    "jena",
+    "graphdb",
+    "maplib"
+   ],
+   "status": "ok",
+   "seconds": 105,
+   "finished": "2026-12-02T05:37:27+00:00",
+   "log": "46759314610-trainmarks-medium.log"
   }
  ],
  "workflow_run": "https://github.com/Matdata-eu/tripletrail-bench/actions/runs/46759314610"
