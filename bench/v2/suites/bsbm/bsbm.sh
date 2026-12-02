@@ -9,7 +9,8 @@
 #                                       usecase: explore | bi | exploreAndUpdate
 # Env: BENCH_WORK, BSBM_JAVA_IMAGE, BSBM_RUNS (timed query mixes, default 50), BSBM_WARMUP
 # (default 10), BSBM_TIMEOUT_MS (per query, default 60000), BSBM_CLIENTS (default 1),
-# BSBM_IGNORE (query template numbers to leave out of the mixes, e.g. "9 12").
+# BSBM_IGNORE (query template numbers to leave out of the mixes, e.g. "9 12"). Empty is the default.
+# run_bsbm.py also reads BSBM_SKIP_USECASES and BSBM_RESTART_AFTER_TIMEOUT (see there).
 # Scale: 1,000 products ~ 375k triples; 2,785 ~ 1M; 28,480 ~ 10M; 284,826 ~ 100M.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
