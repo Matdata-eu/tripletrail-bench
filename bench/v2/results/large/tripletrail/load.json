@@ -1,8 +1,8 @@
 {
  "engine": "tripletrail",
  "dataset": "large",
- "load_s": 3.315,
- "start_s": 0.577,
+ "load_s": 3.336,
+ "start_s": 0.57,
  "disk_bytes": 403635857,
  "disk_by_file": {
   "dict.idx": 51851424,
@@ -29,13 +29,13 @@
   "gspo.seg": 5269984,
   "dict.bin": 111758648
  },
- "load_peak_rss_bytes": 1519198208,
- "load_peak_anon_bytes": 1405612032,
- "rss_when_answering": "474 MiB (heap 67 MiB)",
+ "load_peak_rss_bytes": 1493807104,
+ "load_peak_anon_bytes": 1252614144,
+ "rss_when_answering": "475 MiB (heap 68 MiB)",
  "memory_when_answering": {
-  "rss_kb": 487040,
-  "anon_kb": 68936,
-  "file_kb": 418104,
+  "rss_kb": 489900,
+  "anon_kb": 71504,
+  "file_kb": 418396,
   "counted_bytes": 218,
   "counted": {
    "dictionary": 218,
@@ -54,9 +54,9 @@
   "mapped_bytes": 575974185
  },
  "memory_after_start": {
-  "rss_kb": 1877336,
-  "anon_kb": 1454496,
-  "file_kb": 422840,
+  "rss_kb": 1871104,
+  "anon_kb": 1447524,
+  "file_kb": 423580,
   "counted_bytes": 32299672438,
   "counted": {
    "dictionary": 218,
@@ -74,7 +74,7 @@
   },
   "mapped_bytes": 575974185
  },
- "wall_s": 272.534,
- "rss_after_start": "1833 MiB (heap 1420 MiB)",
+ "wall_s": 120.782,
+ "rss_after_start": "1827 MiB (heap 1414 MiB)",
  "triples": 10539890
 }

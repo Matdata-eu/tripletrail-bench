@@ -76,6 +76,21 @@
    "seconds": 873,
    "finished": "2026-12-01T22:46:53+00:00",
    "log": "46759314610-v2-small.log"
+  },
+  {
+   "suite": "v2",
+   "dataset": "large",
+   "engines": [
+    "postgis",
+    "tripletrail",
+    "qlever",
+    "jena",
+    "graphdb"
+   ],
+   "status": "ok",
+   "seconds": 6285,
+   "finished": "2026-12-02T00:31:41+00:00",
+   "log": "46759314610-v2-large.log"
   }
  ],
  "workflow_run": "https://github.com/Matdata-eu/tripletrail-bench/actions/runs/46759314610"
