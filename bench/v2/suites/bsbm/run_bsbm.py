@@ -37,18 +37,19 @@ USECASES = {"explore": "explore", "bi": "bi", "update": "exploreAndUpdate"}
 # The test driver asks for RDF/XML for DESCRIBE (explore Q9) and CONSTRUCT (Q12), which QLever
 # does not serve (HTTP 406): QLever runs the mixes without them, so its QMpH is not comparable.
 # maplib's endpoint (engines/maplib_server.py) answers CONSTRUCT as N-Triples and has no
-# DESCRIBE, so it runs the explore mixes without them too. maplib 0.22.0 also rejected BI Q5 (not rechecked on later releases)
-# ("Tried grouping on a variable `?country` that is not defined in the inner query": the query
-# groups by a variable its subquery does not bind, which SPARQL allows).
+# DESCRIBE, so it runs the explore mixes without them too.
 # Per engine and use case: (query numbers to leave out, note).
 _RDFXML = ("9 12", "{uc}: Q9 (DESCRIBE) and Q12 (CONSTRUCT) skipped: the test driver asks for "
                    "RDF/XML, which {e} does not serve")
 _MIX = {"explore": "explore", "update": "explore-and-update"}
 SKIP = {"qlever": {uc: (_RDFXML[0], _RDFXML[1].format(uc=_MIX[uc], e="QLever")) for uc in ("explore", "update")},
-        "maplib": {**{uc: (_RDFXML[0], _RDFXML[1].format(uc=_MIX[uc], e="the maplib endpoint"))
-                      for uc in ("explore", "update")},
-                   "bi": ("5", "BI Q5 skipped: maplib 0.22.0 rejects GROUP BY on a variable its "
-                               "subquery does not bind")}}
+        "maplib": {uc: (_RDFXML[0], _RDFXML[1].format(uc=_MIX[uc], e="the maplib endpoint"))
+                   for uc in ("explore", "update")}}
+# What runs left out before each result recorded it ("skipped"): maplib up to 0.22.0 rejected
+# BI Q5 ("Tried grouping on a variable `?country` that is not defined in the inner query": the
+# query groups by a variable its subquery does not bind, which SPARQL allows); 0.29.0 answers it
+# as Oxigraph does (#146).
+SKIPPED_BEFORE = {"maplib": {"bi": "5"}}
 # Templates whose "result count" the test driver measures in bytes of the RDF answer, which
 # depends on the serialisation, so it is not compared between engines.
 BYTE_RESULTS = {("explore", "9"), ("explore", "12")}
@@ -147,6 +148,7 @@ def cmd_run(a):
                 res["status"] = "ok"
                 if "BSBM_IGNORE" in env:
                     res["note"] = skip[1]
+                res["skipped"] = env.get("BSBM_IGNORE", "")
                 open(os.path.join(WORK, "bsbm", "out", f"{ds}.{a.engine}.{uc}.log"), "w").write(log)
             except Exception as e:  # noqa: BLE001 - recorded, not hidden
                 res = {"status": "failed", "reason": failure_reason(str(e), a.engine)}
@@ -158,9 +160,13 @@ def cmd_run(a):
     json.dump(rec, open(path, "w"), indent=1)
 
 
-def skipped(engine, uc, q):
-    """True when the run left template q out for this engine (SKIP)."""
-    return q in SKIP.get(engine, {}).get(uc, ("", ""))[0].split()
+def skipped(engine, uc, q, u=None):
+    """True when the run left template q out for this engine: as its result `u` records it, else
+    (results from before that) SKIP and SKIPPED_BEFORE."""
+    if u is not None and "skipped" in u:
+        return q in u["skipped"].split()
+    return (q in SKIP.get(engine, {}).get(uc, ("", ""))[0].split()
+            or q in SKIPPED_BEFORE.get(engine, {}).get(uc, "").split())
 
 
 def note_of(engine, uc, u):
@@ -181,7 +187,8 @@ def wrong_counts(recs, uc):
         counts = {}
         for e, r in recs.items():
             s = r.get("usecases", {}).get(uc, {}).get("queries", {}).get(q)
-            if s and s.get("executecount") and s.get("avgresults") is not None and not skipped(e, uc, q):
+            if s and s.get("executecount") and s.get("avgresults") is not None \
+                    and not skipped(e, uc, q, r.get("usecases", {}).get(uc)):
                 counts[e] = round(s["avgresults"], 3)
         vals = list(counts.values())
         if len(set(vals)) <= 1:
@@ -252,7 +259,7 @@ def cmd_report(a):
                     if not r:
                         cells.append("")
                         continue
-                    if skipped(e, uc, q):
+                    if skipped(e, uc, q, recs[e].get("usecases", {}).get(uc)):
                         cells.append("skipped")
                         continue
                     t = fmt_ms(r["aqet"])
