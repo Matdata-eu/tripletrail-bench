@@ -51,7 +51,23 @@ suite on one dataset, on a Hetzner server it rents for the run and deletes after
 
 - **BSBM**: bsbmtools 0.2 from SourceForge (sha256-checked), run in a Java container. Default 50
   timed query mixes after 10 warm-up mixes, one client, seed 808080, 60 s per-query timeout
-  (`BSBM_RUNS`, `BSBM_WARMUP`, `BSBM_CLIENTS`, `BSBM_TIMEOUT_MS`). The generator holds back
+  (`BSBM_RUNS`, `BSBM_WARMUP`, `BSBM_CLIENTS`, `BSBM_TIMEOUT_MS`; the Benchmarks workflow's
+  `bsbm_runs`, `bsbm_warmup` and `bsbm_timeout_ms` inputs; empty is the default). Each result
+  records the values it was measured with, and the report shows them.
+  `BSBM_SKIP_USECASES` (input `bsbm_skip_usecases`) leaves use cases out per engine, as
+  `oxigraph:bi jena:bi,update`: they are recorded and shown as skipped (#149).
+  `BSBM_RESTART_AFTER_TIMEOUT=1` (input `bsbm_restart_after_timeout`) restarts the engine after
+  a query times out. Some engines (Oxigraph) go on executing a query the test driver gave up on,
+  which slows every query after it. The test driver's requests then go through
+  `bsbm/restart_proxy.py`, which answers 504 for a query the engine has not answered in
+  `BSBM_TIMEOUT_MS`, and stops and starts the engine before the next one; a query that waited
+  for the restart past the timeout is not sent, as the test driver has given up on it. Each
+  restart is recorded with its use case, and the queries not sent are counted, both shown with
+  ‡ in the report and in the dashboard's `bsbm_qmph.csv` note. After a restart the engine is
+  cold: the queries after it read from disk again, as after the load. A restart that fails
+  marks the use case failed. The query after a restart includes
+  the restart's time, and the proxy adds a local hop to every query, so it is off by default
+  and needs one client. The generator holds back
   10 % of the products as the update stream. QLever has no update run (the test driver cannot
   send its access token). The test driver cannot clear QLever's result cache; BSBM draws new
   parameters for every query, so repeated identical queries are rare.

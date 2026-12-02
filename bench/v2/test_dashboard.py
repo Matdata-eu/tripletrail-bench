@@ -95,6 +95,24 @@ class WebsiteCsvs(unittest.TestCase):
             ["bsbm-28480", "oxigraph", "insert", 10, "226", 0], ["bsbm-28480", "oxigraph", "delete", 10, "221", 0],
             ["bsbm-28480", "oxigraph", "insert", 1000000, "", 1]])
 
+    def test_bsbm_rows_say_what_was_skipped_and_restarted(self):
+        os.makedirs(os.path.join(self.dir, "bsbm", "bsbm-1000"))
+        ox = {"engine": "oxigraph", "usecases": {
+            "explore": {"status": "ok", "qmph": 1000.0, "queries": {},
+                        "restarts": [{"time": 1, "path": "/query", "restart_s": 1.0}], "not_sent": 2},
+            "bi": {"status": "skipped", "reason": "left out of this run (BSBM_SKIP_USECASES)"}}}
+        with open(os.path.join(self.dir, "bsbm", "bsbm-1000", "oxigraph.json"), "w") as f:
+            json.dump(ox, f)
+        rows = {r[1]: r for r in dashboard.bsbm(self.dir)[0]}
+        self.assertEqual(rows["explore"][3], "1000")
+        # clean() writes the commas of a note as semicolons.
+        self.assertEqual(rows["explore"][4], "the engine was restarted 1 time after a timed-out query; the query "
+                                             "after each restart includes the restart's time; and 2 queries that "
+                                             "waited for a restart past the timeout were not sent")
+        self.assertEqual(rows["bi"][3], "")
+        self.assertEqual(rows["bi"][4], "skipped: left out of this run (BSBM_SKIP_USECASES)")
+        self.assertEqual(rows["update"][4], "")
+
 
 class Versions(unittest.TestCase):
     """engine_versions.csv and shacl.csv (tripletrail-bench#137)."""

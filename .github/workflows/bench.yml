@@ -56,6 +56,27 @@ on:
         type: boolean
         required: false
         default: false
+      bsbm_runs:
+        description: "bsbm: timed query mixes per use case (BSBM_RUNS; empty = 50)"
+        required: false
+        default: ""
+      bsbm_warmup:
+        description: "bsbm: warm-up query mixes before them (BSBM_WARMUP; empty = 10)"
+        required: false
+        default: ""
+      bsbm_timeout_ms:
+        description: "bsbm: timeout per query in ms (BSBM_TIMEOUT_MS; empty = 60000)"
+        required: false
+        default: ""
+      bsbm_skip_usecases:
+        description: "bsbm: use cases to leave out per engine, recorded as skipped (BSBM_SKIP_USECASES), e.g. oxigraph:bi jena:bi"
+        required: false
+        default: ""
+      bsbm_restart_after_timeout:
+        description: "bsbm: restart the engine after a query times out (BSBM_RESTART_AFTER_TIMEOUT; adds a local proxy hop to every query)"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -221,6 +242,10 @@ jobs:
       CARGO_TERM_COLOR: always
     steps:
       - name: Inputs of this run
+        env:
+          # Free text: passed as variables, not written into the script.
+          BSBM_INPUTS: "runs=${{ inputs.bsbm_runs || '50' }} warmup=${{ inputs.bsbm_warmup || '10' }} timeout_ms=${{ inputs.bsbm_timeout_ms || '60000' }} restart_after_timeout=${{ inputs.bsbm_restart_after_timeout }}"
+          BSBM_SKIP: ${{ inputs.bsbm_skip_usecases }}
         run: |
           {
             echo "| input | value |"; echo "|---|---|"
@@ -231,6 +256,7 @@ jobs:
             echo "| machine | ${{ inputs.machine }} |"
             echo "| location | ${{ inputs.location }} |"
             echo "| volume_gb | ${{ ((inputs.volume_gb == '0' || inputs.volume_gb == '') && inputs.suite == 'scale' && inputs.dataset == 'osm_planet') && '3000' || (((inputs.volume_gb == '0' || inputs.volume_gb == '') && ((inputs.suite == 'all' && (inputs.dataset == 'scale' || inputs.dataset == 'dashboard')) || (inputs.suite == 'scale' && inputs.dataset == 'osm_europe'))) && '600' || inputs.volume_gb) }} |"
+            echo "| bsbm | $BSBM_INPUTS${BSBM_SKIP:+ skip_usecases=$BSBM_SKIP} |"
           } | tee -a "$GITHUB_STEP_SUMMARY"
           mkdir -p "$BENCH_WORK"; df -h "$BENCH_WORK"
       - uses: actions/checkout@v4
@@ -275,6 +301,11 @@ jobs:
       - name: Run ${{ inputs.suite }} ${{ inputs.dataset }}
         env:
           BENCH_PUSH_PARTIAL: "1"
+          BSBM_RUNS: ${{ inputs.bsbm_runs }}
+          BSBM_WARMUP: ${{ inputs.bsbm_warmup }}
+          BSBM_TIMEOUT_MS: ${{ inputs.bsbm_timeout_ms }}
+          BSBM_SKIP_USECASES: ${{ inputs.bsbm_skip_usecases }}
+          BSBM_RESTART_AFTER_TIMEOUT: ${{ inputs.bsbm_restart_after_timeout && '1' || '' }}
         run: bench/v2/bench.sh "${{ inputs.suite }}" "${{ inputs.dataset }}" ${{ inputs.engines }}
       - name: Jobs of this run
         if: always()
