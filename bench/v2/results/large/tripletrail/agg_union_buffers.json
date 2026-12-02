@@ -7,19 +7,28 @@
   {
    "phase": "cold",
    "index": 0,
-   "ms": 40.473,
+   "ms": 37.742,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
      345517.94868386537
     ]
+   },
+   "io": {
+    "read_bytes": 0,
+    "rchar": 114,
+    "majflt": 0,
+    "rss_kb_before": 2331948,
+    "rss_kb_after": 2267572,
+    "anon_kb_before": 1907376,
+    "anon_kb_after": 1842808
    }
   },
   {
    "phase": "warmup",
    "index": 1,
-   "ms": 12.441,
+   "ms": 8.705,
    "ok": true,
    "rows": 1,
    "result": {
@@ -31,7 +40,7 @@
   {
    "phase": "warmup",
    "index": 2,
-   "ms": 9.594,
+   "ms": 5.447,
    "ok": true,
    "rows": 1,
    "result": {
@@ -43,7 +52,7 @@
   {
    "phase": "warm",
    "index": 3,
-   "ms": 5.515,
+   "ms": 10.312,
    "ok": true,
    "rows": 1,
    "result": {
@@ -55,7 +64,7 @@
   {
    "phase": "warm",
    "index": 4,
-   "ms": 10.084,
+   "ms": 5.415,
    "ok": true,
    "rows": 1,
    "result": {
@@ -67,7 +76,7 @@
   {
    "phase": "warm",
    "index": 5,
-   "ms": 17.212,
+   "ms": 8.172,
    "ok": true,
    "rows": 1,
    "result": {
@@ -79,7 +88,7 @@
   {
    "phase": "warm",
    "index": 6,
-   "ms": 12.551,
+   "ms": 6.651,
    "ok": true,
    "rows": 1,
    "result": {
@@ -91,7 +100,7 @@
   {
    "phase": "warm",
    "index": 7,
-   "ms": 10.606,
+   "ms": 9.667,
    "ok": true,
    "rows": 1,
    "result": {
@@ -103,7 +112,7 @@
   {
    "phase": "warm",
    "index": 8,
-   "ms": 10.774,
+   "ms": 9.203,
    "ok": true,
    "rows": 1,
    "result": {
@@ -115,7 +124,7 @@
   {
    "phase": "warm",
    "index": 9,
-   "ms": 10.495,
+   "ms": 9.785,
    "ok": true,
    "rows": 1,
    "result": {
@@ -127,7 +136,7 @@
   {
    "phase": "warm",
    "index": 10,
-   "ms": 15.528,
+   "ms": 12.7,
    "ok": true,
    "rows": 1,
    "result": {
@@ -139,7 +148,7 @@
   {
    "phase": "warm",
    "index": 11,
-   "ms": 14.409,
+   "ms": 12.575,
    "ok": true,
    "rows": 1,
    "result": {
@@ -151,7 +160,7 @@
   {
    "phase": "warm",
    "index": 12,
-   "ms": 10.936,
+   "ms": 9.451,
    "ok": true,
    "rows": 1,
    "result": {
@@ -163,7 +172,7 @@
   {
    "phase": "warm",
    "index": 13,
-   "ms": 10.247,
+   "ms": 4.706,
    "ok": true,
    "rows": 1,
    "result": {
@@ -175,7 +184,7 @@
   {
    "phase": "warm",
    "index": 14,
-   "ms": 10.529,
+   "ms": 8.957,
    "ok": true,
    "rows": 1,
    "result": {
@@ -187,7 +196,7 @@
   {
    "phase": "warm",
    "index": 15,
-   "ms": 13.0,
+   "ms": 11.797,
    "ok": true,
    "rows": 1,
    "result": {
@@ -199,7 +208,7 @@
   {
    "phase": "warm",
    "index": 16,
-   "ms": 9.18,
+   "ms": 8.995,
    "ok": true,
    "rows": 1,
    "result": {
@@ -211,7 +220,7 @@
   {
    "phase": "warm",
    "index": 17,
-   "ms": 9.221,
+   "ms": 4.692,
    "ok": true,
    "rows": 1,
    "result": {
@@ -223,7 +232,7 @@
   {
    "phase": "warm",
    "index": 18,
-   "ms": 12.95,
+   "ms": 11.932,
    "ok": true,
    "rows": 1,
    "result": {
@@ -235,7 +244,7 @@
   {
    "phase": "warm",
    "index": 19,
-   "ms": 9.363,
+   "ms": 9.431,
    "ok": true,
    "rows": 1,
    "result": {
@@ -247,7 +256,7 @@
   {
    "phase": "warm",
    "index": 20,
-   "ms": 8.566,
+   "ms": 4.682,
    "ok": true,
    "rows": 1,
    "result": {
@@ -259,7 +268,7 @@
   {
    "phase": "warm",
    "index": 21,
-   "ms": 12.652,
+   "ms": 6.02,
    "ok": true,
    "rows": 1,
    "result": {
@@ -271,7 +280,7 @@
   {
    "phase": "warm",
    "index": 22,
-   "ms": 9.223,
+   "ms": 8.894,
    "ok": true,
    "rows": 1,
    "result": {
@@ -282,15 +291,22 @@
   }
  ],
  "status": "ok",
- "cold_ms": 40.473,
+ "cold_ms": 37.742,
  "warm": {
   "n": 20,
-  "p50_ms": 10.568,
-  "p95_ms": 17.212,
-  "min_ms": 5.515,
-  "max_ms": 17.212,
-  "mean_ms": 11.152
+  "p50_ms": 9.099,
+  "p95_ms": 12.7,
+  "min_ms": 4.682,
+  "max_ms": 12.7,
+  "mean_ms": 8.702
  },
  "dataset": "large",
- "rss_after": "2210 MiB (heap 1796 MiB)"
+ "after_start": {
+  "rchar": 20470,
+  "read_bytes": 0,
+  "majflt": 0,
+  "rss_kb": 1850060,
+  "anon_kb": 1426896
+ },
+ "rss_after": "2219 MiB (heap 1804 MiB)"
 }

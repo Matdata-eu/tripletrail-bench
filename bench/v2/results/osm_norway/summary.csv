@@ -1,13 +1,13 @@
 qid,engine,status,check,cold_ms,n,p50_ms,p95_ms,min_ms,max_ms,mean_ms
-osm_station_admin,tripletrail,ok,ok,82.327,3,44.633,44.905,44.036,44.905,44.525
-osm_station_admin,postgis,ok,,208.475,3,155.76,156.102,155.151,156.102,155.671
-osm_station_admin,graphdb,ok,ok,195508.221,2,187648.499,187702.284,187594.713,187702.284,187648.499
-osm_station_admin,jena,ok,ok,5727.692,3,3763.91,6501.931,3745.804,6501.931,4670.548
-osm_station_admin,qlever,ok,ok,2804.766,3,2746.27,2760.635,2714.013,2760.635,2740.306
-osm_track_landuse,tripletrail,ok,ok,176.235,3,188.632,199.91,172.979,199.91,187.174
-osm_track_landuse,postgis,ok,,831.095,3,703.861,709.065,699.025,709.065,703.984
-osm_track_landuse,qlever,ok,ok,2180.96,3,2140.665,2206.269,2136.103,2206.269,2161.012
-osm_track_track_5m,tripletrail,ok,ok,85.526,3,47.663,47.698,45.667,47.698,47.009
-osm_track_track_5m,postgis,ok,,2753.356,3,2734.085,2772.698,2716.976,2772.698,2741.253
-osm_track_track_5m,jena,wrong answer,mismatch,110391.729,3,99176.805,99651.849,97524.086,99651.849,98784.247
-osm_track_track_5m,qlever,ok,ok,492.263,3,478.465,490.886,469.226,490.886,479.526
+osm_station_admin,tripletrail,ok,ok,81.099,3,45.631,49.189,42.5,49.189,45.773
+osm_station_admin,postgis,ok,,120.576,3,57.602,57.836,57.499,57.836,57.646
+osm_station_admin,graphdb,ok,ok,251030.274,1,243774.207,243774.207,243774.207,243774.207,243774.207
+osm_station_admin,jena,ok,ok,5928.995,3,3680.927,5399.452,3672.358,5399.452,4250.912
+osm_station_admin,qlever,ok,ok,2840.087,3,2833.285,2835.791,2809.795,2835.791,2826.29
+osm_track_landuse,tripletrail,ok,ok,173.056,3,156.647,181.79,111.731,181.79,150.056
+osm_track_landuse,postgis,ok,,684.238,3,618.822,623.24,617.997,623.24,620.02
+osm_track_landuse,qlever,ok,ok,2111.795,3,2144.239,2146.502,2099.048,2146.502,2129.93
+osm_track_track_5m,tripletrail,ok,ok,74.944,3,42.717,43.733,41.895,43.733,42.782
+osm_track_track_5m,postgis,ok,,2533.4,3,2273.583,2273.886,2262.83,2273.886,2270.1
+osm_track_track_5m,jena,wrong answer,mismatch,110336.997,3,97855.282,98341.712,97593.877,98341.712,97930.29
+osm_track_track_5m,qlever,ok,ok,492.56,3,446.789,481.601,426.7,481.601,451.697
