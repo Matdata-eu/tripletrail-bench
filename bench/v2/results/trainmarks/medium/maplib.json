@@ -6,36 +6,36 @@
  "queries": {
   "q1_count": {
    "runs": [
-    11.366,
-    4.018,
-    3.821,
-    3.79,
-    3.744,
-    3.587,
-    3.634
+    8.445,
+    3.074,
+    2.702,
+    2.671,
+    2.709,
+    2.601,
+    2.603
    ],
    "rows": 1,
    "first_row": [
     "98000"
    ],
    "status": "ok",
-   "cold_ms": 11.366,
+   "cold_ms": 8.445,
    "warm": {
     "n": 5,
-    "median_ms": 3.744,
-    "min_ms": 3.587,
-    "max_ms": 3.821
+    "median_ms": 2.671,
+    "min_ms": 2.601,
+    "max_ms": 2.709
    }
   },
   "q2_customer_orders": {
    "runs": [
-    16.529,
-    13.217,
-    12.649,
-    14.688,
-    13.258,
-    12.048,
-    12.199
+    11.622,
+    8.406,
+    8.746,
+    7.91,
+    8.871,
+    8.745,
+    9.644
    ],
    "rows": 20,
    "first_row": [
@@ -44,23 +44,23 @@
     "295454.07"
    ],
    "status": "ok",
-   "cold_ms": 16.529,
+   "cold_ms": 11.622,
    "warm": {
     "n": 5,
-    "median_ms": 12.649,
-    "min_ms": 12.048,
-    "max_ms": 14.688
+    "median_ms": 8.746,
+    "min_ms": 7.91,
+    "max_ms": 9.644
    }
   },
   "q3_join_3_entities": {
    "runs": [
-    20.822,
-    22.833,
-    19.246,
-    23.527,
-    20.892,
-    19.956,
-    20.867
+    8.495,
+    7.652,
+    7.619,
+    7.669,
+    7.658,
+    7.485,
+    7.671
    ],
    "rows": 50,
    "first_row": [
@@ -70,23 +70,23 @@
     "completed"
    ],
    "status": "ok",
-   "cold_ms": 20.822,
+   "cold_ms": 8.495,
    "warm": {
     "n": 5,
-    "median_ms": 20.867,
-    "min_ms": 19.246,
-    "max_ms": 23.527
+    "median_ms": 7.658,
+    "min_ms": 7.485,
+    "max_ms": 7.671
    }
   },
   "q4_optional_aggregation": {
    "runs": [
-    16.728,
-    17.877,
-    16.402,
-    16.865,
-    17.659,
-    16.795,
-    18.394
+    13.71,
+    11.364,
+    13.028,
+    12.019,
+    11.327,
+    12.248,
+    11.258
    ],
    "rows": 50,
    "first_row": [
@@ -96,49 +96,49 @@
     "347"
    ],
    "status": "ok",
-   "cold_ms": 16.728,
+   "cold_ms": 13.71,
    "warm": {
     "n": 5,
-    "median_ms": 16.865,
-    "min_ms": 16.402,
-    "max_ms": 18.394
+    "median_ms": 12.019,
+    "min_ms": 11.258,
+    "max_ms": 13.028
    }
   },
   "q5_construct": {
    "runs": [
-    190.39,
-    75.78,
-    76.19,
-    75.88,
-    74.65,
-    77.573,
-    77.474
+    143.11,
+    21.717,
+    23.761,
+    26.494,
+    25.805,
+    25.65,
+    25.146
    ],
    "rows": 3878,
    "first_row": [
     "<http://benchmark.example/C000004> <http://benchmark.example/country> <http://benchmark.example/Norway> ."
    ],
    "status": "ok",
-   "cold_ms": 190.39,
+   "cold_ms": 143.11,
    "warm": {
     "n": 5,
-    "median_ms": 76.19,
-    "min_ms": 74.65,
-    "max_ms": 77.573
+    "median_ms": 25.65,
+    "min_ms": 23.761,
+    "max_ms": 26.494
    }
   },
   "q6_delete_insert": {
    "status": "ok",
-   "ms": 24.104
+   "ms": 9.888
   }
  },
  "load": {
   "engine": "maplib",
   "dataset": "trainmarks-medium",
-  "load_s": 0.085,
-  "start_s": 0.989,
+  "load_s": 0.069,
+  "start_s": 0.97,
   "disk_bytes": 0,
-  "load_peak_rss_bytes": 131633152,
+  "load_peak_rss_bytes": 138719232,
   "in_memory": true
  }
 }

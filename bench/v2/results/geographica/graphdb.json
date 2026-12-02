@@ -8,10 +8,22 @@
    "name": "Boundary_CLC",
    "runs": [
     {
-     "ok": false,
-     "ms": 392592.0,
-     "error": "('Connection broken: IncompleteRead(2578 bytes read, 5614 more expected)', IncompleteRead(2578 bytes read, 5614 more expected))",
-     "timeout": true
+     "ok": true,
+     "ms": 16683.6,
+     "rows": 44834,
+     "rows_with_unbound": 0
+    },
+    {
+     "ok": true,
+     "ms": 21892.5,
+     "rows": 44834,
+     "rows_with_unbound": 0
+    },
+    {
+     "ok": true,
+     "ms": 14378.6,
+     "rows": 44834,
+     "rows_with_unbound": 0
     }
    ]
   },
@@ -22,19 +34,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 10255.6,
+     "ms": 6505.4,
      "rows": 44834,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 11282.1,
+     "ms": 6291.1,
      "rows": 44834,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 5905.1,
+     "ms": 6284.7,
      "rows": 44834,
      "rows_with_unbound": 0
     }
@@ -47,19 +59,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 11334.0,
+     "ms": 9800.2,
      "rows": 44834,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 11419.1,
+     "ms": 9766.1,
      "rows": 44834,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 11193.7,
+     "ms": 9685.9,
      "rows": 44834,
      "rows_with_unbound": 0
     }
@@ -72,19 +84,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 1884.0,
+     "ms": 1226.3,
      "rows": 21990,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 1715.1,
+     "ms": 1031.9,
      "rows": 21990,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 1710.9,
+     "ms": 945.4,
      "rows": 21990,
      "rows_with_unbound": 0
     }
@@ -97,19 +109,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 5082.8,
+     "ms": 3187.7,
      "rows": 12097,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 4960.6,
+     "ms": 3193.7,
      "rows": 12097,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 5006.6,
+     "ms": 3037.6,
      "rows": 12097,
      "rows_with_unbound": 0
     }
@@ -122,7 +134,7 @@
    "runs": [
     {
      "ok": false,
-     "ms": 25.3,
+     "ms": 20.1,
      "error": "HTTP 500: Query evaluation error: Unknown function 'http://www.opengis.net/def/function/geosparql/metricArea'\n"
     }
    ]
@@ -134,19 +146,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 1810.1,
+     "ms": 2202.6,
      "rows": 1,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 1787.0,
+     "ms": 2141.1,
      "rows": 1,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 1768.2,
+     "ms": 2136.5,
      "rows": 1,
      "rows_with_unbound": 0
     }
@@ -159,19 +171,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 632.6,
+     "ms": 793.0,
      "rows": 1,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 667.3,
+     "ms": 839.3,
      "rows": 1,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 654.8,
+     "ms": 817.2,
      "rows": 1,
      "rows_with_unbound": 0
     }
@@ -184,19 +196,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 10566.1,
+     "ms": 13990.5,
      "rows": 216,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 10600.9,
+     "ms": 13956.5,
      "rows": 216,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 10548.9,
+     "ms": 14026.3,
      "rows": 216,
      "rows_with_unbound": 0
     }
@@ -209,19 +221,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 8190.2,
+     "ms": 9619.8,
      "rows": 20,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 8209.9,
+     "ms": 9628.1,
      "rows": 20,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 8226.0,
+     "ms": 9570.6,
      "rows": 20,
      "rows_with_unbound": 0
     }
@@ -234,19 +246,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 44058.7,
+     "ms": 56828.9,
      "rows": 132,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 43944.3,
+     "ms": 56920.6,
      "rows": 132,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 43975.0,
+     "ms": 56771.7,
      "rows": 132,
      "rows_with_unbound": 0
     }
@@ -259,19 +271,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 308.0,
+     "ms": 351.1,
      "rows": 14,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 306.4,
+     "ms": 345.0,
      "rows": 14,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 297.8,
+     "ms": 345.8,
      "rows": 14,
      "rows_with_unbound": 0
     }
@@ -284,19 +296,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 18864.4,
+     "ms": 25182.2,
      "rows": 136,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 18873.0,
+     "ms": 24955.3,
      "rows": 136,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 18898.4,
+     "ms": 24981.3,
      "rows": 136,
      "rows_with_unbound": 0
     }
@@ -309,19 +321,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 983.5,
+     "ms": 1143.9,
      "rows": 150,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 931.2,
+     "ms": 1115.1,
      "rows": 150,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 897.0,
+     "ms": 1085.3,
      "rows": 150,
      "rows_with_unbound": 0
     }
@@ -334,19 +346,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 242.1,
+     "ms": 214.9,
      "rows": 153,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 124.8,
+     "ms": 111.7,
      "rows": 153,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 148.5,
+     "ms": 135.7,
      "rows": 153,
      "rows_with_unbound": 0
     }
@@ -359,19 +371,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 19024.7,
+     "ms": 25137.8,
      "rows": 21854,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 18978.2,
+     "ms": 25158.6,
      "rows": 21854,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 19070.3,
+     "ms": 25309.0,
      "rows": 21854,
      "rows_with_unbound": 0
     }
@@ -384,19 +396,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 11098.8,
+     "ms": 14017.2,
      "rows": 11881,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 11065.7,
+     "ms": 14074.5,
      "rows": 11881,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 11005.1,
+     "ms": 13993.4,
      "rows": 11881,
      "rows_with_unbound": 0
     }
@@ -409,7 +421,7 @@
    "runs": [
     {
      "ok": false,
-     "ms": 300010.1,
+     "ms": 300009.7,
      "error": "HTTP 503: Query interrupted: Query evaluation took too long\n",
      "timeout": true
     }
@@ -422,7 +434,7 @@
    "runs": [
     {
      "ok": false,
-     "ms": 300012.9,
+     "ms": 300010.9,
      "error": "HTTP 503: Query interrupted: Query evaluation took too long\n",
      "timeout": true
     }
@@ -435,8 +447,8 @@
    "runs": [
     {
      "ok": false,
-     "ms": 300014.2,
-     "error": "error body not decodable (plain text sent as gzip): ('Received response with content-encoding: gzip, but failed to decode it.', error('Error -3 while decompressing data: incorrect header check'))",
+     "ms": 300349.5,
+     "error": "(\"Connection broken: InvalidChunkLength(got length b'', 0 bytes read)\", InvalidChunkLength(got length b'', 0 bytes read))",
      "timeout": true
     }
    ]
@@ -448,8 +460,8 @@
    "runs": [
     {
      "ok": false,
-     "ms": 300012.3,
-     "error": "error body not decodable (plain text sent as gzip): ('Received response with content-encoding: gzip, but failed to decode it.', error('Error -3 while decompressing data: incorrect header check'))",
+     "ms": 300359.4,
+     "error": "(\"Connection broken: InvalidChunkLength(got length b'', 0 bytes read)\", InvalidChunkLength(got length b'', 0 bytes read))",
      "timeout": true
     }
    ]
@@ -461,8 +473,8 @@
    "runs": [
     {
      "ok": false,
-     "ms": 300014.5,
-     "error": "error body not decodable (plain text sent as gzip): ('Received response with content-encoding: gzip, but failed to decode it.', error('Error -3 while decompressing data: incorrect header check'))",
+     "ms": 300354.0,
+     "error": "(\"Connection broken: InvalidChunkLength(got length b'', 0 bytes read)\", InvalidChunkLength(got length b'', 0 bytes read))",
      "timeout": true
     }
    ]
@@ -474,8 +486,8 @@
    "runs": [
     {
      "ok": false,
-     "ms": 300014.3,
-     "error": "error body not decodable (plain text sent as gzip): ('Received response with content-encoding: gzip, but failed to decode it.', error('Error -3 while decompressing data: incorrect header check'))",
+     "ms": 300351.4,
+     "error": "(\"Connection broken: InvalidChunkLength(got length b'', 0 bytes read)\", InvalidChunkLength(got length b'', 0 bytes read))",
      "timeout": true
     }
    ]
@@ -487,8 +499,8 @@
    "runs": [
     {
      "ok": false,
-     "ms": 300009.8,
-     "error": "error body not decodable (plain text sent as gzip): ('Received response with content-encoding: gzip, but failed to decode it.', error('Error -3 while decompressing data: incorrect header check'))",
+     "ms": 300340.3,
+     "error": "(\"Connection broken: InvalidChunkLength(got length b'', 0 bytes read)\", InvalidChunkLength(got length b'', 0 bytes read))",
      "timeout": true
     }
    ]
@@ -500,8 +512,8 @@
    "runs": [
     {
      "ok": false,
-     "ms": 300016.8,
-     "error": "error body not decodable (plain text sent as gzip): ('Received response with content-encoding: gzip, but failed to decode it.', error('Error -3 while decompressing data: incorrect header check'))",
+     "ms": 300358.5,
+     "error": "(\"Connection broken: InvalidChunkLength(got length b'', 0 bytes read)\", InvalidChunkLength(got length b'', 0 bytes read))",
      "timeout": true
     }
    ]
@@ -513,7 +525,7 @@
    "runs": [
     {
      "ok": true,
-     "ms": 179159.9,
+     "ms": 237307.7,
      "rows": 1022,
      "rows_with_unbound": 0
     }
@@ -526,8 +538,8 @@
    "runs": [
     {
      "ok": false,
-     "ms": 300012.3,
-     "error": "error body not decodable (plain text sent as gzip): ('Received response with content-encoding: gzip, but failed to decode it.', error('Error -3 while decompressing data: incorrect header check'))",
+     "ms": 300355.1,
+     "error": "(\"Connection broken: InvalidChunkLength(got length b'', 0 bytes read)\", InvalidChunkLength(got length b'', 0 bytes read))",
      "timeout": true
     }
    ]
@@ -539,7 +551,7 @@
    "runs": [
     {
      "ok": false,
-     "ms": 8.0,
+     "ms": 10.8,
      "error": "HTTP 500: Query evaluation error: Unknown function 'http://www.opengis.net/def/function/geosparql/aggBoundingBox'\n"
     }
    ]
@@ -551,7 +563,7 @@
    "runs": [
     {
      "ok": false,
-     "ms": 5.8,
+     "ms": 8.0,
      "error": "HTTP 500: Query evaluation error: Unknown function 'http://www.opengis.net/def/function/geosparql/aggUnion'\n"
     }
    ]
@@ -563,19 +575,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 210.9,
+     "ms": 202.8,
      "rows": 1,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 144.0,
+     "ms": 128.9,
      "rows": 1,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 149.8,
+     "ms": 118.3,
      "rows": 1,
      "rows_with_unbound": 0
     }
@@ -588,19 +600,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 124.9,
+     "ms": 109.6,
      "rows": 1,
      "rows_with_unbound": 1
     },
     {
      "ok": true,
-     "ms": 108.9,
+     "ms": 79.2,
      "rows": 1,
      "rows_with_unbound": 1
     },
     {
      "ok": true,
-     "ms": 99.2,
+     "ms": 77.9,
      "rows": 1,
      "rows_with_unbound": 1
     }
@@ -613,19 +625,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 10.6,
+     "ms": 7.1,
      "rows": 1,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 4.5,
+     "ms": 5.0,
      "rows": 1,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 4.1,
+     "ms": 7.9,
      "rows": 1,
      "rows_with_unbound": 0
     }
@@ -638,19 +650,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 212.0,
+     "ms": 186.8,
      "rows": 13,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 202.8,
+     "ms": 209.4,
      "rows": 13,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 201.9,
+     "ms": 176.9,
      "rows": 13,
      "rows_with_unbound": 0
     }
@@ -663,19 +675,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 215.1,
+     "ms": 202.9,
      "rows": 132,
      "rows_with_unbound": 60
     },
     {
      "ok": true,
-     "ms": 211.1,
+     "ms": 227.0,
      "rows": 132,
      "rows_with_unbound": 60
     },
     {
      "ok": true,
-     "ms": 205.1,
+     "ms": 226.5,
      "rows": 132,
      "rows_with_unbound": 60
     }
@@ -688,7 +700,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 181581.2,
+     "ms": 8058.5,
+     "rows": 30453,
+     "rows_with_unbound": 0
+    },
+    {
+     "ok": true,
+     "ms": 8053.4,
+     "rows": 30453,
+     "rows_with_unbound": 0
+    },
+    {
+     "ok": true,
+     "ms": 8095.5,
      "rows": 30453,
      "rows_with_unbound": 0
     }
@@ -701,19 +725,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 200.5,
+     "ms": 165.8,
      "rows": 4559,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 184.0,
+     "ms": 182.3,
      "rows": 4559,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 162.3,
+     "ms": 168.6,
      "rows": 4559,
      "rows_with_unbound": 0
     }
@@ -726,19 +750,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 2795.7,
+     "ms": 1331.9,
      "rows": 248,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 2675.6,
+     "ms": 1399.1,
      "rows": 248,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 2667.6,
+     "ms": 1355.0,
      "rows": 248,
      "rows_with_unbound": 0
     }
@@ -751,20 +775,21 @@
    "runs": [
     {
      "ok": true,
-     "ms": 82413.8,
+     "ms": 19937.5,
      "rows": 902195,
      "rows_with_unbound": 902195
     },
     {
      "ok": true,
-     "ms": 82073.6,
+     "ms": 19619.8,
      "rows": 902195,
      "rows_with_unbound": 902195
     },
     {
-     "ok": false,
-     "ms": 1.4,
-     "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+     "ok": true,
+     "ms": 19745.9,
+     "rows": 902195,
+     "rows_with_unbound": 902195
     }
    ]
   },
@@ -775,19 +800,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 11875.3,
+     "ms": 13484.0,
      "rows": 50,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 11751.8,
+     "ms": 13467.5,
      "rows": 50,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 11745.0,
+     "ms": 13452.1,
      "rows": 50,
      "rows_with_unbound": 0
     }
@@ -800,7 +825,7 @@
    "runs": [
     {
      "ok": false,
-     "ms": 300008.2,
+     "ms": 300011.8,
      "error": "HTTP 503: Query interrupted: Query evaluation took too long\n",
      "timeout": true
     }
@@ -813,19 +838,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 5180.1,
+     "ms": 5976.2,
      "rows": 12,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 5257.7,
+     "ms": 6002.7,
      "rows": 12,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 5195.3,
+     "ms": 5959.8,
      "rows": 12,
      "rows_with_unbound": 0
     }
@@ -838,19 +863,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 184.3,
+     "ms": 253.1,
      "rows": 8,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 181.8,
+     "ms": 190.6,
      "rows": 8,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 152.6,
+     "ms": 157.9,
      "rows": 8,
      "rows_with_unbound": 0
     }
@@ -863,19 +888,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 12842.6,
+     "ms": 15405.3,
      "rows": 1,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 12815.6,
+     "ms": 15387.4,
      "rows": 1,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 12769.7,
+     "ms": 15526.3,
      "rows": 1,
      "rows_with_unbound": 0
     }

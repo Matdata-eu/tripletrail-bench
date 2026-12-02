@@ -7,110 +7,110 @@
   {
    "phase": "cold",
    "index": 0,
-   "ms": 299.012,
+   "ms": 302.107,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     166293719.21746188
+     166293719.21745926
     ]
    }
   },
   {
    "phase": "warmup",
    "index": 1,
-   "ms": 257.989,
+   "ms": 261.803,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     166293719.2174613
+     166293719.21745992
     ]
    }
   },
   {
    "phase": "warmup",
    "index": 2,
-   "ms": 263.045,
+   "ms": 261.836,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     166293719.21746185
+     166293719.2174595
     ]
    }
   },
   {
    "phase": "warm",
    "index": 3,
-   "ms": 255.653,
+   "ms": 273.449,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     166293719.2174612
+     166293719.21746016
     ]
    }
   },
   {
    "phase": "warm",
    "index": 4,
-   "ms": 262.668,
+   "ms": 262.807,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     166293719.21746248
+     166293719.21746024
     ]
    }
   },
   {
    "phase": "warm",
    "index": 5,
-   "ms": 259.022,
+   "ms": 262.648,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     166293719.2174616
+     166293719.21745968
     ]
    }
   },
   {
    "phase": "warm",
    "index": 6,
-   "ms": 263.915,
+   "ms": 262.358,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     166293719.21746144
+     166293719.21745956
     ]
    }
   },
   {
    "phase": "warm",
    "index": 7,
-   "ms": 256.2,
+   "ms": 262.576,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     166293719.21746197
+     166293719.21745977
     ]
    }
   }
  ],
  "status": "ok",
- "cold_ms": 299.012,
+ "cold_ms": 302.107,
  "warm": {
   "n": 5,
-  "p50_ms": 259.022,
-  "p95_ms": 263.915,
-  "min_ms": 255.653,
-  "max_ms": 263.915,
-  "mean_ms": 259.492
+  "p50_ms": 262.648,
+  "p95_ms": 273.449,
+  "min_ms": 262.358,
+  "max_ms": 273.449,
+  "mean_ms": 264.768
  },
  "dataset": "large",
- "rss_after": "524 MiB (sum over backends, shared buffers counted per process)"
+ "rss_after": "631 MiB (sum over backends, shared buffers counted per process)"
 }

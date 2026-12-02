@@ -1,68 +1,68 @@
 | Engine | Load (s) | Index / start (s) | On disk | RSS after start | Triples |
 |---|---|---|---|---|---|
-| tripletrail | 0.6 | 0.57 | 29 MiB | 290 MiB (heap 233 MiB); 86 MiB (heap 32 MiB) when it first answered | 805,538 |
-| PostGIS/pgRouting | 4.5 | - | 83 MiB | 252 MiB (sum over backends, shared buffers counted per process) | 165,466 rows |
-| GraphDB | 12.9 | 2.492 | 143 MiB | 3.43GiB / 61.31GiB | 805,538 |
-| Jena GeoSPARQL | 5.8 | 5.281 | 317 MiB | 1575 MiB | 805,538 |
-| QLever | 2.6 | 0.543 | 16 MiB | 5.914MiB / 61.31GiB | 805,538 |
+| tripletrail | 0.6 | 0.559 | 29 MiB | 290 MiB (heap 233 MiB); 85 MiB (heap 31 MiB) when it first answered | 805,538 |
+| PostGIS/pgRouting | 4.4 | - | 83 MiB | 298 MiB (sum over backends, shared buffers counted per process) | 165,466 rows |
+| GraphDB | 11.8 | 2.217 | 143 MiB | 3.065GiB / 61.31GiB | 805,538 |
+| Jena GeoSPARQL | 5.7 | 5.264 | 317 MiB | 1579 MiB | 805,538 |
+| QLever | 2.5 | 0.493 | 16 MiB | 6.02MiB / 61.31GiB | 805,538 |
 
 
 **Family 1 selection** — warm p50 / p95 in ms (cold first run in brackets)
 
 | Query | tripletrail | PostGIS/pgRouting | GraphDB | Jena GeoSPARQL | QLever |
 |---|---|---|---|---|---|
-| sel_bbox | 3.4 / 4.3 (22) | 0.7 / 0.8 (20) | 50 / 73 (544) | 19 / 37 (192) | 28 / 29 (40) |
-| sel_polygon | 2.5 / 3.0 (3.3) | 0.6 / 0.7 (0.9) | 39 / 60 (62) | 37 / 47 (88) | 19 / 27 (26) |
-| sel_distance | 3.0 / 3.9 (3.5) | 1.8 / 4.5 (25) | 184 / 210 (399) | 13 / 26 (50) | 23 / 26 (25) |
+| sel_bbox | 3.0 / 3.7 (20) | 0.4 / 0.4 (29) | 60 / 84 (443) | 14 / 32 (188) | 24 / 28 (39) |
+| sel_polygon | 2.5 / 3.0 (3.1) | 0.6 / 0.7 (0.7) | 46 / 61 (62) | 20 / 36 (114) | 24 / 26 (25) |
+| sel_distance | 2.6 / 3.3 (3.2) | 1.6 / 3.0 (24) | 168 / 272 (362) | 17 / 27 (50) | 20 / 24 (27) |
 
 **Family 2 knn** — warm p50 / p95 in ms (cold first run in brackets)
 
 | Query | tripletrail | PostGIS/pgRouting | GraphDB | Jena GeoSPARQL | QLever |
 |---|---|---|---|---|---|
-| knn_signals | 6.8 / 11 (20) | 0.8 / 1.1 (34) | 338 / 684 (882) | 189 / 328 (1.29 s) | 17 / 20 (47) |
-| knn_ops | 12 / 17 (15) | 1.1 / 1.3 (1.5) | 130 / 169 (130) | ~~38 / 58 (157)~~ wrong [1] | ~~11 / 18 (19)~~ wrong [2] |
+| knn_signals | 6.9 / 12 (22) | 0.9 / 1.1 (42) | 305 / 602 (822) | 181 / 323 (1.31 s) | 26 / 32 (46) |
+| knn_ops | 12 / 16 (13) | 1.1 / 1.3 (1.8) | 110 / 138 (118) | ~~32 / 49 (157)~~ wrong [1] | ~~9.9 / 16 (18)~~ wrong [2] |
 
 **Family 3 join** — warm p50 / p95 in ms (cold first run in brackets)
 
 | Query | tripletrail | PostGIS/pgRouting | GraphDB | Jena GeoSPARQL | QLever |
 |---|---|---|---|---|---|
-| join_signal_ne_20m | 67 / 79 (80) | 160 / 173 (214) | timeout [3] | ~~9.55 s / 12 s (11 s)~~ wrong [4] | 312 / 324 (340) |
-| join_op_region | 15 / 17 (18) | 3.9 / 3.9 (5.9) | 467 / 501 (989) | 246 / 286 (575) | 96 / 101 (99) |
+| join_signal_ne_20m | 57 / 69 (83) | 153 / 165 (215) | timeout [3] | ~~9.24 s / 12 s (12 s)~~ wrong [4] | 278 / 305 (289) |
+| join_op_region | 13 / 14 (14) | 3.2 / 3.2 (5.5) | 551 / 566 (961) | 264 / 278 (592) | 88 / 95 (103) |
 
 **Family 4 aggregate** — warm p50 / p95 in ms (cold first run in brackets)
 
 | Query | tripletrail | PostGIS/pgRouting | GraphDB | Jena GeoSPARQL | QLever |
 |---|---|---|---|---|---|
-| agg_length_region | 95 / 129 (127) | 418 / 420 (472) | N/A [5] | N/A [6] | N/A [7] |
-| agg_total_length | 44 / 47 (36) | 60 / 63 (66) | N/A [5] | N/A [6] | 46 / 70 (74) |
-| agg_union_buffers | 9.0 / 14 (20) | 5.6 / 9.4 (12) | N/A [5] | N/A [6] | N/A [8] |
+| agg_length_region | 111 / 126 (134) | 298 / 300 (342) | N/A [5] | N/A [6] | N/A [7] |
+| agg_total_length | 32 / 39 (30) | 60 / 65 (67) | N/A [5] | N/A [6] | 43 / 43 (78) |
+| agg_union_buffers | 8.4 / 12 (23) | 4.1 / 6.1 (5.9) | N/A [5] | N/A [6] | N/A [8] |
 
 **Family 5 linear referencing** — warm p50 / p95 in ms (cold first run in brackets)
 
 | Query | tripletrail | PostGIS/pgRouting | GraphDB | Jena GeoSPARQL | QLever |
 |---|---|---|---|---|---|
-| lr_km_to_point | 4.6 / 5.7 (8.8) | 2.8 / 3.5 (30) | N/A [9] | N/A [9] | N/A [9] |
-| lr_assets_between_km | 3.0 / 3.6 (53) | 0.4 / 0.5 (1.0) | 8.0 / 18 (242) | 15 / 27 (185) | 16 / 17 (27) |
+| lr_km_to_point | 5.4 / 6.4 (10) | 2.9 / 3.7 (42) | N/A [9] | N/A [9] | N/A [9] |
+| lr_assets_between_km | 3.0 / 3.3 (48) | 0.5 / 0.6 (1.9) | 14 / 28 (143) | 15 / 28 (154) | 15 / 16 (26) |
 
 **Family 6 routing** — warm p50 / p95 in ms (cold first run in brackets)
 
 | Query | tripletrail | PostGIS/pgRouting | GraphDB | Jena GeoSPARQL | QLever |
 |---|---|---|---|---|---|
-| route_dijkstra | 7.4 / 12 (296) | 36 / 41 (81) | N/A [10] | N/A [10] | N/A [10] |
-| route_dijkstra_cost | 5.7 / 8.5 (5.2) | 34 / 39 (33) | N/A [10] | N/A [10] | N/A [10] |
-| route_bddijkstra | 6.2 / 12 (5.3) | 35 / 40 (34) | N/A [10] | N/A [10] | N/A [10] |
-| route_ch | 3.4 / 5.6 (109) unchecked [11] | N/A [12] | N/A [10] | N/A [10] | N/A [10] |
-| route_constrained | 6.5 / 9.6 (540) | 31 / 33 (31) | N/A [10] | N/A [10] | N/A [10] |
-| driving_distance_50km | 5.8 / 9.1 (3.6) | 109 / 158 (35) | N/A [10] | N/A [10] | N/A [10] |
-| ksp5 | 18 / 44 (13) | 247 / 637 (138) | N/A [10] | N/A [10] | N/A [10] |
-| cost_matrix_100 | 32 / 35 (67) | 488 / 637 (479) | N/A [10] | N/A [10] | N/A [10] |
-| components | 19 / 45 (37) | 51 / 51 (52) | N/A [10] | N/A [10] | N/A [10] |
+| route_dijkstra | 7.0 / 11 (295) | 37 / 40 (80) | N/A [10] | N/A [10] | N/A [10] |
+| route_dijkstra_cost | 5.4 / 8.1 (5.2) | 31 / 34 (31) | N/A [10] | N/A [10] | N/A [10] |
+| route_bddijkstra | 5.7 / 11 (5.1) | 38 / 43 (39) | N/A [10] | N/A [10] | N/A [10] |
+| route_ch | 3.3 / 5.4 (107) unchecked [11] | N/A [12] | N/A [10] | N/A [10] | N/A [10] |
+| route_constrained | 5.2 / 8.9 (546) | 32 / 38 (34) | N/A [10] | N/A [10] | N/A [10] |
+| driving_distance_50km | 6.4 / 8.5 (3.4) | 91 / 120 (34) | N/A [10] | N/A [10] | N/A [10] |
+| ksp5 | 14 / 39 (13) | 250 / 663 (164) | N/A [10] | N/A [10] | N/A [10] |
+| cost_matrix_100 | 33 / 35 (65) | 428 / 457 (421) | N/A [10] | N/A [10] | N/A [10] |
+| components | 21 / 44 (38) | 45 / 46 (45) | N/A [10] | N/A [10] | N/A [10] |
 
 **Family 7 mixed** — warm p50 / p95 in ms (cold first run in brackets)
 
 | Query | tripletrail | PostGIS/pgRouting | GraphDB | Jena GeoSPARQL | QLever |
 |---|---|---|---|---|---|
-| mixed_route_signals | 84 / 94 (120) | 40 / 49 (98) | N/A [10] | N/A [10] | N/A [10] |
+| mixed_route_signals | 80 / 93 (112) | 42 / 48 (116) | N/A [10] | N/A [10] | N/A [10] |
 
 Notes:
 

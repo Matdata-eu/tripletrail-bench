@@ -1,0 +1,75 @@
+{"source": "bsbm-28480", "seed": 42, "source_triples": 9609918, "held_out": 1363500, "base_triples": 8246418, "batches": {"10": 50, "100": 30, "1000": 10, "10000": 5, "100000": 3, "1000000": 1}, "derive": [{"name": "derive-1000", "predicate": "http://xmlns.com/foaf/0.1/homepage", "triples_in_source": 868}, {"name": "derive-10000", "predicate": "http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productPropertyNumeric4", "triples_in_source": 12835}, {"name": "derive-100000", "predicate": "http://www.w3.org/2000/01/rdf-schema#comment", "triples_in_source": 46139}]}
+=== updates bsbm-28480 on tripletrail (2026-12-02T05:55:13+00:00)
+loading updates-bsbm-28480 into tripletrail
+tripletrail 10 x 50 insert: 404.066 us/triple, p50 4.055 ms, failed 0, count ok
+tripletrail 10 x 50 delete: 383.712 us/triple, p50 3.965 ms, failed 0, count ok
+tripletrail 100 x 30 insert: 65.04 us/triple, p50 6.404 ms, failed 0, count ok
+tripletrail 100 x 30 delete: 62.984 us/triple, p50 6.043 ms, failed 0, count ok
+tripletrail 1000 x 10 insert: 26.812 us/triple, p50 26.453 ms, failed 0, count ok
+tripletrail 1000 x 10 delete: 22.711 us/triple, p50 22.606 ms, failed 0, count ok
+tripletrail 10000 x 5 insert: 11.047 us/triple, p50 118.103 ms, failed 0, count ok
+tripletrail 10000 x 5 delete: 10.918 us/triple, p50 108.252 ms, failed 0, count ok
+tripletrail 100000 x 3 insert: 13.529 us/triple, p50 1366.1 ms, failed 0, count ok
+tripletrail 100000 x 3 delete: 10.478 us/triple, p50 1042.981 ms, failed 0, count ok
+tripletrail 1000000 x 1 insert: 5.321 us/triple, p50 5321.356 ms, failed 0, count ok
+tripletrail 1000000 x 1 delete: 5.69 us/triple, p50 5689.517 ms, failed 0, count ok
+tripletrail derive-1000: 760 rows, insert 88.81 ms, delete 32.361 ms, 760 nodes, count ok
+tripletrail derive-10000: 10998 rows, insert 904.805 ms, delete 329.667 ms, 10998 nodes, count ok
+tripletrail derive-100000: 39528 rows, insert 982.598 ms, delete 1085.027 ms, 39528 nodes, count ok
+/home/gha/runner/_work/tripletrail-bench/tripletrail-bench/bench/v2/results/updates/bsbm-28480/tripletrail.json
+=== updates bsbm-28480 on oxigraph (2026-12-02T05:55:49+00:00)
+loading updates-bsbm-28480 into oxigraph
+oxigraph 10 x 50 insert: 198.7 us/triple, p50 1.918 ms, failed 0, count ok
+oxigraph 10 x 50 delete: 213.046 us/triple, p50 2.159 ms, failed 0, count ok
+oxigraph 100 x 30 insert: 30.829 us/triple, p50 2.763 ms, failed 0, count ok
+oxigraph 100 x 30 delete: 27.869 us/triple, p50 2.535 ms, failed 0, count ok
+oxigraph 1000 x 10 insert: 21.387 us/triple, p50 20.867 ms, failed 0, count ok
+oxigraph 1000 x 10 delete: 8.824 us/triple, p50 7.303 ms, failed 0, count ok
+oxigraph 10000 x 5 insert: 11.121 us/triple, p50 106.857 ms, failed 0, count ok
+oxigraph 10000 x 5 delete: 7.188 us/triple, p50 66.403 ms, failed 0, count ok
+oxigraph 100000 x 3 insert: 13.287 us/triple, p50 1322.378 ms, failed 0, count ok
+oxigraph 100000 x 3 delete: 8.663 us/triple, p50 866.383 ms, failed 0, count ok
+oxigraph 1000000 x 1 insert: None us/triple, p50 None ms, failed 1, count 8246418 != 9246418
+oxigraph 1000000 x 1 delete: None us/triple, p50 None ms, failed 1, count ok
+oxigraph derive-1000: 760 rows, insert 70.208 ms, delete 37.351 ms, 760 nodes, count ok
+oxigraph derive-10000: 10998 rows, insert 775.256 ms, delete 610.745 ms, 10998 nodes, count ok
+oxigraph derive-100000: 39528 rows, insert 3427.871 ms, delete 2317.646 ms, 39528 nodes, count ok
+/home/gha/runner/_work/tripletrail-bench/tripletrail-bench/bench/v2/results/updates/bsbm-28480/oxigraph.json
+=== updates bsbm-28480 on jena (2026-12-02T05:57:01+00:00)
+loading updates-bsbm-28480 into jena
+jena 10 x 50 insert: 4603.924 us/triple, p50 44.919 ms, failed 0, count ok
+jena 10 x 50 delete: 3716.162 us/triple, p50 37.492 ms, failed 0, count ok
+jena 100 x 30 insert: 862.916 us/triple, p50 85.329 ms, failed 0, count ok
+jena 100 x 30 delete: 682.859 us/triple, p50 67.575 ms, failed 0, count ok
+jena 1000 x 10 insert: 230.672 us/triple, p50 233.5 ms, failed 0, count ok
+jena 1000 x 10 delete: 202.184 us/triple, p50 198.009 ms, failed 0, count ok
+jena 10000 x 5 insert: 124.115 us/triple, p50 1234.512 ms, failed 0, count ok
+jena 10000 x 5 delete: 116.073 us/triple, p50 1163.177 ms, failed 0, count ok
+jena 100000 x 3 insert: 82.169 us/triple, p50 8216.93 ms, failed 0, count ok
+jena 100000 x 3 delete: 78.789 us/triple, p50 7890.971 ms, failed 0, count ok
+jena 1000000 x 1 insert: 55.173 us/triple, p50 55172.566 ms, failed 0, count ok
+jena 1000000 x 1 delete: 53.357 us/triple, p50 53357.011 ms, failed 0, count ok
+jena derive-1000: 760 rows, insert 263.38 ms, delete 136.556 ms, 760 nodes, count ok
+jena derive-10000: 10998 rows, insert 1060.413 ms, delete 730.773 ms, 10998 nodes, count ok
+jena derive-100000: 39528 rows, insert 3756.661 ms, delete 2692.209 ms, 39528 nodes, count ok
+/home/gha/runner/_work/tripletrail-bench/tripletrail-bench/bench/v2/results/updates/bsbm-28480/jena.json
+=== updates bsbm-28480 on graphdb (2026-12-02T06:01:30+00:00)
+loading updates-bsbm-28480 into graphdb
+graphdb 10 x 50 insert: 3404.748 us/triple, p50 32.585 ms, failed 0, count ok
+graphdb 10 x 50 delete: 3148.712 us/triple, p50 28.344 ms, failed 0, count ok
+graphdb 100 x 30 insert: 817.295 us/triple, p50 78.628 ms, failed 0, count ok
+graphdb 100 x 30 delete: 566.895 us/triple, p50 47.581 ms, failed 0, count ok
+graphdb 1000 x 10 insert: 404.758 us/triple, p50 394.513 ms, failed 0, count ok
+graphdb 1000 x 10 delete: 167.13 us/triple, p50 183.517 ms, failed 0, count ok
+graphdb 10000 x 5 insert: 163.619 us/triple, p50 1582.29 ms, failed 0, count ok
+graphdb 10000 x 5 delete: 70.684 us/triple, p50 706.336 ms, failed 0, count ok
+graphdb 100000 x 3 insert: 63.542 us/triple, p50 6368.854 ms, failed 0, count ok
+graphdb 100000 x 3 delete: 30.316 us/triple, p50 2968.398 ms, failed 0, count ok
+graphdb 1000000 x 1 insert: 32.347 us/triple, p50 32347.019 ms, failed 0, count ok
+graphdb 1000000 x 1 delete: 20.528 us/triple, p50 20528.042 ms, failed 0, count ok
+graphdb derive-1000: 760 rows, insert 152.786 ms, delete 52.307 ms, 760 nodes, count ok
+graphdb derive-10000: 10998 rows, insert 695.41 ms, delete 306.359 ms, 10998 nodes, count ok
+graphdb derive-100000: 39528 rows, insert 1734.778 ms, delete 913.363 ms, 39528 nodes, count ok
+/home/gha/runner/_work/tripletrail-bench/tripletrail-bench/bench/v2/results/updates/bsbm-28480/graphdb.json
+/home/gha/runner/_work/tripletrail-bench/tripletrail-bench/bench/v2/results/updates/report.md
+=== done (2026-12-02T06:05:05+00:00)

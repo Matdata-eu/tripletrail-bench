@@ -6,61 +6,61 @@
  "queries": {
   "q1_count": {
    "runs": [
-    11.552,
-    4.42,
-    3.915,
-    3.918,
-    4.045,
-    3.587,
-    3.646
+    8.084,
+    2.887,
+    2.562,
+    2.577,
+    2.694,
+    2.642,
+    2.494
    ],
    "rows": 1,
    "first_row": [
     "1001000"
    ],
    "status": "ok",
-   "cold_ms": 11.552,
+   "cold_ms": 8.084,
    "warm": {
     "n": 5,
-    "median_ms": 3.915,
-    "min_ms": 3.587,
-    "max_ms": 4.045
+    "median_ms": 2.577,
+    "min_ms": 2.494,
+    "max_ms": 2.694
    }
   },
   "q2_customer_orders": {
    "runs": [
-    24.7,
-    23.55,
-    16.396,
-    16.575,
-    19.448,
-    17.015,
-    16.342
+    25.042,
+    17.169,
+    15.69,
+    14.817,
+    15.238,
+    20.346,
+    17.791
    ],
    "rows": 20,
    "first_row": [
     "Eve Andersen",
     "663",
-    "1723710.6300000004"
+    "1723710.63"
    ],
    "status": "ok",
-   "cold_ms": 24.7,
+   "cold_ms": 25.042,
    "warm": {
     "n": 5,
-    "median_ms": 16.575,
-    "min_ms": 16.342,
-    "max_ms": 19.448
+    "median_ms": 15.69,
+    "min_ms": 14.817,
+    "max_ms": 20.346
    }
   },
   "q3_join_3_entities": {
    "runs": [
-    28.963,
-    27.248,
-    26.035,
-    25.048,
-    32.482,
-    27.016,
-    27.323
+    24.54,
+    21.458,
+    20.905,
+    21.73,
+    20.552,
+    21.044,
+    20.921
    ],
    "rows": 50,
    "first_row": [
@@ -70,23 +70,23 @@
     "completed"
    ],
    "status": "ok",
-   "cold_ms": 28.963,
+   "cold_ms": 24.54,
    "warm": {
     "n": 5,
-    "median_ms": 27.016,
-    "min_ms": 25.048,
-    "max_ms": 32.482
+    "median_ms": 20.921,
+    "min_ms": 20.552,
+    "max_ms": 21.73
    }
   },
   "q4_optional_aggregation": {
    "runs": [
-    25.154,
-    26.766,
-    26.838,
-    26.635,
-    26.362,
-    27.792,
-    26.594
+    23.464,
+    21.799,
+    21.188,
+    20.729,
+    22.22,
+    21.334,
+    21.347
    ],
    "rows": 50,
    "first_row": [
@@ -96,49 +96,49 @@
     "3085"
    ],
    "status": "ok",
-   "cold_ms": 25.154,
+   "cold_ms": 23.464,
    "warm": {
     "n": 5,
-    "median_ms": 26.635,
-    "min_ms": 26.362,
-    "max_ms": 27.792
+    "median_ms": 21.334,
+    "min_ms": 20.729,
+    "max_ms": 22.22
    }
   },
   "q5_construct": {
    "runs": [
-    228.33,
-    115.612,
-    102.444,
-    119.151,
-    102.082,
-    106.004,
-    104.32
+    231.435,
+    99.815,
+    80.498,
+    83.137,
+    61.782,
+    68.028,
+    61.302
    ],
    "rows": 43091,
    "first_row": [
     "<http://benchmark.example/C000003> <http://benchmark.example/country> <http://benchmark.example/Norway> ."
    ],
    "status": "ok",
-   "cold_ms": 228.33,
+   "cold_ms": 231.435,
    "warm": {
     "n": 5,
-    "median_ms": 104.32,
-    "min_ms": 102.082,
-    "max_ms": 119.151
+    "median_ms": 68.028,
+    "min_ms": 61.302,
+    "max_ms": 83.137
    }
   },
   "q6_delete_insert": {
    "status": "ok",
-   "ms": 21.95
+   "ms": 15.858
   }
  },
  "load": {
   "engine": "maplib",
   "dataset": "trainmarks-large",
-  "load_s": 0.349,
-  "start_s": 0.694,
+  "load_s": 0.278,
+  "start_s": 0.748,
   "disk_bytes": 0,
-  "load_peak_rss_bytes": 449036288,
+  "load_peak_rss_bytes": 542031872,
   "in_memory": true
  }
 }
