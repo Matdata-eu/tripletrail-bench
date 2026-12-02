@@ -7,7 +7,7 @@
   {
    "phase": "cold",
    "index": 0,
-   "ms": 82.327,
+   "ms": 81.099,
    "ok": true,
    "rows": 238,
    "result": {
@@ -251,12 +251,21 @@
      "https://www.openstreetmap.org/way/42472511": 1.0,
      "https://www.openstreetmap.org/way/42595415": 1.0
     }
+   },
+   "io": {
+    "read_bytes": 0,
+    "rchar": 0,
+    "majflt": 0,
+    "rss_kb_before": 1771028,
+    "rss_kb_after": 1855820,
+    "anon_kb_before": 1609320,
+    "anon_kb_after": 1693408
    }
   },
   {
    "phase": "warmup",
    "index": 1,
-   "ms": 44.825,
+   "ms": 42.468,
    "ok": true,
    "rows": 238,
    "result": {
@@ -505,7 +514,7 @@
   {
    "phase": "warmup",
    "index": 2,
-   "ms": 46.347,
+   "ms": 39.697,
    "ok": true,
    "rows": 238,
    "result": {
@@ -754,7 +763,7 @@
   {
    "phase": "warm",
    "index": 3,
-   "ms": 44.036,
+   "ms": 42.5,
    "ok": true,
    "rows": 238,
    "result": {
@@ -1003,7 +1012,7 @@
   {
    "phase": "warm",
    "index": 4,
-   "ms": 44.905,
+   "ms": 45.631,
    "ok": true,
    "rows": 238,
    "result": {
@@ -1252,7 +1261,7 @@
   {
    "phase": "warm",
    "index": 5,
-   "ms": 44.633,
+   "ms": 49.189,
    "ok": true,
    "rows": 238,
    "result": {
@@ -1500,15 +1509,22 @@
   }
  ],
  "status": "ok",
- "cold_ms": 82.327,
+ "cold_ms": 81.099,
  "warm": {
   "n": 3,
-  "p50_ms": 44.633,
-  "p95_ms": 44.905,
-  "min_ms": 44.036,
-  "max_ms": 44.905,
-  "mean_ms": 44.525
+  "p50_ms": 45.631,
+  "p95_ms": 49.189,
+  "min_ms": 42.5,
+  "max_ms": 49.189,
+  "mean_ms": 45.773
  },
  "dataset": "osm_norway",
- "rss_after": "1804 MiB (heap 1646 MiB)"
+ "after_start": {
+  "rchar": 19504,
+  "read_bytes": 0,
+  "majflt": 0,
+  "rss_kb": 1771028,
+  "anon_kb": 1609320
+ },
+ "rss_after": "1813 MiB (heap 1654 MiB)"
 }
