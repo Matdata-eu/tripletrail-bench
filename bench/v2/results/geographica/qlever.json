@@ -9,7 +9,7 @@
    "runs": [
     {
      "ok": false,
-     "ms": 45.4,
+     "ms": 44.8,
      "error": "HTTP 400: {\n    \"exception\": \"Not supported: Function \\\"<http://www.opengis.net/def/function/geosparql/boundary>\\\" is currently not supported by QLever.\",\n    \"metadata\": {\n        \"line\": 3,\n        \"positionInLine\": 8,\n        \"startIndex\": 72,\n        \"stopIndex\": 89\n    },\n    \"query\": \"PREFIX geof: <http"
     }
    ]
@@ -21,19 +21,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 399.7,
+     "ms": 393.7,
      "rows": 44834,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 298.3,
+     "ms": 374.9,
      "rows": 44834,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 267.0,
+     "ms": 362.7,
      "rows": 44834,
      "rows_with_unbound": 0
     }
@@ -46,7 +46,7 @@
    "runs": [
     {
      "ok": false,
-     "ms": 42.6,
+     "ms": 42.3,
      "error": "HTTP 400: {\n    \"exception\": \"Not supported: Function \\\"<http://www.opengis.net/def/function/geosparql/convexHull>\\\" is currently not supported by QLever.\",\n    \"metadata\": {\n        \"line\": 3,\n        \"positionInLine\": 8,\n        \"startIndex\": 72,\n        \"stopIndex\": 91\n    },\n    \"query\": \"PREFIX geof: <ht"
     }
    ]
@@ -58,7 +58,7 @@
    "runs": [
     {
      "ok": false,
-     "ms": 43.0,
+     "ms": 43.1,
      "error": "HTTP 400: {\n    \"exception\": \"Not supported: Function \\\"<http://www.opengis.net/def/function/geosparql/buffer>\\\" is currently not supported by QLever.\",\n    \"metadata\": {\n        \"line\": 3,\n        \"positionInLine\": 8,\n        \"startIndex\": 72,\n        \"stopIndex\": 92\n    },\n    \"query\": \"PREFIX geof: <http:/"
     }
    ]
@@ -70,7 +70,7 @@
    "runs": [
     {
      "ok": false,
-     "ms": 43.1,
+     "ms": 43.0,
      "error": "HTTP 400: {\n    \"exception\": \"Not supported: Function \\\"<http://www.opengis.net/def/function/geosparql/buffer>\\\" is currently not supported by QLever.\",\n    \"metadata\": {\n        \"line\": 3,\n        \"positionInLine\": 8,\n        \"startIndex\": 72,\n        \"stopIndex\": 92\n    },\n    \"query\": \"PREFIX geof: <http:/"
     }
    ]
@@ -82,19 +82,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 217.2,
+     "ms": 223.2,
      "rows": 44834,
      "rows_with_unbound": 14
     },
     {
      "ok": true,
-     "ms": 179.7,
+     "ms": 182.5,
      "rows": 44834,
      "rows_with_unbound": 14
     },
     {
      "ok": true,
-     "ms": 183.8,
+     "ms": 204.4,
      "rows": 44834,
      "rows_with_unbound": 14
     }
@@ -107,19 +107,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 53.2,
+     "ms": 29.6,
      "rows": 1,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 48.4,
+     "ms": 51.1,
      "rows": 1,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 54.8,
+     "ms": 52.6,
      "rows": 1,
      "rows_with_unbound": 0
     }
@@ -132,19 +132,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 133.5,
+     "ms": 144.3,
      "rows": 1,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 137.3,
+     "ms": 136.3,
      "rows": 1,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 143.1,
+     "ms": 139.2,
      "rows": 1,
      "rows_with_unbound": 0
     }
@@ -157,19 +157,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 106.7,
+     "ms": 114.4,
      "rows": 216,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 111.3,
+     "ms": 108.0,
      "rows": 216,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 110.1,
+     "ms": 108.1,
      "rows": 216,
      "rows_with_unbound": 0
     }
@@ -182,19 +182,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 587.4,
+     "ms": 595.3,
      "rows": 20,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 568.6,
+     "ms": 584.9,
      "rows": 20,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 585.2,
+     "ms": 584.8,
      "rows": 20,
      "rows_with_unbound": 0
     }
@@ -207,19 +207,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 817.1,
+     "ms": 862.4,
      "rows": 132,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 861.8,
+     "ms": 845.9,
      "rows": 132,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 798.4,
+     "ms": 839.2,
      "rows": 132,
      "rows_with_unbound": 0
     }
@@ -232,19 +232,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 82.8,
+     "ms": 83.1,
      "rows": 14,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 83.9,
+     "ms": 81.9,
      "rows": 14,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 87.0,
+     "ms": 83.0,
      "rows": 14,
      "rows_with_unbound": 0
     }
@@ -257,19 +257,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 66.9,
+     "ms": 63.3,
      "rows": 136,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 65.2,
+     "ms": 67.1,
      "rows": 136,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 57.3,
+     "ms": 63.0,
      "rows": 136,
      "rows_with_unbound": 0
     }
@@ -282,7 +282,7 @@
    "runs": [
     {
      "ok": false,
-     "ms": 44.8,
+     "ms": 43.1,
      "error": "HTTP 400: {\n    \"exception\": \"Not supported: Function \\\"<http://www.opengis.net/def/function/geosparql/buffer>\\\" is currently not supported by QLever.\",\n    \"metadata\": {\n        \"line\": 8,\n        \"positionInLine\": 27,\n        \"startIndex\": 224,\n        \"stopIndex\": 319\n    },\n    \"query\": \"PREFIX geof: <htt"
     }
    ]
@@ -294,7 +294,7 @@
    "runs": [
     {
      "ok": false,
-     "ms": 50.1,
+     "ms": 51.1,
      "error": "HTTP 500: {\n    \"exception\": \"Unsupported unit of measurement for distance.. In file \\\"/qlever/src/util/UnitOfMeasurement.cpp\\\" at line 34\",\n    \"query\": \"PREFIX geof: <http://www.opengis.net/def/function/geosparql/> \\n\\nSELECT ?s1 \\nWHERE { \\n\\tGRAPH <http://geographica.di.uoa.gr/dataset/geonames> {\\n\\t\\t?s1"
     }
    ]
@@ -306,7 +306,7 @@
    "runs": [
     {
      "ok": false,
-     "ms": 25.8,
+     "ms": 27.2,
      "error": "HTTP 400: {\n    \"exception\": \"Not supported: Function \\\"<http://www.opengis.net/def/function/geosparql/sfDisjoint>\\\" is currently not supported by QLever.\",\n    \"query\": \"PREFIX geof: <http://www.opengis.net/def/function/geosparql/> \\n\\nSELECT ?s1 ?o1 \\nWHERE { \\n\\tGRAPH <http://geographica.di.uoa.gr/dataset/"
     }
    ]
@@ -318,7 +318,7 @@
    "runs": [
     {
      "ok": false,
-     "ms": 24.9,
+     "ms": 26.3,
      "error": "HTTP 400: {\n    \"exception\": \"Not supported: Function \\\"<http://www.opengis.net/def/function/geosparql/sfDisjoint>\\\" is currently not supported by QLever.\",\n    \"query\": \"PREFIX geof: <http://www.opengis.net/def/function/geosparql/> \\n\\nSELECT ?s1 ?o1 \\nWHERE { \\n\\tGRAPH <http://geographica.di.uoa.gr/dataset/"
     }
    ]
@@ -330,19 +330,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 108.1,
+     "ms": 106.0,
      "rows": 91,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 113.0,
+     "ms": 101.0,
      "rows": 91,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 108.0,
+     "ms": 105.1,
      "rows": 91,
      "rows_with_unbound": 0
     }
@@ -355,19 +355,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 339.0,
+     "ms": 329.7,
      "rows": 0,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 312.0,
+     "ms": 291.0,
      "rows": 0,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 315.0,
+     "ms": 295.0,
      "rows": 0,
      "rows_with_unbound": 0
     }
@@ -380,19 +380,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 1759.7,
+     "ms": 1781.7,
      "rows": 18689,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 1709.5,
+     "ms": 1779.4,
      "rows": 18689,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 1740.1,
+     "ms": 1765.0,
      "rows": 18689,
      "rows_with_unbound": 0
     }
@@ -405,19 +405,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 1908.9,
+     "ms": 1931.2,
      "rows": 13321,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 1900.3,
+     "ms": 1930.2,
      "rows": 13321,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 1892.8,
+     "ms": 1903.1,
      "rows": 13321,
      "rows_with_unbound": 0
     }
@@ -430,19 +430,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 1677.0,
+     "ms": 1798.2,
      "rows": 18689,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 1721.3,
+     "ms": 1757.1,
      "rows": 18689,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 1711.3,
+     "ms": 1787.8,
      "rows": 18689,
      "rows_with_unbound": 0
     }
@@ -455,19 +455,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 1861.6,
+     "ms": 1944.8,
      "rows": 10676,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 1871.4,
+     "ms": 1921.8,
      "rows": 10676,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 1839.1,
+     "ms": 1922.7,
      "rows": 10676,
      "rows_with_unbound": 0
     }
@@ -480,19 +480,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 5123.6,
+     "ms": 5252.9,
      "rows": 34083,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 5092.0,
+     "ms": 5204.2,
      "rows": 34083,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 5120.6,
+     "ms": 5194.0,
      "rows": 34083,
      "rows_with_unbound": 0
     }
@@ -505,19 +505,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 1784.2,
+     "ms": 1861.9,
      "rows": 2639,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 1790.7,
+     "ms": 1802.4,
      "rows": 2639,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 1811.2,
+     "ms": 1785.4,
      "rows": 2639,
      "rows_with_unbound": 0
     }
@@ -530,19 +530,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 3255.6,
+     "ms": 3299.5,
      "rows": 1192,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 3307.8,
+     "ms": 3343.3,
      "rows": 1192,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 3340.9,
+     "ms": 3367.6,
      "rows": 1192,
      "rows_with_unbound": 0
     }
@@ -555,19 +555,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 5073.5,
+     "ms": 5140.9,
      "rows": 17160,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 5000.3,
+     "ms": 5066.0,
      "rows": 17160,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 5024.6,
+     "ms": 5051.4,
      "rows": 17160,
      "rows_with_unbound": 0
     }
@@ -580,7 +580,7 @@
    "runs": [
     {
      "ok": false,
-     "ms": 42.9,
+     "ms": 43.5,
      "error": "HTTP 400: {\n    \"exception\": \"Not supported: Function \\\"<http://www.opengis.net/def/function/geosparql/aggBoundingBox>\\\" is currently not supported by QLever.\",\n    \"metadata\": {\n        \"line\": 4,\n        \"positionInLine\": 8,\n        \"startIndex\": 121,\n        \"stopIndex\": 144\n    },\n    \"query\": \"PREFIX geo"
     }
    ]
@@ -592,7 +592,7 @@
    "runs": [
     {
      "ok": false,
-     "ms": 43.7,
+     "ms": 43.0,
      "error": "HTTP 400: {\n    \"exception\": \"Not supported: Function \\\"<http://www.opengis.net/def/function/geosparql/aggUnion>\\\" is currently not supported by QLever.\",\n    \"metadata\": {\n        \"line\": 3,\n        \"positionInLine\": 8,\n        \"startIndex\": 72,\n        \"stopIndex\": 89\n    },\n    \"query\": \"PREFIX geof: <http"
     }
    ]
@@ -604,7 +604,7 @@
    "runs": [
     {
      "ok": false,
-     "ms": 35.1,
+     "ms": 34.0,
      "error": "HTTP 500: {\n    \"exception\": \"Unsupported unit of measurement for distance.. In file \\\"/qlever/src/util/UnitOfMeasurement.cpp\\\" at line 34\",\n    \"query\": \"PREFIX geonames: <http://www.geonames.org/ontology#> \\nPREFIX geof: <http://www.opengis.net/def/function/geosparql/> \\nPREFIX geo: <http://www.opengis.net/"
     }
    ]
@@ -616,7 +616,7 @@
    "runs": [
     {
      "ok": false,
-     "ms": 40.7,
+     "ms": 35.1,
      "error": "HTTP 500: {\n    \"exception\": \"Unsupported unit of measurement for distance.. In file \\\"/qlever/src/util/UnitOfMeasurement.cpp\\\" at line 34\",\n    \"query\": \"PREFIX lgdo: <http://linkedgeodata.org/ontology/>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> \\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-"
     }
    ]
@@ -628,19 +628,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 78.0,
+     "ms": 72.7,
      "rows": 1,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 77.0,
+     "ms": 79.0,
      "rows": 1,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 77.5,
+     "ms": 76.9,
      "rows": 1,
      "rows_with_unbound": 0
     }
@@ -653,19 +653,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 133.0,
+     "ms": 133.1,
      "rows": 13,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 114.0,
+     "ms": 137.0,
      "rows": 13,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 115.0,
+     "ms": 120.9,
      "rows": 13,
      "rows_with_unbound": 0
     }
@@ -678,19 +678,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 80.2,
+     "ms": 78.0,
      "rows": 132,
      "rows_with_unbound": 60
     },
     {
      "ok": true,
-     "ms": 77.3,
+     "ms": 76.8,
      "rows": 132,
      "rows_with_unbound": 60
     },
     {
      "ok": true,
-     "ms": 77.2,
+     "ms": 75.1,
      "rows": 132,
      "rows_with_unbound": 60
     }
@@ -703,7 +703,7 @@
    "runs": [
     {
      "ok": false,
-     "ms": 450077.6,
+     "ms": 443716.5,
      "error": "Invalid control character at: line 1 column 265289729 (char 265289728)",
      "timeout": true
     }
@@ -716,19 +716,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 369.0,
+     "ms": 375.1,
      "rows": 4559,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 356.4,
+     "ms": 359.8,
      "rows": 4559,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 294.4,
+     "ms": 294.6,
      "rows": 4559,
      "rows_with_unbound": 0
     }
@@ -741,7 +741,7 @@
    "runs": [
     {
      "ok": false,
-     "ms": 44.0,
+     "ms": 43.4,
      "error": "HTTP 400: {\n    \"exception\": \"Not supported: Function \\\"<http://www.opengis.net/def/function/geosparql/boundary>\\\" is currently not supported by QLever.\",\n    \"metadata\": {\n        \"line\": 6,\n        \"positionInLine\": 8,\n        \"startIndex\": 244,\n        \"stopIndex\": 266\n    },\n    \"query\": \"PREFIX gag: <htt"
     }
    ]
@@ -753,19 +753,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 28032.3,
+     "ms": 28718.9,
      "rows": 902195,
      "rows_with_unbound": 902195
     },
     {
      "ok": true,
-     "ms": 27862.4,
+     "ms": 28444.1,
      "rows": 902195,
      "rows_with_unbound": 902195
     },
     {
      "ok": true,
-     "ms": 28224.1,
+     "ms": 28665.7,
      "rows": 902195,
      "rows_with_unbound": 902195
     }
@@ -778,19 +778,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 971.0,
+     "ms": 978.6,
      "rows": 50,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 955.9,
+     "ms": 982.8,
      "rows": 50,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 956.0,
+     "ms": 948.8,
      "rows": 50,
      "rows_with_unbound": 0
     }
@@ -803,7 +803,7 @@
    "runs": [
     {
      "ok": false,
-     "ms": 44.0,
+     "ms": 42.9,
      "error": "HTTP 400: {\n    \"exception\": \"Not supported: Function \\\"<http://www.opengis.net/def/function/geosparql/difference>\\\" is currently not supported by QLever.\",\n    \"metadata\": {\n        \"line\": 7,\n        \"positionInLine\": 11,\n        \"startIndex\": 314,\n        \"stopIndex\": 342\n    },\n    \"query\": \"PREFIX clc: <"
     }
    ]
@@ -815,19 +815,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 639.8,
+     "ms": 646.9,
      "rows": 12,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 613.0,
+     "ms": 627.0,
      "rows": 12,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 621.1,
+     "ms": 624.9,
      "rows": 12,
      "rows_with_unbound": 0
     }
@@ -840,19 +840,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 95.1,
-     "rows": 8,
-     "rows_with_unbound": 0
-    },
-    {
-     "ok": true,
-     "ms": 96.0,
+     "ms": 99.1,
      "rows": 8,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
      "ms": 97.0,
+     "rows": 8,
+     "rows_with_unbound": 0
+    },
+    {
+     "ok": true,
+     "ms": 98.9,
      "rows": 8,
      "rows_with_unbound": 0
     }
@@ -865,19 +865,19 @@
    "runs": [
     {
      "ok": true,
-     "ms": 135.1,
+     "ms": 130.9,
      "rows": 1,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 134.0,
+     "ms": 132.0,
      "rows": 1,
      "rows_with_unbound": 0
     },
     {
      "ok": true,
-     "ms": 134.0,
+     "ms": 130.0,
      "rows": 1,
      "rows_with_unbound": 0
     }
