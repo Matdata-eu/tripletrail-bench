@@ -77,6 +77,22 @@
    "seconds": 6523,
    "finished": "2026-12-03T21:45:59+00:00",
    "log": "47189130399-bsbm-291000.log"
+  },
+  {
+   "suite": "shacl",
+   "dataset": "rinf-0076",
+   "engines": [
+    "tripletrail",
+    "jena",
+    "topbraid",
+    "graphdb",
+    "rdf4j",
+    "pyshacl"
+   ],
+   "status": "failed",
+   "seconds": 7755,
+   "finished": "2026-12-03T23:55:17+00:00",
+   "log": "47189130399-shacl-rinf-0076.log"
   }
  ],
  "workflow_run": "https://github.com/Matdata-eu/tripletrail-bench/actions/runs/47189130399"

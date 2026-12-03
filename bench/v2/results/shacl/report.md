@@ -8,34 +8,34 @@ The ERA RINF shapes on RINF data, in three profiles (`suites/shacl/run_shacl.py`
 
 | engine | time (s) | validation (s) | peak memory (MB) | results | violations | warnings | same as TopBraid | same as majority |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| tripletrail | 3.6 | 2.3 | 1,088 | 1,701 | 4 | 1,697 | yes | yes |
-| jena | 24.2 |  | 5,704 | 1,701 | 4 | 1,697 | yes | yes |
-| topbraid | 32.2 |  | 6,486 | 1,701 | 4 | 1,697 | yes | yes |
-| graphdb | 70.7 | 24.3 | 32,495 | 1,701 | 4 | 1,697 | yes | yes |
-| rdf4j | 3,109.2 | 3,106.8 | 12,690 | 1,019 | 4 | 1,015 | no | no |
-| pyshacl | 216.6 |  | 2,301 | 1,701 | 4 | 1,697 | yes | yes |
+| tripletrail | 3.2 | 2.4 | 979 | 1,701 | 4 | 1,697 | yes | yes |
+| jena | 21.6 |  | 4,631 | 1,701 | 4 | 1,697 | yes | yes |
+| topbraid | 30.0 |  | 5,283 | 1,701 | 4 | 1,697 | yes | yes |
+| graphdb | 73.6 | 33.9 | 26,541 | 1,701 | 4 | 1,697 | yes | yes |
+| rdf4j | 3,601.1 (timed out) | | 10,715 | | | | | |
+| pyshacl | 200.7 |  | 2,299 | 1,701 | 4 | 1,697 | yes | yes |
 
 ### era-local
 
 | engine | time (s) | validation (s) | peak memory (MB) | results | violations | warnings | same as TopBraid | same as majority |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| tripletrail | 9.2 | 8.0 | 1,841 | 31,783 (31,180 distinct) | 28,884 | 2,899 | yes | yes |
-| jena | 47.8 |  | 4,232 | 31,783 (31,180 distinct) | 28,884 | 2,899 | yes | yes |
-| topbraid | 55.2 |  | 7,090 | 31,783 (31,180 distinct) | 28,884 | 2,899 | yes | yes |
-| graphdb | 222.2 | 182.9 | 44,369 | 31,783 (31,180 distinct) | 28,884 | 2,899 | yes | yes |
-| rdf4j | 1.2 (org.eclipse.rdf4j.repository.RepositoryException) | | 251 | | | | | |
-| pyshacl | 201.1 (pyparsing.exceptions.ParseException) | | 2,434 | | | | | |
+| tripletrail | 10.2 | 9.4 | 1,663 | 31,783 (31,180 distinct) | 28,884 | 2,899 | yes | yes |
+| jena | 42.8 |  | 4,226 | 31,783 (31,180 distinct) | 28,884 | 2,899 | yes | yes |
+| topbraid | 51.0 |  | 5,236 | 31,783 (31,180 distinct) | 28,884 | 2,899 | yes | yes |
+| graphdb | 38.0 (graphdb: container peak memory 6583541760 bytes) | | 6,279 | | | | | |
+| rdf4j | skipped: timed out on an earlier profile of this dataset | | | | | | | |
+| pyshacl | 121.1 (pyparsing.exceptions.ParseException) | | 2,334 | | | | | |
 
 ### era
 
 | engine | time (s) | validation (s) | peak memory (MB) | results | violations | warnings | same as TopBraid | same as majority |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| tripletrail | 9.4 | 8.1 | 1,856 | 31,783 (31,180 distinct) | 28,884 | 2,899 | yes | yes |
-| jena | 48.0 |  | 4,190 | 31,783 (31,180 distinct) | 28,884 | 2,899 | yes | yes |
-| topbraid | 55.1 |  | 5,664 | 31,783 (31,180 distinct) | 28,884 | 2,899 | yes | yes |
-| graphdb | 225.6 | 184.8 | 44,828 | 31,783 (31,180 distinct) | 28,884 | 2,899 | yes | yes |
-| rdf4j | 1.2 (org.eclipse.rdf4j.repository.RepositoryException) | | 286 | | | | | |
-| pyshacl | 71.9 (pyparsing.exceptions.ParseException) | | 2,719 | | | | | |
+| tripletrail | 10.4 | 9.6 | 1,653 | 31,783 (31,180 distinct) | 28,884 | 2,899 | yes | yes |
+| jena | 42.6 |  | 3,756 | 31,783 (31,180 distinct) | 28,884 | 2,899 | yes | yes |
+| topbraid | 52.2 |  | 4,446 | 31,783 (31,180 distinct) | 28,884 | 2,899 | yes | yes |
+| graphdb | 38.0 (graphdb: container peak memory 6897348608 bytes) | | 6,578 | | | | | |
+| rdf4j | skipped: timed out on an earlier profile of this dataset | | | | | | | |
+| pyshacl | 1,641.7 (pyparsing.exceptions.ParseException) | | 2,798 | | | | | |
 
 ### injected violations
 
@@ -46,7 +46,7 @@ The ERA RINF shapes on RINF data, in three profiles (`suites/shacl/run_shacl.py`
 | tripletrail | 100.0% | 100.0% | 2,606 of 2,606 | 3,309 | none |
 | jena | 100.0% | 100.0% | 2,606 of 2,606 | 3,309 | none |
 | topbraid | 100.0% | 100.0% | 2,606 of 2,606 | 3,309 | none |
-| graphdb | 100.0% | 100.0% | 2,606 of 2,606 | 3,309 | none |
+| graphdb | no era-local result on rinf-0076 | | | | |
 | rdf4j | no era-local result on rinf-0076 | | | | |
 | pyshacl | no era-local result on rinf-0076 | | | | |
 

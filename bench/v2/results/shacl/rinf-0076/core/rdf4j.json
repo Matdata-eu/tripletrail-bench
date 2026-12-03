@@ -4,26 +4,16 @@
  "timeout_s": 3600,
  "runs": [
   {
-   "exit": 1,
-   "timed_out": false,
-   "wall_s": 3109.235,
-   "peak_rss_bytes": 13306437632,
-   "validate_s": 3106.8
+   "exit": 143,
+   "timed_out": true,
+   "wall_s": 3601.113,
+   "peak_rss_bytes": 11235799040,
+   "validate_s": null
   }
  ],
- "wall_s": 3109.235,
- "peak_rss_bytes": 13306437632,
- "timed_out": false,
- "exit": 1,
- "validate_s": 3106.8,
- "report_bytes": 679429,
- "results": 1019,
- "by_severity": {
-  "Warning": 1015,
-  "Violation": 4
- },
- "conforms": false,
- "shapes_with_results": 3,
- "distinct_results": 1019,
- "results_sha256": "f05d7dd11d3abb5f8ee644eb3c204f6749834f62a9a711a78d81303ea49d1099"
+ "wall_s": 3601.113,
+ "peak_rss_bytes": 11235799040,
+ "timed_out": true,
+ "exit": 143,
+ "error": "timed out"
 }
