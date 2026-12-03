@@ -255,22 +255,22 @@ osm_benelux,9 scale,scale_building_kinds,graphdb,ok,4722.346,4383.779,4405.595,o
 osm_benelux,9 scale,scale_class_counts,graphdb,ok,16089.97,12396.803,12398.954,ok,,600
 osm_benelux,9 scale,scale_label_lookup,graphdb,ok,13.117,3.493,6.146,ok,,120
 osm_benelux,9 scale,scale_named_stations,graphdb,ok,46.484,19.09,22.17,ok,,600
-osm_europe,8 osm,osm_station_admin,tripletrail,ok,8764.521,3786.49,3791.515,unchecked,other extract (1;000;017;822 triples against 1;000;066;611): 0 agree; 6 differ,600
+osm_europe,8 osm,osm_station_admin,tripletrail,ok,22620.027,5132.64,5266.78,unchecked,6 runs without a majority answer,600
 osm_europe,8 osm,osm_track_landuse,tripletrail,failed,,,,,,600
-osm_europe,8 osm,osm_track_track_5m,tripletrail,ok,31061.371,6833.295,6915.118,unchecked,other extract (1;000;017;822 triples against 1;000;066;611): 0 agree; 6 differ,600
-osm_europe,9 scale,scale_building_kinds,tripletrail,ok,773.532,4.959,5.054,unchecked,other extract (1;000;017;822 triples against 1;000;066;611): 0 agree; 6 differ,600
-osm_europe,9 scale,scale_class_counts,tripletrail,ok,44.959,1.101,1.275,unchecked,other extract (1;000;017;822 triples against 1;000;066;611): 0 agree; 6 differ,600
-osm_europe,9 scale,scale_label_lookup,tripletrail,ok,291.635,0.931,1.36,ok,other extract (1;000;017;822 triples against 1;000;066;611): 23 agree; 0 differ,120
-osm_europe,9 scale,scale_named_stations,tripletrail,ok,2433.632,14.596,15.929,unchecked,other extract (1;000;017;822 triples against 1;000;066;611): 0 agree; 6 differ,600
-osm_europe,8 osm,osm_station_admin,qlever,ok,85409.145,54997.941,55446.02,unchecked,6 runs without a majority answer,600
+osm_europe,8 osm,osm_track_track_5m,tripletrail,ok,57151.34,7491.288,7597.77,unchecked,6 runs without a majority answer,600
+osm_europe,9 scale,scale_building_kinds,tripletrail,ok,5288.114,13.808,15.662,ok,,600
+osm_europe,9 scale,scale_class_counts,tripletrail,ok,314.001,5.315,15.162,ok,,600
+osm_europe,9 scale,scale_label_lookup,tripletrail,ok,545.306,2.301,4.562,ok,,120
+osm_europe,9 scale,scale_named_stations,tripletrail,ok,3653.704,31.518,33.768,ok,,600
+osm_europe,8 osm,osm_station_admin,qlever,ok,96354.616,58755.577,58860.907,unchecked,6 runs without a majority answer,600
 osm_europe,8 osm,osm_track_landuse,qlever,failed,,,,,,600
-osm_europe,8 osm,osm_track_track_5m,qlever,ok,23174.651,22728.507,22996.886,unchecked,6 runs without a majority answer,600
-osm_europe,9 scale,scale_building_kinds,qlever,ok,1234.799,32.636,34.12,ok,,600
-osm_europe,9 scale,scale_class_counts,qlever,ok,7.766,4.282,4.349,ok,,600
-osm_europe,9 scale,scale_label_lookup,qlever,ok,14.447,8.23,9.102,ok,,120
-osm_europe,9 scale,scale_named_stations,qlever,ok,779.469,850.837,859.991,ok,,600
+osm_europe,8 osm,osm_track_track_5m,qlever,ok,26674.659,26789.967,26910.543,unchecked,6 runs without a majority answer,600
+osm_europe,9 scale,scale_building_kinds,qlever,ok,1634.662,39.474,41.712,ok,,600
+osm_europe,9 scale,scale_class_counts,qlever,ok,14.012,8.359,8.418,ok,,600
+osm_europe,9 scale,scale_label_lookup,qlever,ok,29.866,17.13,18.388,ok,,120
+osm_europe,9 scale,scale_named_stations,qlever,ok,1041.344,990.462,996.696,ok,,600
 osm_europe,8 osm,osm_track_track_5m,graphdb,failed,,,,ok,failed: HTTP 503: Query interrupted: Query evaluation took too long ,600
-osm_europe,9 scale,scale_building_kinds,graphdb,ok,22632.467,19368.75,19395.868,ok,,600
-osm_europe,9 scale,scale_class_counts,graphdb,ok,72755.013,62313.096,63121.403,ok,,600
-osm_europe,9 scale,scale_label_lookup,graphdb,ok,32.592,5.227,7.685,ok,,120
-osm_europe,9 scale,scale_named_stations,graphdb,ok,1728.793,307.569,353.517,ok,,600
+osm_europe,9 scale,scale_building_kinds,graphdb,ok,22632.467,19368.75,19395.868,unchecked,other extract (1;000;066;611 triples against 1;000;001;572 triples): 0 agree; 6 differ,600
+osm_europe,9 scale,scale_class_counts,graphdb,ok,72755.013,62313.096,63121.403,unchecked,other extract (1;000;066;611 triples against 1;000;001;572 triples): 0 agree; 6 differ,600
+osm_europe,9 scale,scale_label_lookup,graphdb,ok,32.592,5.227,7.685,ok,other extract (1;000;066;611 triples against 1;000;001;572 triples): 23 agree; 0 differ,120
+osm_europe,9 scale,scale_named_stations,graphdb,ok,1728.793,307.569,353.517,unchecked,other extract (1;000;066;611 triples against 1;000;001;572 triples): 0 agree; 6 differ,600
