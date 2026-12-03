@@ -1,0 +1,103 @@
+downloading https://download.geofabrik.de/europe-latest.osm.pbf (2026-12-03T19:29:25+00:00)
+set a: 173799938 triples, {'station': 98681, 'track': 1253845, 'landuse': 33362128, 'admin': 18753}
+set b: 826270539 triples, {'highway': 40740998, 'building': 121160738} (capped)
+/home/gha/runner/_work/tripletrail-bench/tripletrail-bench/bench/v2/suites/scale/run_scale.sh: line 95: 18871 Aborted                 (core dumped) osmium export -O -f geojsonseq --add-unique-id=type_id -i "sparse_file_array,$tmp/$set.idx" -o - "$tmp/$set.osm.pbf" 2> "$tmp/$set.export.log"
+     18872 Done                    | python3 "$CONV" --set "$set" --meta "$meta.part" --max-triples "$budget" >> "$nt.part"
+prepared osm_europe: 1000070477 triples
+=== tripletrail on osm_europe (2026-12-03T20:27:49+00:00)
+load 10 min: heap 19635 MB, store 1 MB, read 106844 MB, written 36866 MB, cpu 2383 s
+load 21 min: heap 6801 MB, store 4933 MB, read 176336 MB, written 54087 MB, cpu 3617 s
+load 31 min: heap 11543 MB, store 4933 MB, read 213205 MB, written 62279 MB, cpu 4477 s
+load 42 min: heap 18329 MB, store 4933 MB, read 264380 MB, written 66376 MB, cpu 4972 s
+load 52 min: heap 21817 MB, store 4933 MB, read 329169 MB, written 74568 MB, cpu 5987 s
+load 63 min: heap 17339 MB, store 36872 MB, read 387062 MB, written 131063 MB, cpu 7637 s
+tripletrail: no map line for osm_europe within 600 s, timing anyway
+{"engine": "tripletrail", "dataset": "osm_europe", "load_s": 4050.291, "start_s": 0.542, "disk_bytes": 71195613061, "disk_by_file": {"LOCK": 0, "dict.idx": 7145979736, "spog.seg": 9901742408, "geoms.bin": 6799657304, "namespaces.bin": 217, "gpos.seg": 500035296, "spatialb70c85ac721d1c1.idx": 5912062224, "TIMELINE": 33, "generation": 1, "FORMAT": 2, "gpso.seg": 500035296, "wal.log": 0, "stats.bin": 8208, "gosp.seg": 500035296, "render-wkt": 0, "ospg.seg": 3432818136, "compact-keys": 0, "checksums": 369, "RETIRED": 5, "psog.seg": 5095972896, "CURRENT": 2, "posg.seg": 3096363552, "dict.bin": 27810866728, "spatial.key": 56, "gspo.seg": 500035296}, "load_peak_rss_bytes": 60277686272, "load_peak_anon_bytes": 33308188672, "rss_when_answering": "4623 MiB (heap 31 MiB)", "memory_when_answering": {"rss_kb": 5054732, "anon_kb": 31972, "file_kb": 5022760, "counted_bytes": 233, "counted": {"dictionary": 233, "geometries": 0, "mapCaches": 0, "quads": 0, "rangeIndexes": 0, "resultCache": 0, "routingNetworks": 0, "spatialIndex": 0, "stringRanks": 0, "textIndex": 0, "unionCopies": 0, "vectorIndexes": 0}, "mapped_bytes": 78010639961}, "memory_after_start": {"rss_kb": 47143688, "anon_kb": 11501748, "file_kb": 35641940, "counted_bytes": 6771820829, "counted": {"dictionary": 233, "geometries": 0, "mapCaches": 853467102, "quads": 0, "rangeIndexes": 0, "resultCache": 0, "routingNetworks": 0, "spatialIndex": 5918353494, "stringRanks": 0, "textIndex": 0, "unionCopies": 0, "vectorIndexes": 0}, "mapped_bytes": 78010639961}, "wall_s": 4651.155, "rss_after_start": "46042 MiB (heap 11234 MiB)", "triples": 1000070477}
+[tripletrail] restarted for family 8 osm in 606.5 s
+[tripletrail] osm_track_landuse        ok         cold 39965.67 ms  p50 31563.517 p95 32089.274 (n=3)
+tripletrail-spatial: slow join, at 22.4 s: 731086 candidates tested, 141125 pairs
+tripletrail-spatial: slow join, at 25.1 s: geometries kept after the constant tests: ?w1 1253797, ?w2 5592206
+tripletrail-spatial: slow join, at 27.1 s: 1253797 probes swept against 5592206 geometries: 839639 candidates
+tripletrail-spatial: slow join, at 27.4 s: 839639 candidates tested, 209979 pairs
+tripletrail-spatial: slow join, at 30.2 s: geometries kept after the constant tests: ?w1 1253797, ?w2 5399424
+tripletrail-spatial: slow join, at 32.0 s: 1253797 probes swept against 5399424 geometries: 788183 candidates
+tripletrail-spatial: slow join, at 32.5 s: 788183 candidates tested, 150567 pairs
+tripletrail-spatial: slow join, at 32.7 s: a table of 1113169 rows
+tripletrail-spatial: slow join, at 6.0 s: 1253797 probes swept against 5592108 geometries: 1362307 candidates
+tripletrail-spatial: slow join, at 6.3 s: 1362307 candidates tested, 334551 pairs
+tripletrail-spatial: slow join, at 8.7 s: geometries kept after the constant tests: ?w1 1253797, ?w2 5592246
+tripletrail-spatial: slow join, at 10.4 s: 1253797 probes swept against 5592246 geometries: 812373 candidates
+tripletrail-spatial: slow join, at 10.6 s: 812373 candidates tested, 150932 pairs
+tripletrail-spatial: slow join, at 13.1 s: geometries kept after the constant tests: ?w1 1253797, ?w2 5592267
+tripletrail-spatial: slow join, at 14.7 s: 1253797 probes swept against 5592267 geometries: 690911 candidates
+tripletrail-spatial: slow join, at 14.9 s: 690911 candidates tested, 125818 pairs
+tripletrail-spatial: slow join, at 17.5 s: geometries kept after the constant tests: ?w1 1253797, ?w2 5592254
+tripletrail-spatial: slow join, at 19.2 s: 1253797 probes swept against 5592254 geometries: 731086 candidates
+tripletrail-spatial: slow join, at 19.4 s: 731086 candidates tested, 141125 pairs
+tripletrail-spatial: slow join, at 22.0 s: geometries kept after the constant tests: ?w1 1253797, ?w2 5592206
+tripletrail-spatial: slow join, at 23.7 s: 1253797 probes swept against 5592206 geometries: 839639 candidates
+tripletrail-spatial: slow join, at 24.1 s: 839639 candidates tested, 209979 pairs
+tripletrail-spatial: slow join, at 26.7 s: geometries kept after the constant tests: ?w1 1253797, ?w2 5399424
+tripletrail-spatial: slow join, at 28.4 s: 1253797 probes swept against 5399424 geometries: 788183 candidates
+tripletrail-spatial: slow join, at 28.8 s: 788183 candidates tested, 150567 pairs
+tripletrail-spatial: slow join, at 29.0 s: a table of 1113169 rows
+tripletrail-spatial: slow join, at 6.5 s: 1253797 probes swept against 5592108 geometries: 1362307 candidates
+tripletrail-spatial: slow join, at 6.8 s: 1362307 candidates tested, 334551 pairs
+tripletrail-spatial: slow join, at 9.7 s: geometries kept after the constant tests: ?w1 1253797, ?w2 5592246
+tripletrail-spatial: slow join, at 11.4 s: 1253797 probes swept against 5592246 geometries: 812373 candidates
+tripletrail-spatial: slow join, at 11.6 s: 812373 candidates tested, 150932 pairs
+tripletrail-spatial: slow join, at 14.7 s: geometries kept after the constant tests: ?w1 1253797, ?w2 5592267
+tripletrail-spatial: slow join, at 16.9 s: 1253797 probes swept against 5592267 geometries: 690911 candidates
+tripletrail-spatial: slow join, at 17.1 s: 690911 candidates tested, 125818 pairs
+tripletrail-spatial: slow join, at 20.1 s: geometries kept after the constant tests: ?w1 1253797, ?w2 5592254
+tripletrail-spatial: slow join, at 21.9 s: 1253797 probes swept against 5592254 geometries: 731086 candidates
+tripletrail-spatial: slow join, at 22.2 s: 731086 candidates tested, 141125 pairs
+tripletrail-spatial: slow join, at 25.1 s: geometries kept after the constant tests: ?w1 1253797, ?w2 5592206
+tripletrail-spatial: slow join, at 26.8 s: 1253797 probes swept against 5592206 geometries: 839639 candidates
+tripletrail-spatial: slow join, at 27.1 s: 839639 candidates tested, 209979 pairs
+tripletrail-spatial: slow join, at 29.8 s: geometries kept after the constant tests: ?w1 1253797, ?w2 5399424
+tripletrail-spatial: slow join, at 31.5 s: 1253797 probes swept against 5399424 geometries: 788183 candidates
+tripletrail-spatial: slow join, at 31.9 s: 788183 candidates tested, 150567 pairs
+tripletrail-spatial: slow join, at 32.1 s: a table of 1113169 rows
+tripletrail-spatial: slow join, at 6.2 s: 1253797 probes swept against 5592108 geometries: 1362307 candidates
+tripletrail-spatial: slow join, at 6.5 s: 1362307 candidates tested, 334551 pairs
+tripletrail-spatial: slow join, at 9.4 s: geometries kept after the constant tests: ?w1 1253797, ?w2 5592246
+tripletrail-spatial: slow join, at 11.0 s: 1253797 probes swept against 5592246 geometries: 812373 candidates
+tripletrail-spatial: slow join, at 11.2 s: 812373 candidates tested, 150932 pairs
+tripletrail-spatial: slow join, at 14.3 s: geometries kept after the constant tests: ?w1 1253797, ?w2 5592267
+tripletrail-spatial: slow join, at 16.0 s: 1253797 probes swept against 5592267 geometries: 690911 candidates
+tripletrail-spatial: slow join, at 16.2 s: 690911 candidates tested, 125818 pairs
+tripletrail-spatial: slow join, at 19.3 s: geometries kept after the constant tests: ?w1 1253797, ?w2 5592254
+tripletrail-spatial: slow join, at 21.0 s: 1253797 probes swept against 5592254 geometries: 731086 candidates
+tripletrail-spatial: slow join, at 21.2 s: 731086 candidates tested, 141125 pairs
+tripletrail-spatial: slow join, at 24.3 s: geometries kept after the constant tests: ?w1 1253797, ?w2 5592206
+tripletrail-spatial: slow join, at 26.1 s: 1253797 probes swept against 5592206 geometries: 839639 candidates
+tripletrail-spatial: slow join, at 26.4 s: 839639 candidates tested, 209979 pairs
+tripletrail-spatial: slow join, at 29.2 s: geometries kept after the constant tests: ?w1 1253797, ?w2 5399424
+tripletrail-spatial: slow join, at 31.0 s: 1253797 probes swept against 5399424 geometries: 788183 candidates
+tripletrail-spatial: slow join, at 31.4 s: 788183 candidates tested, 150567 pairs
+tripletrail-spatial: slow join, at 31.6 s: a table of 1113169 rows
+tripletrail-spatial: slow join, at 6.3 s: 1253797 probes swept against 5592108 geometries: 1362307 candidates
+tripletrail-spatial: slow join, at 6.6 s: 1362307 candidates tested, 334551 pairs
+tripletrail-spatial: slow join, at 9.2 s: geometries kept after the constant tests: ?w1 1253797, ?w2 5592246
+tripletrail-spatial: slow join, at 10.9 s: 1253797 probes swept against 5592246 geometries: 812373 candidates
+tripletrail-spatial: slow join, at 11.1 s: 812373 candidates tested, 150932 pairs
+tripletrail-spatial: slow join, at 13.8 s: geometries kept after the constant tests: ?w1 1253797, ?w2 5592267
+tripletrail-spatial: slow join, at 15.5 s: 1253797 probes swept against 5592267 geometries: 690911 candidates
+tripletrail-spatial: slow join, at 15.7 s: 690911 candidates tested, 125818 pairs
+tripletrail-spatial: slow join, at 18.4 s: geometries kept after the constant tests: ?w1 1253797, ?w2 5592254
+tripletrail-spatial: slow join, at 20.1 s: 1253797 probes swept against 5592254 geometries: 731086 candidates
+tripletrail-spatial: slow join, at 20.4 s: 731086 candidates tested, 141125 pairs
+tripletrail-spatial: slow join, at 23.0 s: geometries kept after the constant tests: ?w1 1253797, ?w2 5592206
+tripletrail-spatial: slow join, at 24.7 s: 1253797 probes swept against 5592206 geometries: 839639 candidates
+tripletrail-spatial: slow join, at 25.0 s: 839639 candidates tested, 209979 pairs
+tripletrail-spatial: slow join, at 27.6 s: geometries kept after the constant tests: ?w1 1253797, ?w2 5399424
+tripletrail-spatial: slow join, at 29.3 s: 1253797 probes swept against 5399424 geometries: 788183 candidates
+tripletrail-spatial: slow join, at 29.7 s: 788183 candidates tested, 150567 pairs
+tripletrail-spatial: slow join, at 29.9 s: a table of 1113169 rows
+tripletrail: no map line for osm_europe within 600 s, timing anyway
+updates: 60 x 10000: p50 100.5 ms, p95 426.6 ms, total 11.1 s
+per-commit ms: [110.3, 94.9, 550.0, 100.2, 90.1, 92.2, 1080.9, 84.4, 330.0, 237.6, 595.8, 99.2, 100.1, 426.6, 280.4, 307.0, 97.2, 98.2, 310.8, 110.2, 308.5, 94.8, 109.3, 260.9, 100.5, 99.2, 97.6, 176.1, 87.5, 88.8, 291.3, 96.5, 96.1, 94.4, 170.3, 263.8, 267.3, 97.8, 98.9, 89.5, 97.8, 154.7, 95.2, 94.8, 99.3, 106.2, 92.0, 287.6, 206.8, 287.4, 95.0, 91.0, 96.1, 96.2, 285.6, 137.9, 100.4, 110.7, 102.8, 275.2]
+tripletrail-store: slow commit of 10000 changes: 1030 ms (waiting for the writer lock 0 ms, changes and term lookups 190 ms, write-ahead log 5 ms, applying 724 ms, syncing the log 108 ms folding the delta in, of which 4 ms looking its changes up)
+tripletrail rss after the updates: 49949 MiB (heap 2109 MiB)
+=== done (2026-12-03T22:09:24+00:00)

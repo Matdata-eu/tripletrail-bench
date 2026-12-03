@@ -1,0 +1,42 @@
+{
+ "source": "europe-latest.osm.pbf",
+ "source_url": "https://download.geofabrik.de/europe-latest.osm.pbf",
+ "source_sha256": "6309afdb84ed8ec3e40be47c21bf25fc3f833a7bec0cc92e982035215d6e2eb9",
+ "source_date": "2026-12-01T20:58:13Z",
+ "source_bytes": 35625201806,
+ "source_mtime": "2026-12-02T00:33:57Z",
+ "bbox_filter": null,
+ "max_triples": 1000000000,
+ "bbox": [
+  -32.0,
+  34.0,
+  45.0,
+  72.0
+ ],
+ "sets": {
+  "a": {
+   "triples": 173799938,
+   "counts": {
+    "station": 98681,
+    "track": 1253845,
+    "landuse": 33362128,
+    "admin": 18753
+   },
+   "capped": false,
+   "seconds": 827.2
+  },
+  "b": {
+   "triples": 826270539,
+   "counts": {
+    "highway": 40740998,
+    "building": 121160738
+   },
+   "capped": true,
+   "seconds": 1207.2
+  }
+ },
+ "triples": 1000070477,
+ "data_version": 2,
+ "convert_s": 3357,
+ "nt_bytes": 197427478421
+}
