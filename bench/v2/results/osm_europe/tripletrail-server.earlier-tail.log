@@ -1,0 +1,8 @@
+listening on http://127.0.0.1:7878/ (opening datasets; /$/ready says when they are open)
+serving datasets: ds
+shutting down: finishing running requests
+listening on http://127.0.0.1:7878/ (opening datasets; /$/ready says when they are open)
+serving datasets: ds
+ds: map made ahead in part: the facets of 1 of 6 collections in 629.8 s; out of time (300 s) for OsmHighway, OsmLanduse, OsmStation, OsmTrack, which the first request makes; facets that failed: OsmBuilding: The operation took longer than its timeout; out of time for the facet index of OsmBuilding, OsmHighway, OsmLanduse, OsmStation, OsmTrack, which is made in the background
+tripletrail-spatial: slow join, at 31.0 s: side read: ?w1 1405365 rows (1405317 geometries)
+tripletrail-spatial: slow join, at 32.7 s: side ?w2 not read on term ids; joined another way

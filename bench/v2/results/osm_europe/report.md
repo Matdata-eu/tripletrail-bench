@@ -1,6 +1,6 @@
 | Engine | Load (s) | Index / start (s) | On disk | RSS after start | Triples |
 |---|---|---|---|---|---|
-| tripletrail | 4294.3 | 0.57 | 66.53 GiB | 58480 MiB (heap 47788 MiB); 6727 MiB (heap 31 MiB) when it first answered | 1,000,001,572 |
+| tripletrail | 4399.5 | 0.566 | 66.53 GiB | 58114 MiB (heap 42558 MiB); 6778 MiB (heap 31 MiB) when it first answered | 1,000,001,572 |
 | GraphDB | 4747.3 | 6286.912 | 234.92 GiB | 31.92GiB / 61.31GiB | 1,000,066,611 |
 | QLever | 1655.7 | 1.61 | 50.05 GiB | 94.63MiB / 61.31GiB | 1,000,001,572 |
 
