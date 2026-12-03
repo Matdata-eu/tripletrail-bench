@@ -1,0 +1,108 @@
+{
+ "engine": "tripletrail",
+ "qid": "osm_track_track_5m",
+ "family": "8 osm",
+ "kind": "scalars",
+ "runs": [
+  {
+   "phase": "cold",
+   "index": 0,
+   "ms": 71713.656,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     5451652.0
+    ]
+   },
+   "io": {
+    "read_bytes": 21362151424,
+    "rchar": 7876903021,
+    "majflt": 121943,
+    "rss_kb_before": 11966272,
+    "rss_kb_after": 34374484,
+    "anon_kb_before": 46488,
+    "anon_kb_after": 10476940
+   }
+  },
+  {
+   "phase": "warmup",
+   "index": 1,
+   "ms": 7286.054,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     5451652.0
+    ]
+   }
+  },
+  {
+   "phase": "warmup",
+   "index": 2,
+   "ms": 7336.375,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     5451652.0
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 3,
+   "ms": 7515.709,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     5451652.0
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 4,
+   "ms": 7489.474,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     5451652.0
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 5,
+   "ms": 7686.839,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     5451652.0
+    ]
+   }
+  }
+ ],
+ "status": "ok",
+ "cold_ms": 71713.656,
+ "warm": {
+  "n": 3,
+  "p50_ms": 7515.709,
+  "p95_ms": 7686.839,
+  "min_ms": 7489.474,
+  "max_ms": 7686.839,
+  "mean_ms": 7564.007
+ },
+ "dataset": "osm_europe",
+ "after_start": {
+  "rchar": 7138725245,
+  "read_bytes": 8933138432,
+  "majflt": 11375,
+  "rss_kb": 11960056,
+  "anon_kb": 46488
+ },
+ "rss_after": "32882 MiB (heap 9545 MiB)"
+}
