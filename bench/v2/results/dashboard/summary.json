@@ -90,9 +90,21 @@
    "dataset": "osm_europe",
    "machine": "ccx43",
    "cpus": "16",
+   "commit": "3a26643",
+   "date": "2026-11-22",
+   "engines": "graphdb",
+   "budget": "",
+   "run": "45004762850",
+   "extract": ""
+  },
+  {
+   "suite": "scale",
+   "dataset": "osm_europe",
+   "machine": "ccx43",
+   "cpus": "16",
    "commit": "648ec84",
    "date": "2026-12-02",
-   "engines": "qlever tripletrail",
+   "engines": "qlever",
    "budget": "32G / 16 cores",
    "run": "46978072387",
    "extract": "6309afdb84ed"
@@ -102,12 +114,12 @@
    "dataset": "osm_europe",
    "machine": "ccx43",
    "cpus": "16",
-   "commit": "3a26643",
-   "date": "2026-11-22",
-   "engines": "graphdb",
-   "budget": "",
-   "run": "45004762850",
-   "extract": ""
+   "commit": "d9e6db0",
+   "date": "2026-12-03",
+   "engines": "tripletrail",
+   "budget": "32G / 16 cores",
+   "run": "47052744664",
+   "extract": "6309afdb84ed"
   },
   {
    "suite": "shacl",
@@ -246,7 +258,7 @@
    "dataset": "osm_europe",
    "machine": "ccx43",
    "cpus": "16",
-   "commit": "648ec84",
+   "commit": "d9e6db0",
    "date": "",
    "engines": "",
    "budget": "32G / 16 cores",
@@ -617,17 +629,16 @@
    {
     "dataset": "osm_europe",
     "metric": "load time (s)",
-    "tripletrail": 4294.307,
-    "others": {
-     "qlever": {
-      "value": 1655.717,
-      "speedup": 0.39
-     }
-    },
+    "tripletrail": 4399.517,
+    "others": {},
     "other_runs": {
      "graphdb": {
       "value": 4747.255,
       "date": "2026-11-22"
+     },
+     "qlever": {
+      "value": 1655.717,
+      "date": "2026-12-02"
      }
     }
    },
@@ -735,20 +746,15 @@
    {
     "dataset": "osm_europe",
     "metric": "geometric mean p50 over the queries both were asked, one failed or timed out counted as 2 x its timeout, one answered wrongly left out (ms)",
-    "others": {
-     "qlever": {
-      "value": 1400.63,
-      "tripletrail": 305.009,
-      "speedup": 4.59,
-      "total": 7,
-      "answered": 6,
-      "tripletrail_answered": 6
-     }
-    },
+    "others": {},
     "other_runs": {
      "graphdb": {
       "date": "2026-11-22",
       "total": 5
+     },
+     "qlever": {
+      "date": "2026-12-02",
+      "total": 7
      }
     }
    },
@@ -2254,7 +2260,8 @@
       },
       "qlever": {
        "value": 50.047,
-       "status": "ok"
+       "status": "ok",
+       "other_run": "2026-12-02"
       },
       "graphdb": {
        "value": 234.918,
@@ -2267,12 +2274,13 @@
      "key": "osm_europe load",
      "cells": {
       "tripletrail": {
-       "value": 4294.307,
+       "value": 4399.517,
        "status": "ok"
       },
       "qlever": {
        "value": 1655.717,
-       "status": "ok"
+       "status": "ok",
+       "other_run": "2026-12-02"
       },
       "graphdb": {
        "value": 4747.255,
@@ -2292,7 +2300,8 @@
       "qlever": {
        "value": 58755.577,
        "status": "ok",
-       "family": "8 osm"
+       "family": "8 osm",
+       "other_run": "2026-12-02"
       }
      }
     },
@@ -2307,7 +2316,8 @@
       "qlever": {
        "value": null,
        "status": "failed",
-       "family": "8 osm"
+       "family": "8 osm",
+       "other_run": "2026-12-02"
       }
      }
     },
@@ -2322,7 +2332,8 @@
       "qlever": {
        "value": 26789.967,
        "status": "ok",
-       "family": "8 osm"
+       "family": "8 osm",
+       "other_run": "2026-12-02"
       },
       "graphdb": {
        "value": null,
@@ -2343,7 +2354,8 @@
       "qlever": {
        "value": 39.474,
        "status": "ok",
-       "family": "9 scale"
+       "family": "9 scale",
+       "other_run": "2026-12-02"
       },
       "graphdb": {
        "value": 19368.75,
@@ -2364,7 +2376,8 @@
       "qlever": {
        "value": 8.359,
        "status": "ok",
-       "family": "9 scale"
+       "family": "9 scale",
+       "other_run": "2026-12-02"
       },
       "graphdb": {
        "value": 62313.096,
@@ -2385,7 +2398,8 @@
       "qlever": {
        "value": 17.13,
        "status": "ok",
-       "family": "9 scale"
+       "family": "9 scale",
+       "other_run": "2026-12-02"
       },
       "graphdb": {
        "value": 5.227,
@@ -2406,7 +2420,8 @@
       "qlever": {
        "value": 990.462,
        "status": "ok",
-       "family": "9 scale"
+       "family": "9 scale",
+       "other_run": "2026-12-02"
       },
       "graphdb": {
        "value": 307.569,
@@ -3340,7 +3355,18 @@
      "machine": "ccx43",
      "commit": "648ec84",
      "engines": [
-      "qlever",
+      "qlever"
+     ],
+     "datasets": [
+      "osm_europe"
+     ]
+    },
+    {
+     "run": "47052744664",
+     "date": "2026-12-03",
+     "machine": "ccx43",
+     "commit": "d9e6db0",
+     "engines": [
       "tripletrail"
      ],
      "datasets": [

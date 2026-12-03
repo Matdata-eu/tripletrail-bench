@@ -8,6 +8,7 @@ the older ones.
 
 | Run | Started | Commit | Machine | Request | Jobs ok / failed / skipped | Time |
 |---|---|---|---|---|---|---|
+| [47052744664](https://github.com/Matdata-eu/tripletrail-bench/actions/runs/47052744664) | 2026-12-03T06:55 | `d9e6db02` | ccx43 | all landuse-340-confirm | 1 / 0 / 0 | 3.1 h |
 | [46978072387](https://github.com/Matdata-eu/tripletrail-bench/actions/runs/46978072387) | 2026-12-02T21:54 | `648ec84e` | ccx43 | scale osm_europe | 1 / 0 / 0 | 4.1 h |
 | [46759314610](https://github.com/Matdata-eu/tripletrail-bench/actions/runs/46759314610) | 2026-12-01T22:32 | `5cd7f9a5` | ccx43 | all full | 12 / 0 / 0 | 7.5 h |
 | [46525781303](https://github.com/Matdata-eu/tripletrail-bench/actions/runs/46525781303) | 2026-11-30T22:25 | `e70e4290` | ccx43 | all full | 12 / 0 / 0 | 8.0 h |
