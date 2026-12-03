@@ -1,0 +1,5 @@
+# One confirming job for tripletrail#340 after its fix (PR #810): workflow suite=all
+# dataset=landuse-340-confirm engines=tripletrail volume_gb=600. The server starts as in the
+# published runs (map warm-up on); only osm_track_landuse runs. A diagnostic run: its results
+# go to bench/v2/diagnostics/<run id>/, not over the published osm_europe files (#156).
+scale osm_europe ONLY=osm_track_landuse
