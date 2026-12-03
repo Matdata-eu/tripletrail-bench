@@ -8,14 +8,22 @@
    "phase": "cold",
    "index": 0,
    "ok": false,
-   "error": "client timeout"
+   "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+   "io": null
   }
  ],
  "restarted_after": [
   0
  ],
  "status": "failed",
- "reason": "client timeout",
+ "reason": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
  "dataset": "osm_europe",
- "rss_after": "52027 MiB (heap 13772 MiB)"
+ "after_start": {
+  "rchar": 65527643521,
+  "read_bytes": 83998404608,
+  "majflt": 112064,
+  "rss_kb": 59359052,
+  "anon_kb": 47892784
+ },
+ "rss_after": "57979 MiB (heap 46780 MiB)"
 }

@@ -7,86 +7,102 @@
   {
    "phase": "cold",
    "index": 0,
-   "ms": 2433.632,
+   "ms": 3653.704,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     88478.0
+     88472.0
     ]
+   },
+   "io": {
+    "read_bytes": 465195008,
+    "rchar": 0,
+    "majflt": 3224,
+    "rss_kb_before": 60665076,
+    "rss_kb_after": 56092636,
+    "anon_kb_before": 49425496,
+    "anon_kb_after": 44479824
    }
   },
   {
    "phase": "warmup",
    "index": 1,
-   "ms": 16.223,
+   "ms": 36.536,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     88478.0
+     88472.0
     ]
    }
   },
   {
    "phase": "warmup",
    "index": 2,
-   "ms": 14.165,
+   "ms": 31.874,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     88478.0
+     88472.0
     ]
    }
   },
   {
    "phase": "warm",
    "index": 3,
-   "ms": 15.929,
+   "ms": 33.768,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     88478.0
+     88472.0
     ]
    }
   },
   {
    "phase": "warm",
    "index": 4,
-   "ms": 13.98,
+   "ms": 31.518,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     88478.0
+     88472.0
     ]
    }
   },
   {
    "phase": "warm",
    "index": 5,
-   "ms": 14.596,
+   "ms": 26.289,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     88478.0
+     88472.0
     ]
    }
   }
  ],
  "status": "ok",
- "cold_ms": 2433.632,
+ "cold_ms": 3653.704,
  "warm": {
   "n": 3,
-  "p50_ms": 14.596,
-  "p95_ms": 15.929,
-  "min_ms": 13.98,
-  "max_ms": 15.929,
-  "mean_ms": 14.835
+  "p50_ms": 31.518,
+  "p95_ms": 33.768,
+  "min_ms": 26.289,
+  "max_ms": 33.768,
+  "mean_ms": 30.525
  },
  "dataset": "osm_europe",
- "rss_after": "52927 MiB (heap 13777 MiB)"
+ "after_start": {
+  "rchar": 65527643521,
+  "read_bytes": 64060022784,
+  "majflt": 95113,
+  "rss_kb": 60797904,
+  "anon_kb": 49363040
+ },
+ "rss_after": "54767 MiB (heap 43427 MiB)"
 }

@@ -7,7 +7,7 @@
   {
    "phase": "cold",
    "index": 0,
-   "ms": 291.635,
+   "ms": 545.306,
    "ok": true,
    "rows": 19,
    "result": {
@@ -33,12 +33,21 @@
      "https://www.openstreetmap.org/way/738505138",
      "https://www.openstreetmap.org/way/742413420"
     ]
+   },
+   "io": {
+    "read_bytes": 43360256,
+    "rchar": 0,
+    "majflt": 333,
+    "rss_kb_before": 60904840,
+    "rss_kb_after": 60923288,
+    "anon_kb_before": 49662460,
+    "anon_kb_after": 49680164
    }
   },
   {
    "phase": "warmup",
    "index": 1,
-   "ms": 1.907,
+   "ms": 125.275,
    "ok": true,
    "rows": 19,
    "result": {
@@ -69,7 +78,7 @@
   {
    "phase": "warmup",
    "index": 2,
-   "ms": 1.518,
+   "ms": 2.861,
    "ok": true,
    "rows": 19,
    "result": {
@@ -100,7 +109,7 @@
   {
    "phase": "warm",
    "index": 3,
-   "ms": 1.36,
+   "ms": 2.464,
    "ok": true,
    "rows": 19,
    "result": {
@@ -131,7 +140,7 @@
   {
    "phase": "warm",
    "index": 4,
-   "ms": 1.112,
+   "ms": 2.029,
    "ok": true,
    "rows": 19,
    "result": {
@@ -162,7 +171,7 @@
   {
    "phase": "warm",
    "index": 5,
-   "ms": 1.09,
+   "ms": 4.194,
    "ok": true,
    "rows": 19,
    "result": {
@@ -193,7 +202,7 @@
   {
    "phase": "warm",
    "index": 6,
-   "ms": 1.078,
+   "ms": 4.562,
    "ok": true,
    "rows": 19,
    "result": {
@@ -224,7 +233,7 @@
   {
    "phase": "warm",
    "index": 7,
-   "ms": 1.051,
+   "ms": 2.539,
    "ok": true,
    "rows": 19,
    "result": {
@@ -255,7 +264,7 @@
   {
    "phase": "warm",
    "index": 8,
-   "ms": 0.967,
+   "ms": 2.519,
    "ok": true,
    "rows": 19,
    "result": {
@@ -286,7 +295,7 @@
   {
    "phase": "warm",
    "index": 9,
-   "ms": 1.011,
+   "ms": 2.259,
    "ok": true,
    "rows": 19,
    "result": {
@@ -317,7 +326,7 @@
   {
    "phase": "warm",
    "index": 10,
-   "ms": 0.987,
+   "ms": 2.165,
    "ok": true,
    "rows": 19,
    "result": {
@@ -348,7 +357,7 @@
   {
    "phase": "warm",
    "index": 11,
-   "ms": 0.886,
+   "ms": 2.348,
    "ok": true,
    "rows": 19,
    "result": {
@@ -379,7 +388,7 @@
   {
    "phase": "warm",
    "index": 12,
-   "ms": 0.898,
+   "ms": 2.217,
    "ok": true,
    "rows": 19,
    "result": {
@@ -410,7 +419,7 @@
   {
    "phase": "warm",
    "index": 13,
-   "ms": 0.945,
+   "ms": 2.441,
    "ok": true,
    "rows": 19,
    "result": {
@@ -441,7 +450,7 @@
   {
    "phase": "warm",
    "index": 14,
-   "ms": 0.884,
+   "ms": 2.554,
    "ok": true,
    "rows": 19,
    "result": {
@@ -472,7 +481,7 @@
   {
    "phase": "warm",
    "index": 15,
-   "ms": 0.886,
+   "ms": 2.335,
    "ok": true,
    "rows": 19,
    "result": {
@@ -503,7 +512,7 @@
   {
    "phase": "warm",
    "index": 16,
-   "ms": 0.847,
+   "ms": 2.526,
    "ok": true,
    "rows": 19,
    "result": {
@@ -534,7 +543,7 @@
   {
    "phase": "warm",
    "index": 17,
-   "ms": 0.858,
+   "ms": 2.267,
    "ok": true,
    "rows": 19,
    "result": {
@@ -565,7 +574,7 @@
   {
    "phase": "warm",
    "index": 18,
-   "ms": 0.898,
+   "ms": 2.149,
    "ok": true,
    "rows": 19,
    "result": {
@@ -596,7 +605,7 @@
   {
    "phase": "warm",
    "index": 19,
-   "ms": 0.893,
+   "ms": 2.139,
    "ok": true,
    "rows": 19,
    "result": {
@@ -627,7 +636,7 @@
   {
    "phase": "warm",
    "index": 20,
-   "ms": 0.917,
+   "ms": 2.156,
    "ok": true,
    "rows": 19,
    "result": {
@@ -658,7 +667,7 @@
   {
    "phase": "warm",
    "index": 21,
-   "ms": 0.914,
+   "ms": 2.156,
    "ok": true,
    "rows": 19,
    "result": {
@@ -689,7 +698,7 @@
   {
    "phase": "warm",
    "index": 22,
-   "ms": 0.956,
+   "ms": 2.23,
    "ok": true,
    "rows": 19,
    "result": {
@@ -719,15 +728,22 @@
   }
  ],
  "status": "ok",
- "cold_ms": 291.635,
+ "cold_ms": 545.306,
  "warm": {
   "n": 20,
-  "p50_ms": 0.931,
-  "p95_ms": 1.36,
-  "min_ms": 0.847,
-  "max_ms": 1.36,
-  "mean_ms": 0.972
+  "p50_ms": 2.301,
+  "p95_ms": 4.562,
+  "min_ms": 2.029,
+  "max_ms": 4.562,
+  "mean_ms": 2.512
  },
  "dataset": "osm_europe",
- "rss_after": "52530 MiB (heap 13747 MiB)"
+ "after_start": {
+  "rchar": 65527643521,
+  "read_bytes": 64060022784,
+  "majflt": 95113,
+  "rss_kb": 60797904,
+  "anon_kb": 49363040
+ },
+ "rss_after": "59243 MiB (heap 48267 MiB)"
 }
