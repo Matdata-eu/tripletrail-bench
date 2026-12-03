@@ -81,6 +81,19 @@ Before a full run that will be published, check the engine versions: the default
 changes. After the run, check that each results folder's `env.json` names an image digest for
 every engine that ran.
 
+### Diagnostic runs
+
+A run made to look into one problem (a few queries, one engine, a server option to test) is a
+**diagnostic run** and is never published: tick the input `diagnostic`, or give its profile a
+line of its own `# diagnostic`, as
+[`../profiles/landuse-340-confirm.txt`](../profiles/landuse-340-confirm.txt) does. Its pull
+request then holds only `bench/v2/diagnostics/<run id>/`: the run's files with their paths
+under `results/` (its manifest and log under `runs/`) and a `README.md` naming the run. It
+changes nothing under `bench/v2/results/`, so the dashboard, `summary.json`, the provenance and
+the suite reports stay as the last published run left them; the collect job fails rather than
+push a diagnostic run that would change them (tripletrail-bench#156). Without the marker, a run
+of a few queries writes over the published results of its dataset.
+
 ### Inputs that cannot be generated
 
 [`../data/fetch_inputs.sh`](../data/fetch_inputs.sh) downloads them once per server:
