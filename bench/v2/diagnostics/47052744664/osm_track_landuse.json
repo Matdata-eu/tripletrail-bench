@@ -1,0 +1,29 @@
+{
+ "engine": "tripletrail",
+ "qid": "osm_track_landuse",
+ "family": "8 osm",
+ "kind": "scalars",
+ "runs": [
+  {
+   "phase": "cold",
+   "index": 0,
+   "ok": false,
+   "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+   "io": null
+  }
+ ],
+ "restarted_after": [
+  0
+ ],
+ "status": "failed",
+ "reason": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+ "dataset": "osm_europe",
+ "after_start": {
+  "rchar": 65527643521,
+  "read_bytes": 84456669184,
+  "majflt": 114583,
+  "rss_kb": 60875160,
+  "anon_kb": 49443384
+ },
+ "rss_after": "59456 MiB (heap 48291 MiB)"
+}
