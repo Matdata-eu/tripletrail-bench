@@ -18,7 +18,9 @@ run-name: "${{ inputs.suite }} ${{ inputs.dataset }} at ${{ inputs.core_ref }} o
 # write, to issue the runner registration token).
 #
 # The results are uploaded as artifacts, and the collect job pushes them together to the branch
-# bench-results/<run id> with a pull request.
+# bench-results/<run id> with a pull request. A diagnostic run (input diagnostic, or a profile
+# with a line "# diagnostic") puts its files under bench/v2/diagnostics/<run id>/ instead and
+# leaves bench/v2/results/ and the dashboard as they are (tripletrail-bench#156).
 
 on:
   workflow_dispatch:
@@ -72,6 +74,11 @@ on:
         description: "bsbm: use cases to leave out per engine, recorded as skipped (BSBM_SKIP_USECASES), e.g. oxigraph:bi jena:bi"
         required: false
         default: ""
+      diagnostic:
+        description: "A diagnostic run, never published: its files go to bench/v2/diagnostics/<run id>/, not over the results (also when the profile has a line '# diagnostic')"
+        type: boolean
+        required: false
+        default: false
       bsbm_restart_after_timeout:
         description: "bsbm: restart the engine after a query times out (BSBM_RESTART_AFTER_TIMEOUT; adds a local proxy hop to every query)"
         type: boolean
@@ -389,9 +396,22 @@ jobs:
       - name: Push the results and open a pull request
         env:
           GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+          SUITE: ${{ inputs.suite }}
+          DATASET: ${{ inputs.dataset }}
+          CORE_REF: ${{ inputs.core_ref }}
+          DIAGNOSTIC: ${{ inputs.diagnostic }}
         run: |
           b="bench-results/${{ github.run_id }}"
           t="chore(bench): ${{ inputs.suite }} ${{ inputs.dataset }} results on ${{ inputs.machine }} at TripleTrail ${{ inputs.core_ref }}"
+          # A diagnostic run (tripletrail-bench#156): the input, or a profile marked "# diagnostic".
+          diag=false
+          if [ "$DIAGNOSTIC" = true ] || { [ "$SUITE" = all ] && [[ "$DATASET" =~ ^[A-Za-z0-9_.-]+$ ]] \
+              && python3 bench/v2/diagnostic.py marked "bench/v2/profiles/$DATASET.txt"; }; then
+            diag=true
+            t="chore(bench): diagnostic run $RUN_ID, $SUITE $DATASET at TripleTrail $CORE_REF"
+            echo "::notice::a diagnostic run: its files go to bench/v2/diagnostics/$RUN_ID/"
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # The branch starts from main as it is now, not from the commit the run measured:
@@ -410,32 +430,46 @@ jobs:
           git checkout -f -b "$b" FETCH_HEAD
           git clean -fdq -- bench/v2/results
           tar -xf "$RUNNER_TEMP/run-files.tar"
-          python3 bench/v2/runs.py index bench/v2/results/runs
-          # Sparqloscope's results are YAML: its report and dashboard files need PyYAML (MIT).
-          PY=python3
-          if ! python3 -c 'import yaml' 2>/dev/null; then
-            if python3 -m venv "$RUNNER_TEMP/py" && "$RUNNER_TEMP/py/bin/pip" install -q pyyaml; then
-              PY="$RUNNER_TEMP/py/bin/python3"
-            else
-              echo "::warning::no PyYAML: the Sparqloscope report and dashboard files stay as they are"
+          if [ "$diag" = true ]; then
+            python3 bench/v2/diagnostic.py move "$RUN_ID" "$new" \
+              "Run ${{ github.server_url }}/${{ github.repository }}/actions/runs/$RUN_ID: $SUITE $DATASET at TripleTrail $CORE_REF."
+            # main's files that the run wrote over come back, and nothing of the run stays.
+            git checkout -- bench/v2/results
+            git clean -fdq -- bench/v2/results
+            if [ -n "$(git status --porcelain -- bench/v2/results)" ]; then
+              git status --short -- bench/v2/results
+              echo "::error::a diagnostic run changed bench/v2/results"
+              exit 1
             fi
+            git add bench/v2/diagnostics
+          else
+            python3 bench/v2/runs.py index bench/v2/results/runs
+            # Sparqloscope's results are YAML: its report and dashboard files need PyYAML (MIT).
+            PY=python3
+            if ! python3 -c 'import yaml' 2>/dev/null; then
+              if python3 -m venv "$RUNNER_TEMP/py" && "$RUNNER_TEMP/py/bin/pip" install -q pyyaml; then
+                PY="$RUNNER_TEMP/py/bin/python3"
+              else
+                echo "::warning::no PyYAML: the Sparqloscope report and dashboard files stay as they are"
+              fi
+            fi
+            # The suites' reports cover every result of the suite, so they are rebuilt here too.
+            for s in bsbm trainmarks sparqloscope shacl rinfshapes; do
+              [ -d bench/v2/results/$s ] || continue
+              "$PY" bench/v2/suites/$s/run_$s.py report >/dev/null || echo "::warning::$s report not rebuilt"
+            done
+            # The CSV files the benchmark dashboard reads (bench/v2/results/dashboard/README.md).
+            "$PY" bench/v2/dashboard.py || echo "::warning::dashboard files not written"
+            # The headline numbers the website reads (site/summary.py).
+            "$PY" site/summary.py bench/v2/results/dashboard || echo "::warning::summary.json not written"
+            git add bench/v2/results
           fi
-          # The suites' reports cover every result of the suite, so they are rebuilt here too.
-          for s in bsbm trainmarks sparqloscope shacl rinfshapes; do
-            [ -d bench/v2/results/$s ] || continue
-            "$PY" bench/v2/suites/$s/run_$s.py report >/dev/null || echo "::warning::$s report not rebuilt"
-          done
-          # The CSV files the benchmark dashboard reads (bench/v2/results/dashboard/README.md).
-          "$PY" bench/v2/dashboard.py || echo "::warning::dashboard files not written"
-          # The headline numbers the website reads (site/summary.py).
-          "$PY" site/summary.py bench/v2/results/dashboard || echo "::warning::summary.json not written"
-          git add bench/v2/results
           git diff --cached --quiet && { echo "no results to commit"; exit 0; }
           git commit -m "$t"
           git push origin "$b"
           # Opening the PR needs "Allow GitHub Actions to create and approve pull requests"
           # (Settings > Actions > General). Without it the branch is still pushed: link to it.
           if ! { command -v gh >/dev/null && gh pr create --base main --head "$b" --title "$t" \
-              --body "Results of the benchmark run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} (${{ inputs.suite }} ${{ inputs.dataset }}, engines: ${{ inputs.engines }}). Run manifest: bench/v2/results/runs/${{ github.run_id }}.json."; }; then
+              --body "Results of the benchmark run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} (${{ inputs.suite }} ${{ inputs.dataset }}, engines: ${{ inputs.engines }}). Run manifest: bench/v2/$( [ "$diag" = true ] && echo "diagnostics/${{ github.run_id }}" || echo results )/runs/${{ github.run_id }}.json."; }; then
             echo "::notice::Results pushed to $b. Open the PR at ${{ github.server_url }}/${{ github.repository }}/pull/new/$b"
           fi

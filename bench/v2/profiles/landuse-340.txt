@@ -1,3 +1,4 @@
+# diagnostic
 # One diagnostic job for tripletrail#340 (osm_track_landuse times out at 1B): workflow suite=all
 # dataset=landuse-340 engines=tripletrail volume_gb=600, with TripleTrail at or after PR #790's
 # slow-join logging. The map warm-up is off, so the join runs as on a cold start; the two other
