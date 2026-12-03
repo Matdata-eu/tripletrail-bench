@@ -1,0 +1,451 @@
+{
+ "engine": "jena",
+ "dataset": "bsbm-291000",
+ "products": 291000,
+ "triples": 96975907,
+ "runs": 10,
+ "warmup": 2,
+ "clients": 1,
+ "timeout_ms": 60000,
+ "restart_after_timeout": true,
+ "usecases": {
+  "explore": {
+   "querymixruns": 10.0,
+   "qmph": 248.25,
+   "cqet": 14.48356,
+   "cqetg": 14.35535,
+   "totalruntime": 144.836,
+   "minquerymixruntime": 9.7084,
+   "maxquerymixruntime": 16.114,
+   "queries": {
+    "1": {
+     "executecount": 10.0,
+     "aqet": 0.005235,
+     "aqetg": 0.005089,
+     "qps": 190.79,
+     "minqet": 0.00382642,
+     "maxqet": 0.00921909,
+     "avgresults": 8.5,
+     "timeoutcount": 0.0
+    },
+    "2": {
+     "executecount": 60.0,
+     "aqet": 0.006208,
+     "aqetg": 0.006002,
+     "qps": 160.9,
+     "minqet": 0.00342624,
+     "maxqet": 0.01380057,
+     "avgresults": 17.37,
+     "timeoutcount": 0.0
+    },
+    "3": {
+     "executecount": 10.0,
+     "aqet": 0.007953,
+     "aqetg": 0.006991,
+     "qps": 125.58,
+     "minqet": 0.00391233,
+     "maxqet": 0.02364383,
+     "avgresults": 4.3,
+     "timeoutcount": 0.0
+    },
+    "4": {
+     "executecount": 10.0,
+     "aqet": 0.007708,
+     "aqetg": 0.007537,
+     "qps": 129.58,
+     "minqet": 0.00481143,
+     "maxqet": 0.010818,
+     "avgresults": 7.4,
+     "timeoutcount": 0.0
+    },
+    "5": {
+     "executecount": 20.0,
+     "aqet": 7.178589,
+     "aqetg": 6.459497,
+     "qps": 0.14,
+     "minqet": 0.39516139,
+     "maxqet": 9.17660535,
+     "avgresults": 4.75,
+     "timeoutcount": 0.0
+    },
+    "6": {
+     "executecount": 0.0,
+     "aqet": 0.0,
+     "aqetg": null,
+     "qps": null,
+     "minqet": null,
+     "maxqet": null,
+     "avgresults": null,
+     "timeoutcount": null
+    },
+    "7": {
+     "executecount": 40.0,
+     "aqet": 0.006406,
+     "aqetg": 0.006283,
+     "qps": 155.9,
+     "minqet": 0.00402801,
+     "maxqet": 0.00941607,
+     "avgresults": 10.58,
+     "timeoutcount": 0.0
+    },
+    "8": {
+     "executecount": 20.0,
+     "aqet": 0.00557,
+     "aqetg": 0.005451,
+     "qps": 179.32,
+     "minqet": 0.0036892,
+     "maxqet": 0.00768219,
+     "avgresults": 5.6,
+     "timeoutcount": 0.0
+    },
+    "9": {
+     "executecount": 40.0,
+     "aqet": 0.00383,
+     "aqetg": 0.003694,
+     "qps": 260.76,
+     "minqet": 0.0024105,
+     "maxqet": 0.011154,
+     "avgresults": 876.98,
+     "timeoutcount": 0.0
+    },
+    "10": {
+     "executecount": 20.0,
+     "aqet": 0.004443,
+     "aqetg": 0.00438,
+     "qps": 224.81,
+     "minqet": 0.00310127,
+     "maxqet": 0.0064446,
+     "avgresults": 1.75,
+     "timeoutcount": 0.0
+    },
+    "11": {
+     "executecount": 10.0,
+     "aqet": 0.003184,
+     "aqetg": 0.003153,
+     "qps": 313.64,
+     "minqet": 0.002485,
+     "maxqet": 0.00422271,
+     "avgresults": 10.0,
+     "timeoutcount": 0.0
+    },
+    "12": {
+     "executecount": 10.0,
+     "aqet": 0.004082,
+     "aqetg": 0.004071,
+     "qps": 244.66,
+     "minqet": 0.00362456,
+     "maxqet": 0.00454209,
+     "avgresults": 1437.7,
+     "timeoutcount": 0.0
+    }
+   },
+   "status": "ok",
+   "skipped": "",
+   "restarts": [],
+   "not_sent": 0
+  },
+  "bi": {
+   "querymixruns": 10.0,
+   "qmph": 24.1,
+   "cqet": 149.31992,
+   "cqetg": 145.60915,
+   "totalruntime": 1493.199,
+   "minquerymixruntime": 86.6393,
+   "maxquerymixruntime": 191.5919,
+   "queries": {
+    "1": {
+     "executecount": 10.0,
+     "aqet": 47.596771,
+     "aqetg": 41.698356,
+     "qps": 0.02,
+     "minqet": 13.12464335,
+     "maxqet": 60.0,
+     "avgresults": 3.0,
+     "timeoutcount": 7.0
+    },
+    "2": {
+     "executecount": 20.0,
+     "aqet": 34.271745,
+     "aqetg": 11.438544,
+     "qps": 0.03,
+     "minqet": 0.00729921,
+     "maxqet": 49.74589445,
+     "avgresults": 8.5,
+     "timeoutcount": 0.0
+    },
+    "3": {
+     "executecount": 10.0,
+     "aqet": 32.167601,
+     "aqetg": 29.973976,
+     "qps": 0.03,
+     "minqet": 14.62481243,
+     "maxqet": 45.75364728,
+     "avgresults": 10.0,
+     "timeoutcount": 0.0
+    },
+    "4": {
+     "executecount": 10.0,
+     "aqet": 0.520149,
+     "aqetg": 0.023078,
+     "qps": 1.92,
+     "minqet": 0.00761158,
+     "maxqet": 5.08209457,
+     "avgresults": 1.0,
+     "timeoutcount": 0.0
+    },
+    "5": {
+     "executecount": 30.0,
+     "aqet": 0.051478,
+     "aqetg": 0.016716,
+     "qps": 19.42,
+     "minqet": 0.00623636,
+     "maxqet": 0.36701812,
+     "avgresults": 4.7,
+     "timeoutcount": 0.0
+    },
+    "6": {
+     "executecount": 40.0,
+     "aqet": 0.037533,
+     "aqetg": 0.032915,
+     "qps": 26.64,
+     "minqet": 0.00751166,
+     "maxqet": 0.11141978,
+     "avgresults": 36.13,
+     "timeoutcount": 0.0
+    },
+    "7": {
+     "executecount": 20.0,
+     "aqet": 0.027761,
+     "aqetg": 0.014059,
+     "qps": 36.01,
+     "minqet": 0.00643014,
+     "maxqet": 0.12710528,
+     "avgresults": 2.05,
+     "timeoutcount": 0.0
+    },
+    "8": {
+     "executecount": 10.0,
+     "aqet": 0.131823,
+     "aqetg": 0.035743,
+     "qps": 7.58,
+     "minqet": 0.00785006,
+     "maxqet": 0.52233139,
+     "avgresults": 4.0,
+     "timeoutcount": 0.0
+    }
+   },
+   "status": "ok",
+   "skipped": "",
+   "restarts": [
+    {
+     "time": 1796331458.7245848,
+     "path": "/ds/query?query=prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E%0Aprefix+rev%3A+%3Chttp%3A%2F%2Fpurl.org%2Fstuff%2Frev%23%3E%0A%0ASelect+%3FproductType+",
+     "restart_s": 5.185
+    },
+    {
+     "time": 1796331607.6739776,
+     "path": "/ds/query?query=prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E%0Aprefix+rev%3A+%3Chttp%3A%2F%2Fpurl.org%2Fstuff%2Frev%23%3E%0A%0ASelect+%3FproductType+",
+     "restart_s": 5.184
+    },
+    {
+     "time": 1796331750.884773,
+     "path": "/ds/query?query=prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E%0Aprefix+rev%3A+%3Chttp%3A%2F%2Fpurl.org%2Fstuff%2Frev%23%3E%0A%0ASelect+%3FproductType+",
+     "restart_s": 5.182
+    },
+    {
+     "time": 1796331942.5225904,
+     "path": "/ds/query?query=prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E%0Aprefix+rev%3A+%3Chttp%3A%2F%2Fpurl.org%2Fstuff%2Frev%23%3E%0A%0ASelect+%3FproductType+",
+     "restart_s": 5.183
+    },
+    {
+     "time": 1796332104.1058962,
+     "path": "/ds/query?query=prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E%0Aprefix+rev%3A+%3Chttp%3A%2F%2Fpurl.org%2Fstuff%2Frev%23%3E%0A%0ASelect+%3FproductType+",
+     "restart_s": 5.177
+    },
+    {
+     "time": 1796332465.8338838,
+     "path": "/ds/query?query=prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E%0Aprefix+rev%3A+%3Chttp%3A%2F%2Fpurl.org%2Fstuff%2Frev%23%3E%0A%0ASelect+%3FproductType+",
+     "restart_s": 5.173
+    },
+    {
+     "time": 1796332605.060077,
+     "path": "/ds/query?query=prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E%0Aprefix+rev%3A+%3Chttp%3A%2F%2Fpurl.org%2Fstuff%2Frev%23%3E%0A%0ASelect+%3FproductType+",
+     "restart_s": 5.187
+    },
+    {
+     "time": 1796332911.000788,
+     "path": "/ds/query?query=prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E%0Aprefix+rev%3A+%3Chttp%3A%2F%2Fpurl.org%2Fstuff%2Frev%23%3E%0A%0ASelect+%3FproductType+",
+     "restart_s": 5.181
+    },
+    {
+     "time": 1796333092.9208724,
+     "path": "/ds/query?query=prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E%0Aprefix+rev%3A+%3Chttp%3A%2F%2Fpurl.org%2Fstuff%2Frev%23%3E%0A%0ASelect+%3FproductType+",
+     "restart_s": 5.177
+    }
+   ],
+   "not_sent": 0
+  },
+  "update": {
+   "querymixruns": 10.0,
+   "qmph": 216.48,
+   "cqet": 16.60877,
+   "cqetg": 16.47801,
+   "totalruntime": 166.088,
+   "minquerymixruntime": 13.2441,
+   "maxquerymixruntime": 21.0017,
+   "queries": {
+    "1": {
+     "executecount": 20.0,
+     "aqet": 0.172637,
+     "aqetg": 0.171134,
+     "qps": 5.79,
+     "minqet": 0.12961346,
+     "maxqet": 0.23159886,
+     "avgresults": 17.0,
+     "timeoutcount": 0.0
+    },
+    "2": {
+     "executecount": 30.0,
+     "aqet": 0.109895,
+     "aqetg": 0.109472,
+     "qps": 9.09,
+     "minqet": 0.09362894,
+     "maxqet": 0.14690378,
+     "avgresults": 17.0,
+     "timeoutcount": 0.0
+    },
+    "3": {
+     "executecount": 10.0,
+     "aqet": 0.007485,
+     "aqetg": 0.006463,
+     "qps": 133.43,
+     "minqet": 0.00505019,
+     "maxqet": 0.02440121,
+     "avgresults": 7.8,
+     "timeoutcount": 0.0
+    },
+    "4": {
+     "executecount": 60.0,
+     "aqet": 0.005907,
+     "aqetg": 0.005745,
+     "qps": 169.07,
+     "minqet": 0.00298732,
+     "maxqet": 0.00876879,
+     "avgresults": 16.43,
+     "timeoutcount": 0.0
+    },
+    "5": {
+     "executecount": 10.0,
+     "aqet": 0.008486,
+     "aqetg": 0.007582,
+     "qps": 117.69,
+     "minqet": 0.00468479,
+     "maxqet": 0.01904058,
+     "avgresults": 6.3,
+     "timeoutcount": 0.0
+    },
+    "6": {
+     "executecount": 10.0,
+     "aqet": 0.01316,
+     "aqetg": 0.009545,
+     "qps": 75.89,
+     "minqet": 0.00481316,
+     "maxqet": 0.04135892,
+     "avgresults": 10.0,
+     "timeoutcount": 0.0
+    },
+    "7": {
+     "executecount": 20.0,
+     "aqet": 7.904698,
+     "aqetg": 7.759453,
+     "qps": 0.13,
+     "minqet": 4.53008538,
+     "maxqet": 10.64974648,
+     "avgresults": 5.0,
+     "timeoutcount": 0.0
+    },
+    "8": {
+     "executecount": 0.0,
+     "aqet": 0.0,
+     "aqetg": null,
+     "qps": null,
+     "minqet": null,
+     "maxqet": null,
+     "avgresults": null,
+     "timeoutcount": null
+    },
+    "9": {
+     "executecount": 40.0,
+     "aqet": 0.005963,
+     "aqetg": 0.005867,
+     "qps": 167.48,
+     "minqet": 0.00384521,
+     "maxqet": 0.00841202,
+     "avgresults": 9.88,
+     "timeoutcount": 0.0
+    },
+    "10": {
+     "executecount": 20.0,
+     "aqet": 0.004789,
+     "aqetg": 0.004704,
+     "qps": 208.55,
+     "minqet": 0.00290541,
+     "maxqet": 0.00652041,
+     "avgresults": 5.25,
+     "timeoutcount": 0.0
+    },
+    "11": {
+     "executecount": 40.0,
+     "aqet": 0.003181,
+     "aqetg": 0.003155,
+     "qps": 313.93,
+     "minqet": 0.0023996,
+     "maxqet": 0.00412533,
+     "avgresults": 897.6,
+     "timeoutcount": 0.0
+    },
+    "12": {
+     "executecount": 20.0,
+     "aqet": 0.003633,
+     "aqetg": 0.003594,
+     "qps": 274.93,
+     "minqet": 0.00262652,
+     "maxqet": 0.00482183,
+     "avgresults": 1.8,
+     "timeoutcount": 0.0
+    },
+    "13": {
+     "executecount": 10.0,
+     "aqet": 0.002931,
+     "aqetg": 0.002891,
+     "qps": 340.73,
+     "minqet": 0.00236871,
+     "maxqet": 0.00432796,
+     "avgresults": 9.0,
+     "timeoutcount": 0.0
+    },
+    "14": {
+     "executecount": 10.0,
+     "aqet": 0.003492,
+     "aqetg": 0.003479,
+     "qps": 286.02,
+     "minqet": 0.00314705,
+     "maxqet": 0.00434172,
+     "avgresults": 1346.4,
+     "timeoutcount": 0.0
+    }
+   },
+   "status": "ok",
+   "skipped": "",
+   "restarts": [],
+   "not_sent": 0
+  }
+ },
+ "load": {
+  "engine": "jena",
+  "dataset": "bsbm-291000",
+  "load_s": 439.787,
+  "start_and_spatial_index_s": 2.145,
+  "disk_bytes": 20068047311
+ }
+}
