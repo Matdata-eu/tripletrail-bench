@@ -53,7 +53,11 @@ same arguments give the same file on every machine.
 **OSM Norway.** `bench/v2/data/osm_extract.py` builds the dataset from the pbf with osmium
 (`tags-filter` + `export`, which assembles multipolygons). It writes N-Triples with osm2rdf's
 IRIs (`https://www.openstreetmap.org/{node,way,relation}/<id>`) and `geo:hasGeometry/geo:asWKT`,
-and loads the same WKT strings into PostGIS, so every engine sees identical geometries.
+and loads the same WKT strings into PostGIS, so every engine sees identical geometries. An area
+gets the IRI of the way or relation osmium made it from (`bench/v2/data/osm_ids.py`), and each
+OSM object one class: data version 2 (#160), in the meta file as `data_version`. Before it, an
+area's osmium id was taken as a way id, and on the Norway extract 3 land-use areas shared the IRI
+of another way.
 
 **Geographica 2.** `bench/v2/geographica/run_geographica.py prepare` unpacks the six
 real-world tarballs into one N-Quads file, each dataset in the named graph the query lists use

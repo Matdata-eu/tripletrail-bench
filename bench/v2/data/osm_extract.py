@@ -10,7 +10,8 @@ and writes
   <out>.nt          N-Triples, IRIs https://www.openstreetmap.org/{node,way,relation}/<id> as osm2rdf
                     does, geometry geo:hasGeometry/geo:asWKT (CRS84, 7 decimals), bench:adminLevel,
                     bench:landuse, rdfs:label (name)
-  <out>.meta.json   counts and bounding box
+  <out>.meta.json   counts, bounding box, data version (osm_ids.DATA_VERSION) and how many
+                    features were left out as their OSM object already had a set
 and, with --dsn, PostGIS tables osm_track, osm_station, osm_landuse, osm_admin with the very same
 geometries (from the same WKT), GiST indexes and ANALYZE. Areas are assembled by osmium
 (multipolygon relations and closed ways), so all engines see identical geometries.
@@ -24,12 +25,13 @@ import sys
 import tempfile
 import time
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import osm_ids  # noqa: E402
+
 GEO = "http://www.opengis.net/ont/geosparql#"
 BENCH = "http://example.org/bench/"
 RDF_TYPE = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
 LABEL = "http://www.w3.org/2000/01/rdf-schema#label"
-OSM = "https://www.openstreetmap.org/"
-KIND = {"n": "node", "w": "way", "a": "way", "r": "relation"}
 
 
 def wkt(g):
@@ -79,6 +81,7 @@ def main():
     ]
     rows = {k: [] for k, _, _ in sets}
     seen = set()
+    shared = 0  # features left out as their OSM object already has a set
     n = 0
     bbox = [180, 90, -180, -90]
     with open(a.out + ".nt", "w", buffering=1 << 20) as nt:
@@ -101,14 +104,16 @@ def main():
                 if name == "station" and not (props.get("railway") in ("station", "halt") or props.get("public_transport") == "station"):
                     continue
                 uid = f.get("id") or props.get("@id")
-                kind, oid = KIND[uid[0]], uid[1:]
-                iri = f"{OSM}{kind}/{oid}"
+                iri = osm_ids.iri(uid)
                 # one set per OSM object: a closed way tagged both railway=rail and landuse=* would
                 # otherwise give one feature two geometries (a line and a polygon), and the RDF joins
                 # would pair it through both (seen in the 2026-11-05 run: 3 such ways in Norway)
                 key = iri
                 w = wkt(f["geometry"]) if f.get("geometry") else None
-                if not w or key in seen:
+                if not w:
+                    continue
+                if key in seen:
+                    shared += 1
                     continue
                 seen.add(key)
                 for x, y in _coords(f["geometry"]):
@@ -133,7 +138,8 @@ def main():
                     n += 1
                 rows[name].append((iri, props.get("name"), extra, w))
     meta = {"source": os.path.basename(a.pbf), "triples": n, "bbox": bbox,
-            "counts": {k: len(v) for k, v in rows.items()}, "extract_s": round(time.perf_counter() - t0, 1)}
+            "counts": {k: len(v) for k, v in rows.items()}, "extract_s": round(time.perf_counter() - t0, 1),
+            "data_version": osm_ids.DATA_VERSION, "shared_iris": shared}
     if a.dsn:
         import psycopg2
         conn = psycopg2.connect(a.dsn)

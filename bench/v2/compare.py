@@ -42,7 +42,8 @@ under no_reference, not as a mismatch of anyone (tripletrail-bench#96).
 An engine whose load.json names another extract than the reference's ran on another one (the
 scale suite downloads the newest OSM file): its differing answers are counted under
 other_extract instead of mismatch, since they say nothing about either engine. The extract is
-the OSM file's SHA-256 that run_scale.sh writes into load.json (tripletrail-bench#95) when every
+the OSM file's SHA-256 that run_scale.sh writes into load.json (tripletrail-bench#95), with the
+version of the N-Triples made from it when that is past 1 (data/osm_ids.py, #160), when every
 engine's load.json has one, else the triple count it loaded. Without PostGIS the majority is
 taken among the engines on the extract most of them loaded.
 
@@ -258,13 +259,18 @@ def extracts(folder, loaded):
         except (OSError, ValueError):
             x = {}
         if x.get("sha256"):
-            sha[e] = x["sha256"]
+            # N-Triples of another data version (#160) are other data from the same OSM file.
+            v = x.get("data_version", 1)
+            sha[e] = x["sha256"] if v == 1 else f"{x['sha256']}/v{v}"
     return sha if sha and len(sha) == len(loaded) else dict(loaded)
 
 
 def described(x):
     """An extract as a note shows it: a triple count, or the start of a SHA-256."""
-    return f"{x:,} triples" if isinstance(x, int) else f"SHA-256 {x[:12]}"
+    if isinstance(x, int):
+        return f"{x:,} triples"
+    sha, _, v = x.partition("/")
+    return f"SHA-256 {sha[:12]}" + (f" data {v}" if v else "")
 
 
 def main_extract(loaded):

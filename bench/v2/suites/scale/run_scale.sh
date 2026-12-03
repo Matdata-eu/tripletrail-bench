@@ -56,7 +56,10 @@ mkdir -p "$W/inputs" "$W/data" "$OUT"
 # The N-Triples of $DS and their meta file, from the Europe extract (downloaded once).
 prepare() {
   local nt=$W/data/$DS.nt meta=$W/data/$DS.meta.json tmp=$W/scale-tmp budget=$MAX
-  [ -f "$nt" ] && [ -f "$meta" ] && return 0
+  # Data made by an older osm_scale.py (another data version, #160) is made again.
+  if [ -f "$nt" ] && [ -f "$meta" ] && python3 -c 'import json,sys; sys.path.insert(0, sys.argv[2]); import osm_ids; sys.exit(json.load(open(sys.argv[1])).get("data_version", 1) != osm_ids.DATA_VERSION)' "$meta" "$V2/data"; then
+    return 0
+  fi
   if [ ! -f "$PBF" ]; then
     echo "downloading $URL ($(date -Is))"
     # -R: the file's time is the server's (Geofabrik's, the extract's day), not the download's.
@@ -158,6 +161,8 @@ for e in $ENGINES; do
 import json, sys
 load, data = (json.load(open(p)) for p in sys.argv[1:])
 load["extract"] = {k: data.get(f"source_{k}") for k in ("sha256", "date", "url")}
+# The version of the N-Triples made from it (#160): 1 when the meta has none.
+load["extract"]["data_version"] = data.get("data_version", 1)
 json.dump(load, open(sys.argv[1], "w"), indent=1)
 PY
   python3 "$V2/run.py" query --engine "$e" --dataset "$DS" --warm-scale "${WARM_SCALE:-1}" ${ONLY:+--only "$ONLY"} \

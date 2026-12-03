@@ -27,12 +27,13 @@ import os
 import sys
 import time
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import osm_ids  # noqa: E402
+
 GEO = "http://www.opengis.net/ont/geosparql#"
 BENCH = "http://example.org/bench/"
 RDF_TYPE = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
 LABEL = "http://www.w3.org/2000/01/rdf-schema#label"
-OSM = "https://www.openstreetmap.org/"
-KIND = {"n": "node", "w": "way", "a": "way", "r": "relation"}
 INTEGER = "http://www.w3.org/2001/XMLSchema#integer"
 ADMIN_LEVELS = {"2", "3", "4", "5", "6", "7"}
 
@@ -121,15 +122,19 @@ def convert(job):
         if not g:
             continue
         p = f.get("properties") or {}
+        uid = f.get("id") or p.get("@id")
         c = classify(p, g["type"])
         if not c:
+            continue
+        # One class per OSM object (#160): a closed way is exported as its line and as its
+        # area, and a way whose line has a class (a track, a highway) keeps that one only.
+        if osm_ids.from_way(uid) and classify(p, "LineString"):
             continue
         w = wkt(g)
         if not w:
             continue
         name, value = c
-        uid = f.get("id") or p.get("@id")
-        iri = f"{OSM}{KIND[uid[0]]}/{uid[1:]}"
+        iri = osm_ids.iri(uid)
         geom = f"{iri}/geom/{name}"
         buf.append(f"<{iri}> <{RDF_TYPE}> <{BENCH}Osm{name.capitalize()}> .\n"
                    f"<{iri}> <{GEO}hasGeometry> <{geom}> .\n"
@@ -212,6 +217,7 @@ def main():
         "triples": n, "counts": counts, "capped": capped,
         "seconds": round(time.perf_counter() - t0, 1)}
     meta["triples"] = sum(s["triples"] for s in meta["sets"].values())
+    meta["data_version"] = osm_ids.DATA_VERSION
     if a.meta:
         with open(a.meta, "w") as fh:
             json.dump(meta, fh, indent=1)

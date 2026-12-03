@@ -72,7 +72,8 @@ def cmd_job(a):
         if d.get("source_sha256"):
             rec["extract"] = {"source": d.get("source"), "url": d.get("source_url"),
                               "sha256": d["source_sha256"], "date": d.get("source_date"),
-                              "triples": d.get("triples")}
+                              "triples": d.get("triples"),
+                              "data_version": d.get("data_version", 1)}
     m["jobs"].append(rec)
     save(a.manifest, m)
 
