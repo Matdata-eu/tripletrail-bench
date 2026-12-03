@@ -167,6 +167,11 @@ PY
     # results, from every server this run started.
     cat "$W/tripletrail/server.earlier.log" "$W/tripletrail/server.log" 2>/dev/null \
       | grep "slow join" | tail -n 80 | tee "$OUT/tripletrail-slow-joins.log" || true
+    # The end of every server log of the run, for a query that ends without an answer (a dropped
+    # connection, tripletrail#340): what the server wrote last before it went.
+    for f in server.earlier.log server.log; do
+      [ -f "$W/tripletrail/$f" ] && tail -n 400 "$W/tripletrail/$f" > "$OUT/tripletrail-${f%.log}-tail.log"
+    done
   fi
   if [ "$e" = tripletrail ]; then
     # Small commits on the store on disk, under the memory limit, after the queries.
