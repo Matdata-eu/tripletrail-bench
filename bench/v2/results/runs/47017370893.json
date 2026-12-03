@@ -1,0 +1,85 @@
+{
+ "run": "47017370893",
+ "request": "all landuse-340",
+ "engines": "tripletrail",
+ "machine": "ccx43",
+ "commit": "12f73acd08aea58e0032a3c816525b4b12f722a1",
+ "started": "2026-12-03T02:17:07+00:00",
+ "finished": "2026-12-03T05:08:31+00:00",
+ "env": {
+  "cpu": "AMD EPYC-Milan Processor",
+  "cpus": 16,
+  "memory": "64291328 kB",
+  "kernel": "6.8.0-151-generic",
+  "disk_free": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1       338G  8.4G  316G   3% /",
+  "tripletrail_commit": "12f73acd08aea58e0032a3c816525b4b12f722a1",
+  "bench_commit": "290c64b117d5c86dc98210bab45af6b2353b5bdd",
+  "postgres": "psql (PostgreSQL) 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+  "postgis": "dpkg-query: no packages found matching postgresql-16-postgis-3\ndpkg-query: no packages found matching postgresql-16-pgrouting",
+  "postgis_server": "n/a (psql: error: connection to server on socket \"/var/run/postgresql/.s.PGSQL.5432\" failed: No such file or directory\n\tIs the server running locally and accepting connections on that socket?)",
+  "docker": "29.1.3",
+  "graphdb_note": "Free licence: 1 CPU core",
+  "graphdb_image": {
+   "ref": "mirror.gcr.io/ontotext/graphdb:11.5.3",
+   "id": "not pulled"
+  },
+  "qlever_image": {
+   "ref": "mirror.gcr.io/adfreiburg/qlever:commit-10e632596b",
+   "id": "not pulled"
+  },
+  "oxigraph_image": {
+   "ref": "ghcr.io/oxigraph/oxigraph:0.5.13",
+   "id": "not pulled"
+  },
+  "postgis_image": {
+   "ref": "mirror.gcr.io/pgrouting/pgrouting:18-3.6-4.0.1",
+   "id": "not pulled"
+  },
+  "maplib_image": {
+   "ref": "bench-maplib:0.29.0",
+   "id": "not pulled",
+   "base": {
+    "ref": "mirror.gcr.io/library/python:3.12-slim",
+    "id": "not pulled"
+   }
+  },
+  "java_image": {
+   "ref": "mirror.gcr.io/library/eclipse-temurin:21-jre",
+   "id": "not pulled"
+  },
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-24.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)",
+  "jena_jar": "jena-fuseki-geosparql-6.3.0.jar",
+  "budget": {
+   "memory": "32G",
+   "cores": 16,
+   "engines": {
+    "tripletrail": "--memory-limit 32G",
+    "jena": "-Xmx32g",
+    "graphdb": "-Xmx32g",
+    "qlever": "-m 32G (index -m 32G)",
+    "postgis": "shared_buffers 8192MB, effective_cache_size 24576MB, 16 parallel workers"
+   }
+  }
+ },
+ "jobs": [
+  {
+   "suite": "scale",
+   "dataset": "osm_europe",
+   "engines": [
+    "tripletrail"
+   ],
+   "status": "ok",
+   "seconds": 10281,
+   "finished": "2026-12-03T05:08:28+00:00",
+   "log": "47017370893-scale-osm_europe.log",
+   "extract": {
+    "source": "europe-latest.osm.pbf",
+    "url": "https://download.geofabrik.de/europe-latest.osm.pbf",
+    "sha256": "6309afdb84ed8ec3e40be47c21bf25fc3f833a7bec0cc92e982035215d6e2eb9",
+    "date": "2026-12-01T20:58:13Z",
+    "triples": 1000001572
+   }
+  }
+ ],
+ "workflow_run": "https://github.com/Matdata-eu/tripletrail-bench/actions/runs/47017370893"
+}

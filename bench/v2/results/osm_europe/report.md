@@ -1,6 +1,6 @@
 | Engine | Load (s) | Index / start (s) | On disk | RSS after start | Triples |
 |---|---|---|---|---|---|
-| tripletrail | 4294.3 | 0.57 | 66.53 GiB | 58480 MiB (heap 47788 MiB); 6727 MiB (heap 31 MiB) when it first answered | 1,000,001,572 |
+| tripletrail | 5159.1 | 0.576 | 61.38 GiB | 41130 MiB (heap 5998 MiB); 6275 MiB (heap 31 MiB) when it first answered | 1,000,001,572 |
 | GraphDB | 4747.3 | 6286.912 | 234.92 GiB | 31.92GiB / 61.31GiB | 1,000,066,611 |
 | QLever | 1655.7 | 1.61 | 50.05 GiB | 94.63MiB / 61.31GiB | 1,000,001,572 |
 
@@ -11,9 +11,9 @@ The engines loaded different extracts (see the Triples column), so their answers
 
 | Query | tripletrail | GraphDB | QLever |
 |---|---|---|---|
-| osm_station_admin | 5.13 s / 5.27 s (23 s) unchecked [1] | not run | 59 s / 59 s (96 s) unchecked [2] |
-| osm_track_landuse | error [3] | not run | timeout [4] |
-| osm_track_track_5m | 7.49 s / 7.60 s (57 s) unchecked [5] | timeout [6] | 27 s / 27 s (27 s) unchecked [7] |
+| osm_station_admin | 4.47 s / 4.53 s (13 s) unchecked [1] | not run | 59 s / 59 s (96 s) unchecked [2] |
+| osm_track_landuse | timeout [3] | not run | timeout [4] |
+| osm_track_track_5m | 7.52 s / 7.69 s (72 s) unchecked [5] | timeout [6] | 27 s / 27 s (27 s) unchecked [7] |
 
 **Family 9 scale** — warm p50 / p95 in ms (cold first run in brackets)
 
@@ -28,7 +28,7 @@ Notes:
 
 1. tripletrail osm_station_admin: not checked (correctness.csv): 6 runs without a majority answer
 2. QLever osm_station_admin: not checked (correctness.csv): 6 runs without a majority answer
-3. tripletrail osm_track_landuse: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+3. tripletrail osm_track_landuse: client timeout
 4. QLever osm_track_landuse: HTTP 429: {
     "exception": "Operation timed out. Last operation: Spatial Join of ?w1 and ?w2 using intersects",
     "query": "PREFIX era: <http://data.europa.

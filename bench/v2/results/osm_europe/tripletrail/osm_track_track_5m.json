@@ -7,7 +7,7 @@
   {
    "phase": "cold",
    "index": 0,
-   "ms": 57151.34,
+   "ms": 71713.656,
    "ok": true,
    "rows": 1,
    "result": {
@@ -16,19 +16,19 @@
     ]
    },
    "io": {
-    "read_bytes": 14789513216,
-    "rchar": 114,
-    "majflt": 114012,
-    "rss_kb_before": 59375300,
-    "rss_kb_after": 33855896,
-    "anon_kb_before": 47907120,
-    "anon_kb_after": 16728764
+    "read_bytes": 21362151424,
+    "rchar": 7876903021,
+    "majflt": 121943,
+    "rss_kb_before": 11966272,
+    "rss_kb_after": 34374484,
+    "anon_kb_before": 46488,
+    "anon_kb_after": 10476940
    }
   },
   {
    "phase": "warmup",
    "index": 1,
-   "ms": 7561.185,
+   "ms": 7286.054,
    "ok": true,
    "rows": 1,
    "result": {
@@ -40,7 +40,7 @@
   {
    "phase": "warmup",
    "index": 2,
-   "ms": 7533.245,
+   "ms": 7336.375,
    "ok": true,
    "rows": 1,
    "result": {
@@ -52,7 +52,7 @@
   {
    "phase": "warm",
    "index": 3,
-   "ms": 7597.77,
+   "ms": 7515.709,
    "ok": true,
    "rows": 1,
    "result": {
@@ -64,7 +64,7 @@
   {
    "phase": "warm",
    "index": 4,
-   "ms": 7490.607,
+   "ms": 7489.474,
    "ok": true,
    "rows": 1,
    "result": {
@@ -76,7 +76,7 @@
   {
    "phase": "warm",
    "index": 5,
-   "ms": 7491.288,
+   "ms": 7686.839,
    "ok": true,
    "rows": 1,
    "result": {
@@ -87,22 +87,22 @@
   }
  ],
  "status": "ok",
- "cold_ms": 57151.34,
+ "cold_ms": 71713.656,
  "warm": {
   "n": 3,
-  "p50_ms": 7491.288,
-  "p95_ms": 7597.77,
-  "min_ms": 7490.607,
-  "max_ms": 7597.77,
-  "mean_ms": 7526.555
+  "p50_ms": 7515.709,
+  "p95_ms": 7686.839,
+  "min_ms": 7489.474,
+  "max_ms": 7686.839,
+  "mean_ms": 7564.007
  },
  "dataset": "osm_europe",
  "after_start": {
-  "rchar": 65527643521,
-  "read_bytes": 83998404608,
-  "majflt": 112064,
-  "rss_kb": 59359052,
-  "anon_kb": 47892784
+  "rchar": 7138725245,
+  "read_bytes": 8933138432,
+  "majflt": 11375,
+  "rss_kb": 11960056,
+  "anon_kb": 46488
  },
- "rss_after": "33956 MiB (heap 16410 MiB)"
+ "rss_after": "32882 MiB (heap 9545 MiB)"
 }
