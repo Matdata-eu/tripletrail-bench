@@ -16,8 +16,7 @@
    "tie": 0,
    "mismatch": 0,
    "method": 0,
-   "no_reference": 0,
-   "other_extract": 6
+   "no_reference": 6
   },
   "examples": [],
   "notes": {}
@@ -39,22 +38,50 @@
    "tie": 0,
    "mismatch": 0,
    "method": 0,
-   "no_reference": 0,
-   "other_extract": 6
+   "no_reference": 6
   },
   "examples": [],
   "notes": {}
  },
  "scale_class_counts/graphdb": {
   "counts": {
-   "match": 6,
+   "match": 0,
    "tie": 0,
    "mismatch": 0,
    "method": 0,
-   "no_reference": 0
+   "no_reference": 0,
+   "other_extract": 6
   },
-  "examples": [],
-  "notes": {}
+  "examples": [
+   {
+    "index": 0,
+    "verdict": "mismatch",
+    "note": "7 groups differ, e.g. OsmAdmin: 18753.0 vs 18752.0"
+   },
+   {
+    "index": 1,
+    "verdict": "mismatch",
+    "note": "7 groups differ, e.g. OsmAdmin: 18753.0 vs 18752.0"
+   },
+   {
+    "index": 2,
+    "verdict": "mismatch",
+    "note": "7 groups differ, e.g. OsmAdmin: 18753.0 vs 18752.0"
+   },
+   {
+    "index": 3,
+    "verdict": "mismatch",
+    "note": "7 groups differ, e.g. OsmAdmin: 18753.0 vs 18752.0"
+   },
+   {
+    "index": 4,
+    "verdict": "mismatch",
+    "note": "7 groups differ, e.g. OsmAdmin: 18753.0 vs 18752.0"
+   }
+  ],
+  "notes": {
+   "7 groups differ, e.g. OsmAdmin: 18753.0 vs 18752.0": 6
+  }
  },
  "scale_class_counts/qlever": {
   "counts": {
@@ -69,6 +96,17 @@
  },
  "scale_class_counts/tripletrail": {
   "counts": {
+   "match": 6,
+   "tie": 0,
+   "mismatch": 0,
+   "method": 0,
+   "no_reference": 0
+  },
+  "examples": [],
+  "notes": {}
+ },
+ "scale_building_kinds/graphdb": {
+  "counts": {
    "match": 0,
    "tie": 0,
    "mismatch": 0,
@@ -80,43 +118,32 @@
    {
     "index": 0,
     "verdict": "mismatch",
-    "note": "7 groups differ, e.g. OsmStation: 98861.0 vs 98694.0"
+    "note": "keys differ (2508 vs 2505)"
    },
    {
     "index": 1,
     "verdict": "mismatch",
-    "note": "7 groups differ, e.g. OsmStation: 98861.0 vs 98694.0"
+    "note": "keys differ (2508 vs 2505)"
    },
    {
     "index": 2,
     "verdict": "mismatch",
-    "note": "7 groups differ, e.g. OsmStation: 98861.0 vs 98694.0"
+    "note": "keys differ (2508 vs 2505)"
    },
    {
     "index": 3,
     "verdict": "mismatch",
-    "note": "7 groups differ, e.g. OsmStation: 98861.0 vs 98694.0"
+    "note": "keys differ (2508 vs 2505)"
    },
    {
     "index": 4,
     "verdict": "mismatch",
-    "note": "7 groups differ, e.g. OsmStation: 98861.0 vs 98694.0"
+    "note": "keys differ (2508 vs 2505)"
    }
   ],
   "notes": {
-   "7 groups differ, e.g. OsmStation: 98861.0 vs 98694.0": 6
+   "keys differ (2508 vs 2505)": 6
   }
- },
- "scale_building_kinds/graphdb": {
-  "counts": {
-   "match": 6,
-   "tie": 0,
-   "mismatch": 0,
-   "method": 0,
-   "no_reference": 0
-  },
-  "examples": [],
-  "notes": {}
  },
  "scale_building_kinds/qlever": {
   "counts": {
@@ -131,43 +158,14 @@
  },
  "scale_building_kinds/tripletrail": {
   "counts": {
-   "match": 0,
+   "match": 6,
    "tie": 0,
    "mismatch": 0,
    "method": 0,
-   "no_reference": 0,
-   "other_extract": 6
+   "no_reference": 0
   },
-  "examples": [
-   {
-    "index": 0,
-    "verdict": "mismatch",
-    "note": "keys differ (2505 vs 2507)"
-   },
-   {
-    "index": 1,
-    "verdict": "mismatch",
-    "note": "keys differ (2505 vs 2507)"
-   },
-   {
-    "index": 2,
-    "verdict": "mismatch",
-    "note": "keys differ (2505 vs 2507)"
-   },
-   {
-    "index": 3,
-    "verdict": "mismatch",
-    "note": "keys differ (2505 vs 2507)"
-   },
-   {
-    "index": 4,
-    "verdict": "mismatch",
-    "note": "keys differ (2505 vs 2507)"
-   }
-  ],
-  "notes": {
-   "keys differ (2505 vs 2507)": 6
-  }
+  "examples": [],
+  "notes": {}
  },
  "scale_label_lookup/graphdb": {
   "counts": {
@@ -175,7 +173,8 @@
    "tie": 0,
    "mismatch": 0,
    "method": 0,
-   "no_reference": 0
+   "no_reference": 0,
+   "other_extract": 0
   },
   "examples": [],
   "notes": {}
@@ -197,22 +196,50 @@
    "tie": 0,
    "mismatch": 0,
    "method": 0,
-   "no_reference": 0,
-   "other_extract": 0
+   "no_reference": 0
   },
   "examples": [],
   "notes": {}
  },
  "scale_named_stations/graphdb": {
   "counts": {
-   "match": 6,
+   "match": 0,
    "tie": 0,
    "mismatch": 0,
    "method": 0,
-   "no_reference": 0
+   "no_reference": 0,
+   "other_extract": 6
   },
-  "examples": [],
-  "notes": {}
+  "examples": [
+   {
+    "index": 0,
+    "verdict": "mismatch",
+    "note": "[88472.0] vs [88632.0]"
+   },
+   {
+    "index": 1,
+    "verdict": "mismatch",
+    "note": "[88472.0] vs [88632.0]"
+   },
+   {
+    "index": 2,
+    "verdict": "mismatch",
+    "note": "[88472.0] vs [88632.0]"
+   },
+   {
+    "index": 3,
+    "verdict": "mismatch",
+    "note": "[88472.0] vs [88632.0]"
+   },
+   {
+    "index": 4,
+    "verdict": "mismatch",
+    "note": "[88472.0] vs [88632.0]"
+   }
+  ],
+  "notes": {
+   "[88472.0] vs [88632.0]": 6
+  }
  },
  "scale_named_stations/qlever": {
   "counts": {
@@ -227,42 +254,13 @@
  },
  "scale_named_stations/tripletrail": {
   "counts": {
-   "match": 0,
+   "match": 6,
    "tie": 0,
    "mismatch": 0,
    "method": 0,
-   "no_reference": 0,
-   "other_extract": 6
+   "no_reference": 0
   },
-  "examples": [
-   {
-    "index": 0,
-    "verdict": "mismatch",
-    "note": "[88632.0] vs [88478.0]"
-   },
-   {
-    "index": 1,
-    "verdict": "mismatch",
-    "note": "[88632.0] vs [88478.0]"
-   },
-   {
-    "index": 2,
-    "verdict": "mismatch",
-    "note": "[88632.0] vs [88478.0]"
-   },
-   {
-    "index": 3,
-    "verdict": "mismatch",
-    "note": "[88632.0] vs [88478.0]"
-   },
-   {
-    "index": 4,
-    "verdict": "mismatch",
-    "note": "[88632.0] vs [88478.0]"
-   }
-  ],
-  "notes": {
-   "[88632.0] vs [88478.0]": 6
-  }
+  "examples": [],
+  "notes": {}
  }
 }
