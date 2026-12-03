@@ -44,7 +44,8 @@ class Extract(unittest.TestCase):
                         "--seconds", "1", "--extract", data], check=True)
         [job] = json.load(open(m))["jobs"]
         self.assertEqual(job["extract"], {"source": "europe-latest.osm.pbf", "url": "https://x/europe-latest.osm.pbf",
-                                          "sha256": SHA, "date": "2026-11-28T21:21:02Z", "triples": 1000})
+                                          "sha256": SHA, "date": "2026-11-28T21:21:02Z", "triples": 1000,
+                                          "data_version": 1})
 
     def test_provenance_keeps_runs_on_other_extracts_apart(self):
         job = {"suite": "scale", "dataset": "osm_europe", "status": "ok"}
@@ -55,6 +56,17 @@ class Extract(unittest.TestCase):
         rows = [r for r in dashboard.provenance(self.dir) if r[0] == "scale"]
         self.assertEqual(sorted((r[6], r[8], r[9]) for r in rows),
                          [("qlever", "1", "a" * 12), ("tripletrail", "2", SHA[:12])])
+
+    def test_provenance_names_the_data_version_past_the_first(self):
+        # The same OSM file made into data version 2 (#160) is another extract.
+        job = {"suite": "scale", "dataset": "osm_europe", "status": "ok"}
+        manifest(os.path.join(self.dir, "runs", "1.json"), "1", "2026-11-21T00:00:00+00:00",
+                 [dict(job, engines=["qlever"], extract={"sha256": SHA, "data_version": 1})])
+        manifest(os.path.join(self.dir, "runs", "2.json"), "2", "2026-11-28T00:00:00+00:00",
+                 [dict(job, engines=["tripletrail"], extract={"sha256": SHA, "data_version": 2})])
+        rows = [r for r in dashboard.provenance(self.dir) if r[0] == "scale"]
+        self.assertEqual(sorted((r[6], r[8], r[9]) for r in rows),
+                         [("qlever", "1", SHA[:12]), ("tripletrail", "2", f"{SHA[:12]} data v2")])
 
     def test_a_job_without_an_extract_has_an_empty_one(self):
         manifest(os.path.join(self.dir, "runs", "1.json"), "1", "2026-11-21T00:00:00+00:00",

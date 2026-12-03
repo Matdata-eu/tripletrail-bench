@@ -117,7 +117,13 @@ QLever (with the same 32G for its queries, `QLEVER_MEMORY`; GraphDB, when named,
   tracks, stations, land use and admin areas) plus buildings and highways, so the v2 OSM
   queries run unchanged. `osm_benelux` is a bounding box of Belgium, the Netherlands and
   Luxembourg (about 200M triples); `osm_europe` is all of Europe, cut at 1B triples
-  (`SCALE_MAX_TRIPLES`).
+  (`SCALE_MAX_TRIPLES`). Each OSM object has one IRI and one class (data version 2, #160): an
+  area takes its way's or relation's IRI (`data/osm_ids.py`), and a closed way whose line has a
+  class (a track, a highway) is not also made an area. Before, an area's osmium id was taken as a
+  way id, so some features shared an IRI and had two classes and geometries. The meta file and
+  each engine's `load.json` record the version, `compare.py` counts answers on another version
+  under `other_extract`, the dashboard shows it beside the extract, and `run_scale.sh` makes
+  cached data of an older version again.
 - Queries: family `8 osm` (spatial joins) and `9 scale` (a group-by over every `rdf:type`,
   one over the building kinds, a label lookup, and a count of the named stations). TripleTrail
   runs with the result cache off, so warm runs are evaluated again.

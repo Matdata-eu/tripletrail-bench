@@ -21,9 +21,9 @@ import majority  # noqa: E402
 QID = "agg_total_length"  # a scalars query: one number per run
 
 
-def write(folder, answers, triples=None, sha=None):
+def write(folder, answers, triples=None, sha=None, version=None):
     """answers: {engine: [value of run 0, value of run 1, ...]}; triples: {engine: n} for load.json,
-    sha: {engine: the SHA-256 of its OSM file} there too."""
+    sha: {engine: the SHA-256 of its OSM file} there too, version: {engine: its data version}."""
     for e, values in answers.items():
         os.makedirs(os.path.join(folder, e), exist_ok=True)
         runs = [{"index": i, "ok": True, "result": {"values": [v]}} for i, v in enumerate(values)]
@@ -33,6 +33,8 @@ def write(folder, answers, triples=None, sha=None):
             load = {"triples": triples[e]}
             if sha and e in sha:
                 load["extract"] = {"sha256": sha[e], "date": "2026-11-28T21:21:02Z", "url": "x"}
+                if version and e in version:
+                    load["extract"]["data_version"] = version[e]
             with open(os.path.join(folder, e, "load.json"), "w") as f:
                 json.dump(load, f)
 
@@ -115,6 +117,17 @@ class ReferenceRule(unittest.TestCase):
         r = rows(self.dir)
         self.assertEqual((r["tripletrail"]["mismatch"], r["tripletrail"]["other_extract"]), ("0", "1"))
         self.assertIn("SHA-256 bbbbbbbbbbbb against SHA-256 aaaaaaaaaaaa", r["tripletrail"]["note"])
+
+    def test_another_data_version_of_one_file_is_another_extract(self):
+        # N-Triples made by another osm_scale.py from the same OSM file are other data (#160);
+        # version 1 is what load.json without a version means.
+        write(self.dir, {"tripletrail": [10.0], "qlever": [11.0], "graphdb": [11.0]},
+              triples={"tripletrail": 200, "qlever": 200, "graphdb": 200},
+              sha={"tripletrail": "a" * 64, "qlever": "a" * 64, "graphdb": "a" * 64},
+              version={"tripletrail": 2, "graphdb": 1})
+        r = rows(self.dir)
+        self.assertEqual((r["tripletrail"]["mismatch"], r["tripletrail"]["other_extract"]), ("0", "1"))
+        self.assertIn("SHA-256 aaaaaaaaaaaa data v2 against SHA-256 aaaaaaaaaaaa", r["tripletrail"]["note"])
 
     def test_one_sha256_is_one_extract_whatever_the_counts(self):
         # An engine that counts a triple more on the same file still disagrees on its own.

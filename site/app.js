@@ -317,6 +317,10 @@ const BSBM_SIZES = { "bsbm-2785": "1M triples (2,785 products)", "bsbm-28480": "
 const TM_SIZES = { medium: "Medium (98K triples)", large: "Large (1M)", xlarge: "XLarge (10M)" };
 const SP_SIZES = { small: "Small (0.8M, synthetic rail)", large: "Large (10.5M, synthetic rail)",
   osm_norway: "OSM Norway (1.5M)", osm_benelux: "OSM Benelux", osm_europe: "OSM Europe (1B)" };
+// The OSM datasets' N-Triples changed with data version 2 (tripletrail-bench#160): results of
+// another version are another run (the extract shows "data v2"), not the same data.
+const OSM_DATA_V2 = "Data version 2 (tripletrail-bench#160): every OSM area now has the IRI of its own way or relation, and each OSM object one class. Before, an area could share the IRI of another way, so results from before and after it are not answers to the same data.";
+const OSM_DATA_NOTE = { osm_norway: OSM_DATA_V2, osm_benelux: OSM_DATA_V2, osm_europe: OSM_DATA_V2, osm_planet: OSM_DATA_V2 };
 const RS_SIZES = { "rinf-all": "RINF, all countries" };
 const SH_SIZES = { "rinf-0076": "RINF Norway (1.7M triples)", "rinf-0080": "RINF Germany (11.8M)", "rinf-all": "RINF, all countries (43M)" };
 // The size each tab opens on: the main dataset of each suite.
@@ -584,6 +588,7 @@ function spatial(D) {
           "Lower is better."),
         provLine(D.prov, "v2", ds),
         versionsLine(D, SP_SUITES, ds, engines),
+        OSM_DATA_NOTE[ds] ? el("p", { class: "note" }, OSM_DATA_NOTE[ds]) : null,
         grid("three",
           card("sp-geomean", "Geometric mean per engine", `Warm medians, ms, over the ${nCommon} every engine answered.`,
             bars(geo.map((r) => ({ ...r, v: r.geomean_ms })), { label: (r) => `${fmt(r.v)} ms`, empty: "No query every engine answered",

@@ -397,7 +397,11 @@ def latest_runs(res):
             if j.get("status") != "ok":
                 continue
             per = latest.setdefault((j["suite"], j["dataset"]), {})
-            extract = (j.get("extract") or {}).get("sha256", "")[:12]
+            x = j.get("extract") or {}
+            extract = x.get("sha256", "")[:12]
+            # The N-Triples' version (#160), past the first.
+            if extract and x.get("data_version", 1) != 1:
+                extract += f" data v{x['data_version']}"
             for e in j.get("engines", []):
                 if e not in per or m.get("started", "") > per[e][0].get("started", ""):
                     per[e] = (m, extract)
