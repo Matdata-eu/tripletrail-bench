@@ -1,19 +1,23 @@
 qid,engine,reference,compared,match,tie,mismatch,method,other_extract,no_reference,note
-osm_station_admin,qlever,majority,6,0,0,0,0,0,6,6 runs without a majority answer
+osm_station_admin,qlever,majority,6,0,0,0,0,6,0,"other extract (1,000,001,572 triples against 1,000,070,477 triples): 0 agree, 6 differ"
 osm_station_admin,tripletrail,majority,6,0,0,0,0,0,6,6 runs without a majority answer
+osm_track_landuse,qlever,majority,0,0,0,0,0,0,0,"failed: HTTP 429: {
+    ""exception"": ""Operation timed out. Last operation: Spatial Join of ?w1 and ?w2 using intersects"",
+    ""query"": ""PREFIX era: <http://data.europa.eu/949/>\nPREFIX geo: <http://ww"
+osm_track_landuse,tripletrail,majority,6,0,0,0,0,0,6,6 runs without a majority answer
 osm_track_track_5m,graphdb,majority,0,0,0,0,0,0,0,"failed: HTTP 503: Query interrupted: Query evaluation took too long
 "
-osm_track_track_5m,qlever,majority,6,0,0,0,0,0,6,6 runs without a majority answer
+osm_track_track_5m,qlever,majority,6,0,0,0,0,6,0,"other extract (1,000,001,572 triples against 1,000,070,477 triples): 0 agree, 6 differ"
 osm_track_track_5m,tripletrail,majority,6,0,0,0,0,0,6,6 runs without a majority answer
-scale_class_counts,graphdb,majority,6,0,0,0,0,6,0,"other extract (1,000,066,611 triples against 1,000,001,572 triples): 0 agree, 6 differ"
-scale_class_counts,qlever,majority,6,6,0,0,0,0,0,
-scale_class_counts,tripletrail,majority,6,6,0,0,0,0,0,
-scale_building_kinds,graphdb,majority,6,0,0,0,0,6,0,"other extract (1,000,066,611 triples against 1,000,001,572 triples): 0 agree, 6 differ"
-scale_building_kinds,qlever,majority,6,6,0,0,0,0,0,
-scale_building_kinds,tripletrail,majority,6,6,0,0,0,0,0,
-scale_label_lookup,graphdb,majority,23,23,0,0,0,0,0,"other extract (1,000,066,611 triples against 1,000,001,572 triples): 23 agree, 0 differ"
-scale_label_lookup,qlever,majority,23,23,0,0,0,0,0,
-scale_label_lookup,tripletrail,majority,23,23,0,0,0,0,0,
-scale_named_stations,graphdb,majority,6,0,0,0,0,6,0,"other extract (1,000,066,611 triples against 1,000,001,572 triples): 0 agree, 6 differ"
-scale_named_stations,qlever,majority,6,6,0,0,0,0,0,
-scale_named_stations,tripletrail,majority,6,6,0,0,0,0,0,
+scale_class_counts,graphdb,majority,6,0,0,0,0,6,0,"other extract (1,000,066,611 triples against 1,000,070,477 triples): 0 agree, 6 differ"
+scale_class_counts,qlever,majority,6,0,0,0,0,6,0,"other extract (1,000,001,572 triples against 1,000,070,477 triples): 0 agree, 6 differ"
+scale_class_counts,tripletrail,majority,6,0,0,0,0,0,6,6 runs without a majority answer
+scale_building_kinds,graphdb,majority,6,0,0,0,0,6,0,"other extract (1,000,066,611 triples against 1,000,070,477 triples): 0 agree, 6 differ"
+scale_building_kinds,qlever,majority,6,0,0,0,0,6,0,"other extract (1,000,001,572 triples against 1,000,070,477 triples): 0 agree, 6 differ"
+scale_building_kinds,tripletrail,majority,6,0,0,0,0,0,6,6 runs without a majority answer
+scale_label_lookup,graphdb,majority,23,0,0,0,0,23,0,"other extract (1,000,066,611 triples against 1,000,070,477 triples): 0 agree, 23 differ"
+scale_label_lookup,qlever,majority,23,0,0,0,0,23,0,"other extract (1,000,001,572 triples against 1,000,070,477 triples): 0 agree, 23 differ"
+scale_label_lookup,tripletrail,majority,23,0,0,0,0,0,23,23 runs without a majority answer
+scale_named_stations,graphdb,majority,6,0,0,0,0,6,0,"other extract (1,000,066,611 triples against 1,000,070,477 triples): 0 agree, 6 differ"
+scale_named_stations,qlever,majority,6,0,0,0,0,6,0,"other extract (1,000,001,572 triples against 1,000,070,477 triples): 0 agree, 6 differ"
+scale_named_stations,tripletrail,majority,6,0,0,0,0,0,6,6 runs without a majority answer

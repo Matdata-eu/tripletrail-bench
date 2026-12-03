@@ -5,12 +5,24 @@
    "tie": 0,
    "mismatch": 0,
    "method": 0,
-   "no_reference": 6
+   "no_reference": 0,
+   "other_extract": 6
   },
   "examples": [],
   "notes": {}
  },
  "osm_station_admin/tripletrail": {
+  "counts": {
+   "match": 0,
+   "tie": 0,
+   "mismatch": 0,
+   "method": 0,
+   "no_reference": 6
+  },
+  "examples": [],
+  "notes": {}
+ },
+ "osm_track_landuse/tripletrail": {
   "counts": {
    "match": 0,
    "tie": 0,
@@ -27,7 +39,8 @@
    "tie": 0,
    "mismatch": 0,
    "method": 0,
-   "no_reference": 6
+   "no_reference": 0,
+   "other_extract": 6
   },
   "examples": [],
   "notes": {}
@@ -52,55 +65,28 @@
    "no_reference": 0,
    "other_extract": 6
   },
-  "examples": [
-   {
-    "index": 0,
-    "verdict": "mismatch",
-    "note": "7 groups differ, e.g. OsmAdmin: 18753.0 vs 18752.0"
-   },
-   {
-    "index": 1,
-    "verdict": "mismatch",
-    "note": "7 groups differ, e.g. OsmAdmin: 18753.0 vs 18752.0"
-   },
-   {
-    "index": 2,
-    "verdict": "mismatch",
-    "note": "7 groups differ, e.g. OsmAdmin: 18753.0 vs 18752.0"
-   },
-   {
-    "index": 3,
-    "verdict": "mismatch",
-    "note": "7 groups differ, e.g. OsmAdmin: 18753.0 vs 18752.0"
-   },
-   {
-    "index": 4,
-    "verdict": "mismatch",
-    "note": "7 groups differ, e.g. OsmAdmin: 18753.0 vs 18752.0"
-   }
-  ],
-  "notes": {
-   "7 groups differ, e.g. OsmAdmin: 18753.0 vs 18752.0": 6
-  }
+  "examples": [],
+  "notes": {}
  },
  "scale_class_counts/qlever": {
   "counts": {
-   "match": 6,
+   "match": 0,
    "tie": 0,
    "mismatch": 0,
    "method": 0,
-   "no_reference": 0
+   "no_reference": 0,
+   "other_extract": 6
   },
   "examples": [],
   "notes": {}
  },
  "scale_class_counts/tripletrail": {
   "counts": {
-   "match": 6,
+   "match": 0,
    "tie": 0,
    "mismatch": 0,
    "method": 0,
-   "no_reference": 0
+   "no_reference": 6
   },
   "examples": [],
   "notes": {}
@@ -114,89 +100,63 @@
    "no_reference": 0,
    "other_extract": 6
   },
-  "examples": [
-   {
-    "index": 0,
-    "verdict": "mismatch",
-    "note": "keys differ (2508 vs 2505)"
-   },
-   {
-    "index": 1,
-    "verdict": "mismatch",
-    "note": "keys differ (2508 vs 2505)"
-   },
-   {
-    "index": 2,
-    "verdict": "mismatch",
-    "note": "keys differ (2508 vs 2505)"
-   },
-   {
-    "index": 3,
-    "verdict": "mismatch",
-    "note": "keys differ (2508 vs 2505)"
-   },
-   {
-    "index": 4,
-    "verdict": "mismatch",
-    "note": "keys differ (2508 vs 2505)"
-   }
-  ],
-  "notes": {
-   "keys differ (2508 vs 2505)": 6
-  }
+  "examples": [],
+  "notes": {}
  },
  "scale_building_kinds/qlever": {
   "counts": {
-   "match": 6,
+   "match": 0,
    "tie": 0,
    "mismatch": 0,
    "method": 0,
-   "no_reference": 0
+   "no_reference": 0,
+   "other_extract": 6
   },
   "examples": [],
   "notes": {}
  },
  "scale_building_kinds/tripletrail": {
   "counts": {
-   "match": 6,
+   "match": 0,
    "tie": 0,
    "mismatch": 0,
    "method": 0,
-   "no_reference": 0
+   "no_reference": 6
   },
   "examples": [],
   "notes": {}
  },
  "scale_label_lookup/graphdb": {
   "counts": {
-   "match": 23,
+   "match": 0,
    "tie": 0,
    "mismatch": 0,
    "method": 0,
    "no_reference": 0,
-   "other_extract": 0
+   "other_extract": 23
   },
   "examples": [],
   "notes": {}
  },
  "scale_label_lookup/qlever": {
   "counts": {
-   "match": 23,
+   "match": 0,
    "tie": 0,
    "mismatch": 0,
    "method": 0,
-   "no_reference": 0
+   "no_reference": 0,
+   "other_extract": 23
   },
   "examples": [],
   "notes": {}
  },
  "scale_label_lookup/tripletrail": {
   "counts": {
-   "match": 23,
+   "match": 0,
    "tie": 0,
    "mismatch": 0,
    "method": 0,
-   "no_reference": 0
+   "no_reference": 23
   },
   "examples": [],
   "notes": {}
@@ -210,55 +170,28 @@
    "no_reference": 0,
    "other_extract": 6
   },
-  "examples": [
-   {
-    "index": 0,
-    "verdict": "mismatch",
-    "note": "[88472.0] vs [88632.0]"
-   },
-   {
-    "index": 1,
-    "verdict": "mismatch",
-    "note": "[88472.0] vs [88632.0]"
-   },
-   {
-    "index": 2,
-    "verdict": "mismatch",
-    "note": "[88472.0] vs [88632.0]"
-   },
-   {
-    "index": 3,
-    "verdict": "mismatch",
-    "note": "[88472.0] vs [88632.0]"
-   },
-   {
-    "index": 4,
-    "verdict": "mismatch",
-    "note": "[88472.0] vs [88632.0]"
-   }
-  ],
-  "notes": {
-   "[88472.0] vs [88632.0]": 6
-  }
+  "examples": [],
+  "notes": {}
  },
  "scale_named_stations/qlever": {
   "counts": {
-   "match": 6,
+   "match": 0,
    "tie": 0,
    "mismatch": 0,
    "method": 0,
-   "no_reference": 0
+   "no_reference": 0,
+   "other_extract": 6
   },
   "examples": [],
   "notes": {}
  },
  "scale_named_stations/tripletrail": {
   "counts": {
-   "match": 6,
+   "match": 0,
    "tie": 0,
    "mismatch": 0,
    "method": 0,
-   "no_reference": 0
+   "no_reference": 6
   },
   "examples": [],
   "notes": {}
