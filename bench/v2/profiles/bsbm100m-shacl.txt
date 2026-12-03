@@ -1,0 +1,9 @@
+# BSBM at about 100M triples (tripletrail-bench#1) and the SHACL suite's S, M and L steps
+# (#30, #34), for one run on a rented 64 GB server: workflow suite=all dataset=bsbm100m-shacl
+# machine=ccx43. BSBM 100M uses 10 timed and 2 warm-up mixes per use case and restarts an engine
+# after a query times out, so Oxigraph's and Jena's BI mixes fit in about 2 hours (#1).
+bsbm 291000 BSBM_RUNS=10 BSBM_WARMUP=2 BSBM_RESTART_AFTER_TIMEOUT=1
+shacl rinf-0076
+shacl rinf-0080
+# GraphDB is left out of all of RINF, as in profiles/shacl.txt.
+shacl rinf-all SHACL_SKIP=graphdb
