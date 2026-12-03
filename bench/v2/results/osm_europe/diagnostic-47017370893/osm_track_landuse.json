@@ -1,0 +1,37 @@
+{
+ "engine": "tripletrail",
+ "qid": "osm_track_landuse",
+ "family": "8 osm",
+ "kind": "scalars",
+ "runs": [
+  {
+   "phase": "cold",
+   "index": 0,
+   "ok": false,
+   "error": "client timeout",
+   "io": {
+    "read_bytes": 73288949760,
+    "rchar": 56988020403,
+    "majflt": 674153,
+    "rss_kb_before": 22393836,
+    "rss_kb_after": 59963368,
+    "anon_kb_before": 5927012,
+    "anon_kb_after": 47858452
+   }
+  }
+ ],
+ "restarted_after": [
+  0
+ ],
+ "status": "failed",
+ "reason": "client timeout",
+ "dataset": "osm_europe",
+ "after_start": {
+  "rchar": 7138725245,
+  "read_bytes": 8933138432,
+  "majflt": 11375,
+  "rss_kb": 11960056,
+  "anon_kb": 46488
+ },
+ "rss_after": "11685 MiB (heap 45 MiB)"
+}
