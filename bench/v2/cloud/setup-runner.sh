@@ -36,6 +36,11 @@ useradd -m -s /bin/bash -G docker gha || true
 # The runner's user reads the journal: run_scale.sh streams kills and service stops into the
 # run log, the only record left once the server is deleted.
 usermod -aG systemd-journal,adm gha || true
+# A systemd user manager for the runner's user, with no login session: the SHACL suite runs each
+# engine in a scope of its own (systemd-run --user --scope) to read its cgroup's memory.peak.
+# Best effort: without it the suite falls back to ru_maxrss and says so in its results.
+apt-get install -y -q dbus-user-session || true
+loginctl enable-linger gha || true
 # No userspace OOM killer: systemd-oomd kills whole services (the runner's with it) under
 # memory pressure, which a bench of a store larger than memory is under by design. The
 # kernel's OOM killer still ends a process that runs out of memory, with a line in the log.
