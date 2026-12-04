@@ -10,6 +10,9 @@ engine's own validator (tracker: #30; phase 0 and the engine commands: run_phase
   run_shacl.py inject --dataset D [--engine E ...]
                                            seeded violations (inject.py) in D, validated with the
                                            era-local profile before and after: recall and precision
+  run_shacl.py update --dataset D [--engine E ...]
+                                           the cost of validating a write of 1,000 triples in the
+                                           store engines (updates.py)
   run_shacl.py report                      results/shacl/report.md from every results/shacl/<D>/
 
 Profiles, all made at run time from ERA's ERA-RINF-shapes.ttl (fetch_shapes.sh):
@@ -47,6 +50,7 @@ V2 = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 sys.path.insert(0, V2)
 import inject  # noqa: E402
+import updates  # noqa: E402
 from check_versions import read as read_versions  # noqa: E402
 import run_phase0  # noqa: E402
 
@@ -520,6 +524,32 @@ def run_inject(ds, engines):
     report()
 
 
+def run_update(ds, engines):
+    """The cost of validating a write (updates.py): results/shacl/<D>/update/<profile>/<engine>.json."""
+    run_phase0.need_rdflib()
+    os.environ.update(engine_env())
+    data, shapes = prepare(ds)
+    rinf_lines = sum(1 for _ in open(os.path.join(W, "data", f"{ds}.nt"), "rb"))
+    for engine in engines:
+        if engine not in updates.ENGINES:
+            print(f"--- shacl update: {engine} is not a store engine here, left out", flush=True)
+            continue
+        for profile in updates.PROFILES:
+            res = os.path.join(RESULTS, ds, "update", profile)
+            os.makedirs(res, exist_ok=True)
+            print(f"=== shacl {ds} update {profile} on {engine}", flush=True)
+            rec = updates.run(engine, profile, data, rinf_lines, shapes[profile], os.path.join(W, "shacl", ds))
+            # A full validation after the insert has the data of the suite's run again: same results.
+            f = os.path.join(RESULTS, ds, profile, f"{engine}.json")
+            full = json.load(open(f)) if os.path.exists(f) else {}
+            for st in rec["steps"]:
+                if st["step"] == "validate after insert" and full.get("results_sha256") and st.get("results_sha256"):
+                    st["same_as_full_run"] = st["results_sha256"] == full["results_sha256"]
+            json.dump(rec, open(os.path.join(res, f"{engine}.json"), "w"), indent=1)
+            print(json.dumps(rec), flush=True)
+    report()
+
+
 def failed_on_smaller(ds, triples, profile, engine):
     """Why to skip: the engine timed out or failed on this profile of a smaller dataset."""
     for d in glob.glob(os.path.join(RESULTS, "*", "data.json")):
@@ -591,6 +621,50 @@ def slowest_lines(recs):
         shapes = "; ".join(f"`{re.split(r'[/#]', x['shape'])[-1]}` {x['ms']:,} ms" for x in s["shapes"])
         lines.append(f"- {e}'s slowest shapes{' (before it stopped)' if s['partial'] else ''}: {shapes}.")
     return lines + [""] if lines else []
+
+
+def write_cell(steps, op):
+    """A write's time with its validation: TripleTrail's update plus its full validation after it
+    (both shown), RDF4J's validated transaction; and the results that validation gave."""
+    by = {st["step"]: st for st in steps}
+    w, v = by.get(op), by.get(f"validate after {op}")
+    if not w or w.get("wall_s") is None or w.get("error"):
+        return "", ""
+    if v is None:
+        return fmt(w["wall_s"], 2), f"{w.get('results', 0):,}"
+    if "results" not in v:
+        return "", ""
+    same = " (as the full run)" if v.get("same_as_full_run") else ""
+    return f"{fmt(w['wall_s'] + v['wall_s'], 2)} ({fmt(w['wall_s'], 2)} + {fmt(v['wall_s'], 2)})", f"{v['results']:,}{same}"
+
+
+def update_lines(ds_dir):
+    """The report's table of the cost of validating a write (updates.py)."""
+    recs = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(ds_dir, "update", "*", "*.json")))]
+    if not recs:
+        return []
+    n = recs[0].get("triples", 0)
+    out = ["### validating a write", "",
+           f"{n:,} triples drawn from the data (seed {recs[0].get('seed')}; no blank nodes) are left out of a "
+           "store, then one write inserts them and one deletes them (`suites/shacl/updates.py`). The time is the "
+           "write with its validation: TripleTrail validates the whole dataset again after a write (update + "
+           "validation), RDF4J ShaclSail validates what the transaction changed when it commits, so its results "
+           "are those of the changed nodes only.", "",
+           "| profile | engine | insert (s) | results after insert | delete (s) | results after delete |",
+           "|---|---|---:|---:|---:|---:|"]
+    for profile in PROFILES:
+        for e in ENGINES:
+            r = next((x for x in recs if x["engine"] == e and x["profile"] == profile), None)
+            if not r:
+                continue
+            ins, dele = write_cell(r["steps"], "insert"), write_cell(r["steps"], "delete")
+            # A failed step shows the error, and the steps after it nothing.
+            if r.get("error") and not ins[0]:
+                ins = (r["error"], "")
+            elif r.get("error") and not dele[0]:
+                dele = (r["error"], "")
+            out.append(f"| {profile} | {e} | {ins[0]} | {ins[1]} | {dele[0]} | {dele[1]} |")
+    return out + [""]
 
 
 def report():
@@ -667,6 +741,7 @@ def report():
                 out.append(f"| {e} | {r['recall']:.1%} | {'' if r['precision'] is None else format(r['precision'], '.1%')} | "
                            f"{r['found']:,} of {r['expected']:,} | {r['new_results']:,} | {missed} |")
             out.append("")
+        out += update_lines(ds_dir)
     notes = os.path.join(RESULTS, "notes.md")
     if os.path.exists(notes):
         out += [open(notes).read().strip(), ""]
@@ -684,6 +759,9 @@ def main():
     i = sub.add_parser("inject")
     i.add_argument("--dataset", required=True)
     i.add_argument("--engine", action="append")
+    u = sub.add_parser("update")
+    u.add_argument("--dataset", required=True)
+    u.add_argument("--engine", action="append")
     sub.add_parser("report")
     a = ap.parse_args()
     if a.cmd == "setup":
@@ -692,6 +770,8 @@ def main():
         run(a.dataset, a.engine or ENGINES)
     elif a.cmd == "inject":
         run_inject(a.dataset, a.engine or ENGINES)
+    elif a.cmd == "update":
+        run_update(a.dataset, a.engine or updates.ENGINES)
     else:
         report()
 

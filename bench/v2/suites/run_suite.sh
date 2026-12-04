@@ -89,6 +89,13 @@ for e in $ENGINES; do
         *" $DS "*) "$SHPY" "$HERE/shacl/run_shacl.py" inject --dataset "$DS" --engine "$e" \
           || echo "!!! $SUITE $DS injected violations failed on $e" ;;
       esac
+      # The cost of validating a write (store engines) on the datasets in SHACL_UPDATE.
+      case " ${SHACL_UPDATE-rinf-0076} " in
+        *" $DS "*) case $e in tripletrail|graphdb|rdf4j)
+          "$SHPY" "$HERE/shacl/run_shacl.py" update --dataset "$DS" --engine "$e" \
+            || echo "!!! $SUITE $DS validating a write failed on $e" ;;
+        esac ;;
+      esac
       (exit $rc) ;;
     rinfshapes) python3 "$HERE/rinfshapes/run_rinfshapes.py" run --dataset "$DS" --engine "$e" ;;
   esac || echo "!!! $SUITE $DS failed on $e"

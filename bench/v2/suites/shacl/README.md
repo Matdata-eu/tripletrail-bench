@@ -133,8 +133,27 @@ On the Benchmarks workflow: suite `all`, dataset `shacl` (one server for the thr
   before the end; RDF4J may run plans in parallel, so they can add up to more than the
   validation. The other engines report no time per shape.
 
-Not yet measured (tracker #30): the cost of revalidating after inserting or deleting 1,000
-triples in a store engine.
+- **Validating a write** (`updates.py`, store engines only: TripleTrail, GraphDB, RDF4J):
+  `run_shacl.py update --dataset D` (by `run_suite.sh` on the datasets in `SHACL_UPDATE`, Norway
+  by default) draws 1,000 triples (`UPDATE_TRIPLES`, seed `SHACL_UPDATE_SEED`, 30) from the RINF
+  part of the data, never with a blank node, and starts each engine from the rest, with the `core`
+  and `era-local` shapes (`SHACL_UPDATE_PROFILES`). One write then inserts the sample and one
+  deletes it, each validated:
+  - TripleTrail loads the rest into a store and the shapes into a named graph; each write is a
+    `tripletrail update` (`INSERT DATA`, `DELETE DATA`) followed by `tripletrail validate
+    --location`, which validates the whole dataset again. Its results after the insert must be
+    those of the suite's run on the whole data (`same_as_full_run`).
+  - RDF4J (`Validate update`) and GraphDB (`graphdb_update.sh`, over its REST API) load the rest
+    in a transaction with validation disabled (ShaclSail's `ValidationApproach=Disabled`), then
+    each write is one transaction that ShaclSail validates at its commit: what the transaction
+    changed, so its results are those of the changed nodes only. A refused insert is rolled back
+    and the sample added without validation, so the delete has it to remove.
+
+  `results/shacl/<dataset>/update/<profile>/<engine>.json` holds each step's time and results,
+  and the report a table under the dataset. On Norway, RDF4J 5.3.2 refuses `era-local` for a
+  transaction (`IllegalStateException`: "Illegal use of $PATH" in a SPARQL constraint), and
+  GraphDB 10.8 validated the insert but failed the delete with an HTTP 500. Both are recorded as
+  results. `python3 bench/v2/suites/shacl/test_updates.py` tests the steps.
 
 ## Licences
 
