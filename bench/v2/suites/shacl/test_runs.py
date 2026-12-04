@@ -74,6 +74,19 @@ class Runs(unittest.TestCase):
         self.assertEqual(run_shacl.time_cell({"wall_s": 5.0}, "wall_s"), "5.0")
 
 
+class Agreement(unittest.TestCase):
+    def test_each_engine_is_compared_with_topbraid_pyshacl_and_the_majority(self):
+        recs = {"tripletrail": {"results_sha256": "x"}, "jena": {"results_sha256": "x"},
+                "topbraid": {"results_sha256": "x"}, "pyshacl": {"results_sha256": "y"}, "rdf4j": {"error": "e"}}
+        self.assertEqual(run_shacl.agreement(recs), {
+            "tripletrail": ("yes", "no", "yes"), "jena": ("yes", "no", "yes"),
+            "topbraid": ("", "no", "yes"), "pyshacl": ("no", "", "no")})
+
+    def test_without_pyshacl_its_column_is_empty(self):
+        recs = {"tripletrail": {"results_sha256": "x"}, "topbraid": {"results_sha256": "x"}}
+        self.assertEqual(run_shacl.agreement(recs)["tripletrail"], ("yes", "", "yes"))
+
+
 class Scope(unittest.TestCase):
     def test_the_peak_script_writes_the_cgroup_peak_and_keeps_the_exit_code(self):
         with tempfile.TemporaryDirectory() as d:

@@ -26,7 +26,13 @@ Files (plain CSV, no quoted fields):
   shacl.csv              SHACL validation: dataset,profile,engine,status,wall_s,validate_s,peak_mib,results,
                          agrees; status is ok, wrong (its results' hash differs from the majority's, majority.py),
                          timed out, failed or skipped; agrees is yes, no, "no majority" (the engines that
-                         finished differ and none has a majority) or empty (only one finished)
+                         finished differ and none has a majority) or empty (only one finished); kept for
+                         older readers, shacl_validation.csv has its rows and more
+  shacl_validation.csv   SHACL validation (#30): shacl.csv's columns and cold_s, cold_validate_s (the cold run;
+                         wall_s and validate_s are the warm runs' medians), validate_source (engine log, or
+                         time minus a load-only run), peak_source (cgroup memory.peak, container cgroup or
+                         ru_maxrss), violations, warnings, same_as_topbraid and same_as_pyshacl (yes or no:
+                         the sorted result keys hash as that engine's do)
   geographica.csv        Geographica 2: engine,queries,answered,partial,timeout,error,fastest, counted as
                          run_geographica.py's report counts them
   updates.csv            update suite: dataset,engine,op,size,us_per_triple,failed (batches that failed)
@@ -288,11 +294,19 @@ def rinfshapes(res):
 SHACL_PROFILES = ["core", "era-local", "era"]
 
 
-def shacl(res):
-    """SHACL validation suite: one row per dataset, profile and engine (the injected-violations
-    run is the suite's report's business). The time is the whole command's (median of its warm
-    runs), validate_s its time without loading, peak_mib its cgroup's peak where it had one. An engine whose sorted result
-    keys hash differently from the majority's is "wrong" and left out of the dashboard's means."""
+SHACL_VALIDATION = ["dataset", "profile", "engine", "status", "wall_s", "cold_s", "validate_s", "cold_validate_s",
+                    "validate_source", "peak_mib", "peak_source", "results", "violations", "warnings",
+                    "same_as_topbraid", "same_as_pyshacl", "agrees"]
+
+
+def shacl_validation(res):
+    """SHACL validation suite: one row per dataset, profile and engine, as SHACL_VALIDATION names
+    the columns (the injected-violations run is the suite's report's business). wall_s and
+    validate_s are the medians of the warm runs (cold_s and cold_validate_s the cold run's);
+    validate_s leaves loading out, as validate_source says; peak_mib is the cgroup's peak where the
+    run had one (peak_source). same_as_topbraid and same_as_pyshacl compare the sorted result keys'
+    hash with that engine's. An engine whose hash differs from the majority's is "wrong" and left
+    out of the dashboard's means."""
     rows = []
     for d in sorted(glob.glob(os.path.join(res, "shacl", "*", ""))):
         ds = os.path.basename(os.path.dirname(d))
@@ -320,10 +334,30 @@ def shacl(res):
                 else:
                     status = "wrong" if e in bad else "ok"
                 peak = r.get("peak_memory_bytes", r.get("peak_rss_bytes"))
-                rows.append([ds, profile, e, status, num(r.get("wall_s")), num(r.get("validate_s")),
-                             num(peak / 2**20, 0) if peak else "", r.get("results", ""),
-                             (("no" if e in bad else "yes") if agreed else "no majority") if e in done and len(done) > 1 else ""])
+                cold = r.get("cold", {}) if r.get("warm_runs") else {}
+                sev = r.get("by_severity", {})
+
+                def same(ref):
+                    return ("yes" if done[e] == done[ref] else "no") if e in done and ref in done and e != ref else ""
+                rows.append({
+                    "dataset": ds, "profile": profile, "engine": e, "status": status,
+                    "wall_s": num(r.get("wall_s")), "cold_s": num(cold.get("wall_s")),
+                    "validate_s": num(r.get("validate_s")), "cold_validate_s": num(cold.get("validate_s")),
+                    "validate_source": r.get("validate_source", "engine log" if r.get("validate_s") is not None else ""),
+                    "peak_mib": num(peak / 2**20, 0) if peak else "",
+                    "peak_source": r.get("peak_source", "ru_maxrss" if peak else ""),
+                    "results": r.get("results", ""), "violations": sev.get("Violation", 0) if "results" in r else "",
+                    "warnings": sev.get("Warning", 0) if "results" in r else "",
+                    "same_as_topbraid": same("topbraid"), "same_as_pyshacl": same("pyshacl"),
+                    "agrees": (("no" if e in bad else "yes") if agreed else "no majority") if e in done and len(done) > 1 else ""})
     return rows
+
+
+def shacl(res):
+    """The rows of shacl.csv: shacl_validation()'s first columns, for dashboards that read the old
+    name (the site reads shacl_validation.csv)."""
+    cols = ["dataset", "profile", "engine", "status", "wall_s", "validate_s", "peak_mib", "results", "agrees"]
+    return [[r[c] for c in cols] for r in shacl_validation(res)]
 
 
 def image_ref(v):
@@ -595,6 +629,8 @@ def main():
           rinfshapes(res))
     write(out, "shacl.csv", ["dataset", "profile", "engine", "status", "wall_s", "validate_s", "peak_mib", "results",
                              "agrees"], shacl(res))
+    write(out, "shacl_validation.csv", SHACL_VALIDATION,
+          [[r[c] for c in SHACL_VALIDATION] for r in shacl_validation(res)])
     write(out, "geographica.csv", ["engine", "queries", "answered", "partial", "timeout", "error", "fastest"],
           geographica(res))
     write(out, "updates.csv", ["dataset", "engine", "op", "size", "us_per_triple", "failed"], updates(res))

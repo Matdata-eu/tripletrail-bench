@@ -84,8 +84,8 @@ On the Benchmarks workflow: suite `all`, dataset `shacl` (one server for the thr
   server's `setup-runner.sh` enables one), it is the largest process's `ru_maxrss`, and
   `peak_source` says so. `SHACL_CGROUP=0` forces `ru_maxrss`.
   `python3 bench/v2/suites/shacl/test_runs.py` tests the timing.
-- **Agreement**: the result keys of each engine are compared with TopBraid's and with the
-  majority's (the hash most engines share). An engine can give several results with one key
+- **Agreement**: the result keys of each engine are compared with TopBraid's, with pySHACL's and
+  with the majority's (the hash most engines share). An engine can give several results with one key
   (another value or message for the same focus node and path); the report then shows the distinct
   keys beside the results. TripleTrail gives identical results once (tripletrail#91, as pySHACL
   does), while Jena and TopBraid give one per solution of a SPARQL constraint: on Germany
@@ -119,7 +119,8 @@ On the Benchmarks workflow: suite `all`, dataset `shacl` (one server for the thr
 - **Errors**: a failed engine's error is the class of its first exception (or our script's own
   message), never the exception's message, which can quote RINF values.
 - **Output**: `results/shacl/<dataset>/<profile>/<engine>.json`, `results/shacl/<dataset>/data.json`
-  and `results/shacl/report.md`. Reports are counted and deleted in the work directory.
+  and `results/shacl/report.md`; `dashboard.py` writes one row per dataset, profile and engine
+  into `shacl_validation.csv` (and the older `shacl.csv`, which the site still reads). Reports are counted and deleted in the work directory.
 
 Not yet measured (tracker #30): the ten slowest shapes per engine, and the cost of revalidating
 after inserting or deleting 1,000 triples in a store engine.

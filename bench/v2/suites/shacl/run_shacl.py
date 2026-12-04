@@ -502,14 +502,18 @@ def failed_on_smaller(ds, triples, profile, engine):
 
 
 def agreement(recs):
-    """Per engine: same keys as TopBraid's, and as the majority's (most engines with one hash)."""
+    """Per engine: same keys as TopBraid's, as pySHACL's and as the majority's (most engines with
+    one hash): "yes", "no", or "" when there is nothing to compare with."""
     hashes = {e: r.get("results_sha256") for e, r in recs.items() if r.get("results_sha256")}
     counts = {}
     for h in hashes.values():
         counts[h] = counts.get(h, 0) + 1
     major = max(counts, key=counts.get) if counts and max(counts.values()) > 1 else None
-    tq = hashes.get("topbraid")
-    return {e: ("yes" if tq and h == tq else "no" if tq else "", "yes" if major and h == major else "no" if major else "")
+
+    def same(e, ref):
+        return "" if not ref or e == ref.get("engine") else "yes" if hashes[e] == ref["hash"] else "no"
+    refs = [{"engine": r, "hash": hashes[r]} if r in hashes else None for r in ("topbraid", "pyshacl")]
+    return {e: (same(e, refs[0]), same(e, refs[1]), "yes" if major and h == major else "no" if major else "")
             for e, h in hashes.items()}
 
 
@@ -551,7 +555,7 @@ def report():
            "engine's cgroup `memory.peak` (GraphDB: its container's) where the run could make one, else the "
            "largest process's resident memory (`peak_source` in the JSON). Same "
            "results compares the sorted result keys (focus node, path, constraint component, severity) with "
-           "TopBraid's and with the majority's; results shows the distinct keys too when an engine gives "
+           "TopBraid's, pySHACL's and the majority's; results shows the distinct keys too when an engine gives "
            "several results with one key.", ""]
     for d in sorted(glob.glob(os.path.join(RESULTS, "*", "data.json"))):
         ds_dir = os.path.dirname(d)
@@ -565,23 +569,23 @@ def report():
                 continue
             agree = agreement(recs)
             out += [f"### {profile}", "",
-                    "| engine | time (s) | validation (s) | peak memory (MB) | results | violations | warnings | same as TopBraid | same as majority |",
-                    "|---|---:|---:|---:|---:|---:|---:|---|---|"]
+                    "| engine | time (s) | validation (s) | peak memory (MB) | results | violations | warnings | same as TopBraid | same as pySHACL | same as majority |",
+                    "|---|---:|---:|---:|---:|---:|---:|---|---|---|"]
             for e in ENGINES:
                 r = recs.get(e)
                 if not r:
                     continue
                 if "skipped" in r:
-                    out.append(f"| {e} | skipped: {r['skipped']} | | | | | | | |")
+                    out.append(f"| {e} | skipped: {r['skipped']} | | | | | | | | |")
                     continue
                 if "results" not in r:
-                    out.append(f"| {e} | {fmt(r['wall_s'])} ({r.get('error', '')}) | | {peak_mb(r)} | | | | | |")
+                    out.append(f"| {e} | {fmt(r['wall_s'])} ({r.get('error', '')}) | | {peak_mb(r)} | | | | | | |")
                     continue
                 sev = r.get("by_severity", {})
-                a = agree.get(e, ("", ""))
+                a = agree.get(e, ("", "", ""))
                 out.append(f"| {e} | {time_cell(r, 'wall_s')} | {time_cell(r, 'validate_s')} | "
                            f"{peak_mb(r)} | {results_cell(r)} | {sev.get('Violation', 0):,} | "
-                           f"{sev.get('Warning', 0):,} | {a[0]} | {a[1]} |")
+                           f"{sev.get('Warning', 0):,} | {a[0]} | {a[1]} | {a[2]} |")
             out.append("")
             diff = os.path.join(ds_dir, profile, "differences.json")
             if os.path.exists(diff):
