@@ -1,0 +1,255 @@
+{
+ "engine": "qlever",
+ "dataset": "bsbm-291000",
+ "products": 291000,
+ "triples": 96975907,
+ "runs": 10,
+ "warmup": 2,
+ "clients": 1,
+ "timeout_ms": 60000,
+ "restart_after_timeout": true,
+ "usecases": {
+  "explore": {
+   "querymixruns": 10.0,
+   "qmph": 4083.34,
+   "cqet": 0.86445,
+   "cqetg": 0.86351,
+   "totalruntime": 8.645,
+   "minquerymixruntime": 0.7961,
+   "maxquerymixruntime": 0.9289,
+   "queries": {
+    "1": {
+     "executecount": 10.0,
+     "aqet": 0.017503,
+     "aqetg": 0.017224,
+     "qps": 56.02,
+     "minqet": 0.01253558,
+     "maxqet": 0.02357654,
+     "avgresults": 8.5,
+     "timeoutcount": 0.0
+    },
+    "2": {
+     "executecount": 60.0,
+     "aqet": 0.01097,
+     "aqetg": 0.010515,
+     "qps": 89.38,
+     "minqet": 0.00461706,
+     "maxqet": 0.01428106,
+     "avgresults": 17.37,
+     "timeoutcount": 0.0
+    },
+    "3": {
+     "executecount": 10.0,
+     "aqet": 0.028612,
+     "aqetg": 0.027793,
+     "qps": 34.27,
+     "minqet": 0.01978755,
+     "maxqet": 0.04205023,
+     "avgresults": 4.3,
+     "timeoutcount": 0.0
+    },
+    "4": {
+     "executecount": 10.0,
+     "aqet": 0.057047,
+     "aqetg": 0.056848,
+     "qps": 17.19,
+     "minqet": 0.04921958,
+     "maxqet": 0.06647284,
+     "avgresults": 7.4,
+     "timeoutcount": 0.0
+    },
+    "5": {
+     "executecount": 20.0,
+     "aqet": 0.024199,
+     "aqetg": 0.02356,
+     "qps": 40.52,
+     "minqet": 0.01057773,
+     "maxqet": 0.03558957,
+     "avgresults": 4.75,
+     "timeoutcount": 0.0
+    },
+    "6": {
+     "executecount": 0.0,
+     "aqet": 0.0,
+     "aqetg": null,
+     "qps": null,
+     "minqet": null,
+     "maxqet": null,
+     "avgresults": null,
+     "timeoutcount": null
+    },
+    "7": {
+     "executecount": 40.0,
+     "aqet": 0.075358,
+     "aqetg": 0.074249,
+     "qps": 13.01,
+     "minqet": 0.04970156,
+     "maxqet": 0.12708648,
+     "avgresults": 10.58,
+     "timeoutcount": 0.0
+    },
+    "8": {
+     "executecount": 20.0,
+     "aqet": 0.039339,
+     "aqetg": 0.038689,
+     "qps": 24.92,
+     "minqet": 0.02211282,
+     "maxqet": 0.04872921,
+     "avgresults": 5.6,
+     "timeoutcount": 0.0
+    },
+    "9": {
+     "executecount": 0.0,
+     "aqet": 0.0,
+     "aqetg": NaN,
+     "qps": Infinity,
+     "minqet": 1.7976931348623157e+308,
+     "maxqet": 0.0,
+     "avgresults": 0.0,
+     "timeoutcount": 0.0
+    },
+    "10": {
+     "executecount": 20.0,
+     "aqet": 0.130975,
+     "aqetg": 0.130659,
+     "qps": 7.49,
+     "minqet": 0.11612456,
+     "maxqet": 0.14762563,
+     "avgresults": 1.75,
+     "timeoutcount": 0.0
+    },
+    "11": {
+     "executecount": 10.0,
+     "aqet": 0.005013,
+     "aqetg": 0.004999,
+     "qps": 195.61,
+     "minqet": 0.00449172,
+     "maxqet": 0.00583806,
+     "avgresults": 10.0,
+     "timeoutcount": 0.0
+    },
+    "12": {
+     "executecount": 0.0,
+     "aqet": 0.0,
+     "aqetg": NaN,
+     "qps": Infinity,
+     "minqet": 1.7976931348623157e+308,
+     "maxqet": 0.0,
+     "avgresults": 0.0,
+     "timeoutcount": 0.0
+    }
+   },
+   "status": "ok",
+   "note": "explore: Q9 (DESCRIBE) and Q12 (CONSTRUCT) skipped: the test driver asks for RDF/XML, which QLever does not serve",
+   "skipped": "9 12",
+   "restarts": [],
+   "not_sent": 0
+  },
+  "bi": {
+   "querymixruns": 10.0,
+   "qmph": 601.43,
+   "cqet": 5.97283,
+   "cqetg": 5.78134,
+   "totalruntime": 59.728,
+   "minquerymixruntime": 3.5429,
+   "maxquerymixruntime": 7.946,
+   "queries": {
+    "1": {
+     "executecount": 10.0,
+     "aqet": 0.035034,
+     "aqetg": 0.021495,
+     "qps": 28.48,
+     "minqet": 0.00653429,
+     "maxqet": 0.09866408,
+     "avgresults": 10.0,
+     "timeoutcount": 0.0
+    },
+    "2": {
+     "executecount": 20.0,
+     "aqet": 2.449954,
+     "aqetg": 1.066695,
+     "qps": 0.41,
+     "minqet": 0.0042851,
+     "maxqet": 4.05893422,
+     "avgresults": 8.5,
+     "timeoutcount": 0.0
+    },
+    "3": {
+     "executecount": 10.0,
+     "aqet": 0.246704,
+     "aqetg": 0.184266,
+     "qps": 4.04,
+     "minqet": 0.06588534,
+     "maxqet": 0.50646359,
+     "avgresults": 10.0,
+     "timeoutcount": 0.0
+    },
+    "4": {
+     "executecount": 10.0,
+     "aqet": 0.138001,
+     "aqetg": 0.010435,
+     "qps": 7.23,
+     "minqet": 0.00461862,
+     "maxqet": 1.32276224,
+     "avgresults": 1.0,
+     "timeoutcount": 0.0
+    },
+    "5": {
+     "executecount": 30.0,
+     "aqet": 0.018061,
+     "aqetg": 0.009399,
+     "qps": 55.25,
+     "minqet": 0.00469357,
+     "maxqet": 0.08534521,
+     "avgresults": 4.7,
+     "timeoutcount": 0.0
+    },
+    "6": {
+     "executecount": 40.0,
+     "aqet": 0.098871,
+     "aqetg": 0.088915,
+     "qps": 10.09,
+     "minqet": 0.01043962,
+     "maxqet": 0.12282686,
+     "avgresults": 36.13,
+     "timeoutcount": 0.0
+    },
+    "7": {
+     "executecount": 20.0,
+     "aqet": 0.073222,
+     "aqetg": 0.060468,
+     "qps": 13.63,
+     "minqet": 0.02634444,
+     "maxqet": 0.19243749,
+     "avgresults": 2.05,
+     "timeoutcount": 0.0
+    },
+    "8": {
+     "executecount": 10.0,
+     "aqet": 0.057075,
+     "aqetg": 0.022954,
+     "qps": 17.48,
+     "minqet": 0.00680707,
+     "maxqet": 0.169697,
+     "avgresults": 4.0,
+     "timeoutcount": 0.0
+    }
+   },
+   "status": "ok",
+   "skipped": "",
+   "restarts": [],
+   "not_sent": 0
+  },
+  "update": {
+   "status": "n/a",
+   "reason": "updates need QLever's access token, which the BSBM test driver cannot send"
+  }
+ },
+ "load": {
+  "engine": "qlever",
+  "dataset": "bsbm-291000",
+  "load_s": 104.123,
+  "start_s": 1.261,
+  "disk_bytes": 3782141588
+ }
+}

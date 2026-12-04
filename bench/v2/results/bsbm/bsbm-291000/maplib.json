@@ -1,0 +1,409 @@
+{
+ "engine": "maplib",
+ "dataset": "bsbm-291000",
+ "products": 291000,
+ "triples": 96975907,
+ "runs": 10,
+ "warmup": 2,
+ "clients": 1,
+ "timeout_ms": 60000,
+ "restart_after_timeout": true,
+ "usecases": {
+  "explore": {
+   "querymixruns": 10.0,
+   "qmph": 7542.5,
+   "cqet": 0.46322,
+   "cqetg": 0.46135,
+   "totalruntime": 4.632,
+   "minquerymixruntime": 0.3912,
+   "maxquerymixruntime": 0.5087,
+   "queries": {
+    "1": {
+     "executecount": 10.0,
+     "aqet": 0.016157,
+     "aqetg": 0.015567,
+     "qps": 60.07,
+     "minqet": 0.00979945,
+     "maxqet": 0.02056815,
+     "avgresults": 8.5,
+     "timeoutcount": 0.0
+    },
+    "2": {
+     "executecount": 60.0,
+     "aqet": 0.007319,
+     "aqetg": 0.00713,
+     "qps": 132.61,
+     "minqet": 0.00367392,
+     "maxqet": 0.01015007,
+     "avgresults": 17.37,
+     "timeoutcount": 0.0
+    },
+    "3": {
+     "executecount": 10.0,
+     "aqet": 0.016768,
+     "aqetg": 0.016194,
+     "qps": 57.88,
+     "minqet": 0.0104925,
+     "maxqet": 0.02327251,
+     "avgresults": 4.3,
+     "timeoutcount": 0.0
+    },
+    "4": {
+     "executecount": 10.0,
+     "aqet": 0.022745,
+     "aqetg": 0.020653,
+     "qps": 42.67,
+     "minqet": 0.00880119,
+     "maxqet": 0.03610076,
+     "avgresults": 7.4,
+     "timeoutcount": 0.0
+    },
+    "5": {
+     "executecount": 20.0,
+     "aqet": 0.017467,
+     "aqetg": 0.016709,
+     "qps": 55.56,
+     "minqet": 0.00338269,
+     "maxqet": 0.0198832,
+     "avgresults": 4.75,
+     "timeoutcount": 0.0
+    },
+    "6": {
+     "executecount": 0.0,
+     "aqet": 0.0,
+     "aqetg": null,
+     "qps": null,
+     "minqet": null,
+     "maxqet": null,
+     "avgresults": null,
+     "timeoutcount": null
+    },
+    "7": {
+     "executecount": 40.0,
+     "aqet": 0.049721,
+     "aqetg": 0.042994,
+     "qps": 19.52,
+     "minqet": 0.00810349,
+     "maxqet": 0.07935171,
+     "avgresults": 10.58,
+     "timeoutcount": 0.0
+    },
+    "8": {
+     "executecount": 20.0,
+     "aqet": 0.027922,
+     "aqetg": 0.027325,
+     "qps": 34.76,
+     "minqet": 0.01152121,
+     "maxqet": 0.03130026,
+     "avgresults": 5.6,
+     "timeoutcount": 0.0
+    },
+    "9": {
+     "executecount": 0.0,
+     "aqet": 0.0,
+     "aqetg": NaN,
+     "qps": Infinity,
+     "minqet": 1.7976931348623157e+308,
+     "maxqet": 0.0,
+     "avgresults": 0.0,
+     "timeoutcount": 0.0
+    },
+    "10": {
+     "executecount": 20.0,
+     "aqet": 0.032645,
+     "aqetg": 0.030948,
+     "qps": 29.73,
+     "minqet": 0.00490561,
+     "maxqet": 0.03554866,
+     "avgresults": 1.75,
+     "timeoutcount": 0.0
+    },
+    "11": {
+     "executecount": 10.0,
+     "aqet": 0.008689,
+     "aqetg": 0.008687,
+     "qps": 111.69,
+     "minqet": 0.00828417,
+     "maxqet": 0.0090953,
+     "avgresults": 10.0,
+     "timeoutcount": 0.0
+    },
+    "12": {
+     "executecount": 0.0,
+     "aqet": 0.0,
+     "aqetg": NaN,
+     "qps": Infinity,
+     "minqet": 1.7976931348623157e+308,
+     "maxqet": 0.0,
+     "avgresults": 0.0,
+     "timeoutcount": 0.0
+    }
+   },
+   "status": "ok",
+   "note": "explore: Q9 (DESCRIBE) and Q12 (CONSTRUCT) skipped: the test driver asks for RDF/XML, which the maplib endpoint does not serve",
+   "skipped": "9 12",
+   "restarts": [],
+   "not_sent": 0
+  },
+  "bi": {
+   "querymixruns": 10.0,
+   "qmph": 8641.89,
+   "cqet": 0.4004,
+   "cqetg": 0.39799,
+   "totalruntime": 4.004,
+   "minquerymixruntime": 0.3319,
+   "maxquerymixruntime": 0.4559,
+   "queries": {
+    "1": {
+     "executecount": 10.0,
+     "aqet": 0.032769,
+     "aqetg": 0.032367,
+     "qps": 29.33,
+     "minqet": 0.02616655,
+     "maxqet": 0.03967271,
+     "avgresults": 10.0,
+     "timeoutcount": 0.0
+    },
+    "2": {
+     "executecount": 20.0,
+     "aqet": 0.018123,
+     "aqetg": 0.01695,
+     "qps": 53.04,
+     "minqet": 0.00626741,
+     "maxqet": 0.02368132,
+     "avgresults": 8.5,
+     "timeoutcount": 0.0
+    },
+    "3": {
+     "executecount": 10.0,
+     "aqet": 0.072169,
+     "aqetg": 0.072103,
+     "qps": 13.32,
+     "minqet": 0.06785144,
+     "maxqet": 0.07779469,
+     "avgresults": 10.0,
+     "timeoutcount": 0.0
+    },
+    "4": {
+     "executecount": 10.0,
+     "aqet": 0.013069,
+     "aqetg": 0.007379,
+     "qps": 73.54,
+     "minqet": 0.00474318,
+     "maxqet": 0.07935627,
+     "avgresults": 1.0,
+     "timeoutcount": 0.0
+    },
+    "5": {
+     "executecount": 30.0,
+     "aqet": 0.010723,
+     "aqetg": 0.007428,
+     "qps": 89.64,
+     "minqet": 0.00400193,
+     "maxqet": 0.03935664,
+     "avgresults": 4.7,
+     "timeoutcount": 0.0
+    },
+    "6": {
+     "executecount": 40.0,
+     "aqet": 0.043676,
+     "aqetg": 0.042049,
+     "qps": 22.01,
+     "minqet": 0.01355222,
+     "maxqet": 0.05123145,
+     "avgresults": 36.13,
+     "timeoutcount": 0.0
+    },
+    "7": {
+     "executecount": 20.0,
+     "aqet": 0.007683,
+     "aqetg": 0.00515,
+     "qps": 125.1,
+     "minqet": 0.00267894,
+     "maxqet": 0.02468622,
+     "avgresults": 2.05,
+     "timeoutcount": 0.0
+    },
+    "8": {
+     "executecount": 10.0,
+     "aqet": 0.02391,
+     "aqetg": 0.013015,
+     "qps": 40.2,
+     "minqet": 0.00455389,
+     "maxqet": 0.05389463,
+     "avgresults": 4.0,
+     "timeoutcount": 0.0
+    }
+   },
+   "status": "ok",
+   "skipped": "",
+   "restarts": [],
+   "not_sent": 0
+  },
+  "update": {
+   "querymixruns": 10.0,
+   "qmph": 2628.98,
+   "cqet": 1.34915,
+   "cqetg": 1.34612,
+   "totalruntime": 13.491,
+   "minquerymixruntime": 1.2402,
+   "maxquerymixruntime": 1.5237,
+   "queries": {
+    "1": {
+     "executecount": 20.0,
+     "aqet": 0.007941,
+     "aqetg": 0.007901,
+     "qps": 124.07,
+     "minqet": 0.00621303,
+     "maxqet": 0.00936055,
+     "avgresults": 0.0,
+     "timeoutcount": 0.0
+    },
+    "2": {
+     "executecount": 30.0,
+     "aqet": 0.091076,
+     "aqetg": 0.073655,
+     "qps": 10.82,
+     "minqet": 0.02180918,
+     "maxqet": 0.3572661,
+     "avgresults": 0.0,
+     "timeoutcount": 0.0
+    },
+    "3": {
+     "executecount": 10.0,
+     "aqet": 0.533203,
+     "aqetg": 0.532892,
+     "qps": 1.85,
+     "minqet": 0.49960547,
+     "maxqet": 0.55598183,
+     "avgresults": 7.8,
+     "timeoutcount": 0.0
+    },
+    "4": {
+     "executecount": 60.0,
+     "aqet": 0.007175,
+     "aqetg": 0.007005,
+     "qps": 137.32,
+     "minqet": 0.0038668,
+     "maxqet": 0.00992688,
+     "avgresults": 16.43,
+     "timeoutcount": 0.0
+    },
+    "5": {
+     "executecount": 10.0,
+     "aqet": 0.013033,
+     "aqetg": 0.013019,
+     "qps": 75.6,
+     "minqet": 0.0123233,
+     "maxqet": 0.01449753,
+     "avgresults": 6.3,
+     "timeoutcount": 0.0
+    },
+    "6": {
+     "executecount": 10.0,
+     "aqet": 0.017317,
+     "aqetg": 0.0173,
+     "qps": 56.9,
+     "minqet": 0.01634419,
+     "maxqet": 0.01869326,
+     "avgresults": 10.0,
+     "timeoutcount": 0.0
+    },
+    "7": {
+     "executecount": 20.0,
+     "aqet": 0.017997,
+     "aqetg": 0.01795,
+     "qps": 54.74,
+     "minqet": 0.01614254,
+     "maxqet": 0.02232928,
+     "avgresults": 5.0,
+     "timeoutcount": 0.0
+    },
+    "8": {
+     "executecount": 0.0,
+     "aqet": 0.0,
+     "aqetg": null,
+     "qps": null,
+     "minqet": null,
+     "maxqet": null,
+     "avgresults": null,
+     "timeoutcount": null
+    },
+    "9": {
+     "executecount": 40.0,
+     "aqet": 0.067229,
+     "aqetg": 0.055935,
+     "qps": 14.66,
+     "minqet": 0.01252809,
+     "maxqet": 0.13445152,
+     "avgresults": 9.88,
+     "timeoutcount": 0.0
+    },
+    "10": {
+     "executecount": 20.0,
+     "aqet": 0.034691,
+     "aqetg": 0.03342,
+     "qps": 28.4,
+     "minqet": 0.01136428,
+     "maxqet": 0.0450106,
+     "avgresults": 5.25,
+     "timeoutcount": 0.0
+    },
+    "11": {
+     "executecount": 0.0,
+     "aqet": 0.0,
+     "aqetg": NaN,
+     "qps": Infinity,
+     "minqet": 1.7976931348623157e+308,
+     "maxqet": 0.0,
+     "avgresults": 0.0,
+     "timeoutcount": 0.0
+    },
+    "12": {
+     "executecount": 20.0,
+     "aqet": 0.035178,
+     "aqetg": 0.029197,
+     "qps": 28.01,
+     "minqet": 0.00474664,
+     "maxqet": 0.04689483,
+     "avgresults": 1.8,
+     "timeoutcount": 0.0
+    },
+    "13": {
+     "executecount": 10.0,
+     "aqet": 0.008789,
+     "aqetg": 0.008423,
+     "qps": 112.1,
+     "minqet": 0.00310994,
+     "maxqet": 0.01012607,
+     "avgresults": 9.0,
+     "timeoutcount": 0.0
+    },
+    "14": {
+     "executecount": 0.0,
+     "aqet": 0.0,
+     "aqetg": NaN,
+     "qps": Infinity,
+     "minqet": 1.7976931348623157e+308,
+     "maxqet": 0.0,
+     "avgresults": 0.0,
+     "timeoutcount": 0.0
+    }
+   },
+   "status": "ok",
+   "note": "explore-and-update: Q9 (DESCRIBE) and Q12 (CONSTRUCT) skipped: the test driver asks for RDF/XML, which the maplib endpoint does not serve",
+   "skipped": "9 12",
+   "restarts": [],
+   "not_sent": 0
+  }
+ },
+ "load": {
+  "engine": "maplib",
+  "dataset": "bsbm-291000",
+  "load_s": 75.419,
+  "start_s": 0.725,
+  "disk_bytes": 0,
+  "load_peak_rss_bytes": 37688029184,
+  "in_memory": true
+ }
+}

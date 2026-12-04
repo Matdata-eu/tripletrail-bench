@@ -1,0 +1,406 @@
+{
+ "engine": "graphdb",
+ "dataset": "bsbm-291000",
+ "products": 291000,
+ "triples": 96975907,
+ "runs": 10,
+ "warmup": 2,
+ "clients": 1,
+ "timeout_ms": 60000,
+ "restart_after_timeout": true,
+ "usecases": {
+  "explore": {
+   "querymixruns": 10.0,
+   "qmph": 11056.77,
+   "cqet": 0.30877,
+   "cqetg": 0.30245,
+   "totalruntime": 3.088,
+   "minquerymixruntime": 0.2286,
+   "maxquerymixruntime": 0.4198,
+   "queries": {
+    "1": {
+     "executecount": 10.0,
+     "aqet": 0.006586,
+     "aqetg": 0.006261,
+     "qps": 143.99,
+     "minqet": 0.00379752,
+     "maxqet": 0.0098012,
+     "avgresults": 8.5,
+     "timeoutcount": 0.0
+    },
+    "2": {
+     "executecount": 60.0,
+     "aqet": 0.005913,
+     "aqetg": 0.00569,
+     "qps": 160.39,
+     "minqet": 0.00331228,
+     "maxqet": 0.01139157,
+     "avgresults": 17.37,
+     "timeoutcount": 0.0
+    },
+    "3": {
+     "executecount": 10.0,
+     "aqet": 0.00753,
+     "aqetg": 0.007192,
+     "qps": 125.94,
+     "minqet": 0.00385007,
+     "maxqet": 0.01092547,
+     "avgresults": 4.3,
+     "timeoutcount": 0.0
+    },
+    "4": {
+     "executecount": 10.0,
+     "aqet": 0.008347,
+     "aqetg": 0.008211,
+     "qps": 113.61,
+     "minqet": 0.00645167,
+     "maxqet": 0.01125772,
+     "avgresults": 7.4,
+     "timeoutcount": 0.0
+    },
+    "5": {
+     "executecount": 20.0,
+     "aqet": 0.084941,
+     "aqetg": 0.069426,
+     "qps": 11.16,
+     "minqet": 0.0039764,
+     "maxqet": 0.19398383,
+     "avgresults": 4.75,
+     "timeoutcount": 0.0
+    },
+    "6": {
+     "executecount": 0.0,
+     "aqet": 0.0,
+     "aqetg": null,
+     "qps": null,
+     "minqet": null,
+     "maxqet": null,
+     "avgresults": null,
+     "timeoutcount": null
+    },
+    "7": {
+     "executecount": 40.0,
+     "aqet": 0.007935,
+     "aqetg": 0.007722,
+     "qps": 119.52,
+     "minqet": 0.00421587,
+     "maxqet": 0.01210419,
+     "avgresults": 10.58,
+     "timeoutcount": 0.0
+    },
+    "8": {
+     "executecount": 20.0,
+     "aqet": 0.00597,
+     "aqetg": 0.005834,
+     "qps": 158.84,
+     "minqet": 0.00374538,
+     "maxqet": 0.00869955,
+     "avgresults": 5.6,
+     "timeoutcount": 0.0
+    },
+    "9": {
+     "executecount": 40.0,
+     "aqet": 0.00419,
+     "aqetg": 0.004078,
+     "qps": 226.36,
+     "minqet": 0.00277491,
+     "maxqet": 0.0071455,
+     "avgresults": 6654.95,
+     "timeoutcount": 0.0
+    },
+    "10": {
+     "executecount": 20.0,
+     "aqet": 0.005776,
+     "aqetg": 0.005601,
+     "qps": 164.19,
+     "minqet": 0.00379289,
+     "maxqet": 0.00845237,
+     "avgresults": 1.75,
+     "timeoutcount": 0.0
+    },
+    "11": {
+     "executecount": 10.0,
+     "aqet": 0.00439,
+     "aqetg": 0.004362,
+     "qps": 216.05,
+     "minqet": 0.00365817,
+     "maxqet": 0.00519882,
+     "avgresults": 10.0,
+     "timeoutcount": 0.0
+    },
+    "12": {
+     "executecount": 10.0,
+     "aqet": 0.004572,
+     "aqetg": 0.004477,
+     "qps": 207.42,
+     "minqet": 0.0036303,
+     "maxqet": 0.00729523,
+     "avgresults": 1669.7,
+     "timeoutcount": 0.0
+    }
+   },
+   "status": "ok",
+   "skipped": "",
+   "restarts": [],
+   "not_sent": 0
+  },
+  "bi": {
+   "querymixruns": 10.0,
+   "qmph": 226.16,
+   "cqet": 15.90477,
+   "cqetg": 15.38004,
+   "totalruntime": 159.048,
+   "minquerymixruntime": 8.3113,
+   "maxquerymixruntime": 21.6405,
+   "queries": {
+    "1": {
+     "executecount": 10.0,
+     "aqet": 1.617401,
+     "aqetg": 1.019104,
+     "qps": 0.62,
+     "minqet": 0.29155791,
+     "maxqet": 3.36046804,
+     "avgresults": 10.0,
+     "timeoutcount": 0.0
+    },
+    "2": {
+     "executecount": 20.0,
+     "aqet": 5.821289,
+     "aqetg": 2.296612,
+     "qps": 0.17,
+     "minqet": 0.00548739,
+     "maxqet": 9.44020086,
+     "avgresults": 8.5,
+     "timeoutcount": 0.0
+    },
+    "3": {
+     "executecount": 10.0,
+     "aqet": 2.027986,
+     "aqetg": 1.294192,
+     "qps": 0.49,
+     "minqet": 0.29691393,
+     "maxqet": 4.53009483,
+     "avgresults": 10.0,
+     "timeoutcount": 0.0
+    },
+    "4": {
+     "executecount": 10.0,
+     "aqet": 0.443879,
+     "aqetg": 0.011501,
+     "qps": 2.25,
+     "minqet": 0.0039471,
+     "maxqet": 4.38467532,
+     "avgresults": 1.0,
+     "timeoutcount": 0.0
+    },
+    "5": {
+     "executecount": 30.0,
+     "aqet": 0.013705,
+     "aqetg": 0.007632,
+     "qps": 72.91,
+     "minqet": 0.00349283,
+     "maxqet": 0.08273459,
+     "avgresults": 4.7,
+     "timeoutcount": 0.0
+    },
+    "6": {
+     "executecount": 40.0,
+     "aqet": 0.019884,
+     "aqetg": 0.017679,
+     "qps": 50.25,
+     "minqet": 0.00447179,
+     "maxqet": 0.04972164,
+     "avgresults": 36.13,
+     "timeoutcount": 0.0
+    },
+    "7": {
+     "executecount": 20.0,
+     "aqet": 0.007048,
+     "aqetg": 0.005899,
+     "qps": 141.77,
+     "minqet": 0.0033311,
+     "maxqet": 0.02494723,
+     "avgresults": 2.05,
+     "timeoutcount": 0.0
+    },
+    "8": {
+     "executecount": 10.0,
+     "aqet": 0.038178,
+     "aqetg": 0.013529,
+     "qps": 26.17,
+     "minqet": 0.0033207,
+     "maxqet": 0.14875028,
+     "avgresults": 4.0,
+     "timeoutcount": 0.0
+    }
+   },
+   "status": "ok",
+   "skipped": "",
+   "restarts": [],
+   "not_sent": 0
+  },
+  "update": {
+   "querymixruns": 10.0,
+   "qmph": 7258.96,
+   "cqet": 0.47994,
+   "cqetg": 0.47436,
+   "totalruntime": 4.799,
+   "minquerymixruntime": 0.4029,
+   "maxquerymixruntime": 0.6949,
+   "queries": {
+    "1": {
+     "executecount": 20.0,
+     "aqet": 0.070582,
+     "aqetg": 0.066096,
+     "qps": 13.71,
+     "minqet": 0.04400987,
+     "maxqet": 0.19590163,
+     "avgresults": 0.0,
+     "timeoutcount": 0.0
+    },
+    "2": {
+     "executecount": 30.0,
+     "aqet": 0.02657,
+     "aqetg": 0.026178,
+     "qps": 36.42,
+     "minqet": 0.02183066,
+     "maxqet": 0.04832263,
+     "avgresults": 0.0,
+     "timeoutcount": 0.0
+    },
+    "3": {
+     "executecount": 10.0,
+     "aqet": 0.005885,
+     "aqetg": 0.005785,
+     "qps": 164.44,
+     "minqet": 0.00433977,
+     "maxqet": 0.0085182,
+     "avgresults": 7.8,
+     "timeoutcount": 0.0
+    },
+    "4": {
+     "executecount": 60.0,
+     "aqet": 0.004481,
+     "aqetg": 0.004348,
+     "qps": 215.99,
+     "minqet": 0.00256645,
+     "maxqet": 0.00846182,
+     "avgresults": 16.43,
+     "timeoutcount": 0.0
+    },
+    "5": {
+     "executecount": 10.0,
+     "aqet": 0.005081,
+     "aqetg": 0.005015,
+     "qps": 190.46,
+     "minqet": 0.00389665,
+     "maxqet": 0.00635728,
+     "avgresults": 6.3,
+     "timeoutcount": 0.0
+    },
+    "6": {
+     "executecount": 10.0,
+     "aqet": 0.005808,
+     "aqetg": 0.005723,
+     "qps": 166.62,
+     "minqet": 0.00408823,
+     "maxqet": 0.0071309,
+     "avgresults": 10.0,
+     "timeoutcount": 0.0
+    },
+    "7": {
+     "executecount": 20.0,
+     "aqet": 0.077315,
+     "aqetg": 0.066032,
+     "qps": 12.52,
+     "minqet": 0.01591008,
+     "maxqet": 0.15461049,
+     "avgresults": 5.0,
+     "timeoutcount": 0.0
+    },
+    "8": {
+     "executecount": 0.0,
+     "aqet": 0.0,
+     "aqetg": null,
+     "qps": null,
+     "minqet": null,
+     "maxqet": null,
+     "avgresults": null,
+     "timeoutcount": null
+    },
+    "9": {
+     "executecount": 40.0,
+     "aqet": 0.005675,
+     "aqetg": 0.005605,
+     "qps": 170.54,
+     "minqet": 0.0041074,
+     "maxqet": 0.00738809,
+     "avgresults": 9.88,
+     "timeoutcount": 0.0
+    },
+    "10": {
+     "executecount": 20.0,
+     "aqet": 0.004569,
+     "aqetg": 0.00453,
+     "qps": 211.8,
+     "minqet": 0.0032553,
+     "maxqet": 0.00565702,
+     "avgresults": 5.25,
+     "timeoutcount": 0.0
+    },
+    "11": {
+     "executecount": 40.0,
+     "aqet": 0.003154,
+     "aqetg": 0.003092,
+     "qps": 306.8,
+     "minqet": 0.0021354,
+     "maxqet": 0.00486862,
+     "avgresults": 7069.95,
+     "timeoutcount": 0.0
+    },
+    "12": {
+     "executecount": 20.0,
+     "aqet": 0.004619,
+     "aqetg": 0.004482,
+     "qps": 209.52,
+     "minqet": 0.00283036,
+     "maxqet": 0.00829823,
+     "avgresults": 1.8,
+     "timeoutcount": 0.0
+    },
+    "13": {
+     "executecount": 10.0,
+     "aqet": 0.003539,
+     "aqetg": 0.003484,
+     "qps": 273.45,
+     "minqet": 0.00266006,
+     "maxqet": 0.00508631,
+     "avgresults": 9.0,
+     "timeoutcount": 0.0
+    },
+    "14": {
+     "executecount": 10.0,
+     "aqet": 0.003546,
+     "aqetg": 0.003494,
+     "qps": 272.87,
+     "minqet": 0.00281904,
+     "maxqet": 0.00493675,
+     "avgresults": 1581.1,
+     "timeoutcount": 0.0
+    }
+   },
+   "status": "ok",
+   "skipped": "",
+   "restarts": [],
+   "not_sent": 0
+  }
+ },
+ "load": {
+  "engine": "graphdb",
+  "dataset": "bsbm-291000",
+  "load_s": 585.28,
+  "start_s": 39.261,
+  "spatial_index_s": 0.002,
+  "disk_bytes": 11653760456
+ }
+}

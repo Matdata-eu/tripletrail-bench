@@ -26,6 +26,18 @@
    "extract": ""
   },
   {
+   "suite": "bsbm",
+   "dataset": "291000",
+   "machine": "ccx43",
+   "cpus": "16",
+   "commit": "b8e5d25",
+   "date": "2026-12-03",
+   "engines": "graphdb jena maplib oxigraph qlever tripletrail",
+   "budget": "32G / 16 cores",
+   "run": "47189130399",
+   "extract": ""
+  },
+  {
    "suite": "geographica",
    "dataset": "all",
    "machine": "ccx43",
@@ -114,10 +126,10 @@
    "dataset": "rinf-0076",
    "machine": "ccx43",
    "cpus": "16",
-   "commit": "99d1a36",
+   "commit": "b8e5d25",
    "date": "",
    "engines": "",
-   "budget": "",
+   "budget": "32G / 16 cores",
    "run": "",
    "extract": ""
   },
@@ -126,10 +138,10 @@
    "dataset": "rinf-0080",
    "machine": "ccx43",
    "cpus": "16",
-   "commit": "9f32d6c",
+   "commit": "b8e5d25",
    "date": "",
    "engines": "",
-   "budget": "",
+   "budget": "32G / 16 cores",
    "run": "",
    "extract": ""
   },
@@ -487,6 +499,75 @@
      "oxigraph": {
       "value": 13047.4,
       "speedup": 2.96
+     }
+    }
+   },
+   {
+    "dataset": "bsbm-291000 bi",
+    "metric": "query mixes per hour",
+    "tripletrail": 5741.68,
+    "others": {
+     "graphdb": {
+      "value": 226.16,
+      "speedup": 25.39
+     },
+     "maplib": {
+      "value": 8641.89,
+      "speedup": 0.66
+     },
+     "qlever": {
+      "value": 601.43,
+      "speedup": 9.55
+     }
+    }
+   },
+   {
+    "dataset": "bsbm-291000 explore",
+    "metric": "query mixes per hour",
+    "tripletrail": 13311.95,
+    "others": {
+     "graphdb": {
+      "value": 11056.77,
+      "speedup": 1.2
+     },
+     "jena": {
+      "value": 248.25,
+      "speedup": 53.62
+     },
+     "maplib": {
+      "value": 7542.5,
+      "speedup": 1.76
+     },
+     "oxigraph": {
+      "value": 3523.86,
+      "speedup": 3.78
+     },
+     "qlever": {
+      "value": 4083.34,
+      "speedup": 3.26
+     }
+    }
+   },
+   {
+    "dataset": "bsbm-291000 update",
+    "metric": "query mixes per hour",
+    "tripletrail": 25672.52,
+    "others": {
+     "graphdb": {
+      "value": 7258.96,
+      "speedup": 3.54
+     },
+     "jena": {
+      "value": 216.48,
+      "speedup": 118.59
+     },
+     "maplib": {
+      "value": 2628.98,
+      "speedup": 9.77
+     },
+     "oxigraph": {
+      "value": 3505.59,
+      "speedup": 7.32
      }
     }
    }
@@ -1016,6 +1097,98 @@
        "note": "explore-and-update: Q9 (DESCRIBE) and Q12 (CONSTRUCT) skipped: the test driver asks for RDF/XML; which the maplib endpoint does not serve"
       }
      }
+    },
+    {
+     "key": "bsbm-291000 bi",
+     "cells": {
+      "tripletrail": {
+       "value": 5741.68,
+       "status": "ok"
+      },
+      "oxigraph": {
+       "value": 19.02,
+       "status": "wrong",
+       "note": "the engine was restarted 24 times after a timed-out query; the query after each restart includes the restart's time; wrong result counts on Q2 Q7"
+      },
+      "qlever": {
+       "value": 601.43,
+       "status": "ok"
+      },
+      "jena": {
+       "value": 24.1,
+       "status": "wrong",
+       "note": "the engine was restarted 9 times after a timed-out query; the query after each restart includes the restart's time; wrong result counts on Q1"
+      },
+      "graphdb": {
+       "value": 226.16,
+       "status": "ok"
+      },
+      "maplib": {
+       "value": 8641.89,
+       "status": "ok"
+      }
+     }
+    },
+    {
+     "key": "bsbm-291000 explore",
+     "cells": {
+      "tripletrail": {
+       "value": 13311.95,
+       "status": "ok"
+      },
+      "oxigraph": {
+       "value": 3523.86,
+       "status": "ok"
+      },
+      "qlever": {
+       "value": 4083.34,
+       "status": "ok",
+       "note": "explore: Q9 (DESCRIBE) and Q12 (CONSTRUCT) skipped: the test driver asks for RDF/XML; which QLever does not serve"
+      },
+      "jena": {
+       "value": 248.25,
+       "status": "ok"
+      },
+      "graphdb": {
+       "value": 11056.77,
+       "status": "ok"
+      },
+      "maplib": {
+       "value": 7542.5,
+       "status": "ok",
+       "note": "explore: Q9 (DESCRIBE) and Q12 (CONSTRUCT) skipped: the test driver asks for RDF/XML; which the maplib endpoint does not serve"
+      }
+     }
+    },
+    {
+     "key": "bsbm-291000 update",
+     "cells": {
+      "tripletrail": {
+       "value": 25672.52,
+       "status": "ok"
+      },
+      "oxigraph": {
+       "value": 3505.59,
+       "status": "ok"
+      },
+      "qlever": {
+       "value": null,
+       "status": "n/a"
+      },
+      "jena": {
+       "value": 216.48,
+       "status": "ok"
+      },
+      "graphdb": {
+       "value": 7258.96,
+       "status": "ok"
+      },
+      "maplib": {
+       "value": 2628.98,
+       "status": "ok",
+       "note": "explore-and-update: Q9 (DESCRIBE) and Q12 (CONSTRUCT) skipped: the test driver asks for RDF/XML; which the maplib endpoint does not serve"
+      }
+     }
     }
    ],
    "runs": [
@@ -1035,6 +1208,23 @@
      "datasets": [
       "2785",
       "28480"
+     ]
+    },
+    {
+     "run": "47189130399",
+     "date": "2026-12-03",
+     "machine": "ccx43",
+     "commit": "b8e5d25",
+     "engines": [
+      "graphdb",
+      "jena",
+      "maplib",
+      "oxigraph",
+      "qlever",
+      "tripletrail"
+     ],
+     "datasets": [
+      "291000"
      ]
     }
    ]
