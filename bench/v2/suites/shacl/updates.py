@@ -57,7 +57,8 @@ def step(engine, cmd, out, name, report=None):
     if report and os.path.exists(report):
         os.remove(report)
     r = run_phase0.run(engine, cmd, None, out)
-    rec = {"step": name, "wall_s": r["wall_s"], "exit": r["exit"], "timed_out": r["timed_out"]}
+    rec = {"step": name, "wall_s": r["wall_s"], "exit": r["exit"], "timed_out": r["timed_out"],
+           "peak_memory_bytes": r["peak_memory_bytes"], "peak_source": r["peak_source"]}
     if report and os.path.exists(report) and os.path.getsize(report):
         rec.update({k: v for k, v in run_phase0.count_report(report).items()
                     if k in ("results", "results_sha256", "report_parse_error")})
@@ -97,7 +98,9 @@ def tripletrail(base, sample, shapes, out):
             steps[-1]["error"] = "timed out" if steps[-1]["timed_out"] else f"exit {steps[-1]['exit']}"
             break
     run_phase0.subprocess.run(["rm", "-rf", store], check=False)
-    return {"steps": steps, "validation": "the whole dataset again after each write"}
+    return {"steps": steps, "validation": "the whole dataset again after each write",
+            "peak_memory_bytes": max(st["peak_memory_bytes"] for st in steps),
+            "peak_source": steps[0]["peak_source"]}
 
 
 WRITE = re.compile(r"^(insert|delete) (conforms|does not conform) in ([\d.]+) s(?: with (\d+) results)?", re.M)

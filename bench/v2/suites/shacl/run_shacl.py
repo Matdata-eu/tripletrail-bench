@@ -648,8 +648,9 @@ def update_lines(ds_dir):
            f"{n:,} triples drawn from the data (seed {recs[0].get('seed')}; no blank nodes) are left out of a "
            "store, then one write inserts them and one deletes them (`suites/shacl/updates.py`). The time is the "
            "write with its validation: TripleTrail validates the whole dataset again after a write (update + "
-           "validation), RDF4J ShaclSail validates what the transaction changed when it commits, so its results "
-           "are those of the changed nodes only.", "",
+           "validation), GraphDB and RDF4J (ShaclSail) validate what the transaction changed when it commits, so "
+           "their results are those of the changed nodes only; GraphDB's time includes sending the triples "
+           "over HTTP.", "",
            "| profile | engine | insert (s) | results after insert | delete (s) | results after delete |",
            "|---|---|---:|---:|---:|---:|"]
     for profile in PROFILES:

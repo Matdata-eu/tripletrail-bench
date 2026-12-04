@@ -151,9 +151,8 @@ On the Benchmarks workflow: suite `all`, dataset `shacl` (one server for the thr
 
   `results/shacl/<dataset>/update/<profile>/<engine>.json` holds each step's time and results,
   and the report a table under the dataset. On Norway, RDF4J 5.3.2 refuses `era-local` for a
-  transaction (`IllegalStateException`: "Illegal use of $PATH" in a SPARQL constraint), and
-  GraphDB 10.8 validated the insert but failed the delete with an HTTP 500. Both are recorded as
-  results. `python3 bench/v2/suites/shacl/test_updates.py` tests the steps.
+  transaction (`IllegalStateException`: "Illegal use of $PATH" in a SPARQL constraint), which is
+  recorded as its result. GraphDB's time includes sending the 1,000 triples over HTTP. `python3 bench/v2/suites/shacl/test_updates.py` tests the steps.
 
 ## Licences
 
