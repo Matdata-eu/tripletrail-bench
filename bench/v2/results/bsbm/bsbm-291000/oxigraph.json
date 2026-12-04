@@ -1,0 +1,526 @@
+{
+ "engine": "oxigraph",
+ "dataset": "bsbm-291000",
+ "products": 291000,
+ "triples": 96975907,
+ "runs": 10,
+ "warmup": 2,
+ "clients": 1,
+ "timeout_ms": 60000,
+ "restart_after_timeout": true,
+ "usecases": {
+  "explore": {
+   "querymixruns": 10.0,
+   "qmph": 3523.86,
+   "cqet": 1.009,
+   "cqetg": 0.95311,
+   "totalruntime": 10.09,
+   "minquerymixruntime": 0.514,
+   "maxquerymixruntime": 1.3961,
+   "queries": {
+    "1": {
+     "executecount": 10.0,
+     "aqet": 0.00443,
+     "aqetg": 0.004265,
+     "qps": 222.93,
+     "minqet": 0.00267288,
+     "maxqet": 0.00653911,
+     "avgresults": 8.5,
+     "timeoutcount": 0.0
+    },
+    "2": {
+     "executecount": 60.0,
+     "aqet": 0.00347,
+     "aqetg": 0.003367,
+     "qps": 284.63,
+     "minqet": 0.00190181,
+     "maxqet": 0.00597598,
+     "avgresults": 17.37,
+     "timeoutcount": 0.0
+    },
+    "3": {
+     "executecount": 10.0,
+     "aqet": 0.027778,
+     "aqetg": 0.012749,
+     "qps": 35.56,
+     "minqet": 0.00343462,
+     "maxqet": 0.11559593,
+     "avgresults": 4.3,
+     "timeoutcount": 0.0
+    },
+    "4": {
+     "executecount": 10.0,
+     "aqet": 0.009964,
+     "aqetg": 0.008644,
+     "qps": 99.12,
+     "minqet": 0.00343467,
+     "maxqet": 0.01766401,
+     "avgresults": 7.4,
+     "timeoutcount": 0.0
+    },
+    "5": {
+     "executecount": 20.0,
+     "aqet": 0.452907,
+     "aqetg": 0.323759,
+     "qps": 2.18,
+     "minqet": 0.00225129,
+     "maxqet": 1.16167169,
+     "avgresults": 4.75,
+     "timeoutcount": 0.0
+    },
+    "6": {
+     "executecount": 0.0,
+     "aqet": 0.0,
+     "aqetg": null,
+     "qps": null,
+     "minqet": null,
+     "maxqet": null,
+     "avgresults": null,
+     "timeoutcount": null
+    },
+    "7": {
+     "executecount": 40.0,
+     "aqet": 0.004345,
+     "aqetg": 0.004156,
+     "qps": 227.3,
+     "minqet": 0.00210689,
+     "maxqet": 0.00626776,
+     "avgresults": 10.58,
+     "timeoutcount": 0.0
+    },
+    "8": {
+     "executecount": 20.0,
+     "aqet": 0.003225,
+     "aqetg": 0.003139,
+     "qps": 306.26,
+     "minqet": 0.00185684,
+     "maxqet": 0.00567647,
+     "avgresults": 5.6,
+     "timeoutcount": 0.0
+    },
+    "9": {
+     "executecount": 40.0,
+     "aqet": 0.0017,
+     "aqetg": 0.0016,
+     "qps": 580.89,
+     "minqet": 0.00124787,
+     "maxqet": 0.00756033,
+     "avgresults": 917.48,
+     "timeoutcount": 0.0
+    },
+    "10": {
+     "executecount": 20.0,
+     "aqet": 0.002711,
+     "aqetg": 0.002655,
+     "qps": 364.28,
+     "minqet": 0.00189077,
+     "maxqet": 0.00386679,
+     "avgresults": 1.75,
+     "timeoutcount": 0.0
+    },
+    "11": {
+     "executecount": 10.0,
+     "aqet": 0.002261,
+     "aqetg": 0.002126,
+     "qps": 436.88,
+     "minqet": 0.00146949,
+     "maxqet": 0.00472937,
+     "avgresults": 10.0,
+     "timeoutcount": 0.0
+    },
+    "12": {
+     "executecount": 10.0,
+     "aqet": 0.001879,
+     "aqetg": 0.001855,
+     "qps": 525.51,
+     "minqet": 0.00134217,
+     "maxqet": 0.00235233,
+     "avgresults": 1573.7,
+     "timeoutcount": 0.0
+    }
+   },
+   "status": "ok",
+   "skipped": "",
+   "restarts": [],
+   "not_sent": 0
+  },
+  "bi": {
+   "querymixruns": 10.0,
+   "qmph": 19.02,
+   "cqet": 189.19282,
+   "cqetg": 185.02994,
+   "totalruntime": 1891.928,
+   "minquerymixruntime": 110.6675,
+   "maxquerymixruntime": 253.3212,
+   "queries": {
+    "1": {
+     "executecount": 10.0,
+     "aqet": 12.516897,
+     "aqetg": 9.063014,
+     "qps": 0.08,
+     "minqet": 2.38019623,
+     "maxqet": 19.26970823,
+     "avgresults": 10.0,
+     "timeoutcount": 0.0
+    },
+    "2": {
+     "executecount": 20.0,
+     "aqet": 51.087831,
+     "aqetg": 28.805119,
+     "qps": 0.02,
+     "minqet": 0.2502991,
+     "maxqet": 60.0,
+     "avgresults": 0.0,
+     "timeoutcount": 17.0
+    },
+    "3": {
+     "executecount": 10.0,
+     "aqet": 48.065004,
+     "aqetg": 47.940827,
+     "qps": 0.02,
+     "minqet": 43.52237101,
+     "maxqet": 52.83759058,
+     "avgresults": 10.0,
+     "timeoutcount": 0.0
+    },
+    "4": {
+     "executecount": 10.0,
+     "aqet": 1.747111,
+     "aqetg": 0.946981,
+     "qps": 0.57,
+     "minqet": 0.00415103,
+     "maxqet": 4.72057674,
+     "avgresults": 1.0,
+     "timeoutcount": 0.0
+    },
+    "5": {
+     "executecount": 30.0,
+     "aqet": 0.030449,
+     "aqetg": 0.006713,
+     "qps": 32.82,
+     "minqet": 0.00260341,
+     "maxqet": 0.22260681,
+     "avgresults": 4.7,
+     "timeoutcount": 0.0
+    },
+    "6": {
+     "executecount": 40.0,
+     "aqet": 0.107476,
+     "aqetg": 0.039381,
+     "qps": 9.3,
+     "minqet": 0.00277845,
+     "maxqet": 0.99628081,
+     "avgresults": 36.13,
+     "timeoutcount": 0.0
+    },
+    "7": {
+     "executecount": 20.0,
+     "aqet": 12.002187,
+     "aqetg": 0.019831,
+     "qps": 0.08,
+     "minqet": 0.00167354,
+     "maxqet": 60.0,
+     "avgresults": 0.0,
+     "timeoutcount": 4.0
+    },
+    "8": {
+     "executecount": 10.0,
+     "aqet": 0.162522,
+     "aqetg": 0.023016,
+     "qps": 6.15,
+     "minqet": 0.00225387,
+     "maxqet": 0.88071298,
+     "avgresults": 4.0,
+     "timeoutcount": 0.0
+    }
+   },
+   "status": "ok",
+   "skipped": "",
+   "restarts": [
+    {
+     "time": 1796328475.4986322,
+     "path": "/query?query=++prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E+%0A%0A++SELECT+%3FotherProduct+%3FsameFeatures%0A++%7B%0A++++%3FotherProduct+a+bsbm%3APro",
+     "restart_s": 1.02
+    },
+    {
+     "time": 1796328539.0665383,
+     "path": "/query?query=++prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E%0A++prefix+bsbm-inst%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fi",
+     "restart_s": 0.919
+    },
+    {
+     "time": 1796328652.9880939,
+     "path": "/query?query=++prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E+%0A%0A++SELECT+%3FotherProduct+%3FsameFeatures%0A++%7B%0A++++%3FotherProduct+a+bsbm%3APro",
+     "restart_s": 0.96
+    },
+    {
+     "time": 1796328784.5226002,
+     "path": "/query?query=++prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E+%0A%0A++SELECT+%3FotherProduct+%3FsameFeatures%0A++%7B%0A++++%3FotherProduct+a+bsbm%3APro",
+     "restart_s": 0.954
+    },
+    {
+     "time": 1796328845.436572,
+     "path": "/query?query=++prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E+%0A%0A++SELECT+%3FotherProduct+%3FsameFeatures%0A++%7B%0A++++%3FotherProduct+a+bsbm%3APro",
+     "restart_s": 0.913
+    },
+    {
+     "time": 1796328906.6154923,
+     "path": "/query?query=++prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E%0A++prefix+bsbm-inst%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fi",
+     "restart_s": 0.953
+    },
+    {
+     "time": 1796329025.2363703,
+     "path": "/query?query=++prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E+%0A%0A++SELECT+%3FotherProduct+%3FsameFeatures%0A++%7B%0A++++%3FotherProduct+a+bsbm%3APro",
+     "restart_s": 0.944
+    },
+    {
+     "time": 1796329086.1672268,
+     "path": "/query?query=++prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E+%0A%0A++SELECT+%3FotherProduct+%3FsameFeatures%0A++%7B%0A++++%3FotherProduct+a+bsbm%3APro",
+     "restart_s": 0.93
+    },
+    {
+     "time": 1796329210.1003244,
+     "path": "/query?query=++prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E+%0A%0A++SELECT+%3FotherProduct+%3FsameFeatures%0A++%7B%0A++++%3FotherProduct+a+bsbm%3APro",
+     "restart_s": 0.956
+    },
+    {
+     "time": 1796329271.0250173,
+     "path": "/query?query=++prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E+%0A%0A++SELECT+%3FotherProduct+%3FsameFeatures%0A++%7B%0A++++%3FotherProduct+a+bsbm%3APro",
+     "restart_s": 0.924
+    },
+    {
+     "time": 1796329335.0456297,
+     "path": "/query?query=++prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E%0A++prefix+bsbm-inst%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fi",
+     "restart_s": 0.936
+    },
+    {
+     "time": 1796329442.2059755,
+     "path": "/query?query=++prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E+%0A%0A++SELECT+%3FotherProduct+%3FsameFeatures%0A++%7B%0A++++%3FotherProduct+a+bsbm%3APro",
+     "restart_s": 0.963
+    },
+    {
+     "time": 1796329503.1840553,
+     "path": "/query?query=++prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E+%0A%0A++SELECT+%3FotherProduct+%3FsameFeatures%0A++%7B%0A++++%3FotherProduct+a+bsbm%3APro",
+     "restart_s": 0.977
+    },
+    {
+     "time": 1796329613.8700674,
+     "path": "/query?query=++prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E+%0A%0A++SELECT+%3FotherProduct+%3FsameFeatures%0A++%7B%0A++++%3FotherProduct+a+bsbm%3APro",
+     "restart_s": 0.964
+    },
+    {
+     "time": 1796329739.6859498,
+     "path": "/query?query=++prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E+%0A%0A++SELECT+%3FotherProduct+%3FsameFeatures%0A++%7B%0A++++%3FotherProduct+a+bsbm%3APro",
+     "restart_s": 0.931
+    },
+    {
+     "time": 1796329801.5238492,
+     "path": "/query?query=++prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E%0A++prefix+bsbm-inst%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fi",
+     "restart_s": 0.945
+    },
+    {
+     "time": 1796329934.1279025,
+     "path": "/query?query=++prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E+%0A%0A++SELECT+%3FotherProduct+%3FsameFeatures%0A++%7B%0A++++%3FotherProduct+a+bsbm%3APro",
+     "restart_s": 0.95
+    },
+    {
+     "time": 1796329995.0579734,
+     "path": "/query?query=++prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E+%0A%0A++SELECT+%3FotherProduct+%3FsameFeatures%0A++%7B%0A++++%3FotherProduct+a+bsbm%3APro",
+     "restart_s": 0.929
+    },
+    {
+     "time": 1796330105.222614,
+     "path": "/query?query=++prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E+%0A%0A++SELECT+%3FotherProduct+%3FsameFeatures%0A++%7B%0A++++%3FotherProduct+a+bsbm%3APro",
+     "restart_s": 1.005
+    },
+    {
+     "time": 1796330166.141615,
+     "path": "/query?query=++prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E+%0A%0A++SELECT+%3FotherProduct+%3FsameFeatures%0A++%7B%0A++++%3FotherProduct+a+bsbm%3APro",
+     "restart_s": 0.918
+    },
+    {
+     "time": 1796330292.287154,
+     "path": "/query?query=++prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E+%0A%0A++SELECT+%3FotherProduct+%3FsameFeatures%0A++%7B%0A++++%3FotherProduct+a+bsbm%3APro",
+     "restart_s": 0.959
+    },
+    {
+     "time": 1796330353.2348447,
+     "path": "/query?query=++prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E+%0A%0A++SELECT+%3FotherProduct+%3FsameFeatures%0A++%7B%0A++++%3FotherProduct+a+bsbm%3APro",
+     "restart_s": 0.947
+    },
+    {
+     "time": 1796330484.5863686,
+     "path": "/query?query=++prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E+%0A%0A++SELECT+%3FotherProduct+%3FsameFeatures%0A++%7B%0A++++%3FotherProduct+a+bsbm%3APro",
+     "restart_s": 0.933
+    },
+    {
+     "time": 1796330546.0833411,
+     "path": "/query?query=++prefix+bsbm%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fvocabulary%2F%3E%0A++prefix+bsbm-inst%3A+%3Chttp%3A%2F%2Fwww4.wiwiss.fu-berlin.de%2Fbizer%2Fbsbm%2Fv01%2Fi",
+     "restart_s": 0.917
+    }
+   ],
+   "not_sent": 0
+  },
+  "update": {
+   "querymixruns": 10.0,
+   "qmph": 3505.59,
+   "cqet": 1.009,
+   "cqetg": 0.97476,
+   "totalruntime": 10.09,
+   "minquerymixruntime": 0.6747,
+   "maxquerymixruntime": 1.6232,
+   "queries": {
+    "1": {
+     "executecount": 20.0,
+     "aqet": 0.003116,
+     "aqetg": 0.003038,
+     "qps": 315.3,
+     "minqet": 0.00214114,
+     "maxqet": 0.00476456,
+     "avgresults": 0.0,
+     "timeoutcount": 0.0
+    },
+    "2": {
+     "executecount": 30.0,
+     "aqet": 0.001439,
+     "aqetg": 0.001426,
+     "qps": 682.78,
+     "minqet": 0.00116571,
+     "maxqet": 0.00203813,
+     "avgresults": 0.0,
+     "timeoutcount": 0.0
+    },
+    "3": {
+     "executecount": 10.0,
+     "aqet": 0.014182,
+     "aqetg": 0.00475,
+     "qps": 69.28,
+     "minqet": 0.0023598,
+     "maxqet": 0.11096063,
+     "avgresults": 7.8,
+     "timeoutcount": 0.0
+    },
+    "4": {
+     "executecount": 60.0,
+     "aqet": 0.003229,
+     "aqetg": 0.003141,
+     "qps": 304.26,
+     "minqet": 0.00177776,
+     "maxqet": 0.00491038,
+     "avgresults": 16.43,
+     "timeoutcount": 0.0
+    },
+    "5": {
+     "executecount": 10.0,
+     "aqet": 0.051921,
+     "aqetg": 0.031092,
+     "qps": 18.92,
+     "minqet": 0.00396262,
+     "maxqet": 0.11952785,
+     "avgresults": 6.3,
+     "timeoutcount": 0.0
+    },
+    "6": {
+     "executecount": 10.0,
+     "aqet": 0.032711,
+     "aqetg": 0.012077,
+     "qps": 30.04,
+     "minqet": 0.00319191,
+     "maxqet": 0.14790023,
+     "avgresults": 10.0,
+     "timeoutcount": 0.0
+    },
+    "7": {
+     "executecount": 20.0,
+     "aqet": 0.420922,
+     "aqetg": 0.336459,
+     "qps": 2.33,
+     "minqet": 0.05115307,
+     "maxqet": 0.94830052,
+     "avgresults": 5.0,
+     "timeoutcount": 0.0
+    },
+    "8": {
+     "executecount": 0.0,
+     "aqet": 0.0,
+     "aqetg": null,
+     "qps": null,
+     "minqet": null,
+     "maxqet": null,
+     "avgresults": null,
+     "timeoutcount": null
+    },
+    "9": {
+     "executecount": 40.0,
+     "aqet": 0.004309,
+     "aqetg": 0.004151,
+     "qps": 228.02,
+     "minqet": 0.00208076,
+     "maxqet": 0.00673553,
+     "avgresults": 9.88,
+     "timeoutcount": 0.0
+    },
+    "10": {
+     "executecount": 20.0,
+     "aqet": 0.003026,
+     "aqetg": 0.00294,
+     "qps": 324.65,
+     "minqet": 0.0020222,
+     "maxqet": 0.00471218,
+     "avgresults": 5.25,
+     "timeoutcount": 0.0
+    },
+    "11": {
+     "executecount": 40.0,
+     "aqet": 0.00161,
+     "aqetg": 0.001563,
+     "qps": 610.17,
+     "minqet": 0.00121749,
+     "maxqet": 0.00413445,
+     "avgresults": 938.35,
+     "timeoutcount": 0.0
+    },
+    "12": {
+     "executecount": 20.0,
+     "aqet": 0.002486,
+     "aqetg": 0.002436,
+     "qps": 395.16,
+     "minqet": 0.00166079,
+     "maxqet": 0.00333545,
+     "avgresults": 1.8,
+     "timeoutcount": 0.0
+    },
+    "13": {
+     "executecount": 10.0,
+     "aqet": 0.002021,
+     "aqetg": 0.00201,
+     "qps": 486.08,
+     "minqet": 0.00152584,
+     "maxqet": 0.00229314,
+     "avgresults": 9.0,
+     "timeoutcount": 0.0
+    },
+    "14": {
+     "executecount": 10.0,
+     "aqet": 0.001692,
+     "aqetg": 0.001688,
+     "qps": 580.53,
+     "minqet": 0.00155957,
+     "maxqet": 0.00201348,
+     "avgresults": 1440.6,
+     "timeoutcount": 0.0
+    }
+   },
+   "status": "ok",
+   "skipped": "",
+   "restarts": [],
+   "not_sent": 0
+  }
+ },
+ "load": {
+  "engine": "oxigraph",
+  "dataset": "bsbm-291000",
+  "load_s": 164.749,
+  "start_s": 0.751,
+  "disk_bytes": 11752181196
+ }
+}
