@@ -85,6 +85,28 @@ class Runs(unittest.TestCase):
         self.assertEqual(run_shacl.time_cell({"wall_s": 5.0}, "wall_s"), "5.0")
 
 
+class SlowestShapes(unittest.TestCase):
+    LOG = ("Execution of plan took 50 ms for:\n<http://x/A> a sh:NodeShape .\n"
+           "loaded the shapes in 0.5 s\n"
+           "Execution of plan took 7 ms for:\n<http://x/A> a sh:NodeShape .\n"
+           "Execution of plan took 5 ms for:\n<http://x/A> a sh:NodeShape .\n"
+           "Execution of plan took 9 ms for:\n<http://x/B> a sh:NodeShape .\n"
+           "Execution of plan took 1 ms for:\n[] a sh:NodeShape .\n")
+
+    def test_rdf4j_plan_times_are_summed_per_shape_after_the_shapes_load(self):
+        self.assertEqual(run_shacl.slowest_shapes("rdf4j", self.LOG), [
+            {"shape": "http://x/A", "ms": 12}, {"shape": "http://x/B", "ms": 9}, {"shape": "blank", "ms": 1}])
+        self.assertIsNone(run_shacl.slowest_shapes("jena", self.LOG))
+
+    def test_the_record_keeps_the_median_runs_shapes_once(self):
+        r = Runs().run_one("rdf4j", [3.0, 2.0, 2.0, 2.0], self.LOG)
+        self.assertEqual(r["slowest_shapes"]["shapes"][0], {"shape": "http://x/A", "ms": 12})
+        self.assertFalse(r["slowest_shapes"]["partial"])
+        self.assertFalse(any("slowest_shapes" in x for x in r["runs"]))
+        self.assertEqual(run_shacl.slowest_lines({"rdf4j": r})[0],
+                         "- rdf4j's slowest shapes: `A` 12 ms; `B` 9 ms; `blank` 1 ms.")
+
+
 class Agreement(unittest.TestCase):
     def test_each_engine_is_compared_with_topbraid_pyshacl_and_the_majority(self):
         recs = {"tripletrail": {"results_sha256": "x"}, "jena": {"results_sha256": "x"},

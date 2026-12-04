@@ -127,8 +127,14 @@ On the Benchmarks workflow: suite `all`, dataset `shacl` (one server for the thr
   and `results/shacl/report.md`; `dashboard.py` writes one row per dataset, profile and engine
   into `shacl_validation.csv` (and the older `shacl.csv`, which the site still reads). Reports are counted and deleted in the work directory.
 
-Not yet measured (tracker #30): the ten slowest shapes per engine, and the cost of revalidating
-after inserting or deleting 1,000 triples in a store engine.
+- **Slowest shapes**: only RDF4J reports a time per shape (ShaclSail's performance logging, on
+  in `rdf4j/`). The ten shapes with the longest plan execution, summed over each shape's plans, go
+  into `slowest_shapes` of its JSON and under the profile's table, marked when the run stopped
+  before the end; RDF4J may run plans in parallel, so they can add up to more than the
+  validation. The other engines report no time per shape.
+
+Not yet measured (tracker #30): the cost of revalidating after inserting or deleting 1,000
+triples in a store engine.
 
 ## Licences
 
