@@ -78,8 +78,13 @@ On the Benchmarks workflow: suite `all`, dataset `shacl` (one server for the thr
   and pySHACL it is the time minus that of a load-only run, made once per dataset: the same
   command with a shapes graph that has no shape (start, parsing, an empty validation and an empty
   report). The JSON's `validate_source` says which, and the report marks a subtracted time †.
+  The load-only run comes first, so the full command's cold run is not the first to read the
+  data file for these three. An engine whose load-only run times out is skipped on the
+  dataset's profiles.
 - **Peak memory** is the cgroup v2 `memory.peak` of the engine's own scope (`systemd-run --user
-  --scope`): every process of the engine and the page cache it reads in. GraphDB's is its
+  --scope`): every process of the engine, and the page cache it reads in, which counts only
+  where the engine is the first to read a page (a file already cached is charged to whoever read
+  it first). `peak_source` is the first run's. GraphDB's is its
   container's. Where no scope can be made (cgroup v1, or no systemd user manager; the bench
   server's `setup-runner.sh` enables one), it is the largest process's `ru_maxrss`, and
   `peak_source` says so. `SHACL_CGROUP=0` forces `ru_maxrss`.

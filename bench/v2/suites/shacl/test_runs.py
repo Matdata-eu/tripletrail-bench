@@ -66,6 +66,17 @@ class Runs(unittest.TestCase):
         self.assertEqual(r["validate_source"], "engine log")
         self.assertEqual(run_shacl.time_cell(r, "validate_s"), "1.5 (1.5)")
 
+    def test_a_load_only_run_that_times_out_says_so(self):
+        def timeout(engine, cmd, stdout_to, out):
+            open(os.path.join(out, f"{engine}.log"), "w").close()
+            return {"exit": -9, "timed_out": True, "wall_s": 9.0, "peak_rss_bytes": 1,
+                    "peak_memory_bytes": 1, "peak_source": "ru_maxrss"}
+        with tempfile.TemporaryDirectory() as work, mock.patch.object(run_phase0, "run", timeout), \
+                mock.patch.object(run_phase0, "version", lambda e: "1.0"):
+            self.assertEqual(run_shacl.load_only("pyshacl", "data.nt", work), {"timed_out": True})
+        r = self.run_one("pyshacl", [2.0, 1.0, 1.0, 1.0], load={"timed_out": True})
+        self.assertNotIn("validate_s", r)
+
     def test_load_only_is_for_the_engines_that_log_no_validation_time(self):
         self.assertIsNone(run_shacl.load_only("tripletrail", "data.nt", "work"))
 

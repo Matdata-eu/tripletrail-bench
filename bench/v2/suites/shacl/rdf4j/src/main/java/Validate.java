@@ -21,6 +21,7 @@ import org.eclipse.rdf4j.sail.shacl.ShaclSailValidationException;
  * <pre>java -jar rdf4j-shacl-validate.jar &lt;data.nt or .ttl&gt; &lt;shapes.ttl&gt; &lt;report.ttl&gt;</pre>
  *
  * Exits 0 when the data conforms, 1 when it does not (the report is written), 2 on an error.
+ * Performance logging is on: standard error gets each shape's plan execution time.
  */
 public class Validate {
   static RDFFormat format(String file) {
@@ -31,6 +32,9 @@ public class Validate {
     ShaclSail shacl = new ShaclSail(new MemoryStore());
     shacl.setDashDataShapes(true);
     shacl.setEclipseRdf4jShaclExtensions(true);
+    // Logs each shape's plan execution time ("Execution of plan took N ms for:" and the shape),
+    // which run_shacl.py sums per shape for the ten slowest.
+    shacl.setPerformanceLogging(true);
     SailRepository repo = new SailRepository(shacl);
     long t0 = System.nanoTime();
     try (SailRepositoryConnection c = repo.getConnection()) {
