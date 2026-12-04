@@ -85,28 +85,28 @@ The ERA RINF shapes on RINF data, in three profiles (`suites/shacl/run_shacl.py`
 | rdf4j | skipped: skipped on rinf-0076: timed out on an earlier profile of this dataset | | | | | | | |
 | pyshacl | skipped: failed on rinf-0076 | | | | | | | |
 
-## rinf-all (43,003,520 triples with the ontology and code lists)
+## rinf-all (43,032,750 triples with the ontology and code lists)
 
 ### core
 
 | engine | time (s) | validation (s) | peak memory (MB) | results | violations | warnings | same as TopBraid | same as majority |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| tripletrail | 125.0 | 102.9 | 4,786 | 923,615 (919,987 distinct) | 131,086 | 792,529 |  | yes |
-| jena | 357.4 |  | 24,662 | 923,615 (919,987 distinct) | 131,086 | 792,529 |  | yes |
-| topbraid | 977.5 (exit 1) | | 28,745 | | | | | |
-| graphdb | skipped: left out of this dataset by the benchmark profile (bench/v2/profiles/shacl-ml.txt) | | | | | | | |
-| rdf4j | 2,459.8 | 2,454.3 | 50,310 | 15,058 (14,655 distinct) | 11,179 | 3,879 |  | no |
-| pyshacl | 3,603.8 (timed out) | | 41,767 | | | | | |
+| tripletrail | 110.9 | 95.6 | 4,627 | 928,963 (925,335 distinct) | 134,981 | 793,982 |  | yes |
+| jena | 348.0 |  | 24,212 | 928,963 (925,335 distinct) | 134,981 | 793,982 |  | yes |
+| topbraid | 1,003.6 (exit 1) | | 28,523 | | | | | |
+| graphdb | skipped: left out of this dataset by the benchmark profile (bench/v2/profiles/bsbm100m-shacl.txt) | | | | | | | |
+| rdf4j | skipped: timed out on rinf-0076 | | | | | | | |
+| pyshacl | 3,604.1 (timed out) | | 41,793 | | | | | |
 
 ### era-local
 
 | engine | time (s) | validation (s) | peak memory (MB) | results | violations | warnings | same as TopBraid | same as majority |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| tripletrail | 601.4 | 578.6 | 36,112 | 3,626,416 (3,579,628 distinct) | 265,853 | 3,360,563 |  |  |
-| jena | 2,661.2 |  | 32,444 | 3,804,723 (3,579,560 distinct) | 266,245 | 3,538,478 |  |  |
-| topbraid | 3,600.2 (timed out) | | 101 | | | | | |
-| graphdb | skipped: left out of this dataset by the benchmark profile (bench/v2/profiles/shacl-ml.txt) | | | | | | | |
-| rdf4j | skipped: failed on rinf-0076 | | | | | | | |
+| tripletrail | 691.7 | 676.5 | 36,187 | 3,630,919 (3,584,139 distinct) | 269,912 | 3,361,007 |  |  |
+| jena | 2,408.6 |  | 34,763 | 3,809,202 (3,584,071 distinct) | 270,304 | 3,538,898 |  |  |
+| topbraid | 3,600.3 (timed out) | | 101 | | | | | |
+| graphdb | skipped: left out of this dataset by the benchmark profile (bench/v2/profiles/bsbm100m-shacl.txt) | | | | | | | |
+| rdf4j | skipped: skipped on rinf-0076: timed out on an earlier profile of this dataset | | | | | | | |
 | pyshacl | skipped: timed out on an earlier profile of this dataset | | | | | | | |
 
 - tripletrail against jena: 68 keys only in tripletrail, 0 only in jena. SPARQLConstraintComponent on http://www.opengis.net/ont/geosparql#asWKT (Violation): 59 only here, 0 only in jena; SPARQLConstraintComponent on http://www.w3.org/2000/01/rdf-schema#label (Violation): 8 only here, 0 only in jena; SPARQLConstraintComponent on http://data.europa.eu/949/typeOfTraffic (Violation): 1 only here, 0 only in jena.
@@ -115,11 +115,11 @@ The ERA RINF shapes on RINF data, in three profiles (`suites/shacl/run_shacl.py`
 
 | engine | time (s) | validation (s) | peak memory (MB) | results | violations | warnings | same as TopBraid | same as majority |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| tripletrail | 662.0 | 639.4 | 36,122 | 3,626,762 (3,579,669 distinct) | 266,199 | 3,360,563 |  |  |
-| jena | 2,777.6 |  | 35,978 | 3,805,069 (3,579,601 distinct) | 266,591 | 3,538,478 |  |  |
+| tripletrail | 681.6 | 669.2 | 36,239 | 3,631,265 (3,584,180 distinct) | 270,258 | 3,361,007 |  |  |
+| jena | 2,443.4 |  | 37,433 | 3,809,548 (3,584,112 distinct) | 270,650 | 3,538,898 |  |  |
 | topbraid | skipped: timed out on an earlier profile of this dataset | | | | | | | |
-| graphdb | skipped: left out of this dataset by the benchmark profile (bench/v2/profiles/shacl-ml.txt) | | | | | | | |
-| rdf4j | skipped: failed on rinf-0076 | | | | | | | |
+| graphdb | skipped: left out of this dataset by the benchmark profile (bench/v2/profiles/bsbm100m-shacl.txt) | | | | | | | |
+| rdf4j | skipped: skipped on rinf-0076: timed out on an earlier profile of this dataset | | | | | | | |
 | pyshacl | skipped: timed out on an earlier profile of this dataset | | | | | | | |
 
 - tripletrail against jena: 68 keys only in tripletrail, 0 only in jena. SPARQLConstraintComponent on http://www.opengis.net/ont/geosparql#asWKT (Violation): 59 only here, 0 only in jena; SPARQLConstraintComponent on http://www.w3.org/2000/01/rdf-schema#label (Violation): 8 only here, 0 only in jena; SPARQLConstraintComponent on http://data.europa.eu/949/typeOfTraffic (Violation): 1 only here, 0 only in jena.
