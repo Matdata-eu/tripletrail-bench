@@ -217,6 +217,25 @@ def validation_seconds(engine, log):
     return float(m.group(1)) if m else None
 
 
+PLAN_TIME = re.compile(r"Execution of plan took (\d+) ms for:\n(<[^>\s]*>|\S+)")
+
+
+def slowest_shapes(engine, log, n=10):
+    """The n shapes with the longest plan execution, as RDF4J's performance log gives them
+    (summed over a shape's plans, from the data's transaction on: the shapes' own comes first),
+    or None for an engine that reports no time per shape. A shape is its IRI, or "blank" for a
+    blank node. RDF4J may run plans in parallel, so the times can add up to more than the
+    validation's."""
+    if engine != "rdf4j":
+        return None
+    log = log[log.find("loaded the shapes in"):] if "loaded the shapes in" in log else log
+    ms = {}
+    for t, shape in PLAN_TIME.findall(log):
+        shape = shape[1:-1] if shape.startswith("<") else "blank"
+        ms[shape] = ms.get(shape, 0) + int(t)
+    return [{"shape": s, "ms": t} for s, t in sorted(ms.items(), key=lambda kv: (-kv[1], kv[0]))[:n]]
+
+
 # Engines that log no validation time of their own: it is their time minus that of a load-only run.
 NO_VALIDATION_LOG = ("jena", "topbraid", "pyshacl")
 
@@ -239,6 +258,9 @@ def run_one(engine, data, shapes, out, keys_out=None, once=False, load=None):
         log = open(os.path.join(out, f"{engine}.log")).read()
         run_phase0.peak_from_log(r, log)
         r["validate_s"] = validation_seconds(engine, log)
+        shapes_ms = slowest_shapes(engine, log)
+        if shapes_ms is not None:
+            r["slowest_shapes"] = shapes_ms
         r["phase"] = "warm" if runs else "cold"
         runs.append(r)
         if once or r["timed_out"] or r["exit"] not in (0, 1) or runs[0]["wall_s"] >= REPEAT_BELOW or len(runs) == 4:
@@ -251,13 +273,20 @@ def run_one(engine, data, shapes, out, keys_out=None, once=False, load=None):
            "peak_memory_bytes": max(r["peak_memory_bytes"] for r in runs),
            "peak_source": runs[0]["peak_source"],
            "timed_out": runs[-1]["timed_out"], "exit": runs[-1]["exit"]}
+    # The slowest shapes of the run whose time is the median's (or the cold run's): even a run
+    # that timed out keeps the shapes it finished, marked partial.
+    if "slowest_shapes" in runs[0]:
+        mid = min(warm, key=lambda r: abs(r["wall_s"] - rec["wall_s"]))
+        rec["slowest_shapes"] = {"shapes": mid["slowest_shapes"], "partial": mid["timed_out"] or mid["exit"] not in (0, 1)}
+        for r in runs:
+            r.pop("slowest_shapes", None)
     v = [r["validate_s"] for r in warm if r["validate_s"] is not None]
     if v:
         rec["validate_s"] = statistics.median(v)
         rec["validate_source"] = "engine log"
         if runs[0]["validate_s"] is not None:
             rec["cold"]["validate_s"] = runs[0]["validate_s"]
-    elif load and engine in NO_VALIDATION_LOG and not rec["timed_out"] and rec["exit"] in (0, 1):
+    elif load and "wall_s" in load and engine in NO_VALIDATION_LOG and not rec["timed_out"] and rec["exit"] in (0, 1):
         rec["load_s"] = load["wall_s"]
         rec["validate_s"] = round(max(rec["wall_s"] - load["wall_s"], 0), 3)
         rec["cold"]["validate_s"] = round(max(runs[0]["wall_s"] - load["cold"]["wall_s"], 0), 3)
@@ -279,7 +308,8 @@ EMPTY_SHAPES = "@prefix sh: <http://www.w3.org/ns/shacl#> .\n"
 def load_only(engine, data, work):
     """The engine's command with a shapes graph that has no shape: start, parsing the data, an
     empty validation and an empty report, cold and warm as run_one() times them. Only for the
-    engines of NO_VALIDATION_LOG; None for the others, or when the run fails."""
+    engines of NO_VALIDATION_LOG; None for the others, or when the run fails; {"timed_out": True}
+    when it times out, as the engine cannot even load the dataset then."""
     if engine not in NO_VALIDATION_LOG:
         return None
     out = os.path.join(work, "load-only")
@@ -289,6 +319,9 @@ def load_only(engine, data, work):
         f.write(EMPTY_SHAPES)
     print(f"=== shacl load-only on {engine}", flush=True)
     rec = run_one(engine, data, empty, out)
+    if rec["timed_out"]:
+        print(f"!!! shacl load-only timed out on {engine}", flush=True)
+        return {"timed_out": True}
     if "results" not in rec:
         print(f"!!! shacl load-only failed on {engine}: {rec['error']}", flush=True)
         return None
@@ -332,9 +365,13 @@ def run(ds, engines):
             else:
                 if engine not in loads:
                     loads[engine] = load_only(engine, data, work)
-                print(f"=== shacl {ds} {profile} on {engine}", flush=True)
-                rec = run_one(engine, data, shapes[profile], os.path.join(work, profile),
-                              os.path.join(keys_dir, f"{engine}.keys"), load=loads[engine])
+                if (loads[engine] or {}).get("timed_out"):
+                    # It cannot load the data within the timeout: no profile would do better.
+                    rec = {"engine": engine, "skipped": "its load-only run (no shapes) timed out"}
+                else:
+                    print(f"=== shacl {ds} {profile} on {engine}", flush=True)
+                    rec = run_one(engine, data, shapes[profile], os.path.join(work, profile),
+                                  os.path.join(keys_dir, f"{engine}.keys"), load=loads[engine])
                 if rec.get("timed_out"):
                     timed_out.add(engine)
                 if "error" in rec:
@@ -502,14 +539,18 @@ def failed_on_smaller(ds, triples, profile, engine):
 
 
 def agreement(recs):
-    """Per engine: same keys as TopBraid's, and as the majority's (most engines with one hash)."""
+    """Per engine: same keys as TopBraid's, as pySHACL's and as the majority's (most engines with
+    one hash): "yes", "no", or "" when there is nothing to compare with."""
     hashes = {e: r.get("results_sha256") for e, r in recs.items() if r.get("results_sha256")}
     counts = {}
     for h in hashes.values():
         counts[h] = counts.get(h, 0) + 1
     major = max(counts, key=counts.get) if counts and max(counts.values()) > 1 else None
-    tq = hashes.get("topbraid")
-    return {e: ("yes" if tq and h == tq else "no" if tq else "", "yes" if major and h == major else "no" if major else "")
+
+    def same(e, ref):
+        return "" if not ref or e == ref.get("engine") else "yes" if hashes[e] == ref["hash"] else "no"
+    refs = [{"engine": r, "hash": hashes[r]} if r in hashes else None for r in ("topbraid", "pyshacl")]
+    return {e: (same(e, refs[0]), same(e, refs[1]), "yes" if major and h == major else "no" if major else "")
             for e, h in hashes.items()}
 
 
@@ -540,6 +581,18 @@ def results_cell(r):
     return f"{r['results']:,}" + (f" ({d:,} distinct)" if d is not None and d != r["results"] else "")
 
 
+def slowest_lines(recs):
+    """The report's lines for the engines that report a time per shape: their ten slowest."""
+    lines = []
+    for e in ENGINES:
+        s = recs.get(e, {}).get("slowest_shapes")
+        if not s or not s["shapes"]:
+            continue
+        shapes = "; ".join(f"`{re.split(r'[/#]', x['shape'])[-1]}` {x['ms']:,} ms" for x in s["shapes"])
+        lines.append(f"- {e}'s slowest shapes{' (before it stopped)' if s['partial'] else ''}: {shapes}.")
+    return lines + [""] if lines else []
+
+
 def report():
     out = ["# SHACL validation suite", "",
            "The ERA RINF shapes on RINF data, in three profiles (`suites/shacl/run_shacl.py`): `core` is "
@@ -551,8 +604,10 @@ def report():
            "engine's cgroup `memory.peak` (GraphDB: its container's) where the run could make one, else the "
            "largest process's resident memory (`peak_source` in the JSON). Same "
            "results compares the sorted result keys (focus node, path, constraint component, severity) with "
-           "TopBraid's and with the majority's; results shows the distinct keys too when an engine gives "
-           "several results with one key.", ""]
+           "TopBraid's, pySHACL's and the majority's; results shows the distinct keys too when an engine gives "
+           "several results with one key. The slowest shapes are listed where an engine reports a time per "
+           "shape: only RDF4J does (its performance log, summed per shape over its plans, which can run in "
+           "parallel); the other engines do not report one.", ""]
     for d in sorted(glob.glob(os.path.join(RESULTS, "*", "data.json"))):
         ds_dir = os.path.dirname(d)
         meta = json.load(open(d))
@@ -565,24 +620,25 @@ def report():
                 continue
             agree = agreement(recs)
             out += [f"### {profile}", "",
-                    "| engine | time (s) | validation (s) | peak memory (MB) | results | violations | warnings | same as TopBraid | same as majority |",
-                    "|---|---:|---:|---:|---:|---:|---:|---|---|"]
+                    "| engine | time (s) | validation (s) | peak memory (MB) | results | violations | warnings | same as TopBraid | same as pySHACL | same as majority |",
+                    "|---|---:|---:|---:|---:|---:|---:|---|---|---|"]
             for e in ENGINES:
                 r = recs.get(e)
                 if not r:
                     continue
                 if "skipped" in r:
-                    out.append(f"| {e} | skipped: {r['skipped']} | | | | | | | |")
+                    out.append(f"| {e} | skipped: {r['skipped']} | | | | | | | | |")
                     continue
                 if "results" not in r:
-                    out.append(f"| {e} | {fmt(r['wall_s'])} ({r.get('error', '')}) | | {peak_mb(r)} | | | | | |")
+                    out.append(f"| {e} | {fmt(r['wall_s'])} ({r.get('error', '')}) | | {peak_mb(r)} | | | | | | |")
                     continue
                 sev = r.get("by_severity", {})
-                a = agree.get(e, ("", ""))
+                a = agree.get(e, ("", "", ""))
                 out.append(f"| {e} | {time_cell(r, 'wall_s')} | {time_cell(r, 'validate_s')} | "
                            f"{peak_mb(r)} | {results_cell(r)} | {sev.get('Violation', 0):,} | "
-                           f"{sev.get('Warning', 0):,} | {a[0]} | {a[1]} |")
+                           f"{sev.get('Warning', 0):,} | {a[0]} | {a[1]} | {a[2]} |")
             out.append("")
+            out += slowest_lines(recs)
             diff = os.path.join(ds_dir, profile, "differences.json")
             if os.path.exists(diff):
                 out += differences_lines(diff)

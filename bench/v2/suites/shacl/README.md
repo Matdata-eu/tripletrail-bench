@@ -78,14 +78,19 @@ On the Benchmarks workflow: suite `all`, dataset `shacl` (one server for the thr
   and pySHACL it is the time minus that of a load-only run, made once per dataset: the same
   command with a shapes graph that has no shape (start, parsing, an empty validation and an empty
   report). The JSON's `validate_source` says which, and the report marks a subtracted time †.
+  The load-only run comes first, so the full command's cold run is not the first to read the
+  data file for these three. An engine whose load-only run times out is skipped on the
+  dataset's profiles.
 - **Peak memory** is the cgroup v2 `memory.peak` of the engine's own scope (`systemd-run --user
-  --scope`): every process of the engine and the page cache it reads in. GraphDB's is its
+  --scope`): every process of the engine, and the page cache it reads in, which counts only
+  where the engine is the first to read a page (a file already cached is charged to whoever read
+  it first). `peak_source` is the first run's. GraphDB's is its
   container's. Where no scope can be made (cgroup v1, or no systemd user manager; the bench
   server's `setup-runner.sh` enables one), it is the largest process's `ru_maxrss`, and
   `peak_source` says so. `SHACL_CGROUP=0` forces `ru_maxrss`.
   `python3 bench/v2/suites/shacl/test_runs.py` tests the timing.
-- **Agreement**: the result keys of each engine are compared with TopBraid's and with the
-  majority's (the hash most engines share). An engine can give several results with one key
+- **Agreement**: the result keys of each engine are compared with TopBraid's, with pySHACL's and
+  with the majority's (the hash most engines share). An engine can give several results with one key
   (another value or message for the same focus node and path); the report then shows the distinct
   keys beside the results. TripleTrail gives identical results once (tripletrail#91, as pySHACL
   does), while Jena and TopBraid give one per solution of a SPARQL constraint: on Germany
@@ -119,10 +124,17 @@ On the Benchmarks workflow: suite `all`, dataset `shacl` (one server for the thr
 - **Errors**: a failed engine's error is the class of its first exception (or our script's own
   message), never the exception's message, which can quote RINF values.
 - **Output**: `results/shacl/<dataset>/<profile>/<engine>.json`, `results/shacl/<dataset>/data.json`
-  and `results/shacl/report.md`. Reports are counted and deleted in the work directory.
+  and `results/shacl/report.md`; `dashboard.py` writes one row per dataset, profile and engine
+  into `shacl_validation.csv` (and the older `shacl.csv`, which the site still reads). Reports are counted and deleted in the work directory.
 
-Not yet measured (tracker #30): the ten slowest shapes per engine, and the cost of revalidating
-after inserting or deleting 1,000 triples in a store engine.
+- **Slowest shapes**: only RDF4J reports a time per shape (ShaclSail's performance logging, on
+  in `rdf4j/`). The ten shapes with the longest plan execution, summed over each shape's plans, go
+  into `slowest_shapes` of its JSON and under the profile's table, marked when the run stopped
+  before the end; RDF4J may run plans in parallel, so they can add up to more than the
+  validation. The other engines report no time per shape.
+
+Not yet measured (tracker #30): the cost of revalidating after inserting or deleting 1,000
+triples in a store engine.
 
 ## Licences
 

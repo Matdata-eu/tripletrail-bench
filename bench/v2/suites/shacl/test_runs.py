@@ -66,12 +66,58 @@ class Runs(unittest.TestCase):
         self.assertEqual(r["validate_source"], "engine log")
         self.assertEqual(run_shacl.time_cell(r, "validate_s"), "1.5 (1.5)")
 
+    def test_a_load_only_run_that_times_out_says_so(self):
+        def timeout(engine, cmd, stdout_to, out):
+            open(os.path.join(out, f"{engine}.log"), "w").close()
+            return {"exit": -9, "timed_out": True, "wall_s": 9.0, "peak_rss_bytes": 1,
+                    "peak_memory_bytes": 1, "peak_source": "ru_maxrss"}
+        with tempfile.TemporaryDirectory() as work, mock.patch.object(run_phase0, "run", timeout), \
+                mock.patch.object(run_phase0, "version", lambda e: "1.0"):
+            self.assertEqual(run_shacl.load_only("pyshacl", "data.nt", work), {"timed_out": True})
+        r = self.run_one("pyshacl", [2.0, 1.0, 1.0, 1.0], load={"timed_out": True})
+        self.assertNotIn("validate_s", r)
+
     def test_load_only_is_for_the_engines_that_log_no_validation_time(self):
         self.assertIsNone(run_shacl.load_only("tripletrail", "data.nt", "work"))
 
     def test_older_results_show_their_ru_maxrss(self):
         self.assertEqual(run_shacl.peak_mb({"peak_rss_bytes": 2**21}), "2")
         self.assertEqual(run_shacl.time_cell({"wall_s": 5.0}, "wall_s"), "5.0")
+
+
+class SlowestShapes(unittest.TestCase):
+    LOG = ("Execution of plan took 50 ms for:\n<http://x/A> a sh:NodeShape .\n"
+           "loaded the shapes in 0.5 s\n"
+           "Execution of plan took 7 ms for:\n<http://x/A> a sh:NodeShape .\n"
+           "Execution of plan took 5 ms for:\n<http://x/A> a sh:NodeShape .\n"
+           "Execution of plan took 9 ms for:\n<http://x/B> a sh:NodeShape .\n"
+           "Execution of plan took 1 ms for:\n[] a sh:NodeShape .\n")
+
+    def test_rdf4j_plan_times_are_summed_per_shape_after_the_shapes_load(self):
+        self.assertEqual(run_shacl.slowest_shapes("rdf4j", self.LOG), [
+            {"shape": "http://x/A", "ms": 12}, {"shape": "http://x/B", "ms": 9}, {"shape": "blank", "ms": 1}])
+        self.assertIsNone(run_shacl.slowest_shapes("jena", self.LOG))
+
+    def test_the_record_keeps_the_median_runs_shapes_once(self):
+        r = Runs().run_one("rdf4j", [3.0, 2.0, 2.0, 2.0], self.LOG)
+        self.assertEqual(r["slowest_shapes"]["shapes"][0], {"shape": "http://x/A", "ms": 12})
+        self.assertFalse(r["slowest_shapes"]["partial"])
+        self.assertFalse(any("slowest_shapes" in x for x in r["runs"]))
+        self.assertEqual(run_shacl.slowest_lines({"rdf4j": r})[0],
+                         "- rdf4j's slowest shapes: `A` 12 ms; `B` 9 ms; `blank` 1 ms.")
+
+
+class Agreement(unittest.TestCase):
+    def test_each_engine_is_compared_with_topbraid_pyshacl_and_the_majority(self):
+        recs = {"tripletrail": {"results_sha256": "x"}, "jena": {"results_sha256": "x"},
+                "topbraid": {"results_sha256": "x"}, "pyshacl": {"results_sha256": "y"}, "rdf4j": {"error": "e"}}
+        self.assertEqual(run_shacl.agreement(recs), {
+            "tripletrail": ("yes", "no", "yes"), "jena": ("yes", "no", "yes"),
+            "topbraid": ("", "no", "yes"), "pyshacl": ("no", "", "no")})
+
+    def test_without_pyshacl_its_column_is_empty(self):
+        recs = {"tripletrail": {"results_sha256": "x"}, "topbraid": {"results_sha256": "x"}}
+        self.assertEqual(run_shacl.agreement(recs)["tripletrail"], ("yes", "", "yes"))
 
 
 class Scope(unittest.TestCase):

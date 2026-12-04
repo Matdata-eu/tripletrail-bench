@@ -184,6 +184,30 @@ class Versions(unittest.TestCase):
         self.assertEqual([r[2:4] for r in dashboard.engine_versions(self.dir)],
                          [["jena", "1.0"], ["graphdb", "1.0"], ["pyshacl", "1.0"], ["rdf4j", "1.0"]])
 
+    def test_shacl_validation_rows_have_cold_runs_and_agreement_with_topbraid_and_pyshacl(self):
+        d = os.path.join(self.dir, "shacl", "rinf-0076", "core")
+        os.makedirs(d)
+        for e, h, extra in [("tripletrail", "x", {"cold": {"wall_s": 3.0, "validate_s": 2.0}, "warm_runs": 3,
+                                                  "validate_s": 1.5, "validate_source": "engine log",
+                                                  "peak_memory_bytes": 2**31, "peak_source": "cgroup memory.peak"}),
+                            ("topbraid", "x", {}), ("pyshacl", "y", {}), ("jena", None, {"error": "x"})]:
+            r = {"engine": e, "version": "1.0", "peak_rss_bytes": 2**30, "wall_s": 2.5, **extra}
+            if h:
+                r.update(results=10, results_sha256=h, by_severity={"Violation": 4, "Warning": 6})
+            with open(os.path.join(d, f"{e}.json"), "w") as f:
+                json.dump(r, f)
+        rows = {r["engine"]: r for r in dashboard.shacl_validation(self.dir)}
+        tt = rows["tripletrail"]
+        self.assertEqual([tt[c] for c in ("wall_s", "cold_s", "validate_s", "cold_validate_s", "validate_source",
+                                          "peak_mib", "peak_source", "violations", "warnings")],
+                         ["2.5", "3", "1.5", "2", "engine log", "2048", "cgroup memory.peak", 4, 6])
+        self.assertEqual([(rows[e]["same_as_topbraid"], rows[e]["same_as_pyshacl"], rows[e]["agrees"])
+                          for e in ("tripletrail", "topbraid", "pyshacl", "jena")],
+                         [("yes", "no", "yes"), ("", "no", "yes"), ("no", "", "no"), ("", "", "")])
+        self.assertEqual((rows["jena"]["status"], rows["jena"]["violations"], rows["jena"]["peak_source"]),
+                         ("failed", "", "ru_maxrss"))
+        self.assertEqual(dashboard.shacl(self.dir)[0][2:], ["tripletrail", "ok", "2.5", "1.5", "2048", 10, "yes"])
+
 
 if __name__ == "__main__":
     unittest.main()
