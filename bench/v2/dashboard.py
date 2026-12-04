@@ -290,8 +290,8 @@ SHACL_PROFILES = ["core", "era-local", "era"]
 
 def shacl(res):
     """SHACL validation suite: one row per dataset, profile and engine (the injected-violations
-    run is the suite's report's business). The time is the whole command's (median of its runs),
-    validate_s the engine's own validation time where it logs one. An engine whose sorted result
+    run is the suite's report's business). The time is the whole command's (median of its warm
+    runs), validate_s its time without loading, peak_mib its cgroup's peak where it had one. An engine whose sorted result
     keys hash differently from the majority's is "wrong" and left out of the dashboard's means."""
     rows = []
     for d in sorted(glob.glob(os.path.join(res, "shacl", "*", ""))):
@@ -319,7 +319,7 @@ def shacl(res):
                     status = "failed"
                 else:
                     status = "wrong" if e in bad else "ok"
-                peak = r.get("peak_rss_bytes")
+                peak = r.get("peak_memory_bytes", r.get("peak_rss_bytes"))
                 rows.append([ds, profile, e, status, num(r.get("wall_s")), num(r.get("validate_s")),
                              num(peak / 2**20, 0) if peak else "", r.get("results", ""),
                              (("no" if e in bad else "yes") if agreed else "no majority") if e in done and len(done) > 1 else ""])

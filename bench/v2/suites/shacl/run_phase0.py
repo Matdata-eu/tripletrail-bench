@@ -164,13 +164,61 @@ def count_report_rdflib(path, keys_out=None):
     return summary(sev, keys, conforms[0] if conforms else None, shapes, keys_out)
 
 
+# Runs a command, then writes its cgroup's memory.peak to the file named by its first argument.
+PEAK_SH = ('peak_file=$1; shift; "$@"; rc=$?; '
+           'cat "/sys/fs/cgroup$(sed -n "s/^0:://p" /proc/self/cgroup)/memory.peak" >"$peak_file" 2>/dev/null; '
+           'exit $rc')
+_SCOPE = []
+
+
+def user_env():
+    """The environment `systemd-run --user` needs: a runner's job has no login session to set it."""
+    env = dict(os.environ)
+    run_dir = f"/run/user/{os.getuid()}"
+    if "XDG_RUNTIME_DIR" not in env and os.path.isdir(run_dir):
+        env["XDG_RUNTIME_DIR"] = run_dir
+    bus = os.path.join(env.get("XDG_RUNTIME_DIR", run_dir), "bus")
+    if "DBUS_SESSION_BUS_ADDRESS" not in env and os.path.exists(bus):
+        env["DBUS_SESSION_BUS_ADDRESS"] = f"unix:path={bus}"
+    return env
+
+
+def scope():
+    """The command prefix that runs an engine in a cgroup v2 scope of its own (`systemd-run --user
+    --scope`, which needs the user's systemd manager: setup-runner.sh enables lingering for the
+    runner's user), or [] where that does not work here (cgroup v1, no user manager, or
+    SHACL_CGROUP=0); peak memory is then wait4's ru_maxrss. Probed once."""
+    if not _SCOPE:
+        cmd = ["systemd-run", "--user", "--scope", "--quiet", "--collect", "-p", "MemoryAccounting=yes"]
+        ok = False
+        if os.environ.get("SHACL_CGROUP", "1") != "0":
+            with tempfile.NamedTemporaryFile() as f:
+                try:
+                    subprocess.run(cmd + ["sh", "-c", PEAK_SH, "sh", f.name, "true"], env=user_env(),
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30)
+                    ok = f.read().strip().isdigit()
+                except (OSError, subprocess.SubprocessError):
+                    pass
+        _SCOPE.append(cmd + ["sh", "-c", PEAK_SH, "sh"] if ok else None)
+    return _SCOPE[0]
+
+
 def run(engine, cmd, stdout_to, out):
+    """Runs one engine command with SHACL_TIMEOUT: its exit code, wall time and peak memory.
+    peak_memory_bytes is the cgroup's memory.peak where scope() works (every process of the
+    engine, and the page cache it reads into), else ru_maxrss; peak_source says which.
+    GraphDB's peak is its container's, which graphdb_validate.sh logs (peak_from_log)."""
     log = open(os.path.join(out, f"{engine}.log"), "w")
     sink = open(stdout_to, "w") if stdout_to else subprocess.DEVNULL
+    peak_file, env = None, None
+    if engine != "graphdb" and scope():
+        fd, peak_file = tempfile.mkstemp(prefix=f"{engine}.", suffix=".peak", dir=out)
+        os.close(fd)
+        cmd, env = scope() + [peak_file] + cmd, user_env()
     t0 = time.monotonic()
     # Its own process group, so a timeout ends the engine's children too (curl, the JVM under a
     # launcher script), not only the command.
-    p = subprocess.Popen(cmd, stdout=sink, stderr=log, start_new_session=True)
+    p = subprocess.Popen(cmd, stdout=sink, stderr=log, start_new_session=True, env=env)
     status, timed_out = None, False
     while status is None:
         pid, st, ru = os.wait4(p.pid, os.WNOHANG)
@@ -210,8 +258,23 @@ def run(engine, cmd, stdout_to, out):
     # descendant it waited for, so the JVM under a launcher script counts, and engines run one
     # after the other in one process do not inherit each other's peak.
     peak = ru.ru_maxrss * 1024
-    return {"exit": os.waitstatus_to_exitcode(status), "timed_out": timed_out,
-            "wall_s": round(wall, 3), "peak_rss_bytes": peak}
+    rec = {"exit": os.waitstatus_to_exitcode(status), "timed_out": timed_out,
+           "wall_s": round(wall, 3), "peak_rss_bytes": peak,
+           "peak_memory_bytes": peak, "peak_source": "ru_maxrss"}
+    if peak_file:
+        cg = open(peak_file).read().strip()
+        os.remove(peak_file)
+        if cg.isdigit():
+            rec.update(peak_memory_bytes=int(cg), peak_source="cgroup memory.peak")
+    return rec
+
+
+def peak_from_log(rec, log):
+    """GraphDB's container peak, as graphdb_validate.sh logs it, into the record of run()."""
+    m = re.search(r"container peak memory (\d+) bytes", log)
+    if m and int(m.group(1)):
+        rec.update(peak_memory_bytes=int(m.group(1)), peak_source="container cgroup")
+    return rec
 
 
 def need_rdflib():
@@ -242,11 +305,8 @@ def main():
             rec.update(count_report(report))
         with open(os.path.join(out, f"{engine}.log")) as f:
             log = f.read()
-        tail = log[-1500:]
-        m = re.search(r"container peak memory (\d+) bytes", log)
-        if m and int(m.group(1)):
-            rec["peak_rss_bytes"] = int(m.group(1))
-        rec["stderr_tail"] = tail
+        peak_from_log(rec, log)
+        rec["stderr_tail"] = log[-1500:]
         json.dump(rec, open(os.path.join(out, f"{engine}.json"), "w"), indent=1)
         print(json.dumps({k: v for k, v in rec.items() if k != "stderr_tail"}), flush=True)
 

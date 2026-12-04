@@ -41,7 +41,7 @@ bench/v2/suites/shacl/report.py bench/v2/results/shacl/phase0     # after copyin
   severity; a blank-node path is `_:`), and their SHA-256 is compared with Jena's. Engines name
   blank property shapes differently, so the shape is not part of the key.
 - **Time and memory**: wall time of the whole command (parsing included, JVM start included) and
-  the peak resident memory of its process tree (for GraphDB, its container's cgroup peak).
+  peak memory, as the validation suite below measures it.
 
 ## The validation suite
 
@@ -67,12 +67,23 @@ On the Benchmarks workflow: suite `all`, dataset `shacl` (one server for the thr
   SPARQL target (SHACL Core only); `era-local` unlinks the 5 SPARQL constraints and 2 property
   shapes ERA marks `era:scope "global"`, which need the whole network; `era` is the shapes as
   published.
-- **Runs**: a run under 300 s (`SHACL_REPEAT_BELOW`) is repeated twice more and the median kept.
-  `SHACL_TIMEOUT` (3,600 s) bounds a run; a timeout or crash is the result, and an engine that
+- **Runs**: the first run of an engine on a profile is its cold run (the engine starts from
+  nothing; the OS page cache stays warm, as dropping it needs root). When it is under 300 s
+  (`SHACL_REPEAT_BELOW`), three warm runs follow and their median is the time; the cold run is
+  kept beside it (`cold`) and shown in brackets in the report. `SHACL_TIMEOUT` (3,600 s) bounds a run; a timeout or crash is the result, and an engine that
   times out skips the dataset's later profiles, and one that timed out or failed on a profile of
   a smaller dataset skips that profile on the larger ones (so pySHACL and RDF4J do not spend hours
-  on M and L after failing on S). TripleTrail, GraphDB and RDF4J also log their
-  validation time apart from loading.
+  on M and L after failing on S).
+- **Validation time** excludes loading. TripleTrail, GraphDB and RDF4J log it. For Jena, TopBraid
+  and pySHACL it is the time minus that of a load-only run, made once per dataset: the same
+  command with a shapes graph that has no shape (start, parsing, an empty validation and an empty
+  report). The JSON's `validate_source` says which, and the report marks a subtracted time †.
+- **Peak memory** is the cgroup v2 `memory.peak` of the engine's own scope (`systemd-run --user
+  --scope`): every process of the engine and the page cache it reads in. GraphDB's is its
+  container's. Where no scope can be made (cgroup v1, or no systemd user manager; the bench
+  server's `setup-runner.sh` enables one), it is the largest process's `ru_maxrss`, and
+  `peak_source` says so. `SHACL_CGROUP=0` forces `ru_maxrss`.
+  `python3 bench/v2/suites/shacl/test_runs.py` tests the timing.
 - **Agreement**: the result keys of each engine are compared with TopBraid's and with the
   majority's (the hash most engines share). An engine can give several results with one key
   (another value or message for the same focus node and path); the report then shows the distinct

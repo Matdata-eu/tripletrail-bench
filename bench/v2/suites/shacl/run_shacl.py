@@ -20,10 +20,11 @@ Profiles, all made at run time from ERA's ERA-RINF-shapes.ttl (fetch_shapes.sh):
 
 Each engine validates <D> plus the ERA ontology and code lists (one N-Triples file) with each
 profile, and results/shacl/<D>/<profile>/<engine>.json gets: every run's wall time (the whole
-command: start, parsing, validation, report), the median, the validation time where the engine
-logs it, peak memory, the results by severity and the SHA-256 of the sorted result keys (focus
-node, path, constraint component, severity). A run under SHACL_REPEAT_BELOW seconds (300) is
-repeated twice more. Where engines' keys differ, results/shacl/<D>/<profile>/differences.json
+command: start, parsing, validation, report), the cold run's and the median of three warm runs
+(made when the cold run is under SHACL_REPEAT_BELOW seconds, 300), the validation time without
+loading (logged by the engine, or the time minus a load-only run's), peak memory (the cgroup's
+memory.peak where possible), the results by severity and the SHA-256 of the sorted result keys
+(focus node, path, constraint component, severity). Where engines' keys differ, results/shacl/<D>/<profile>/differences.json
 counts the keys only one of them gives, by path, constraint component and severity, against
 TopBraid's keys (or Jena's when TopBraid has none): it names no focus node (the key files stay
 in $BENCH_WORK, for the engines run_suite.sh runs one at a time). A timeout (SHACL_TIMEOUT, 3600 s) or a crash is recorded as the result,
@@ -125,7 +126,7 @@ def error_line(log, code):
     cls = re.compile(r"^(?:Exception in thread \"[^\"]*\" |Caused by: )?([\w.$]+(?:Exception|Error))\b")
     for line in open(log, errors="replace").read().splitlines():
         line = line.strip()
-        if line.startswith("graphdb: "):
+        if line.startswith("graphdb: ") and "container peak memory" not in line:
             return line[:120]
         m = cls.match(line)
         if m:
@@ -216,9 +217,18 @@ def validation_seconds(engine, log):
     return float(m.group(1)) if m else None
 
 
-def run_one(engine, data, shapes, out, keys_out=None, once=False):
-    """One engine on one profile: one run, or three when it is quick (once: one run). With
-    keys_out, the report's distinct result keys are written there (a work file)."""
+# Engines that log no validation time of their own: it is their time minus that of a load-only run.
+NO_VALIDATION_LOG = ("jena", "topbraid", "pyshacl")
+
+
+def run_one(engine, data, shapes, out, keys_out=None, once=False, load=None):
+    """One engine on one profile: a cold run (the first, as the engine starts from nothing; the
+    OS page cache stays warm, dropping it needs root), then three warm runs when the cold one
+    took under SHACL_REPEAT_BELOW seconds and succeeded (once: the cold run only). wall_s and
+    validate_s are the warm runs' medians, or the cold run's without warm runs; cold holds the
+    cold run's. With load (load_only()'s record), an engine of NO_VALIDATION_LOG gets validate_s
+    as its time minus the load-only run's. With keys_out, the report's distinct result keys are
+    written there (a work file)."""
     report = os.path.join(out, f"{engine}.report.ttl")
     cmd, stdout_to = run_phase0.commands(data, shapes, report)[engine]
     runs = []
@@ -227,20 +237,31 @@ def run_one(engine, data, shapes, out, keys_out=None, once=False):
             os.remove(report)
         r = run_phase0.run(engine, cmd, stdout_to, out)
         log = open(os.path.join(out, f"{engine}.log")).read()
-        m = __import__("re").search(r"container peak memory (\d+) bytes", log)
-        if m and int(m.group(1)):
-            r["peak_rss_bytes"] = int(m.group(1))
+        run_phase0.peak_from_log(r, log)
         r["validate_s"] = validation_seconds(engine, log)
+        r["phase"] = "warm" if runs else "cold"
         runs.append(r)
-        if once or r["timed_out"] or r["exit"] not in (0, 1) or r["wall_s"] >= REPEAT_BELOW or len(runs) == 3:
+        if once or r["timed_out"] or r["exit"] not in (0, 1) or runs[0]["wall_s"] >= REPEAT_BELOW or len(runs) == 4:
             break
+    warm = [r for r in runs if r["phase"] == "warm"] or runs
     rec = {"engine": engine, "version": run_phase0.version(engine), "timeout_s": run_phase0.TIMEOUT,
-           "runs": runs, "wall_s": statistics.median(r["wall_s"] for r in runs),
+           "runs": runs, "wall_s": statistics.median(r["wall_s"] for r in warm),
+           "cold": {"wall_s": runs[0]["wall_s"]}, "warm_runs": len(runs) - 1,
            "peak_rss_bytes": max(r["peak_rss_bytes"] for r in runs),
+           "peak_memory_bytes": max(r["peak_memory_bytes"] for r in runs),
+           "peak_source": runs[0]["peak_source"],
            "timed_out": runs[-1]["timed_out"], "exit": runs[-1]["exit"]}
-    v = [r["validate_s"] for r in runs if r["validate_s"] is not None]
+    v = [r["validate_s"] for r in warm if r["validate_s"] is not None]
     if v:
         rec["validate_s"] = statistics.median(v)
+        rec["validate_source"] = "engine log"
+        if runs[0]["validate_s"] is not None:
+            rec["cold"]["validate_s"] = runs[0]["validate_s"]
+    elif load and engine in NO_VALIDATION_LOG and not rec["timed_out"] and rec["exit"] in (0, 1):
+        rec["load_s"] = load["wall_s"]
+        rec["validate_s"] = round(max(rec["wall_s"] - load["wall_s"], 0), 3)
+        rec["cold"]["validate_s"] = round(max(runs[0]["wall_s"] - load["cold"]["wall_s"], 0), 3)
+        rec["validate_source"] = "time minus a load-only run"
     if os.path.exists(report) and os.path.getsize(report) and not rec["timed_out"]:
         rec["report_bytes"] = os.path.getsize(report)
         rec.update(run_phase0.count_report(report, keys_out))
@@ -250,6 +271,28 @@ def run_one(engine, data, shapes, out, keys_out=None, once=False):
     if os.path.exists(report):
         os.remove(report)
     return rec
+
+
+EMPTY_SHAPES = "@prefix sh: <http://www.w3.org/ns/shacl#> .\n"
+
+
+def load_only(engine, data, work):
+    """The engine's command with a shapes graph that has no shape: start, parsing the data, an
+    empty validation and an empty report, cold and warm as run_one() times them. Only for the
+    engines of NO_VALIDATION_LOG; None for the others, or when the run fails."""
+    if engine not in NO_VALIDATION_LOG:
+        return None
+    out = os.path.join(work, "load-only")
+    os.makedirs(out, exist_ok=True)
+    empty = os.path.join(out, "empty-shapes.ttl")
+    with open(empty, "w") as f:
+        f.write(EMPTY_SHAPES)
+    print(f"=== shacl load-only on {engine}", flush=True)
+    rec = run_one(engine, data, empty, out)
+    if "results" not in rec:
+        print(f"!!! shacl load-only failed on {engine}: {rec['error']}", flush=True)
+        return None
+    return {k: rec[k] for k in ("wall_s", "cold", "warm_runs")}
 
 
 def left_out_reason(profile):
@@ -271,6 +314,7 @@ def run(ds, engines):
     # Engines the benchmark profile leaves out of this dataset (SHACL_SKIP, bench/v2/profiles):
     # shown in the report as not run, with the reason.
     left_out = os.environ.get("SHACL_SKIP", "").split()
+    loads = {}
     for profile in PROFILES:
         res = os.path.join(RESULTS, ds, profile)
         os.makedirs(res, exist_ok=True)
@@ -286,9 +330,11 @@ def run(ds, engines):
             elif smaller:
                 rec = {"engine": engine, "skipped": smaller}
             else:
+                if engine not in loads:
+                    loads[engine] = load_only(engine, data, work)
                 print(f"=== shacl {ds} {profile} on {engine}", flush=True)
                 rec = run_one(engine, data, shapes[profile], os.path.join(work, profile),
-                              os.path.join(keys_dir, f"{engine}.keys"))
+                              os.path.join(keys_dir, f"{engine}.keys"), load=loads[engine])
                 if rec.get("timed_out"):
                     timed_out.add(engine)
                 if "error" in rec:
@@ -471,6 +517,22 @@ def fmt(x, d=1):
     return "" if x is None else f"{x:,.{d}f}"
 
 
+def peak_mb(r):
+    """Peak memory in MB: the cgroup's (or container's) peak, or ru_maxrss in older results."""
+    return fmt(r.get("peak_memory_bytes", r.get("peak_rss_bytes")) / 2**20, 0)
+
+
+def time_cell(r, key):
+    """A time of run_one()'s record: the warm runs' median, the cold run's in brackets when there
+    were warm runs, and a dagger when it is the time minus a load-only run's."""
+    v = r.get(key)
+    if v is None:
+        return ""
+    cold = r.get("cold", {}).get(key)
+    dagger = " †" if key == "validate_s" and r.get("validate_source") == "time minus a load-only run" else ""
+    return fmt(v) + dagger + (f" ({fmt(cold)})" if r.get("warm_runs") and cold is not None else "")
+
+
 def results_cell(r):
     """Results, and the distinct result keys when fewer: an engine can give several results with
     the same key (another value or message of one focus node and path)."""
@@ -482,8 +544,12 @@ def report():
     out = ["# SHACL validation suite", "",
            "The ERA RINF shapes on RINF data, in three profiles (`suites/shacl/run_shacl.py`): `core` is "
            "SHACL Core only, `era-local` leaves out the shapes ERA marks as global, `era` is the shapes as "
-           "published. Time is the whole command (median of 3 runs when under "
-           f"{REPEAT_BELOW:.0f} s), validation is the engine's own validation time where it logs one. Same "
+           "published. Time is the whole command: the median of 3 warm runs after a cold one when the cold run "
+           f"is under {REPEAT_BELOW:.0f} s, with the cold run in brackets, else the cold run alone. Validation "
+           "excludes loading: the engine's own validation time where it logs one, else (†) the time minus that "
+           "of a load-only run (the same command with a shapes graph that has no shape). Peak memory is the "
+           "engine's cgroup `memory.peak` (GraphDB: its container's) where the run could make one, else the "
+           "largest process's resident memory (`peak_source` in the JSON). Same "
            "results compares the sorted result keys (focus node, path, constraint component, severity) with "
            "TopBraid's and with the majority's; results shows the distinct keys too when an engine gives "
            "several results with one key.", ""]
@@ -509,12 +575,12 @@ def report():
                     out.append(f"| {e} | skipped: {r['skipped']} | | | | | | | |")
                     continue
                 if "results" not in r:
-                    out.append(f"| {e} | {fmt(r['wall_s'])} ({r.get('error', '')}) | | {fmt(r['peak_rss_bytes'] / 2**20, 0)} | | | | | |")
+                    out.append(f"| {e} | {fmt(r['wall_s'])} ({r.get('error', '')}) | | {peak_mb(r)} | | | | | |")
                     continue
                 sev = r.get("by_severity", {})
                 a = agree.get(e, ("", ""))
-                out.append(f"| {e} | {fmt(r['wall_s'])} | {fmt(r.get('validate_s'))} | "
-                           f"{fmt(r['peak_rss_bytes'] / 2**20, 0)} | {results_cell(r)} | {sev.get('Violation', 0):,} | "
+                out.append(f"| {e} | {time_cell(r, 'wall_s')} | {time_cell(r, 'validate_s')} | "
+                           f"{peak_mb(r)} | {results_cell(r)} | {sev.get('Violation', 0):,} | "
                            f"{sev.get('Warning', 0):,} | {a[0]} | {a[1]} |")
             out.append("")
             diff = os.path.join(ds_dir, profile, "differences.json")
