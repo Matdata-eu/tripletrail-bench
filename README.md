@@ -193,6 +193,20 @@ real-world tarballs into one N-Quads file, each dataset in the named graph the q
   GraphDB has its GeoSPARQL plugin enabled after loading (the time is in "index"). Jena builds
   its spatial index file at first start. QLever builds with
   `--vocabulary-type on-disk-compressed-geo-split`.
+- **Inference and hardware.** Every result states both (tripletrail-bench#175): the dashboard
+  under each table's heading and in "Where each result comes from", `provenance.csv` in its
+  `hardware` and `inference` columns, and each table of `summary.json` in its `runs`.
+  - Inference is `none` for every suite but [users](bench/v2/suites/users): no engine infers
+    anything. GraphDB's repositories use ruleset `empty` (`engines/graphdb-repo.ttl`,
+    `suites/shacl/graphdb-repo.ttl`), TripleTrail runs without `--rdfs` or `--owl-rl`, and
+    Jena, QLever, Oxigraph, maplib and PostGIS have no reasoner on. Loading, too, is loading
+    only, with no forward chaining. This holds for the results from before `env.json` recorded
+    it, which are labelled `none` the same way.
+  - The users suite measures each level (none, RDFS, OWL 2 RL) on its own, and its
+    `levels.json` gives each level's server options and the triples it entailed.
+  - Hardware is the CPU model, cores and RAM that `env.py` read on the machine (`env.json`,
+    and each run manifest's `env`). Runs of the workflow are on a Hetzner ccx43: 16 dedicated
+    vCPUs (AMD EPYC), 64 GB RAM, local SSD.
 - **Memory and cores.** Every engine of a run gets the same budget, and runs as the only process
   ([`engines/budget.sh`](bench/v2/engines/budget.sh), tripletrail-bench#94).
   - `BENCH_MEMORY` is the memory for each engine. It defaults to half the machine's RAM: 32G on
