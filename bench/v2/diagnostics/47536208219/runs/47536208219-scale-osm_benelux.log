@@ -1,0 +1,22 @@
+downloading https://download.geofabrik.de/europe-latest.osm.pbf (2026-12-05T15:34:20+00:00)
+set a: 20337330 triples, {'station': 3755, 'track': 96282, 'landuse': 3970445, 'admin': 183}
+set b: 180951766 triples, {'highway': 6789179, 'building': 28855593}
+prepared osm_benelux: 201289096 triples
+=== tripletrail on osm_benelux (2026-12-05T15:46:39+00:00)
+ds: map tiles up to zoom 5 drawn from facet indexes: 2 of 2 collections ready in 0.2 s
+{"engine": "tripletrail", "dataset": "osm_benelux", "load_s": 127.448, "start_s": 0.533, "disk_bytes": 12471152473, "disk_by_file": {"dict.idx": 1436889160, "LOCK": 0, "TIMELINE": 33, "spog.seg": 1868170216, "namespaces.bin": 217, "gpos.seg": 100644608, "geoms.bin": 1354338448, "generation": 1, "wal.log": 0, "FORMAT": 2, "gpso.seg": 100644608, "stats.bin": 8208, "spatial-cb55fc2324b271ba.idx.tmp": 80986112, "gosp.seg": 100644608, "compact-keys": 0, "checksums": 365, "ospg.seg": 676238848, "render-wkt": 0, "RETIRED": 5, "psog.seg": 993750200, "CURRENT": 2, "posg.seg": 618804960, "gspo.seg": 100644608, "dict.bin": 5070590592}, "load_peak_rss_bytes": 28240543744, "load_peak_anon_bytes": 17868177408, "rss_when_answering": "1780 MiB (heap 32 MiB)", "memory_when_answering": {"rss_kb": 1837660, "anon_kb": 32432, "file_kb": 1805228, "counted_bytes": 233, "counted": {"dictionary": 233, "geometries": 0, "mapCaches": 0, "quads": 0, "rangeIndexes": 0, "resultCache": 0, "routingNetworks": 0, "spatialIndex": 0, "stringRanks": 0, "textIndex": 0, "unionCopies": 0, "vectorIndexes": 0}, "mapped_bytes": 14821407728}, "memory_after_start": {"rss_kb": 8590068, "anon_kb": 1355332, "file_kb": 7234736, "counted_bytes": 1214362827, "counted": {"dictionary": 233, "geometries": 0, "mapCaches": 18705949, "quads": 0, "rangeIndexes": 0, "resultCache": 0, "routingNetworks": 0, "spatialIndex": 1195656645, "stringRanks": 0, "textIndex": 0, "unionCopies": 0, "vectorIndexes": 0}, "mapped_bytes": 14821407728}, "load_steps": ["read: 84.7 s, peak RSS 23.8 GB", "  read/look up: 28.1 s busy, peak RSS 23.8 GB", "  read/add terms: 43.5 s busy, peak RSS 23.8 GB", "  read/ids and sorted runs: 2.7 s busy, peak RSS 23.8 GB", "  read/dictionary to disk: 10.3 s busy, peak RSS 23.8 GB", "  read/input: 4.6 s busy, peak RSS 23.8 GB", "  read/parse: 27.4 s busy, peak RSS 23.8 GB", "sort: 18.1 s, peak RSS 28.2 GB", "write: 24.4 s, peak RSS 28.2 GB", "  write/namespaces.bin: 0.0 s busy, peak RSS 28.2 GB", "  write/stats.bin: 0.0 s busy, peak RSS 28.2 GB", "  write/gpos.seg: 0.2 s busy, peak RSS 28.2 GB", "  write/gosp.seg: 0.2 s busy, peak RSS 28.2 GB", "  write/gpso.seg: 0.2 s busy, peak RSS 28.2 GB", "  write/gspo.seg: 0.3 s busy, peak RSS 28.2 GB", "  write/posg.seg: 1.0 s busy, peak RSS 28.2 GB", "  write/ospg.seg: 1.0 s busy, peak RSS 28.2 GB", "  write/psog.seg: 1.4 s busy, peak RSS 28.2 GB", "  write/spog.seg: 2.6 s busy, peak RSS 28.2 GB", "  write/dict.idx: 10.9 s busy, peak RSS 28.2 GB", "  write/dict.bin: 21.3 s busy, peak RSS 28.2 GB"], "wall_s": 156.29, "rss_after_start": "8389 MiB (heap 1324 MiB)", "triples": 201289096}
+[tripletrail] restarted for family 8 osm in 3.6 s
+[tripletrail] osm_station_admin        ok         cold 97.013 ms  p50 82.763 p95 84.115 (n=3)
+[tripletrail] osm_track_landuse        ok         cold 1489.747 ms  p50 1390.49 p95 1391.461 (n=3)
+[tripletrail] osm_track_track_5m       ok         cold 568.154 ms  p50 584.03 p95 627.744 (n=3)
+[tripletrail] restarted for family 9 scale in 2.1 s
+[tripletrail] scale_class_counts       ok         cold 7.033 ms  p50 1.279 p95 1.498 (n=3)
+[tripletrail] scale_building_kinds     ok         cold 304.014 ms  p50 3.213 p95 3.422 (n=3)
+[tripletrail] scale_label_lookup       ok         cold 16.935 ms  p50 0.854 p95 2.731 (n=20)
+[tripletrail] scale_named_stations     ok         cold 5.696 ms  p50 2.317 p95 2.782 (n=3)
+ds: map tiles up to zoom 5 drawn from facet indexes: 2 of 2 collections ready in 0.3 s
+updates: 60 x 10000: p50 87.0 ms, p95 122.7 ms, total 5.62 s
+per-commit ms: [108.0, 90.7, 100.4, 80.5, 81.4, 80.3, 106.9, 88.5, 85.2, 82.1, 83.5, 83.3, 82.1, 122.7, 94.6, 86.5, 85.4, 85.2, 96.1, 76.5, 122.2, 90.5, 84.5, 82.4, 85.9, 91.2, 87.1, 138.3, 99.1, 88.1, 81.8, 86.9, 82.5, 97.8, 151.8, 74.4, 90.0, 81.6, 83.1, 89.7, 90.7, 118.6, 90.5, 88.0, 84.6, 92.1, 86.3, 85.2, 218.9, 77.2, 84.3, 83.6, 86.8, 82.8, 85.3, 116.4, 89.6, 90.6, 88.8, 90.6]
+tripletrail rss after the updates: 4089 MiB (heap 602 MiB)
+updates: 60 x 10000: p50 80.4 ms, p95 123.9 ms, total 5.26 s
+=== done (2026-12-05T15:51:05+00:00)
