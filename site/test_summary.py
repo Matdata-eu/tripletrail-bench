@@ -67,6 +67,15 @@ def prov(suite, ds, run, date, engines, extract=""):
             "extract": extract}
 
 
+class Labels(unittest.TestCase):
+    def test_a_tables_runs_name_hardware_and_inference(self):
+        p = dict(prov("bsbm", "2785", "1", "2026-12-01", "jena tripletrail"), hardware="16 × EPYC / 61 GiB RAM")
+        [r] = summary.table_runs([p], ("bsbm",), {"2785"})
+        self.assertEqual((r["hardware"], r["inference"]), ("16 × EPYC / 61 GiB RAM", "none"))
+        [r] = summary.table_runs([dict(p, inference="rdfs")], ("bsbm",), {"2785"})
+        self.assertEqual(r["inference"], "rdfs")
+
+
 class SameRunOnly(unittest.TestCase):
     """#95: no speedup between TripleTrail and an engine of another run."""
 

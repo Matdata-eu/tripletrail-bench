@@ -36,11 +36,13 @@ Files (plain CSV, no quoted fields):
   geographica.csv        Geographica 2: engine,queries,answered,partial,timeout,error,fastest, counted as
                          run_geographica.py's report counts them
   updates.csv            update suite: dataset,engine,op,size,us_per_triple,failed (batches that failed)
-  provenance.csv         suite,dataset,machine,cpus,commit,date,engines,budget,run,extract: where and when each
+  provenance.csv         suite,dataset,machine,cpus,commit,date,engines,budget,run,extract,hardware,inference: where and when each
                          result ran, and the memory and cores every engine got (env.json's budget, #94); run
                          is the run manifest's id (empty for results without one), so that comparisons stay
                          within one run (#95); extract is the start of the SHA-256 of a scale job's OSM file
-                         (empty before it was kept), and engines are compared only on the same one
+                         (empty before it was kept), and engines are compared only on the same one;
+                         hardware is the CPU, cores and RAM of env.json, inference what the engines
+                         inferred ("none" unless a suite turned a reasoner on, #175)
   engine_versions.csv    suite,dataset,engine,version,image: the version of each engine whose results a suite
                          and dataset show, from the run that measured them (as provenance.csv); image is the
                          container image (with its id or digest when the run recorded one)
@@ -563,6 +565,29 @@ def budget(env):
     return f"{b.get('memory', '?')} / {b.get('cores', '?')} cores"
 
 
+PROVENANCE = ["suite", "dataset", "machine", "cpus", "commit", "date", "engines", "budget", "run", "extract",
+              "hardware", "inference"]
+
+
+def hardware(env):
+    """The machine as one cell, from env.json: "16 × AMD EPYC-Milan Processor / 61 GiB RAM" (no
+    comma, as site/build.py writes the CSV as is); empty when the env file has no CPU."""
+    if not env.get("cpu"):
+        return ""
+    try:
+        mem = f" / {int(str(env.get('memory', '')).split()[0]) / 1048576:.0f} GiB RAM"
+    except (ValueError, IndexError):
+        mem = ""
+    return clean(f"{env.get('cpus', '?')} × {env['cpu']}{mem}")
+
+
+def inference(env):
+    """What the engines inferred (#175). Results from before env.json recorded it ran without
+    inference: GraphDB's repositories have always used ruleset "empty", TripleTrail ran without
+    --rdfs or --owl-rl, and no other engine had a reasoner on."""
+    return clean(env.get("inference") or "none")
+
+
 def provenance(res):
     """Per suite and dataset, the run manifests the results come from: for each engine, the
     latest ok run that measured it (a later run of one engine overwrites only that engine's
@@ -579,7 +604,7 @@ def provenance(res):
             env = m.get("env", {})
             rows.append([suite, ds, clean(m.get("machine", "")), env.get("cpus", ""),
                          m.get("commit", "")[:7], m.get("started", "")[:10], " ".join(sorted(engines)),
-                         budget(env), m.get("run", ""), extract])
+                         budget(env), m.get("run", ""), extract, hardware(env), inference(env)])
 
     for suite, pattern, strip in [("sparqloscope", "env-*.json", "env-"), ("bsbm", "env-*.json", "env-"),
                                   ("trainmarks", "env-*.json", "env-"), ("rinfshapes", "env-*.json", "env-"),
@@ -599,7 +624,7 @@ def provenance(res):
             env = json.load(open(f))
             machine = "ccx43" if env.get("cpus") == 16 and "EPYC" in env.get("cpu", "") else f"{env.get('cpus', '?')} vCPU container"
             rows.append([suite, ds, machine, env.get("cpus", ""), env.get("tripletrail_commit", "")[:7], "", "",
-                         budget(env), "", ""])
+                         budget(env), "", "", hardware(env), inference(env)])
     return sorted(rows, key=lambda r: (r[0], r[1]))  # stable: the widest run stays first
 
 
@@ -634,7 +659,7 @@ def main():
     write(out, "geographica.csv", ["engine", "queries", "answered", "partial", "timeout", "error", "fastest"],
           geographica(res))
     write(out, "updates.csv", ["dataset", "engine", "op", "size", "us_per_triple", "failed"], updates(res))
-    write(out, "provenance.csv", ["suite", "dataset", "machine", "cpus", "commit", "date", "engines", "budget", "run", "extract"],
+    write(out, "provenance.csv", PROVENANCE,
           provenance(res))
     write(out, "engine_versions.csv", ["suite", "dataset", "engine", "version", "image"], engine_versions(res))
     print(f"dashboard files written to {out}")
