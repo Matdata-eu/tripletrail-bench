@@ -1,11 +1,11 @@
 {
  "cpu": "AMD EPYC-Milan Processor",
  "cpus": 16,
- "memory": "64291324 kB",
+ "memory": "64291320 kB",
  "kernel": "6.8.0-151-generic",
- "disk_free": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1       338G   13G  312G   4% /",
- "tripletrail_commit": "b8e5d2597d095685fc9e3bb3ff45e0e3a06199e6",
- "bench_commit": "c2121aac1e72363f7751e2e8a06abcb264be4f8d",
+ "disk_free": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1       338G   17G  307G   6% /",
+ "tripletrail_commit": "9b736b422f857f963d8eb5b6369b3e5e7a5a950a",
+ "bench_commit": "dea477fd98642d40478f9a33bba5031374ebf010",
  "postgres": "psql (PostgreSQL) 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
  "postgis": "dpkg-query: no packages found matching postgresql-16-postgis-3\ndpkg-query: no packages found matching postgresql-16-pgrouting",
  "postgis_server": "n/a (psql: error: connection to server on socket \"/var/run/postgresql/.s.PGSQL.5432\" failed: No such file or directory\n\tIs the server running locally and accepting connections on that socket?)",
@@ -22,24 +22,12 @@
   ]
  },
  "qlever_image": {
-  "ref": "mirror.gcr.io/adfreiburg/qlever:commit-d50e75c416",
-  "id": "sha256:e6b163b9efd69c38c17f1d14adf420f8c926e74d031f2c90b383654e1de3cd02",
-  "tags": [
-   "mirror.gcr.io/adfreiburg/qlever:commit-d50e75c416"
-  ],
-  "digests": [
-   "mirror.gcr.io/adfreiburg/qlever@sha256:e6b163b9efd69c38c17f1d14adf420f8c926e74d031f2c90b383654e1de3cd02"
-  ]
+  "ref": "mirror.gcr.io/adfreiburg/qlever:commit-9365b79c5f",
+  "id": "not pulled"
  },
  "oxigraph_image": {
   "ref": "ghcr.io/oxigraph/oxigraph:0.5.13",
-  "id": "sha256:260454ee29c091d2cdb99dd156212594ff3127850627adb4cfdcd9b1e425d480",
-  "tags": [
-   "ghcr.io/oxigraph/oxigraph:0.5.13"
-  ],
-  "digests": [
-   "ghcr.io/oxigraph/oxigraph@sha256:260454ee29c091d2cdb99dd156212594ff3127850627adb4cfdcd9b1e425d480"
-  ]
+  "id": "not pulled"
  },
  "postgis_image": {
   "ref": "mirror.gcr.io/pgrouting/pgrouting:18-3.6-4.0.1",
@@ -47,33 +35,15 @@
  },
  "maplib_image": {
   "ref": "bench-maplib:0.29.0",
-  "id": "sha256:f8d910ae6f001bd27adc0747e17ada0fd57489ff5f606c3fdd668b350aee1037",
-  "tags": [
-   "bench-maplib:0.29.0"
-  ],
-  "digests": [
-   "bench-maplib@sha256:f8d910ae6f001bd27adc0747e17ada0fd57489ff5f606c3fdd668b350aee1037"
-  ],
+  "id": "not pulled",
   "base": {
    "ref": "mirror.gcr.io/library/python:3.12-slim",
-   "id": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
-   "tags": [
-    "mirror.gcr.io/library/python:3.12-slim"
-   ],
-   "digests": [
-    "mirror.gcr.io/library/python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
-   ]
+   "id": "not pulled"
   }
  },
  "java_image": {
   "ref": "mirror.gcr.io/library/eclipse-temurin:21-jre",
-  "id": "sha256:6685f53f44eb3e4878625c6995e05384066e9d400df2eb18fcc7888740492ec7",
-  "tags": [
-   "mirror.gcr.io/library/eclipse-temurin:21-jre"
-  ],
-  "digests": [
-   "mirror.gcr.io/library/eclipse-temurin@sha256:6685f53f44eb3e4878625c6995e05384066e9d400df2eb18fcc7888740492ec7"
-  ]
+  "id": "not pulled"
  },
  "java": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-24.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)",
  "jena_jar": "jena-fuseki-geosparql-6.3.0.jar",

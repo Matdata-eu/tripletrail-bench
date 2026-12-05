@@ -56,20 +56,20 @@ The ERA RINF shapes on RINF data, in three profiles (`suites/shacl/run_shacl.py`
 
 | engine | time (s) | validation (s) | peak memory (MB) | results | violations | warnings | same as TopBraid | same as pySHACL | same as majority |
 |---|---:|---:|---:|---:|---:|---:|---|---|---|
-| tripletrail | 30.6 | 27.4 | 1,388 | 281,387 | 96 | 281,291 | yes | yes | yes |
-| jena | 73.8 |  | 11,541 | 281,387 | 96 | 281,291 | yes | yes | yes |
-| topbraid | 277.8 |  | 13,807 | 281,387 | 96 | 281,291 |  | yes | yes |
-| graphdb | 3,603.5 (timed out) | | 54 | | | | | | |
+| tripletrail | 21.4 (21.4) | 18.2 (18.0) | 1,548 | 281,387 | 96 | 281,291 | yes | yes | yes |
+| jena | 69.8 (68.0) | 47.4 † (40.0) | 13,291 | 281,387 | 96 | 281,291 | yes | yes | yes |
+| topbraid | 242.6 (243.5) | 202.3 † (203.1) | 14,827 | 281,387 | 96 | 281,291 |  | yes | yes |
+| graphdb | 3,603.2 (timed out) | | 55 | | | | | | |
 | rdf4j | skipped: timed out on rinf-0076 | | | | | | | | |
-| pyshacl | 2,813.3 |  | 15,223 | 281,387 | 96 | 281,291 | yes |  | yes |
+| pyshacl | 2,632.7 | 2,413.5 † | 15,413 | 281,387 | 96 | 281,291 | yes |  | yes |
 
 ### era-local
 
 | engine | time (s) | validation (s) | peak memory (MB) | results | violations | warnings | same as TopBraid | same as pySHACL | same as majority |
 |---|---:|---:|---:|---:|---:|---:|---|---|---|
-| tripletrail | 205.3 | 202.4 | 10,935 | 894,300 | 297,578 | 596,722 | yes |  | yes |
-| jena | 776.1 |  | 11,871 | 947,629 (894,300 distinct) | 297,578 | 650,051 | yes |  | yes |
-| topbraid | 1,269.5 |  | 15,290 | 947,629 (894,300 distinct) | 297,578 | 650,051 |  |  | yes |
+| tripletrail | 216.3 (217.8) | 212.8 (214.5) | 11,887 | 894,300 | 297,578 | 596,722 | yes |  | yes |
+| jena | 754.4 | 731.9 † | 13,061 | 947,629 (894,300 distinct) | 297,578 | 650,051 | yes |  | yes |
+| topbraid | 1,095.5 | 1,055.2 † | 12,732 | 947,629 (894,300 distinct) | 297,578 | 650,051 |  |  | yes |
 | graphdb | skipped: timed out on an earlier profile of this dataset | | | | | | | | |
 | rdf4j | skipped: skipped on rinf-0076: timed out on an earlier profile of this dataset | | | | | | | | |
 | pyshacl | skipped: failed on rinf-0076 | | | | | | | | |
@@ -78,9 +78,9 @@ The ERA RINF shapes on RINF data, in three profiles (`suites/shacl/run_shacl.py`
 
 | engine | time (s) | validation (s) | peak memory (MB) | results | violations | warnings | same as TopBraid | same as pySHACL | same as majority |
 |---|---:|---:|---:|---:|---:|---:|---|---|---|
-| tripletrail | 258.4 | 255.1 | 11,633 | 894,300 | 297,578 | 596,722 | yes |  | yes |
-| jena | 820.7 |  | 12,470 | 947,629 (894,300 distinct) | 297,578 | 650,051 | yes |  | yes |
-| topbraid | 1,385.2 |  | 12,421 | 947,629 (894,300 distinct) | 297,578 | 650,051 |  |  | yes |
+| tripletrail | 222.5 (223.0) | 219.4 (220.0) | 13,005 | 894,300 | 297,578 | 596,722 | yes |  | yes |
+| jena | 784.1 | 761.7 † | 13,206 | 947,629 (894,300 distinct) | 297,578 | 650,051 | yes |  | yes |
+| topbraid | 1,171.9 | 1,131.6 † | 12,868 | 947,629 (894,300 distinct) | 297,578 | 650,051 |  |  | yes |
 | graphdb | skipped: timed out on an earlier profile of this dataset | | | | | | | | |
 | rdf4j | skipped: skipped on rinf-0076: timed out on an earlier profile of this dataset | | | | | | | | |
 | pyshacl | skipped: failed on rinf-0076 | | | | | | | | |
