@@ -7,102 +7,102 @@
   {
    "phase": "cold",
    "index": 0,
-   "ms": 57151.34,
+   "ms": 7629.975,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     5451652.0
+     5434088.0
     ]
    },
    "io": {
-    "read_bytes": 14789513216,
-    "rchar": 114,
-    "majflt": 114012,
-    "rss_kb_before": 59375300,
-    "rss_kb_after": 33855896,
-    "anon_kb_before": 47907120,
-    "anon_kb_after": 16728764
+    "read_bytes": 190885888,
+    "rchar": 0,
+    "majflt": 1452,
+    "rss_kb_before": 48275560,
+    "rss_kb_after": 48230852,
+    "anon_kb_before": 13306200,
+    "anon_kb_after": 13141720
    }
   },
   {
    "phase": "warmup",
    "index": 1,
-   "ms": 7561.185,
+   "ms": 7769.428,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     5451652.0
+     5434088.0
     ]
    }
   },
   {
    "phase": "warmup",
    "index": 2,
-   "ms": 7533.245,
+   "ms": 7693.913,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     5451652.0
+     5434088.0
     ]
    }
   },
   {
    "phase": "warm",
    "index": 3,
-   "ms": 7597.77,
+   "ms": 7666.247,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     5451652.0
+     5434088.0
     ]
    }
   },
   {
    "phase": "warm",
    "index": 4,
-   "ms": 7490.607,
+   "ms": 7770.083,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     5451652.0
+     5434088.0
     ]
    }
   },
   {
    "phase": "warm",
    "index": 5,
-   "ms": 7491.288,
+   "ms": 7613.73,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     5451652.0
+     5434088.0
     ]
    }
   }
  ],
  "status": "ok",
- "cold_ms": 57151.34,
+ "cold_ms": 7629.975,
  "warm": {
   "n": 3,
-  "p50_ms": 7491.288,
-  "p95_ms": 7597.77,
-  "min_ms": 7490.607,
-  "max_ms": 7597.77,
-  "mean_ms": 7526.555
+  "p50_ms": 7666.247,
+  "p95_ms": 7770.083,
+  "min_ms": 7613.73,
+  "max_ms": 7770.083,
+  "mean_ms": 7683.353
  },
  "dataset": "osm_europe",
  "after_start": {
-  "rchar": 65527643521,
-  "read_bytes": 83998404608,
-  "majflt": 112064,
-  "rss_kb": 59359052,
-  "anon_kb": 47892784
+  "rchar": 65285910827,
+  "read_bytes": 57803452416,
+  "majflt": 161924,
+  "rss_kb": 56945432,
+  "anon_kb": 6689108
  },
- "rss_after": "33956 MiB (heap 16410 MiB)"
+ "rss_after": "48838 MiB (heap 13833 MiB)"
 }
