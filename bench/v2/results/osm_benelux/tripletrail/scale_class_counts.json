@@ -7,122 +7,138 @@
   {
    "phase": "cold",
    "index": 0,
-   "ms": 3.073,
+   "ms": 7.033,
    "ok": true,
    "rows": 7,
    "result": {
     "groups": {
      "http://example.org/bench/OsmStation": 3755.0,
-     "http://www.opengis.net/ont/geosparql#Geometry": 39688483.0,
-     "http://example.org/bench/OsmTrack": 96293.0,
-     "http://example.org/bench/OsmLanduse": 3967428.0,
+     "http://www.opengis.net/ont/geosparql#Geometry": 39715437.0,
+     "http://example.org/bench/OsmTrack": 96282.0,
+     "http://example.org/bench/OsmLanduse": 3970445.0,
      "http://example.org/bench/OsmAdmin": 183.0,
-     "http://example.org/bench/OsmHighway": 6783331.0,
-     "http://example.org/bench/OsmBuilding": 28837493.0
+     "http://example.org/bench/OsmHighway": 6789179.0,
+     "http://example.org/bench/OsmBuilding": 28855593.0
     }
+   },
+   "io": {
+    "read_bytes": 11141120,
+    "rchar": 8388608,
+    "majflt": 18,
+    "rss_kb_before": 3227364,
+    "rss_kb_after": 3238604,
+    "anon_kb_before": 165224,
+    "anon_kb_after": 173528
    }
   },
   {
    "phase": "warmup",
    "index": 1,
-   "ms": 2.848,
+   "ms": 2.059,
    "ok": true,
    "rows": 7,
    "result": {
     "groups": {
      "http://example.org/bench/OsmStation": 3755.0,
-     "http://www.opengis.net/ont/geosparql#Geometry": 39688483.0,
-     "http://example.org/bench/OsmTrack": 96293.0,
-     "http://example.org/bench/OsmLanduse": 3967428.0,
+     "http://www.opengis.net/ont/geosparql#Geometry": 39715437.0,
+     "http://example.org/bench/OsmTrack": 96282.0,
+     "http://example.org/bench/OsmLanduse": 3970445.0,
      "http://example.org/bench/OsmAdmin": 183.0,
-     "http://example.org/bench/OsmHighway": 6783331.0,
-     "http://example.org/bench/OsmBuilding": 28837493.0
+     "http://example.org/bench/OsmHighway": 6789179.0,
+     "http://example.org/bench/OsmBuilding": 28855593.0
     }
    }
   },
   {
    "phase": "warmup",
    "index": 2,
-   "ms": 2.833,
+   "ms": 1.645,
    "ok": true,
    "rows": 7,
    "result": {
     "groups": {
      "http://example.org/bench/OsmStation": 3755.0,
-     "http://www.opengis.net/ont/geosparql#Geometry": 39688483.0,
-     "http://example.org/bench/OsmTrack": 96293.0,
-     "http://example.org/bench/OsmLanduse": 3967428.0,
+     "http://www.opengis.net/ont/geosparql#Geometry": 39715437.0,
+     "http://example.org/bench/OsmTrack": 96282.0,
+     "http://example.org/bench/OsmLanduse": 3970445.0,
      "http://example.org/bench/OsmAdmin": 183.0,
-     "http://example.org/bench/OsmHighway": 6783331.0,
-     "http://example.org/bench/OsmBuilding": 28837493.0
+     "http://example.org/bench/OsmHighway": 6789179.0,
+     "http://example.org/bench/OsmBuilding": 28855593.0
     }
    }
   },
   {
    "phase": "warm",
    "index": 3,
-   "ms": 5.608,
+   "ms": 1.498,
    "ok": true,
    "rows": 7,
    "result": {
     "groups": {
      "http://example.org/bench/OsmStation": 3755.0,
-     "http://www.opengis.net/ont/geosparql#Geometry": 39688483.0,
-     "http://example.org/bench/OsmTrack": 96293.0,
-     "http://example.org/bench/OsmLanduse": 3967428.0,
+     "http://www.opengis.net/ont/geosparql#Geometry": 39715437.0,
+     "http://example.org/bench/OsmTrack": 96282.0,
+     "http://example.org/bench/OsmLanduse": 3970445.0,
      "http://example.org/bench/OsmAdmin": 183.0,
-     "http://example.org/bench/OsmHighway": 6783331.0,
-     "http://example.org/bench/OsmBuilding": 28837493.0
+     "http://example.org/bench/OsmHighway": 6789179.0,
+     "http://example.org/bench/OsmBuilding": 28855593.0
     }
    }
   },
   {
    "phase": "warm",
    "index": 4,
-   "ms": 4.088,
+   "ms": 1.279,
    "ok": true,
    "rows": 7,
    "result": {
     "groups": {
      "http://example.org/bench/OsmStation": 3755.0,
-     "http://www.opengis.net/ont/geosparql#Geometry": 39688483.0,
-     "http://example.org/bench/OsmTrack": 96293.0,
-     "http://example.org/bench/OsmLanduse": 3967428.0,
+     "http://www.opengis.net/ont/geosparql#Geometry": 39715437.0,
+     "http://example.org/bench/OsmTrack": 96282.0,
+     "http://example.org/bench/OsmLanduse": 3970445.0,
      "http://example.org/bench/OsmAdmin": 183.0,
-     "http://example.org/bench/OsmHighway": 6783331.0,
-     "http://example.org/bench/OsmBuilding": 28837493.0
+     "http://example.org/bench/OsmHighway": 6789179.0,
+     "http://example.org/bench/OsmBuilding": 28855593.0
     }
    }
   },
   {
    "phase": "warm",
    "index": 5,
-   "ms": 3.904,
+   "ms": 1.238,
    "ok": true,
    "rows": 7,
    "result": {
     "groups": {
      "http://example.org/bench/OsmStation": 3755.0,
-     "http://www.opengis.net/ont/geosparql#Geometry": 39688483.0,
-     "http://example.org/bench/OsmTrack": 96293.0,
-     "http://example.org/bench/OsmLanduse": 3967428.0,
+     "http://www.opengis.net/ont/geosparql#Geometry": 39715437.0,
+     "http://example.org/bench/OsmTrack": 96282.0,
+     "http://example.org/bench/OsmLanduse": 3970445.0,
      "http://example.org/bench/OsmAdmin": 183.0,
-     "http://example.org/bench/OsmHighway": 6783331.0,
-     "http://example.org/bench/OsmBuilding": 28837493.0
+     "http://example.org/bench/OsmHighway": 6789179.0,
+     "http://example.org/bench/OsmBuilding": 28855593.0
     }
    }
   }
  ],
  "status": "ok",
- "cold_ms": 3.073,
+ "cold_ms": 7.033,
  "warm": {
   "n": 3,
-  "p50_ms": 4.088,
-  "p95_ms": 5.608,
-  "min_ms": 3.904,
-  "max_ms": 5.608,
-  "mean_ms": 4.533
+  "p50_ms": 1.279,
+  "p95_ms": 1.498,
+  "min_ms": 1.238,
+  "max_ms": 1.498,
+  "mean_ms": 1.338
  },
  "dataset": "osm_benelux",
- "rss_after": "13468 MiB (heap 3894 MiB)"
+ "after_start": {
+  "rchar": 1291865674,
+  "read_bytes": 770719744,
+  "majflt": 471,
+  "rss_kb": 3220836,
+  "anon_kb": 159080
+ },
+ "rss_after": "3176 MiB (heap 182 MiB)"
 }

@@ -165,31 +165,31 @@
    {
     "index": 0,
     "verdict": "mismatch",
-    "note": "keys differ (804 vs 805)"
+    "note": "keys differ (804 vs 798)"
    },
    {
     "index": 1,
     "verdict": "mismatch",
-    "note": "keys differ (804 vs 805)"
+    "note": "keys differ (804 vs 798)"
    },
    {
     "index": 2,
     "verdict": "mismatch",
-    "note": "keys differ (804 vs 805)"
+    "note": "keys differ (804 vs 798)"
    },
    {
     "index": 3,
     "verdict": "mismatch",
-    "note": "keys differ (804 vs 805)"
+    "note": "keys differ (804 vs 798)"
    },
    {
     "index": 4,
     "verdict": "mismatch",
-    "note": "keys differ (804 vs 805)"
+    "note": "keys differ (804 vs 798)"
    }
   ],
   "notes": {
-   "keys differ (804 vs 805)": 6
+   "keys differ (804 vs 798)": 6
   }
  },
  "scale_label_lookup/graphdb": {
@@ -216,15 +216,43 @@
  },
  "scale_label_lookup/tripletrail": {
   "counts": {
-   "match": 23,
+   "match": 0,
    "tie": 0,
    "mismatch": 0,
    "method": 0,
    "no_reference": 0,
-   "other_extract": 0
+   "other_extract": 23
   },
-  "examples": [],
-  "notes": {}
+  "examples": [
+   {
+    "index": 0,
+    "verdict": "mismatch",
+    "note": "ref 3 got 3: 3 missing, 3 extra"
+   },
+   {
+    "index": 1,
+    "verdict": "mismatch",
+    "note": "ref 3 got 3: 3 missing, 3 extra"
+   },
+   {
+    "index": 2,
+    "verdict": "mismatch",
+    "note": "ref 3 got 3: 3 missing, 3 extra"
+   },
+   {
+    "index": 3,
+    "verdict": "mismatch",
+    "note": "ref 3 got 3: 3 missing, 3 extra"
+   },
+   {
+    "index": 4,
+    "verdict": "mismatch",
+    "note": "ref 3 got 3: 3 missing, 3 extra"
+   }
+  ],
+  "notes": {
+   "ref 3 got 3: 3 missing, 3 extra": 23
+  }
  },
  "scale_named_stations/graphdb": {
   "counts": {
@@ -261,31 +289,31 @@
    {
     "index": 0,
     "verdict": "mismatch",
-    "note": "[3429.0] vs [3433.0]"
+    "note": "[3429.0] vs [3431.0]"
    },
    {
     "index": 1,
     "verdict": "mismatch",
-    "note": "[3429.0] vs [3433.0]"
+    "note": "[3429.0] vs [3431.0]"
    },
    {
     "index": 2,
     "verdict": "mismatch",
-    "note": "[3429.0] vs [3433.0]"
+    "note": "[3429.0] vs [3431.0]"
    },
    {
     "index": 3,
     "verdict": "mismatch",
-    "note": "[3429.0] vs [3433.0]"
+    "note": "[3429.0] vs [3431.0]"
    },
    {
     "index": 4,
     "verdict": "mismatch",
-    "note": "[3429.0] vs [3433.0]"
+    "note": "[3429.0] vs [3431.0]"
    }
   ],
   "notes": {
-   "[3429.0] vs [3433.0]": 6
+   "[3429.0] vs [3431.0]": 6
   }
  }
 }
