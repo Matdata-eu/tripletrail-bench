@@ -1,36 +1,63 @@
 {
  "engine": "tripletrail",
- "version": "tripletrail 0.3.1",
+ "version": "tripletrail 0.4.0-dev",
  "timeout_s": 3600,
  "runs": [
   {
    "exit": 1,
    "timed_out": false,
-   "wall_s": 110.51,
-   "peak_rss_bytes": 4839534592,
-   "validate_s": 95.6
+   "wall_s": 75.674,
+   "peak_rss_bytes": 4832763904,
+   "peak_memory_bytes": 4958638080,
+   "peak_source": "cgroup memory.peak",
+   "validate_s": 62.0,
+   "phase": "cold"
   },
   {
    "exit": 1,
    "timed_out": false,
-   "wall_s": 111.908,
-   "peak_rss_bytes": 4852162560,
-   "validate_s": 95.7
+   "wall_s": 76.863,
+   "peak_rss_bytes": 4904288256,
+   "peak_memory_bytes": 5045919744,
+   "peak_source": "cgroup memory.peak",
+   "validate_s": 62.0,
+   "phase": "warm"
   },
   {
    "exit": 1,
    "timed_out": false,
-   "wall_s": 110.911,
-   "peak_rss_bytes": 4800180224,
-   "validate_s": 94.8
+   "wall_s": 75.469,
+   "peak_rss_bytes": 4812509184,
+   "peak_memory_bytes": 4937695232,
+   "peak_source": "cgroup memory.peak",
+   "validate_s": 62.1,
+   "phase": "warm"
+  },
+  {
+   "exit": 1,
+   "timed_out": false,
+   "wall_s": 76.668,
+   "peak_rss_bytes": 4808622080,
+   "peak_memory_bytes": 4909137920,
+   "peak_source": "cgroup memory.peak",
+   "validate_s": 61.5,
+   "phase": "warm"
   }
  ],
- "wall_s": 110.911,
- "peak_rss_bytes": 4852162560,
+ "wall_s": 76.668,
+ "cold": {
+  "wall_s": 75.674,
+  "validate_s": 62.0
+ },
+ "warm_runs": 3,
+ "peak_rss_bytes": 4904288256,
+ "peak_memory_bytes": 5045919744,
+ "peak_source": "cgroup memory.peak",
  "timed_out": false,
  "exit": 1,
- "validate_s": 95.6,
- "report_bytes": 1126757901,
+ "validate_s": 62.0,
+ "validate_source": "engine log",
+ "report_bytes": 1126756315,
  "results": 928963,
  "by_severity": {
   "Warning": 793982,

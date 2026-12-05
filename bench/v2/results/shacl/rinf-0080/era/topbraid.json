@@ -6,20 +6,33 @@
   {
    "exit": 1,
    "timed_out": false,
-   "wall_s": 1385.183,
-   "peak_rss_bytes": 13023879168,
-   "validate_s": null
+   "wall_s": 1171.871,
+   "peak_rss_bytes": 12565094400,
+   "peak_memory_bytes": 13493346304,
+   "peak_source": "cgroup memory.peak",
+   "validate_s": null,
+   "phase": "cold"
   }
  ],
- "wall_s": 1385.183,
- "peak_rss_bytes": 13023879168,
+ "wall_s": 1171.871,
+ "cold": {
+  "wall_s": 1171.871,
+  "validate_s": 1131.445
+ },
+ "warm_runs": 0,
+ "peak_rss_bytes": 12565094400,
+ "peak_memory_bytes": 13493346304,
+ "peak_source": "cgroup memory.peak",
  "timed_out": false,
  "exit": 1,
+ "load_s": 40.223,
+ "validate_s": 1131.648,
+ "validate_source": "time minus a load-only run",
  "report_bytes": 898877496,
  "results": 947629,
  "by_severity": {
-  "Violation": 297578,
-  "Warning": 650051
+  "Warning": 650051,
+  "Violation": 297578
  },
  "conforms": false,
  "shapes_with_results": 12,
