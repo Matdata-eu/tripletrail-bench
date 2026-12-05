@@ -6,16 +6,25 @@
   {
    "exit": 1,
    "timed_out": false,
-   "wall_s": 1003.562,
-   "peak_rss_bytes": 29908221952,
-   "validate_s": null
+   "wall_s": 898.074,
+   "peak_rss_bytes": 30194253824,
+   "peak_memory_bytes": 30989975552,
+   "peak_source": "cgroup memory.peak",
+   "validate_s": null,
+   "phase": "cold"
   }
  ],
- "wall_s": 1003.562,
- "peak_rss_bytes": 29908221952,
+ "wall_s": 898.074,
+ "cold": {
+  "wall_s": 898.074
+ },
+ "warm_runs": 0,
+ "peak_rss_bytes": 30194253824,
+ "peak_memory_bytes": 30989975552,
+ "peak_source": "cgroup memory.peak",
  "timed_out": false,
  "exit": 1,
  "report_bytes": 735775926,
- "report_parse_error": "06:32:33 ERROR riot            :: [line: 1, col: 3 ] Undefined prefix:",
+ "report_parse_error": "19:10:53 ERROR riot            :: [line: 1, col: 3 ] Undefined prefix:",
  "error": "exit 1"
 }
