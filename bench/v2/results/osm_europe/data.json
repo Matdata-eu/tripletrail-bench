@@ -1,10 +1,10 @@
 {
  "source": "europe-latest.osm.pbf",
  "source_url": "https://download.geofabrik.de/europe-latest.osm.pbf",
- "source_sha256": "6309afdb84ed8ec3e40be47c21bf25fc3f833a7bec0cc92e982035215d6e2eb9",
- "source_date": "2026-12-01T20:58:13Z",
- "source_bytes": 35625201806,
- "source_mtime": "2026-12-02T00:33:57Z",
+ "source_sha256": "1f101272ada1127b9e4062747a027afcfe762042897a432c1aaebdf5b70a4f79",
+ "source_date": "2026-12-03T23:00:51Z",
+ "source_bytes": 35644629354,
+ "source_mtime": "2026-12-04T01:29:12Z",
  "bbox_filter": null,
  "max_triples": 1000000000,
  "bbox": [
@@ -15,27 +15,28 @@
  ],
  "sets": {
   "a": {
-   "triples": 173799938,
+   "triples": 173346682,
    "counts": {
-    "station": 98681,
-    "track": 1253845,
-    "landuse": 33362128,
-    "admin": 18753
+    "station": 98688,
+    "track": 1253795,
+    "landuse": 33271426,
+    "admin": 18754
    },
    "capped": false,
-   "seconds": 872.2
+   "seconds": 759.5
   },
   "b": {
-   "triples": 826201634,
+   "triples": 826713516,
    "counts": {
-    "highway": 40737282,
-    "building": 121150815
+    "highway": 40753060,
+    "building": 121236527
    },
    "capped": true,
-   "seconds": 1515.5
+   "seconds": 1180.9
   }
  },
- "triples": 1000001572,
- "convert_s": 3823,
- "nt_bytes": 197522989838
+ "triples": 1000060198,
+ "data_version": 2,
+ "convert_s": 3163,
+ "nt_bytes": 197431688950
 }

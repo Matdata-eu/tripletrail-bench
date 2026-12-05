@@ -102,12 +102,12 @@
    "dataset": "osm_europe",
    "machine": "ccx43",
    "cpus": "16",
-   "commit": "648ec84",
-   "date": "2026-12-02",
+   "commit": "ffedff2",
+   "date": "2026-12-04",
    "engines": "qlever tripletrail",
    "budget": "32G / 16 cores",
-   "run": "46978072387",
-   "extract": "6309afdb84ed"
+   "run": "47419753156",
+   "extract": "1f101272ada1 data v2"
   },
   {
    "suite": "scale",
@@ -258,7 +258,7 @@
    "dataset": "osm_europe",
    "machine": "ccx43",
    "cpus": "16",
-   "commit": "648ec84",
+   "commit": "ffedff2",
    "date": "",
    "engines": "",
    "budget": "32G / 16 cores",
@@ -698,11 +698,11 @@
    {
     "dataset": "osm_europe",
     "metric": "load time (s)",
-    "tripletrail": 4294.307,
+    "tripletrail": 4378.892,
     "others": {
      "qlever": {
-      "value": 1655.717,
-      "speedup": 0.39
+      "value": 1607.135,
+      "speedup": 0.37
      }
     },
     "other_runs": {
@@ -818,12 +818,12 @@
     "metric": "geometric mean p50 over the queries both were asked, one failed or timed out counted as 2 x its timeout, one answered wrongly left out (ms)",
     "others": {
      "qlever": {
-      "value": 1400.63,
-      "tripletrail": 305.009,
-      "speedup": 4.59,
+      "value": 865.921,
+      "tripletrail": 87.106,
+      "speedup": 9.94,
       "total": 7,
       "answered": 6,
-      "tripletrail_answered": 6
+      "tripletrail_answered": 7
      }
     },
     "other_runs": {
@@ -2439,11 +2439,11 @@
      "key": "osm_europe disk",
      "cells": {
       "tripletrail": {
-       "value": 66.533,
+       "value": 66.308,
        "status": "ok"
       },
       "qlever": {
-       "value": 50.047,
+       "value": 49.701,
        "status": "ok"
       },
       "graphdb": {
@@ -2457,11 +2457,11 @@
      "key": "osm_europe load",
      "cells": {
       "tripletrail": {
-       "value": 4294.307,
+       "value": 4378.892,
        "status": "ok"
       },
       "qlever": {
-       "value": 1655.717,
+       "value": 1607.135,
        "status": "ok"
       },
       "graphdb": {
@@ -2475,12 +2475,12 @@
      "key": "osm_europe osm_station_admin",
      "cells": {
       "tripletrail": {
-       "value": 5132.64,
+       "value": 4503.69,
        "status": "ok",
        "family": "8 osm"
       },
       "qlever": {
-       "value": 58755.577,
+       "value": 59962.746,
        "status": "ok",
        "family": "8 osm"
       }
@@ -2490,8 +2490,8 @@
      "key": "osm_europe osm_track_landuse",
      "cells": {
       "tripletrail": {
-       "value": null,
-       "status": "failed",
+       "value": 22830.344,
+       "status": "ok",
        "family": "8 osm"
       },
       "qlever": {
@@ -2505,12 +2505,12 @@
      "key": "osm_europe osm_track_track_5m",
      "cells": {
       "tripletrail": {
-       "value": 7491.288,
+       "value": 7666.247,
        "status": "ok",
        "family": "8 osm"
       },
       "qlever": {
-       "value": 26789.967,
+       "value": 22027.271,
        "status": "ok",
        "family": "8 osm"
       },
@@ -2526,12 +2526,12 @@
      "key": "osm_europe scale_building_kinds",
      "cells": {
       "tripletrail": {
-       "value": 13.808,
+       "value": 4.083,
        "status": "ok",
        "family": "9 scale"
       },
       "qlever": {
-       "value": 39.474,
+       "value": 13.99,
        "status": "ok",
        "family": "9 scale"
       },
@@ -2547,12 +2547,12 @@
      "key": "osm_europe scale_class_counts",
      "cells": {
       "tripletrail": {
-       "value": 5.315,
+       "value": 0.959,
        "status": "ok",
        "family": "9 scale"
       },
       "qlever": {
-       "value": 8.359,
+       "value": 3.3,
        "status": "ok",
        "family": "9 scale"
       },
@@ -2568,12 +2568,12 @@
      "key": "osm_europe scale_label_lookup",
      "cells": {
       "tripletrail": {
-       "value": 2.301,
+       "value": 0.85,
        "status": "ok",
        "family": "9 scale"
       },
       "qlever": {
-       "value": 17.13,
+       "value": 7.756,
        "status": "ok",
        "family": "9 scale"
       },
@@ -2589,12 +2589,12 @@
      "key": "osm_europe scale_named_stations",
      "cells": {
       "tripletrail": {
-       "value": 31.518,
+       "value": 14.503,
        "status": "ok",
        "family": "9 scale"
       },
       "qlever": {
-       "value": 990.462,
+       "value": 643.214,
        "status": "ok",
        "family": "9 scale"
       },
@@ -3525,10 +3525,10 @@
      ]
     },
     {
-     "run": "46978072387",
-     "date": "2026-12-02",
+     "run": "47419753156",
+     "date": "2026-12-04",
      "machine": "ccx43",
-     "commit": "648ec84",
+     "commit": "ffedff2",
      "engines": [
       "qlever",
       "tripletrail"

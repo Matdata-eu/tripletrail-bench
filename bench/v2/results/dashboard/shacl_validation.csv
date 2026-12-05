@@ -1,0 +1,55 @@
+dataset,profile,engine,status,wall_s,cold_s,validate_s,cold_validate_s,validate_source,peak_mib,peak_source,results,violations,warnings,same_as_topbraid,same_as_pyshacl,agrees
+rinf-0076,core,tripletrail,ok,3.203,,2.4,,engine log,979,ru_maxrss,1701,4,1697,yes,yes,yes
+rinf-0076,core,jena,ok,21.616,,,,,4631,ru_maxrss,1701,4,1697,yes,yes,yes
+rinf-0076,core,graphdb,ok,73.649,,33.915,,engine log,26541,ru_maxrss,1701,4,1697,yes,yes,yes
+rinf-0076,core,pyshacl,ok,200.726,,,,,2299,ru_maxrss,1701,4,1697,yes,,yes
+rinf-0076,core,rdf4j,timed out,3601.113,,,,,10715,ru_maxrss,,,,,,
+rinf-0076,core,topbraid,ok,30.02,,,,,5283,ru_maxrss,1701,4,1697,,yes,yes
+rinf-0076,era-local,tripletrail,ok,10.207,,9.4,,engine log,1663,ru_maxrss,31783,28884,2899,yes,,yes
+rinf-0076,era-local,jena,ok,42.828,,,,,4226,ru_maxrss,31783,28884,2899,yes,,yes
+rinf-0076,era-local,graphdb,failed,38.024,,0.398,,engine log,6279,ru_maxrss,,,,,,
+rinf-0076,era-local,pyshacl,failed,121.07,,,,,2334,ru_maxrss,,,,,,
+rinf-0076,era-local,rdf4j,skipped,,,,,,,,,,,,,
+rinf-0076,era-local,topbraid,ok,51.034,,,,,5236,ru_maxrss,31783,28884,2899,,,yes
+rinf-0076,era,tripletrail,ok,10.408,,9.6,,engine log,1653,ru_maxrss,31783,28884,2899,yes,,yes
+rinf-0076,era,jena,ok,42.63,,,,,3756,ru_maxrss,31783,28884,2899,yes,,yes
+rinf-0076,era,graphdb,failed,38.024,,0.391,,engine log,6578,ru_maxrss,,,,,,
+rinf-0076,era,pyshacl,failed,1641.73,,,,,2798,ru_maxrss,,,,,,
+rinf-0076,era,rdf4j,skipped,,,,,,,,,,,,,
+rinf-0076,era,topbraid,ok,52.237,,,,,4446,ru_maxrss,31783,28884,2899,,,yes
+rinf-0080,core,tripletrail,ok,30.628,,27.4,,engine log,1388,ru_maxrss,281387,96,281291,yes,yes,yes
+rinf-0080,core,jena,ok,73.85,,,,,11541,ru_maxrss,281387,96,281291,yes,yes,yes
+rinf-0080,core,graphdb,timed out,3603.471,,,,,54,ru_maxrss,,,,,,
+rinf-0080,core,pyshacl,ok,2813.264,,,,,15223,ru_maxrss,281387,96,281291,yes,,yes
+rinf-0080,core,rdf4j,skipped,,,,,,,,,,,,,
+rinf-0080,core,topbraid,ok,277.796,,,,,13807,ru_maxrss,281387,96,281291,,yes,yes
+rinf-0080,era-local,tripletrail,ok,205.328,,202.4,,engine log,10935,ru_maxrss,894300,297578,596722,yes,,yes
+rinf-0080,era-local,jena,ok,776.13,,,,,11871,ru_maxrss,947629,297578,650051,yes,,yes
+rinf-0080,era-local,graphdb,skipped,,,,,,,,,,,,,
+rinf-0080,era-local,pyshacl,skipped,,,,,,,,,,,,,
+rinf-0080,era-local,rdf4j,skipped,,,,,,,,,,,,,
+rinf-0080,era-local,topbraid,ok,1269.49,,,,,1529,ru_maxrss,947629,297578,650051,,,yes
+rinf-0080,era,tripletrail,ok,258.377,,255.1,,engine log,11633,ru_maxrss,894300,297578,596722,yes,,yes
+rinf-0080,era,jena,ok,820.731,,,,,1247,ru_maxrss,947629,297578,650051,yes,,yes
+rinf-0080,era,graphdb,skipped,,,,,,,,,,,,,
+rinf-0080,era,pyshacl,skipped,,,,,,,,,,,,,
+rinf-0080,era,rdf4j,skipped,,,,,,,,,,,,,
+rinf-0080,era,topbraid,ok,1385.183,,,,,12421,ru_maxrss,947629,297578,650051,,,yes
+rinf-all,core,tripletrail,ok,110.911,,95.6,,engine log,4627,ru_maxrss,928963,134981,793982,,,yes
+rinf-all,core,jena,ok,347.988,,,,,24212,ru_maxrss,928963,134981,793982,,,yes
+rinf-all,core,graphdb,skipped,,,,,,,,,,,,,
+rinf-all,core,pyshacl,timed out,3604.101,,,,,41793,ru_maxrss,,,,,,
+rinf-all,core,rdf4j,skipped,,,,,,,,,,,,,
+rinf-all,core,topbraid,failed,1003.562,,,,,28523,ru_maxrss,,,,,,
+rinf-all,era-local,tripletrail,ok,691.713,,676.5,,engine log,36187,ru_maxrss,3630919,269912,3361007,,,no majority
+rinf-all,era-local,jena,ok,2408.638,,,,,34763,ru_maxrss,3809202,270304,3538898,,,no majority
+rinf-all,era-local,graphdb,skipped,,,,,,,,,,,,,
+rinf-all,era-local,pyshacl,skipped,,,,,,,,,,,,,
+rinf-all,era-local,rdf4j,skipped,,,,,,,,,,,,,
+rinf-all,era-local,topbraid,timed out,3600.275,,,,,101,ru_maxrss,,,,,,
+rinf-all,era,tripletrail,ok,681.638,,669.2,,engine log,36239,ru_maxrss,3631265,270258,3361007,,,no majority
+rinf-all,era,jena,ok,2443.381,,,,,37433,ru_maxrss,3809548,270650,3538898,,,no majority
+rinf-all,era,graphdb,skipped,,,,,,,,,,,,,
+rinf-all,era,pyshacl,skipped,,,,,,,,,,,,,
+rinf-all,era,rdf4j,skipped,,,,,,,,,,,,,
+rinf-all,era,topbraid,skipped,,,,,,,,,,,,,

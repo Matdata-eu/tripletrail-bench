@@ -7,86 +7,86 @@
   {
    "phase": "cold",
    "index": 0,
-   "ms": 26674.659,
+   "ms": 89128.955,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     5449334.0
+     5431760.0
     ]
    }
   },
   {
    "phase": "warmup",
    "index": 1,
-   "ms": 26900.891,
+   "ms": 22216.244,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     5449334.0
+     5431760.0
     ]
    }
   },
   {
    "phase": "warmup",
    "index": 2,
-   "ms": 26760.638,
+   "ms": 22413.526,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     5449334.0
+     5431760.0
     ]
    }
   },
   {
    "phase": "warm",
    "index": 3,
-   "ms": 26789.967,
+   "ms": 21919.939,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     5449334.0
+     5431760.0
     ]
    }
   },
   {
    "phase": "warm",
    "index": 4,
-   "ms": 26910.543,
+   "ms": 22027.271,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     5449334.0
+     5431760.0
     ]
    }
   },
   {
    "phase": "warm",
    "index": 5,
-   "ms": 26646.322,
+   "ms": 22412.603,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     5449334.0
+     5431760.0
     ]
    }
   }
  ],
  "status": "ok",
- "cold_ms": 26674.659,
+ "cold_ms": 89128.955,
  "warm": {
   "n": 3,
-  "p50_ms": 26789.967,
-  "p95_ms": 26910.543,
-  "min_ms": 26646.322,
-  "max_ms": 26910.543,
-  "mean_ms": 26782.277
+  "p50_ms": 22027.271,
+  "p95_ms": 22412.603,
+  "min_ms": 21919.939,
+  "max_ms": 22412.603,
+  "mean_ms": 22119.938
  },
  "dataset": "osm_europe",
- "rss_after": "919.5MiB / 61.31GiB"
+ "rss_after": "744.2MiB / 61.31GiB"
 }
