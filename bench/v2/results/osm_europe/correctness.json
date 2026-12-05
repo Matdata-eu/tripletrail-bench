@@ -21,6 +21,17 @@
   "examples": [],
   "notes": {}
  },
+ "osm_track_landuse/tripletrail": {
+  "counts": {
+   "match": 0,
+   "tie": 0,
+   "mismatch": 0,
+   "method": 0,
+   "no_reference": 6
+  },
+  "examples": [],
+  "notes": {}
+ },
  "osm_track_track_5m/qlever": {
   "counts": {
    "match": 0,
@@ -56,31 +67,31 @@
    {
     "index": 0,
     "verdict": "mismatch",
-    "note": "7 groups differ, e.g. OsmAdmin: 18753.0 vs 18752.0"
+    "note": "7 groups differ, e.g. OsmAdmin: 18754.0 vs 18752.0"
    },
    {
     "index": 1,
     "verdict": "mismatch",
-    "note": "7 groups differ, e.g. OsmAdmin: 18753.0 vs 18752.0"
+    "note": "7 groups differ, e.g. OsmAdmin: 18754.0 vs 18752.0"
    },
    {
     "index": 2,
     "verdict": "mismatch",
-    "note": "7 groups differ, e.g. OsmAdmin: 18753.0 vs 18752.0"
+    "note": "7 groups differ, e.g. OsmAdmin: 18754.0 vs 18752.0"
    },
    {
     "index": 3,
     "verdict": "mismatch",
-    "note": "7 groups differ, e.g. OsmAdmin: 18753.0 vs 18752.0"
+    "note": "7 groups differ, e.g. OsmAdmin: 18754.0 vs 18752.0"
    },
    {
     "index": 4,
     "verdict": "mismatch",
-    "note": "7 groups differ, e.g. OsmAdmin: 18753.0 vs 18752.0"
+    "note": "7 groups differ, e.g. OsmAdmin: 18754.0 vs 18752.0"
    }
   ],
   "notes": {
-   "7 groups differ, e.g. OsmAdmin: 18753.0 vs 18752.0": 6
+   "7 groups differ, e.g. OsmAdmin: 18754.0 vs 18752.0": 6
   }
  },
  "scale_class_counts/qlever": {
@@ -118,31 +129,31 @@
    {
     "index": 0,
     "verdict": "mismatch",
-    "note": "keys differ (2508 vs 2505)"
+    "note": "keys differ (2498 vs 2505)"
    },
    {
     "index": 1,
     "verdict": "mismatch",
-    "note": "keys differ (2508 vs 2505)"
+    "note": "keys differ (2498 vs 2505)"
    },
    {
     "index": 2,
     "verdict": "mismatch",
-    "note": "keys differ (2508 vs 2505)"
+    "note": "keys differ (2498 vs 2505)"
    },
    {
     "index": 3,
     "verdict": "mismatch",
-    "note": "keys differ (2508 vs 2505)"
+    "note": "keys differ (2498 vs 2505)"
    },
    {
     "index": 4,
     "verdict": "mismatch",
-    "note": "keys differ (2508 vs 2505)"
+    "note": "keys differ (2498 vs 2505)"
    }
   ],
   "notes": {
-   "keys differ (2508 vs 2505)": 6
+   "keys differ (2498 vs 2505)": 6
   }
  },
  "scale_building_kinds/qlever": {
@@ -169,15 +180,43 @@
  },
  "scale_label_lookup/graphdb": {
   "counts": {
-   "match": 23,
+   "match": 0,
    "tie": 0,
    "mismatch": 0,
    "method": 0,
    "no_reference": 0,
-   "other_extract": 0
+   "other_extract": 23
   },
-  "examples": [],
-  "notes": {}
+  "examples": [
+   {
+    "index": 0,
+    "verdict": "mismatch",
+    "note": "ref 18 got 18: 18 missing, 18 extra"
+   },
+   {
+    "index": 1,
+    "verdict": "mismatch",
+    "note": "ref 18 got 18: 18 missing, 18 extra"
+   },
+   {
+    "index": 2,
+    "verdict": "mismatch",
+    "note": "ref 18 got 18: 18 missing, 18 extra"
+   },
+   {
+    "index": 3,
+    "verdict": "mismatch",
+    "note": "ref 18 got 18: 18 missing, 18 extra"
+   },
+   {
+    "index": 4,
+    "verdict": "mismatch",
+    "note": "ref 18 got 18: 18 missing, 18 extra"
+   }
+  ],
+  "notes": {
+   "ref 18 got 18: 18 missing, 18 extra": 23
+  }
  },
  "scale_label_lookup/qlever": {
   "counts": {
@@ -214,31 +253,31 @@
    {
     "index": 0,
     "verdict": "mismatch",
-    "note": "[88472.0] vs [88632.0]"
+    "note": "[87868.0] vs [88632.0]"
    },
    {
     "index": 1,
     "verdict": "mismatch",
-    "note": "[88472.0] vs [88632.0]"
+    "note": "[87868.0] vs [88632.0]"
    },
    {
     "index": 2,
     "verdict": "mismatch",
-    "note": "[88472.0] vs [88632.0]"
+    "note": "[87868.0] vs [88632.0]"
    },
    {
     "index": 3,
     "verdict": "mismatch",
-    "note": "[88472.0] vs [88632.0]"
+    "note": "[87868.0] vs [88632.0]"
    },
    {
     "index": 4,
     "verdict": "mismatch",
-    "note": "[88472.0] vs [88632.0]"
+    "note": "[87868.0] vs [88632.0]"
    }
   ],
   "notes": {
-   "[88472.0] vs [88632.0]": 6
+   "[87868.0] vs [88632.0]": 6
   }
  },
  "scale_named_stations/qlever": {

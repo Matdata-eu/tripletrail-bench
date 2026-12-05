@@ -7,23 +7,102 @@
   {
    "phase": "cold",
    "index": 0,
-   "ok": false,
-   "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
-   "io": null
+   "ms": 32198.513,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     1113517.0
+    ]
+   },
+   "io": {
+    "read_bytes": 1133785088,
+    "rchar": 0,
+    "majflt": 34727,
+    "rss_kb_before": 58793300,
+    "rss_kb_after": 59362864,
+    "anon_kb_before": 13700972,
+    "anon_kb_after": 20060988
+   }
+  },
+  {
+   "phase": "warmup",
+   "index": 1,
+   "ms": 22517.131,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     1113517.0
+    ]
+   }
+  },
+  {
+   "phase": "warmup",
+   "index": 2,
+   "ms": 21665.205,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     1113517.0
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 3,
+   "ms": 23357.434,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     1113517.0
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 4,
+   "ms": 22830.344,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     1113517.0
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 5,
+   "ms": 22740.227,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     1113517.0
+    ]
+   }
   }
  ],
- "restarted_after": [
-  0
- ],
- "status": "failed",
- "reason": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+ "status": "ok",
+ "cold_ms": 32198.513,
+ "warm": {
+  "n": 3,
+  "p50_ms": 22830.344,
+  "p95_ms": 23357.434,
+  "min_ms": 22740.227,
+  "max_ms": 23357.434,
+  "mean_ms": 22976.002
+ },
  "dataset": "osm_europe",
  "after_start": {
-  "rchar": 65527643521,
-  "read_bytes": 83998404608,
-  "majflt": 112064,
-  "rss_kb": 59359052,
-  "anon_kb": 47892784
+  "rchar": 65285910827,
+  "read_bytes": 57803452416,
+  "majflt": 161924,
+  "rss_kb": 56945432,
+  "anon_kb": 6689108
  },
- "rss_after": "57979 MiB (heap 46780 MiB)"
+ "rss_after": "47144 MiB (heap 12994 MiB)"
 }
