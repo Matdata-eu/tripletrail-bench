@@ -14,7 +14,7 @@ machine, and the raw results are next to it in `bench/v2/results/`.
 | Where | What |
 |---|---|
 | [`bench/v2/`](bench/v2) | The harness: `bench.sh` (one entry point), `run_all.sh` and `run.py` (benchmark v2), the engines' settings (`engines/`), the queries per engine (`queries/`), the data generators (`data/`), the profiles (`profiles/`) |
-| [`bench/v2/suites/`](bench/v2/suites) | BSBM, Sparqloscope, Trainmarks, updates, scale, OLTP |
+| [`bench/v2/suites/`](bench/v2/suites) | BSBM, Sparqloscope, Trainmarks, updates, scale, OLTP, users (simultaneous users with inference) |
 | [`bench/v2/geographica/`](bench/v2/geographica) | Geographica 2 |
 | [`bench/v2/cloud/`](bench/v2/cloud) | How a run rents, uses and deletes a server |
 | [`bench/rml/`](bench/rml) | RML lifting against Morph-KGC |

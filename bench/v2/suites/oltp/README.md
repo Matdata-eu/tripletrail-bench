@@ -13,6 +13,12 @@ triples (type, label, status, owner, km, next asset, modified, version, a WKT po
 default graph, and 10,000 named graphs ("documents") of 10 triples. Owners are
 `urn:sparql-guard:user:team0..15`; 5% of assets are `retired`.
 
+`-schema` adds the schema and part-of tree of the [users suite](../users/) (`users-ro`,
+`users` and the inference workloads `typed`, `class`, `inverse`, `partof` are described there).
+`oltp run -think 1s` makes each client a user who waits a think time before each request,
+`-pool N` shares N connections between the clients, and `-inference none|rdfs|owl-rl` checks
+the answers of the inference workloads against that level.
+
 ## Workloads
 
 | name | request |

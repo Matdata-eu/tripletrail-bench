@@ -7,6 +7,7 @@
 #                                            shacl rinf-<code>|rinf-all,
 #                                            rinfshapes rinf-all|rinf-<code>,
 #                                            scale osm_benelux|osm_europe|osm_planet,
+#                                            users small|medium|large (simultaneous users with inference),
 #                                            railpack (only with the enterprise repository's suite and packs)
 # Engines: none given (or "default") = each suite's own default set; otherwise each job runs the
 # given engines it supports (v2: postgis tripletrail qlever jena graphdb; geographica: tripletrail
@@ -52,6 +53,7 @@ engines() {
     # GraphDB runs the scale suite only when asked for by name (its own paid run).
     scale) all="tripletrail qlever"; extra="graphdb" ;;
     railpack) all="tripletrail" ;;
+    users) all="tripletrail" ;;
     updates) all="tripletrail oxigraph jena graphdb" ;;
     shacl) all="tripletrail jena topbraid graphdb rdf4j pyshacl" ;;
     rinfshapes) all="tripletrail oxigraph qlever jena graphdb" ;;
@@ -191,6 +193,7 @@ while read -r suite ds extra; do
       [ -d "$V2/../../packs/rail-era" ] && [ -f "$V2/suites/railpack/run_railpack.py" ] \
         || skip="the rail pack (packs/rail-era) is not in this tree" ;;
     scale) command -v osmium >/dev/null || skip="osmium is missing (apt-get install osmium-tool)" ;;
+    users) command -v go >/dev/null || skip="go is missing (apt-get install golang-go)" ;;
     *) skip="unknown suite $suite" ;;
   esac
   [ -z "$skip" ] && [ -z "$es" ] && skip="none of the requested engines runs this suite"
@@ -211,6 +214,7 @@ while read -r suite ds extra; do
       geographica) run_geographica $es ;;
       scale) "$V2/suites/scale/run_scale.sh" "$ds" $es ;;
       railpack) python3 "$V2/suites/railpack/run_railpack.py" run --dataset "$ds" ;;
+      users) "$V2/suites/users/run_users.sh" "$ds" $es ;;
       *) "$V2/suites/run_suite.sh" "$suite" "$ds" $es ;;
     esac
   ) 2>&1 | tee "$LOG"
