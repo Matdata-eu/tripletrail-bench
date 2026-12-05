@@ -168,11 +168,14 @@ case "$1" in
     mem_started=$("$0" memory 2>/dev/null || echo null)
     bytes=$(du -sb "$W/tripletrail/$ds" | cut -f1)
     peak=$(awk -F: '/Maximum resident/ {gsub(/ /,"",$2); print $2*1024}' "$W/tripletrail/$ds.load.log")
+    # Where the load's time went (core #730, #774): its `load step` lines, which stay in the
+    # load log on the server otherwise.
+    steps=$(sed -n 's/^load step //p' "$W/tripletrail/$ds.load.log" | python3 -c 'import json, sys; print(json.dumps([l.rstrip("\n") for l in sys.stdin]))')
     # Bytes by kind of store file (dict.bin, geoms.bin, dict.idx, spog.seg, ...: numbered
     # pieces and runs counted under their kind), for what takes the space (#370).
     files=$(find "$W/tripletrail/$ds" -type f -printf '%s %f\n' | awk '{n=$2; gsub(/-[0-9]+/,"",n); gsub(/\.[0-9]+[ar]?\./,".",n); s[n]+=$1} END {sep=""; for (k in s) {printf "%s\"%s\":%d", sep, k, s[k]; sep=","}}')
-    printf '{"engine":"tripletrail","dataset":"%s","load_s":%.3f,"start_s":%.3f,"disk_bytes":%s,"disk_by_file":{%s},"load_peak_rss_bytes":%s,"load_peak_anon_bytes":%s,"rss_when_answering":"%s","memory_when_answering":%s,"memory_after_start":%s}\n' \
-      "$ds" "$(echo "$t1 - $t0" | bc)" "$(echo "$t2 - $t1" | bc)" "$bytes" "$files" "${peak:-null}" "$((anon * 1024))" "$answering" "$mem_answering" "$mem_started"
+    printf '{"engine":"tripletrail","dataset":"%s","load_s":%.3f,"start_s":%.3f,"disk_bytes":%s,"disk_by_file":{%s},"load_peak_rss_bytes":%s,"load_peak_anon_bytes":%s,"rss_when_answering":"%s","memory_when_answering":%s,"memory_after_start":%s,"load_steps":%s}\n' \
+      "$ds" "$(echo "$t1 - $t0" | bc)" "$(echo "$t2 - $t1" | bc)" "$bytes" "$files" "${peak:-null}" "$((anon * 1024))" "$answering" "$mem_answering" "$mem_started" "$steps"
     ;;
   start) start "$2" && wait_warm "$2" ;;
   stop) stop ;;
