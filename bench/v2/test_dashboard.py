@@ -75,6 +75,23 @@ class Extract(unittest.TestCase):
         self.assertEqual((r[6], r[9]), ("jena tripletrail", ""))
 
 
+class Labels(unittest.TestCase):
+    """Every result names its hardware and inference level (tripletrail-bench#175)."""
+
+    def test_hardware_from_env(self):
+        env = {"cpu": "AMD EPYC-Milan Processor", "cpus": 16, "memory": "64291320 kB"}
+        self.assertEqual(dashboard.hardware(env), "16 × AMD EPYC-Milan Processor / 61 GiB RAM")
+        self.assertEqual(dashboard.hardware({}), "")
+
+    def test_inference_is_none_unless_recorded(self):
+        self.assertEqual(dashboard.inference({}), "none")
+        self.assertEqual(dashboard.inference({"inference": "per level: none rdfs owl-rl (levels.json)"}),
+                         "per level: none rdfs owl-rl (levels.json)")
+
+    def test_provenance_has_a_column_for_each(self):
+        self.assertEqual(dashboard.PROVENANCE[-2:], ["hardware", "inference"])
+
+
 class WebsiteCsvs(unittest.TestCase):
     """geographica.csv and updates.csv (tripletrail-website#21)."""
 

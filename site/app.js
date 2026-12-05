@@ -280,9 +280,12 @@ function provLine(prov, suite, dataset) {
   const ps = prov.filter((r) => r.suite === suite && r.dataset === dataset);
   if (!ps.length) return null;
   const commit = (p) => p.commit ? el("a", { href: `https://github.com/Matdata-eu/tripletrail/commit/${p.commit}`, text: p.commit.slice(0, 8) }) : "an unrecorded commit";
-  const machines = uniq(ps.map((p) => `${p.machine || "?"}${p.cpus ? ` (${p.cpus} vCPU)` : ""}`));
+  const machines = uniq(ps.map((p) => `${p.machine || "?"}${p.hardware ? ` (${p.hardware})` : p.cpus ? ` (${p.cpus} vCPU)` : ""}`));
+  // What the engines inferred (#175); results from before it was recorded ran without inference.
+  const inf = uniq(ps.map((p) => p.inference || "none"));
+  const infText = [" Inference: ", b(inf.join(", ")), inf.every((x) => x === "none") ? " (no engine had a reasoner on)." : "."];
   const at = (p) => [commit(p), p.date ? `, ${p.date}` : ""];
-  if (ps.length === 1) return el("p", { class: "prov" }, "Ran on ", b(machines[0]), " with TripleTrail at ", ...at(ps[0]), ".");
+  if (ps.length === 1) return el("p", { class: "prov" }, "Ran on ", b(machines[0]), " with TripleTrail at ", ...at(ps[0]), ".", ...infText);
   // The run that measured TripleTrail first, then the others.
   const sorted = [...ps].sort((x, y) => (y.engines || "").split(" ").includes(OURS) - (x.engines || "").split(" ").includes(OURS));
   const parts = sorted.map((p) => {
@@ -290,7 +293,7 @@ function provLine(prov, suite, dataset) {
     return [" ", b(`${inOrder(es.map((engine) => ({ engine }))).map((r) => name(r.engine)).join(", ") || "Other engines"}:`),
       " run of ", p.date || "an unrecorded date", " with TripleTrail at ", commit(p), "."];
   });
-  return el("p", { class: "prov" }, "Ran on ", b(machines.join(", ")), ".", ...parts.flat());
+  return el("p", { class: "prov" }, "Ran on ", b(machines.join(", ")), ".", ...parts.flat(), ...infText);
 }
 
 // "Versions: Oxigraph 0.5.13 · QLever build ba7b74ccb0 · …" for the other engines a tab shows,
@@ -973,6 +976,8 @@ function runs(D) {
         { label: "TripleTrail", l: true, get: (r) => commit(r.commit) }, { label: "Date", l: true, get: (r) => r.date },
         { label: "Engines", l: true, get: (r) => (r.engines || "").split(" ").filter(Boolean).map(name).join(", ") || "–" },
         { label: "Budget per engine", l: true, get: (r) => r.budget || "unequal (before #94)" },
+        { label: "Hardware", l: true, get: (r) => r.hardware || "–" },
+        { label: "Inference", l: true, get: (r) => r.inference || "none" },
         { label: "OSM extract (SHA-256)", l: true, get: (r) => r.extract || "–" },
       ])) : null,
     D.ver.length ? card("versions", "Engine versions", "The version of each engine whose results a suite and dataset show, as the run that measured them recorded it; hover for the container image.",

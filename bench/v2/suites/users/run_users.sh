@@ -74,6 +74,6 @@ done
 echo "]" >>"$OUTD/levels.json.new"
 mv "$OUTD/results.jsonl.new" "$OUTD/results.jsonl"
 mv "$OUTD/levels.json.new" "$OUTD/levels.json"
-python3 "$V2/env.py" >"$OUTD/env.json"
+BENCH_INFERENCE="per level: $(echo "${LEVELS:-none,rdfs,owl-rl}" | tr , ' ') (levels.json)" python3 "$V2/env.py" >"$OUTD/env.json"
 python3 "$HERE/report.py" "$OUTD" || failed=1
 exit $failed

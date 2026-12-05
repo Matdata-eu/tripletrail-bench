@@ -182,8 +182,8 @@ TRAINMARKS_UPDATE = "q6_delete_insert"
 
 
 def table_runs(prov, suites, datasets):
-    """The runs that measured a table's datasets: date, machine, TripleTrail commit, engines and
-    which of the datasets."""
+    """The runs that measured a table's datasets: date, machine, hardware, inference level,
+    TripleTrail commit, engines and which of the datasets."""
     out, seen = [], set()
     for r in prov:
         if r["suite"] in suites and r["dataset"] in datasets and (r.get("engines") or "").strip():
@@ -196,7 +196,10 @@ def table_runs(prov, suites, datasets):
                         x["datasets"] = sorted(set(x["datasets"]) | {r["dataset"]})
                 continue
             seen.add(key)
+            # Hardware and inference level (#175): a table quotes no number without them. Snapshots
+            # from before #175 have neither; their results ran without inference.
             out.append({"run": r.get("run", ""), "date": r.get("date", ""), "machine": r.get("machine", ""),
+                        "hardware": r.get("hardware") or "", "inference": r.get("inference") or "none",
                         "commit": r.get("commit", ""), "engines": sorted(r["engines"].split()),
                         "datasets": [r["dataset"]]})
     return sorted(out, key=lambda x: (x["date"], x["run"]))

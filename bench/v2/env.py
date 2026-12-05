@@ -125,6 +125,11 @@ def main():
         # the last lines only: JAVA_TOOL_OPTIONS (proxy settings) is echoed first
         "java": "\n".join(out("java", "-version").splitlines()[-3:]),
         "jena_jar": os.path.basename(os.environ.get("JENA_JAR", f"jena-fuseki-geosparql-{V['JENA_VERSION']}.jar")),
+        # What the engines inferred (tripletrail-bench#175): "none" for every suite but the users
+        # suite, which sets BENCH_INFERENCE (its levels are in levels.json). None of the others
+        # turns inference on: GraphDB's repositories use ruleset "empty", TripleTrail runs
+        # without --rdfs or --owl-rl, and the other engines have no reasoner on.
+        "inference": os.environ.get("BENCH_INFERENCE", "none"),
         # The memory and cores every engine was given (engines/budget.sh, #94).
         "budget": budget(here),
     }
