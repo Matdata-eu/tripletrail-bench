@@ -1,0 +1,108 @@
+{
+ "engine": "tripletrail",
+ "qid": "osm_track_landuse",
+ "family": "8 osm",
+ "kind": "scalars",
+ "runs": [
+  {
+   "phase": "cold",
+   "index": 0,
+   "ms": 1489.747,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     92943.0
+    ]
+   },
+   "io": {
+    "read_bytes": 1027588096,
+    "rchar": 1140850688,
+    "majflt": 4127,
+    "rss_kb_before": 3823152,
+    "rss_kb_after": 6158564,
+    "anon_kb_before": 721900,
+    "anon_kb_after": 2197856
+   }
+  },
+  {
+   "phase": "warmup",
+   "index": 1,
+   "ms": 1358.061,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     92943.0
+    ]
+   }
+  },
+  {
+   "phase": "warmup",
+   "index": 2,
+   "ms": 1353.135,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     92943.0
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 3,
+   "ms": 1339.505,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     92943.0
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 4,
+   "ms": 1391.461,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     92943.0
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 5,
+   "ms": 1390.49,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     92943.0
+    ]
+   }
+  }
+ ],
+ "status": "ok",
+ "cold_ms": 1489.747,
+ "warm": {
+  "n": 3,
+  "p50_ms": 1390.49,
+  "p95_ms": 1391.461,
+  "min_ms": 1339.505,
+  "max_ms": 1391.461,
+  "mean_ms": 1373.819
+ },
+ "dataset": "osm_benelux",
+ "after_start": {
+  "rchar": 1434472005,
+  "read_bytes": 598589440,
+  "majflt": 471,
+  "rss_kb": 3292924,
+  "anon_kb": 227256
+ },
+ "rss_after": "5359 MiB (heap 1229 MiB)"
+}
