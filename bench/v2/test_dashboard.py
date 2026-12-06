@@ -226,5 +226,58 @@ class Versions(unittest.TestCase):
         self.assertEqual(dashboard.shacl(self.dir)[0][2:], ["tripletrail", "ok", "2.5", "1.5", "2048", 10, "yes"])
 
 
+class Scale(unittest.TestCase):
+    """scale.csv and the scale suite's README table (#75)."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        os.makedirs(os.path.join(self.dir, "runs"))
+        job = {"suite": "scale", "dataset": "osm_europe", "status": "ok"}
+        with open(os.path.join(self.dir, "runs", "7.json"), "w") as f:
+            json.dump({"run": "7", "started": "2026-12-04T00:00:00+00:00", "commit": "ffedff2" + "0" * 33,
+                       "workflow_run": "https://x/runs/7", "env": {}, "jobs": [dict(job, engines=["tripletrail", "graphdb"])]}, f)
+        for e, triples, rss in [("tripletrail", 1000, "45700 MiB (heap 9841 MiB)"), ("qlever", 1000, "94.14MiB / 61.31GiB"),
+                                ("graphdb", 1001, "31.92GiB / 61.31GiB")]:
+            os.makedirs(os.path.join(self.dir, "osm_europe", e))
+            with open(os.path.join(self.dir, "osm_europe", e, "load.json"), "w") as f:
+                json.dump({"load_s": 4378.892, "disk_bytes": 2**30 * 66, "rss_after_start": rss, "triples": triples}, f)
+            with open(os.path.join(self.dir, "osm_europe", e, "scale_class_counts.json"), "w") as f:
+                json.dump({"qid": "scale_class_counts", "family": "9 scale", "status": "ok" if e != "qlever" else "failed",
+                           "cold_ms": 26.5, "warm": {"p50_ms": 0.959}}, f)
+
+    def tearDown(self):
+        shutil.rmtree(self.dir)
+
+    def test_memory_readings_in_gib(self):
+        self.assertAlmostEqual(dashboard.gib("45700 MiB (heap 9841 MiB)"), 44.629, places=3)
+        self.assertAlmostEqual(dashboard.gib("24.57GiB / 61.31GiB"), 24.57)
+        self.assertEqual(dashboard.gib(2**31), 2)
+        self.assertIsNone(dashboard.gib(""))
+
+    def test_rows_name_their_run_and_mark_another_extract(self):
+        rows = {(r[1], r[3]): r for r in dashboard.scale(self.dir)}
+        tt = rows[("tripletrail", "rss_after_start")]
+        self.assertEqual(tt[4:6] + tt[8:], ["44.629", "", 1000, "", "7", "https://x/runs/7", "ffedff2"])
+        self.assertEqual(rows[("tripletrail", "scale_class_counts")][2:8],
+                         ["9 scale", "scale_class_counts", "0.959", "26.5", "ms", "ok"])
+        self.assertEqual(rows[("graphdb", "load")][9], "yes")
+        # An engine without a run manifest has no run to link.
+        self.assertEqual(rows[("qlever", "load")][10:], ["", "", ""])
+        self.assertEqual(rows[("qlever", "scale_class_counts")][7], "failed")
+
+    def test_the_readme_table_links_every_number(self):
+        sys.path.insert(0, os.path.join(HERE, "suites", "scale"))
+        import table  # noqa: E402
+        rows = [dict(zip(dashboard.SCALE, map(str, r))) for r in dashboard.scale(self.dir)]
+        md = table.table(rows, lambda run: ["results-2026-12"] if run == "7" else [])
+        self.assertIn("| | Benelux: no tagged run yet | Europe 1,000: TripleTrail | Europe 1,000: QLever | "
+                      "Europe 1,000: GraphDB † |", md)
+        self.assertIn("Benelux: no tagged run yet", md)
+        self.assertIn("Planet, 5B: planned, Matdata-eu/tripletrail#1040", md)
+        self.assertIn("| class counts, warm / cold ms | – | [0.96 / 26.5](https://x/runs/7) | failed |", md)
+        self.assertIn("| no run manifest |", md)
+        self.assertIn("tag `results-2026-12`", md)
+
+
 if __name__ == "__main__":
     unittest.main()

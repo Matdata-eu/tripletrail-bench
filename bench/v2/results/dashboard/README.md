@@ -22,6 +22,7 @@ Merging it republishes the dashboard (`.github/workflows/pages.yml`).
 | `geographica.csv` | engine, queries, answered, partial, timeout, error, fastest | `geographica/*.json` |
 | `updates.csv` | dataset, engine, op, size, us_per_triple, failed | `updates/*/*.json` |
 | `provenance.csv` | suite, dataset, machine, cpus, commit, date, engines, budget, run, extract | `runs/*.json`: per engine the latest run that measured it, one row per run; else the env files (no date, no engines) |
+| `scale.csv` | dataset, engine, family, item, warm, cold, unit, status, triples, other_extract, run, run_url, commit | bench v2 `osm_*/<engine>/load.json` and query files of the scale datasets, with the run manifest that measured each engine; `bench/v2/suites/scale/table.py` writes the scale suite's README table from it |
 | `engine_versions.csv` | suite, dataset, engine, version, image | per engine the run that measured it (`runs/*.json`'s env, as `provenance.csv`), else the env files; for SHACL the version each result records |
 | `summary.json` | per suite and dataset: TripleTrail's number, each other engine's, and the speedup; and `tables`, every number of the website's benchmark tables, with the runs they come from | the CSV files above |
 

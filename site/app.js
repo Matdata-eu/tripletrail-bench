@@ -958,6 +958,64 @@ function spatialNote(D) {
     flips.length ? ["Where it does: ", flips.flatMap((f, i) => [i ? "; " : "", ...f]), "."] : null);
 }
 
+// Scale (#75): load, disk, memory after start and every query of the scale suite at each size
+// side by side, as bench/v2/suites/scale/README.md has it; each number links its run.
+const SCALE_SIZES = [["osm_benelux", "Benelux"], ["osm_europe", "Europe"], ["osm_planet", "Planet, 5B", "planned, Matdata-eu/tripletrail#1040"]];
+const SCALE_ITEMS = [["load", "Load"], ["disk", "On disk"], ["rss_after_start", "Memory after start"]];
+const SCALE_QUERIES = { osm_station_admin: "station-admin", osm_track_landuse: "track-landuse", osm_track_track_5m: "track-track 5 m",
+  scale_building_kinds: "building kinds", scale_class_counts: "class counts", scale_label_lookup: "label lookup", scale_named_stations: "named stations" };
+function scaleTab(D) {
+  const rows = D.scale || [];
+  if (!rows.length) return null;
+  const size = (n) => n >= 1e9 ? `${(n / 1e9).toFixed(1)}B` : `${Math.round(n / 1e6)}M`;
+  const cols = [];
+  for (const [ds, label, planned] of SCALE_SIZES) {
+    const here = rows.filter((r) => r.dataset === ds);
+    const engines = ordered(here.map((r) => r.engine), ENGINES);
+    if (!engines.length) { cols.push({ ds, size: label, head: planned || "no tagged run yet" }); continue; }
+    const common = here.find((r) => r.other_extract !== "yes") || here[0];
+    for (const e of engines) {
+      const other = here.some((r) => r.engine === e && r.other_extract === "yes");
+      cols.push({ ds, engine: e, size: `${label}, ${size(Number(common.triples))}`, head: `${name(e)}${other ? " †" : ""}` });
+    }
+  }
+  const spans = [];
+  for (const c of cols) {
+    if (spans.length && spans[spans.length - 1].size === c.size) spans[spans.length - 1].n++;
+    else spans.push({ size: c.size, n: 1 });
+  }
+  const find = (c, item) => rows.find((r) => r.dataset === c.ds && r.engine === c.engine && r.item === item);
+  const linked = (r, text) => el("a", { href: r.run_url || null, title: `run ${r.run} at TripleTrail ${r.commit}`, text });
+  const cell = (c, item) => {
+    if (!c.engine) return "–";
+    const r = find(c, item);
+    if (!r) return "not run";
+    if (r.unit === "ms") return r.status !== "ok" ? linked(r, r.status) : linked(r, `${fmt(num(r.warm))} / ${num(r.cold) ? fmt(num(r.cold)) : "–"}`);
+    return num(r.warm) ? linked(r, `${fmt(num(r.warm))} ${r.unit}`) : "–";
+  };
+  const queries = uniq([...rows].filter((r) => r.unit === "ms").sort((a, c) => a.family.localeCompare(c.family)).map((r) => r.item));
+  const lines = [...SCALE_ITEMS.map(([item, label]) => ({ item, label })),
+    ...queries.map((q) => ({ item: q, label: `${SCALE_QUERIES[q] || q}, warm / cold ms` }))];
+  const t = el("table", {},
+    el("thead", {},
+      el("tr", {}, el("th", { class: "l", text: "" }), spans.map((x) => el("th", { colspan: x.n, text: x.size }))),
+      el("tr", {}, el("th", { class: "l", text: "" }), cols.map((c) => el("th", { text: c.head })))),
+    el("tbody", {}, lines.map((x) => el("tr", {}, el("td", { class: "l", text: x.label }),
+      cols.map((c) => { const v = cell(c, x.item); return el("td", {}, v instanceof Node ? v : document.createTextNode(v)); }))),
+      el("tr", {}, el("td", { class: "l", text: "Run, TripleTrail commit" }), cols.map((c) => {
+        const r = c.engine && rows.find((x) => x.dataset === c.ds && x.engine === c.engine);
+        return el("td", {}, r ? [el("a", { href: r.run_url || null, text: r.run }), " ",
+          el("a", { href: `https://github.com/Matdata-eu/tripletrail/commit/${r.commit}`, text: r.commit })] : "–");
+      }))));
+  return [
+    el("p", { class: "lead" }, "OpenStreetMap at about 200 million triples (Benelux) and 1 billion (Europe); 5 billion (the planet) is planned. At Europe every store is larger than the 32 GB memory budget each engine gets; the Benelux runs are older than that equal budget (TripleTrail ran with --memory-limit 32G, the others with their own settings). ",
+      "Each number links the run that measured it. Lower is better."),
+    card("scale-table", "At scale", "Load in seconds (GraphDB without its spatial index); the store on disk; the engine's resident memory once started (QLever reads its index files on demand, so its reading is small); per query the warm median, then the cold first run, in ms. † marks an engine that loaded another extract at that size: its numbers are not compared with the others'.",
+      el("div", { class: "tablewrap" }, t),
+      el("p", { class: "note" }, el("a", { href: "https://github.com/Matdata-eu/tripletrail-bench/blob/main/bench/v2/suites/scale/README.md", text: "The suite and its table" }))),
+  ];
+}
+
 function runs(D) {
   if (!D.prov.length && !(Array.isArray(D.runs) && D.runs.length)) return null;
   const link = (run) => run.url ? el("a", { href: run.url, text: run.run }) : document.createTextNode(run.run);
@@ -1043,13 +1101,13 @@ async function chooseVersion() {
 
 async function main() {
   await chooseVersion();
-  const [summary, sq, cats, qmph, aqet, tload, tq, sload, squeries, rs, sh, prov, ver, runList] = await Promise.all([
+  const [summary, sq, cats, qmph, aqet, tload, tq, sload, squeries, rs, sh, prov, ver, runList, scale] = await Promise.all([
     load("summary.json"), load("summary.csv"), load("categories.csv"), load("bsbm_qmph.csv"), load("bsbm_aqet.csv"),
     load("trainmarks_load.csv"), load("trainmarks_queries.csv"), load("spatial_load.csv"),
     load("spatial_queries.csv"), load("rinfshapes_queries.csv"), load("shacl.csv"), load("provenance.csv"),
-    load("engine_versions.csv"), load("runs.json"),
+    load("engine_versions.csv"), load("runs.json"), load("scale.csv"),
   ]);
-  const D = { sq, cats, qmph, aqet, tload, tq, sload, squeries, rs, sh, prov, ver, runs: runList };
+  const D = { sq, cats, qmph, aqet, tload, tq, sload, squeries, rs, sh, prov, ver, runs: runList, scale };
 
   const legendEngines = ordered([sq, qmph, tload, sload, squeries, rs, sh].flat().map((r) => r.engine).filter(Boolean), ENGINES);
   document.getElementById("legend").append(...legendEngines.map((e) =>
@@ -1060,6 +1118,8 @@ async function main() {
   const ov = summary && summary.suites ? overview(summary, D) : null;
   if (ov) tabs.push({ id: "overview", label: "Overview", build: () => ov });
   for (const s of suites) tabs.push({ id: s.id || s.label.toLowerCase(), ...s });
+  const sc = scaleTab(D);
+  if (sc) tabs.push({ id: "scale", label: "Scale", build: () => sc });
   const rn = runs(D);
   if (rn) tabs.push({ id: "runs", label: "Runs", build: () => rn });
 

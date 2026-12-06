@@ -43,6 +43,12 @@ Files (plain CSV, no quoted fields):
                          (empty before it was kept), and engines are compared only on the same one;
                          hardware is the CPU, cores and RAM of env.json, inference what the engines
                          inferred ("none" unless a suite turned a reasoner on, #175)
+  scale.csv              the scale suite (#75): dataset,engine,family,item,warm,cold,unit,status,triples,
+                         other_extract,run,run_url,commit; per OSM dataset at scale and engine the load
+                         (item load, s), the store on disk (disk, GiB), the memory after start
+                         (rss_after_start, GiB) and each query (its id, the warm median and the cold run in
+                         ms); other_extract is "yes" when the engine loaded another extract than most did;
+                         run, run_url and commit name the run that measured it (latest_runs)
   engine_versions.csv    suite,dataset,engine,version,image: the version of each engine whose results a suite
                          and dataset show, from the run that measured them (as provenance.csv); image is the
                          container image (with its id or digest when the run recorded one)
@@ -65,6 +71,7 @@ sys.path.insert(0, HERE)
 from compare import verdicts  # noqa: E402
 from majority import sparqloscope_answer, sparqloscope_failed, wrong as off_majority  # noqa: E402
 from workload import QUERIES as V2_QUERIES  # noqa: E402
+OURS_ENGINE = "tripletrail"
 ENGINES = ["tripletrail", "oxigraph", "qlever", "jena", "graphdb", "maplib", "postgis"]
 # bench v2 datasets in the order the dashboard shows them; any other dataset folder follows.
 V2_DATASETS = ["small", "large", "osm_norway", "osm_benelux", "osm_europe", "osm_planet"]
@@ -421,6 +428,57 @@ def engine_version(engine, env, commit=""):
     return (f"{t} ({note})" if note else t), f"{ref} {ident}".strip()
 
 
+# The OSM datasets of the scale suite, smallest first.
+SCALE_DATASETS = ["osm_benelux", "osm_europe", "osm_planet"]
+SCALE = ["dataset", "engine", "family", "item", "warm", "cold", "unit", "status", "triples", "other_extract",
+         "run", "run_url", "commit"]
+
+
+def gib(text):
+    """GiB from a memory reading as the engines' records write it: '45700 MiB (heap 9841 MiB)',
+    '24.57GiB / 61.31GiB' (docker stats: the first number), or a number of bytes."""
+    if isinstance(text, (int, float)):
+        return text / 2**30
+    m = re.match(r"\s*([\d.]+)\s*([KMGT]?)i?B", str(text or ""))
+    if not m:
+        return None
+    return float(m.group(1)) * {"": 1, "K": 2**10, "M": 2**20, "G": 2**30, "T": 2**40}[m.group(2)] / 2**30
+
+
+def scale(res):
+    """The scale suite's table (#75): per OSM dataset at scale and engine, its load, store on
+    disk, memory after start and queries, each with the run that measured it."""
+    rows = []
+    runs = latest_runs(res)
+    _, queries = v2(res)
+    for ds in [d for d in SCALE_DATASETS if os.path.isdir(os.path.join(res, d))]:
+        loads = {}
+        for f in glob.glob(os.path.join(res, ds, "*", "load.json")):
+            try:
+                loads[os.path.basename(os.path.dirname(f))] = json.load(open(f))
+            except ValueError:
+                continue
+        # The extract most engines loaded (by its triples), TripleTrail's on a tie.
+        counts = {}
+        for e, r in loads.items():
+            counts.setdefault(r.get("triples"), []).append(e)
+        common = max(counts.items(), key=lambda kv: (len(kv[1]), OURS_ENGINE in kv[1]))[0] if counts else None
+        for e in ordered(loads):
+            r = loads[e]
+            m, _ = runs.get(("scale", ds), {}).get(e, ({}, ""))
+            run = [m.get("run", ""), m.get("workflow_run", ""), m.get("commit", "")[:7]]
+            other = "yes" if r.get("triples") != common else ""
+            base = [r.get("triples", ""), other] + run
+            rows.append([ds, e, "", "load", num(r.get("load_s")), "", "s", "ok"] + base)
+            disk = r.get("disk_bytes")
+            rows.append([ds, e, "", "disk", num(disk / 2**30 if disk else None), "", "GiB", "ok"] + base)
+            rows.append([ds, e, "", "rss_after_start", num(gib(r.get("rss_after_start"))), "", "GiB", "ok"] + base)
+            for q in queries:
+                if q[0] == ds and q[3] == e:
+                    rows.append([ds, e, q[1], q[2], q[6], q[5], "ms", clean(q[4])] + base)
+    return rows
+
+
 def latest_runs(res):
     """(suite, dataset) -> engine -> (manifest, extract): the latest ok run that measured it."""
     latest = {}
@@ -662,6 +720,7 @@ def main():
     write(out, "provenance.csv", PROVENANCE,
           provenance(res))
     write(out, "engine_versions.csv", ["suite", "dataset", "engine", "version", "image"], engine_versions(res))
+    write(out, "scale.csv", SCALE, scale(res))
     print(f"dashboard files written to {out}")
 
 
