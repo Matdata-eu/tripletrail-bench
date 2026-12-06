@@ -7,7 +7,7 @@
   {
    "phase": "cold",
    "index": 0,
-   "ms": 14.174,
+   "ms": 6.55,
    "ok": true,
    "rows": 9,
    "result": {
@@ -27,16 +27,16 @@
     "read_bytes": 0,
     "rchar": 0,
     "majflt": 0,
-    "rss_kb_before": 424500,
-    "rss_kb_after": 424584,
-    "anon_kb_before": 365304,
-    "anon_kb_after": 365324
+    "rss_kb_before": 402116,
+    "rss_kb_after": 408388,
+    "anon_kb_before": 339372,
+    "anon_kb_after": 345516
    }
   },
   {
    "phase": "warmup",
    "index": 1,
-   "ms": 18.186,
+   "ms": 6.031,
    "ok": true,
    "rows": 9,
    "result": {
@@ -56,7 +56,7 @@
   {
    "phase": "warmup",
    "index": 2,
-   "ms": 14.669,
+   "ms": 7.593,
    "ok": true,
    "rows": 9,
    "result": {
@@ -76,7 +76,7 @@
   {
    "phase": "warm",
    "index": 3,
-   "ms": 13.771,
+   "ms": 5.888,
    "ok": true,
    "rows": 9,
    "result": {
@@ -96,7 +96,7 @@
   {
    "phase": "warm",
    "index": 4,
-   "ms": 12.905,
+   "ms": 6.044,
    "ok": true,
    "rows": 9,
    "result": {
@@ -116,7 +116,7 @@
   {
    "phase": "warm",
    "index": 5,
-   "ms": 13.126,
+   "ms": 6.391,
    "ok": true,
    "rows": 9,
    "result": {
@@ -136,7 +136,7 @@
   {
    "phase": "warm",
    "index": 6,
-   "ms": 13.295,
+   "ms": 5.161,
    "ok": true,
    "rows": 9,
    "result": {
@@ -156,7 +156,7 @@
   {
    "phase": "warm",
    "index": 7,
-   "ms": 13.033,
+   "ms": 5.335,
    "ok": true,
    "rows": 9,
    "result": {
@@ -175,22 +175,22 @@
   }
  ],
  "status": "ok",
- "cold_ms": 14.174,
+ "cold_ms": 6.55,
  "warm": {
   "n": 5,
-  "p50_ms": 13.126,
-  "p95_ms": 13.771,
-  "min_ms": 12.905,
-  "max_ms": 13.771,
-  "mean_ms": 13.226
+  "p50_ms": 5.888,
+  "p95_ms": 6.391,
+  "min_ms": 5.161,
+  "max_ms": 6.391,
+  "mean_ms": 5.764
  },
  "dataset": "small",
  "after_start": {
-  "rchar": 20387,
+  "rchar": 19145,
   "read_bytes": 0,
   "majflt": 0,
-  "rss_kb": 294828,
-  "anon_kb": 236400
+  "rss_kb": 167168,
+  "anon_kb": 105448
  },
- "rss_after": "418 MiB (heap 360 MiB)"
+ "rss_after": "388 MiB (heap 327 MiB)"
 }
