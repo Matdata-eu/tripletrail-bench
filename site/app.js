@@ -1008,7 +1008,7 @@ function scaleTab(D) {
           el("a", { href: `https://github.com/Matdata-eu/tripletrail/commit/${r.commit}`, text: r.commit })] : "–");
       }))));
   return [
-    el("p", { class: "lead" }, "OpenStreetMap at about 200 million triples (Benelux) and 1 billion (Europe), on a store larger than each engine's memory budget; 5 billion (the planet) is planned. ",
+    el("p", { class: "lead" }, "OpenStreetMap at about 200 million triples (Benelux) and 1 billion (Europe); 5 billion (the planet) is planned. At Europe every store is larger than the 32 GB memory budget each engine gets; the Benelux runs are older than that equal budget (TripleTrail ran with --memory-limit 32G, the others with their own settings). ",
       "Each number links the run that measured it. Lower is better."),
     card("scale-table", "At scale", "Load in seconds (GraphDB without its spatial index); the store on disk; the engine's resident memory once started (QLever reads its index files on demand, so its reading is small); per query the warm median, then the cold first run, in ms. † marks an engine that loaded another extract at that size: its numbers are not compared with the others'.",
       el("div", { class: "tablewrap" }, t),

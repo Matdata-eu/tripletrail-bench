@@ -1,8 +1,9 @@
 # The scale suite
 
-How TripleTrail, QLever and GraphDB load and answer an OpenStreetMap extract larger than the
-engine's memory budget, at about 200 million (Benelux), 1 billion (Europe) and, later, 5 billion
-triples (the planet). [`run_scale.sh`](run_scale.sh) runs it; see its header for the datasets,
+How TripleTrail, QLever and GraphDB load and answer an OpenStreetMap extract at about 200
+million (Benelux), 1 billion (Europe) and, later, 5 billion triples (the planet). At Europe every
+store is larger than the memory budget each engine gets (32 GB on a ccx43, `engines/budget.sh`);
+the Benelux stores (8 to 41 GiB) mostly fit in it. [`run_scale.sh`](run_scale.sh) runs it; see its header for the datasets,
 the budget and the environment variables, and [`updates.py`](updates.py) for the small commits
 timed against TripleTrail's store afterwards.
 
@@ -33,6 +34,9 @@ timed against TripleTrail's store afterwards.
   files and reads them on demand, so its reading after start is small.
 - A query's cell is the median of the warm runs, then the first (cold) run, in ms; `failed`
   links the run that says why (a timeout, or an error). `not run`: the engine was not asked.
+- The Benelux runs are older than the equal budget (#94): TripleTrail ran with `--memory-limit
+  32G` (`run_scale.sh`'s default then), QLever and GraphDB with their own settings. The Europe
+  run of TripleTrail and QLever gave each engine 32 GB and 16 cores.
 - † marks an engine that loaded another extract than the others at that size (another day's
   OSM file, so other triples): its numbers are not compared with theirs. The dashboard's
   correctness check leaves its answers unchecked for the same reason.
