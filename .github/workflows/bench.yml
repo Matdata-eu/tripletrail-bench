@@ -462,7 +462,9 @@ jobs:
             "$PY" bench/v2/dashboard.py || echo "::warning::dashboard files not written"
             # The headline numbers the website reads (site/summary.py).
             "$PY" site/summary.py bench/v2/results/dashboard || echo "::warning::summary.json not written"
-            git add bench/v2/results
+            # The scale suite's README table (#75), from scale.csv.
+            "$PY" bench/v2/suites/scale/table.py || echo "::warning::scale table not written"
+            git add bench/v2/results bench/v2/suites/scale/README.md
           fi
           git diff --cached --quiet && { echo "no results to commit"; exit 0; }
           git commit -m "$t"
