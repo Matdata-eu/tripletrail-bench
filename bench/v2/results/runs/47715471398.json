@@ -201,6 +201,22 @@
    "seconds": 90,
    "finished": "2026-12-07T06:07:10+00:00",
    "log": "47715471398-trainmarks-medium.log"
+  },
+  {
+   "suite": "trainmarks",
+   "dataset": "large",
+   "engines": [
+    "tripletrail",
+    "oxigraph",
+    "qlever",
+    "jena",
+    "graphdb",
+    "maplib"
+   ],
+   "status": "ok",
+   "seconds": 120,
+   "finished": "2026-12-07T06:09:11+00:00",
+   "log": "47715471398-trainmarks-large.log"
   }
  ],
  "workflow_run": "https://github.com/Matdata-eu/tripletrail-bench/actions/runs/47715471398"
