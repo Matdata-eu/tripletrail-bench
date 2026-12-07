@@ -1,11 +1,11 @@
 {
  "cpu": "AMD EPYC-Milan Processor",
  "cpus": 16,
- "memory": "64291316 kB",
- "kernel": "6.8.0-151-generic",
- "disk_free": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1       338G   22G  303G   7% /",
- "tripletrail_commit": "5cd7f9a5132a5dbcfb4f407942458a35d4cc4b4f",
- "bench_commit": "51e025b820fff7a704ac9d5c641a41ac5758d80d",
+ "memory": "64291328 kB",
+ "kernel": "6.8.0-155-generic",
+ "disk_free": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1       338G   23G  302G   7% /",
+ "tripletrail_commit": "07cbc0594519dcaff3805da37c9a1a1ec960fc36",
+ "bench_commit": "f311fb6e57745f3d6b57cf5005bbbcf7de3f6037",
  "postgres": "psql (PostgreSQL) 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
  "postgis": "dpkg-query: no packages found matching postgresql-16-postgis-3\ndpkg-query: no packages found matching postgresql-16-pgrouting",
  "postgis_server": "PostgreSQL 18.3 (Debian 18.3-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit | pgrouting 4.0.1, postgis 3.6.3",
@@ -22,13 +22,13 @@
   ]
  },
  "qlever_image": {
-  "ref": "mirror.gcr.io/adfreiburg/qlever:commit-f99dcb22a4",
-  "id": "sha256:cba9b8c095f44d07104b9df76c223388030d34036d5342a44bed809538a3cf9b",
+  "ref": "mirror.gcr.io/adfreiburg/qlever:commit-9365b79c5f",
+  "id": "sha256:617f2d80f1933a8e403eca698124fe8d49bb27ace2815cd2b88f6d11a2dfffb6",
   "tags": [
-   "mirror.gcr.io/adfreiburg/qlever:commit-f99dcb22a4"
+   "mirror.gcr.io/adfreiburg/qlever:commit-9365b79c5f"
   ],
   "digests": [
-   "mirror.gcr.io/adfreiburg/qlever@sha256:cba9b8c095f44d07104b9df76c223388030d34036d5342a44bed809538a3cf9b"
+   "mirror.gcr.io/adfreiburg/qlever@sha256:617f2d80f1933a8e403eca698124fe8d49bb27ace2815cd2b88f6d11a2dfffb6"
   ]
  },
  "oxigraph_image": {
@@ -53,12 +53,12 @@
  },
  "maplib_image": {
   "ref": "bench-maplib:0.29.0",
-  "id": "sha256:bee06daeb3a8fc5459a39e125b7c85bbf7f9b241a79feffd5aaa74a5ea8424cf",
+  "id": "sha256:18df5a5ed7151f1c87b52b21031c6c0c2ea67995bbd2b2cad0c6e0dd3c48fe2a",
   "tags": [
    "bench-maplib:0.29.0"
   ],
   "digests": [
-   "bench-maplib@sha256:bee06daeb3a8fc5459a39e125b7c85bbf7f9b241a79feffd5aaa74a5ea8424cf"
+   "bench-maplib@sha256:18df5a5ed7151f1c87b52b21031c6c0c2ea67995bbd2b2cad0c6e0dd3c48fe2a"
   ],
   "base": {
    "ref": "mirror.gcr.io/library/python:3.12-slim",
@@ -73,16 +73,17 @@
  },
  "java_image": {
   "ref": "mirror.gcr.io/library/eclipse-temurin:21-jre",
-  "id": "sha256:efbdac94c75eb3fb454923e1e312e3b4756a737bc2fc195b5d4d49f288c498b3",
+  "id": "sha256:6685f53f44eb3e4878625c6995e05384066e9d400df2eb18fcc7888740492ec7",
   "tags": [
    "mirror.gcr.io/library/eclipse-temurin:21-jre"
   ],
   "digests": [
-   "mirror.gcr.io/library/eclipse-temurin@sha256:efbdac94c75eb3fb454923e1e312e3b4756a737bc2fc195b5d4d49f288c498b3"
+   "mirror.gcr.io/library/eclipse-temurin@sha256:6685f53f44eb3e4878625c6995e05384066e9d400df2eb18fcc7888740492ec7"
   ]
  },
  "java": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-24.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)",
  "jena_jar": "jena-fuseki-geosparql-6.3.0.jar",
+ "inference": "none",
  "budget": {
   "memory": "32G",
   "cores": 16,
