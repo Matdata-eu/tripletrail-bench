@@ -153,6 +153,22 @@
    "seconds": 5330,
    "finished": "2026-12-07T05:50:45+00:00",
    "log": "47715471398-bsbm-28480.log"
+  },
+  {
+   "suite": "sparqloscope",
+   "dataset": "bsbm-2785",
+   "engines": [
+    "tripletrail",
+    "oxigraph",
+    "qlever",
+    "jena",
+    "graphdb",
+    "maplib"
+   ],
+   "status": "ok",
+   "seconds": 362,
+   "finished": "2026-12-07T05:56:48+00:00",
+   "log": "47715471398-sparqloscope-bsbm-2785.log"
   }
  ],
  "workflow_run": "https://github.com/Matdata-eu/tripletrail-bench/actions/runs/47715471398"
