@@ -1,24 +1,24 @@
 suite,dataset,engine,version,image
-bsbm,2785,tripletrail,commit 5cd7f9a,
+bsbm,2785,tripletrail,commit 07cbc05,
 bsbm,2785,oxigraph,0.5.13,ghcr.io/oxigraph/oxigraph:0.5.13 sha256:260454ee29c091d2cdb99dd156212594ff3127850627adb4cfdcd9b1e425d480
-bsbm,2785,qlever,build f99dcb22a4,mirror.gcr.io/adfreiburg/qlever:commit-f99dcb22a4 sha256:cba9b8c095f44d07104b9df76c223388030d34036d5342a44bed809538a3cf9b
+bsbm,2785,qlever,build 9365b79c5f,mirror.gcr.io/adfreiburg/qlever:commit-9365b79c5f sha256:617f2d80f1933a8e403eca698124fe8d49bb27ace2815cd2b88f6d11a2dfffb6
 bsbm,2785,jena,6.3.0 (Fuseki GeoSPARQL),
 bsbm,2785,graphdb,11.5.3 (Free licence: 1 CPU core),mirror.gcr.io/ontotext/graphdb:11.5.3 sha256:78f28860971ebadbe52dda88e332dab1fa35205332f0022114caf98414bbbb3c
-bsbm,2785,maplib,0.29.0,bench-maplib:0.29.0 sha256:bee06daeb3a8fc5459a39e125b7c85bbf7f9b241a79feffd5aaa74a5ea8424cf
-bsbm,28480,tripletrail,commit 5cd7f9a,
+bsbm,2785,maplib,0.29.0,bench-maplib:0.29.0 sha256:18df5a5ed7151f1c87b52b21031c6c0c2ea67995bbd2b2cad0c6e0dd3c48fe2a
+bsbm,28480,tripletrail,commit 07cbc05,
 bsbm,28480,oxigraph,0.5.13,ghcr.io/oxigraph/oxigraph:0.5.13 sha256:260454ee29c091d2cdb99dd156212594ff3127850627adb4cfdcd9b1e425d480
-bsbm,28480,qlever,build f99dcb22a4,mirror.gcr.io/adfreiburg/qlever:commit-f99dcb22a4 sha256:cba9b8c095f44d07104b9df76c223388030d34036d5342a44bed809538a3cf9b
+bsbm,28480,qlever,build 9365b79c5f,mirror.gcr.io/adfreiburg/qlever:commit-9365b79c5f sha256:617f2d80f1933a8e403eca698124fe8d49bb27ace2815cd2b88f6d11a2dfffb6
 bsbm,28480,jena,6.3.0 (Fuseki GeoSPARQL),
 bsbm,28480,graphdb,11.5.3 (Free licence: 1 CPU core),mirror.gcr.io/ontotext/graphdb:11.5.3 sha256:78f28860971ebadbe52dda88e332dab1fa35205332f0022114caf98414bbbb3c
-bsbm,28480,maplib,0.29.0,bench-maplib:0.29.0 sha256:bee06daeb3a8fc5459a39e125b7c85bbf7f9b241a79feffd5aaa74a5ea8424cf
+bsbm,28480,maplib,0.29.0,bench-maplib:0.29.0 sha256:18df5a5ed7151f1c87b52b21031c6c0c2ea67995bbd2b2cad0c6e0dd3c48fe2a
 bsbm,291000,tripletrail,commit b8e5d25,
 bsbm,291000,oxigraph,0.5.13,ghcr.io/oxigraph/oxigraph:0.5.13 sha256:260454ee29c091d2cdb99dd156212594ff3127850627adb4cfdcd9b1e425d480
 bsbm,291000,qlever,build d50e75c416,mirror.gcr.io/adfreiburg/qlever:commit-d50e75c416 sha256:e6b163b9efd69c38c17f1d14adf420f8c926e74d031f2c90b383654e1de3cd02
 bsbm,291000,jena,6.3.0 (Fuseki GeoSPARQL),
 bsbm,291000,graphdb,11.5.3 (Free licence: 1 CPU core),mirror.gcr.io/ontotext/graphdb:11.5.3 sha256:78f28860971ebadbe52dda88e332dab1fa35205332f0022114caf98414bbbb3c
 bsbm,291000,maplib,0.29.0,bench-maplib:0.29.0 sha256:f8d910ae6f001bd27adc0747e17ada0fd57489ff5f606c3fdd668b350aee1037
-geographica,all,tripletrail,commit 5cd7f9a,
-geographica,all,qlever,build f99dcb22a4,mirror.gcr.io/adfreiburg/qlever:commit-f99dcb22a4 sha256:cba9b8c095f44d07104b9df76c223388030d34036d5342a44bed809538a3cf9b
+geographica,all,tripletrail,commit 07cbc05,
+geographica,all,qlever,build 9365b79c5f,mirror.gcr.io/adfreiburg/qlever:commit-9365b79c5f sha256:617f2d80f1933a8e403eca698124fe8d49bb27ace2815cd2b88f6d11a2dfffb6
 geographica,all,jena,6.3.0 (Fuseki GeoSPARQL),
 geographica,all,graphdb,11.5.3 (Free licence: 1 CPU core),mirror.gcr.io/ontotext/graphdb:11.5.3 sha256:78f28860971ebadbe52dda88e332dab1fa35205332f0022114caf98414bbbb3c
 rinfshapes,rinf-all,tripletrail,commit b3f39d4,
@@ -45,52 +45,52 @@ shacl,rinf-0080,topbraid,1.5.0 (SHACL API),
 shacl,rinf-all,tripletrail,commit 63f3986,
 shacl,rinf-all,jena,6.3.0,
 shacl,rinf-all,topbraid,1.5.0 (SHACL API),
-sparqloscope,bsbm-2785,tripletrail,commit 5cd7f9a,
+sparqloscope,bsbm-2785,tripletrail,commit 07cbc05,
 sparqloscope,bsbm-2785,oxigraph,0.5.13,ghcr.io/oxigraph/oxigraph:0.5.13 sha256:260454ee29c091d2cdb99dd156212594ff3127850627adb4cfdcd9b1e425d480
-sparqloscope,bsbm-2785,qlever,build f99dcb22a4,mirror.gcr.io/adfreiburg/qlever:commit-f99dcb22a4 sha256:cba9b8c095f44d07104b9df76c223388030d34036d5342a44bed809538a3cf9b
+sparqloscope,bsbm-2785,qlever,build 9365b79c5f,mirror.gcr.io/adfreiburg/qlever:commit-9365b79c5f sha256:617f2d80f1933a8e403eca698124fe8d49bb27ace2815cd2b88f6d11a2dfffb6
 sparqloscope,bsbm-2785,jena,6.3.0 (Fuseki GeoSPARQL),
 sparqloscope,bsbm-2785,graphdb,11.5.3 (Free licence: 1 CPU core),mirror.gcr.io/ontotext/graphdb:11.5.3 sha256:78f28860971ebadbe52dda88e332dab1fa35205332f0022114caf98414bbbb3c
-sparqloscope,bsbm-2785,maplib,0.29.0,bench-maplib:0.29.0 sha256:bee06daeb3a8fc5459a39e125b7c85bbf7f9b241a79feffd5aaa74a5ea8424cf
-sparqloscope,rinf-0076,tripletrail,commit 5cd7f9a,
+sparqloscope,bsbm-2785,maplib,0.29.0,bench-maplib:0.29.0 sha256:18df5a5ed7151f1c87b52b21031c6c0c2ea67995bbd2b2cad0c6e0dd3c48fe2a
+sparqloscope,rinf-0076,tripletrail,commit 07cbc05,
 sparqloscope,rinf-0076,oxigraph,0.5.13,ghcr.io/oxigraph/oxigraph:0.5.13 sha256:260454ee29c091d2cdb99dd156212594ff3127850627adb4cfdcd9b1e425d480
-sparqloscope,rinf-0076,qlever,build f99dcb22a4,mirror.gcr.io/adfreiburg/qlever:commit-f99dcb22a4 sha256:cba9b8c095f44d07104b9df76c223388030d34036d5342a44bed809538a3cf9b
+sparqloscope,rinf-0076,qlever,build 9365b79c5f,mirror.gcr.io/adfreiburg/qlever:commit-9365b79c5f sha256:617f2d80f1933a8e403eca698124fe8d49bb27ace2815cd2b88f6d11a2dfffb6
 sparqloscope,rinf-0076,jena,6.3.0 (Fuseki GeoSPARQL),
 sparqloscope,rinf-0076,graphdb,11.5.3 (Free licence: 1 CPU core),mirror.gcr.io/ontotext/graphdb:11.5.3 sha256:78f28860971ebadbe52dda88e332dab1fa35205332f0022114caf98414bbbb3c
-sparqloscope,rinf-0076,maplib,0.29.0,bench-maplib:0.29.0 sha256:bee06daeb3a8fc5459a39e125b7c85bbf7f9b241a79feffd5aaa74a5ea8424cf
-trainmarks,large,tripletrail,commit 5cd7f9a,
+sparqloscope,rinf-0076,maplib,0.29.0,bench-maplib:0.29.0 sha256:18df5a5ed7151f1c87b52b21031c6c0c2ea67995bbd2b2cad0c6e0dd3c48fe2a
+trainmarks,large,tripletrail,commit 07cbc05,
 trainmarks,large,oxigraph,0.5.13,ghcr.io/oxigraph/oxigraph:0.5.13 sha256:260454ee29c091d2cdb99dd156212594ff3127850627adb4cfdcd9b1e425d480
-trainmarks,large,qlever,build f99dcb22a4,mirror.gcr.io/adfreiburg/qlever:commit-f99dcb22a4 sha256:cba9b8c095f44d07104b9df76c223388030d34036d5342a44bed809538a3cf9b
+trainmarks,large,qlever,build 9365b79c5f,mirror.gcr.io/adfreiburg/qlever:commit-9365b79c5f sha256:617f2d80f1933a8e403eca698124fe8d49bb27ace2815cd2b88f6d11a2dfffb6
 trainmarks,large,jena,6.3.0 (Fuseki GeoSPARQL),
 trainmarks,large,graphdb,11.5.3 (Free licence: 1 CPU core),mirror.gcr.io/ontotext/graphdb:11.5.3 sha256:78f28860971ebadbe52dda88e332dab1fa35205332f0022114caf98414bbbb3c
-trainmarks,large,maplib,0.29.0,bench-maplib:0.29.0 sha256:bee06daeb3a8fc5459a39e125b7c85bbf7f9b241a79feffd5aaa74a5ea8424cf
-trainmarks,medium,tripletrail,commit 5cd7f9a,
+trainmarks,large,maplib,0.29.0,bench-maplib:0.29.0 sha256:18df5a5ed7151f1c87b52b21031c6c0c2ea67995bbd2b2cad0c6e0dd3c48fe2a
+trainmarks,medium,tripletrail,commit 07cbc05,
 trainmarks,medium,oxigraph,0.5.13,ghcr.io/oxigraph/oxigraph:0.5.13 sha256:260454ee29c091d2cdb99dd156212594ff3127850627adb4cfdcd9b1e425d480
-trainmarks,medium,qlever,build f99dcb22a4,mirror.gcr.io/adfreiburg/qlever:commit-f99dcb22a4 sha256:cba9b8c095f44d07104b9df76c223388030d34036d5342a44bed809538a3cf9b
+trainmarks,medium,qlever,build 9365b79c5f,mirror.gcr.io/adfreiburg/qlever:commit-9365b79c5f sha256:617f2d80f1933a8e403eca698124fe8d49bb27ace2815cd2b88f6d11a2dfffb6
 trainmarks,medium,jena,6.3.0 (Fuseki GeoSPARQL),
 trainmarks,medium,graphdb,11.5.3 (Free licence: 1 CPU core),mirror.gcr.io/ontotext/graphdb:11.5.3 sha256:78f28860971ebadbe52dda88e332dab1fa35205332f0022114caf98414bbbb3c
-trainmarks,medium,maplib,0.29.0,bench-maplib:0.29.0 sha256:bee06daeb3a8fc5459a39e125b7c85bbf7f9b241a79feffd5aaa74a5ea8424cf
-trainmarks,xlarge,tripletrail,commit 5cd7f9a,
+trainmarks,medium,maplib,0.29.0,bench-maplib:0.29.0 sha256:18df5a5ed7151f1c87b52b21031c6c0c2ea67995bbd2b2cad0c6e0dd3c48fe2a
+trainmarks,xlarge,tripletrail,commit 07cbc05,
 trainmarks,xlarge,oxigraph,0.5.13,ghcr.io/oxigraph/oxigraph:0.5.13 sha256:260454ee29c091d2cdb99dd156212594ff3127850627adb4cfdcd9b1e425d480
-trainmarks,xlarge,qlever,build f99dcb22a4,mirror.gcr.io/adfreiburg/qlever:commit-f99dcb22a4 sha256:cba9b8c095f44d07104b9df76c223388030d34036d5342a44bed809538a3cf9b
+trainmarks,xlarge,qlever,build 9365b79c5f,mirror.gcr.io/adfreiburg/qlever:commit-9365b79c5f sha256:617f2d80f1933a8e403eca698124fe8d49bb27ace2815cd2b88f6d11a2dfffb6
 trainmarks,xlarge,jena,6.3.0 (Fuseki GeoSPARQL),
 trainmarks,xlarge,graphdb,11.5.3 (Free licence: 1 CPU core),mirror.gcr.io/ontotext/graphdb:11.5.3 sha256:78f28860971ebadbe52dda88e332dab1fa35205332f0022114caf98414bbbb3c
-trainmarks,xlarge,maplib,0.29.0,bench-maplib:0.29.0 sha256:bee06daeb3a8fc5459a39e125b7c85bbf7f9b241a79feffd5aaa74a5ea8424cf
-updates,bsbm-28480,tripletrail,commit 5cd7f9a,
+trainmarks,xlarge,maplib,0.29.0,bench-maplib:0.29.0 sha256:18df5a5ed7151f1c87b52b21031c6c0c2ea67995bbd2b2cad0c6e0dd3c48fe2a
+updates,bsbm-28480,tripletrail,commit 07cbc05,
 updates,bsbm-28480,oxigraph,0.5.13,ghcr.io/oxigraph/oxigraph:0.5.13 sha256:260454ee29c091d2cdb99dd156212594ff3127850627adb4cfdcd9b1e425d480
 updates,bsbm-28480,jena,6.3.0 (Fuseki GeoSPARQL),
 updates,bsbm-28480,graphdb,11.5.3 (Free licence: 1 CPU core),mirror.gcr.io/ontotext/graphdb:11.5.3 sha256:78f28860971ebadbe52dda88e332dab1fa35205332f0022114caf98414bbbb3c
-v2,large,tripletrail,commit 5cd7f9a,
-v2,large,qlever,build f99dcb22a4,mirror.gcr.io/adfreiburg/qlever:commit-f99dcb22a4 sha256:cba9b8c095f44d07104b9df76c223388030d34036d5342a44bed809538a3cf9b
+v2,large,tripletrail,commit 07cbc05,
+v2,large,qlever,build 9365b79c5f,mirror.gcr.io/adfreiburg/qlever:commit-9365b79c5f sha256:617f2d80f1933a8e403eca698124fe8d49bb27ace2815cd2b88f6d11a2dfffb6
 v2,large,jena,6.3.0 (Fuseki GeoSPARQL),
 v2,large,graphdb,11.5.3 (Free licence: 1 CPU core),mirror.gcr.io/ontotext/graphdb:11.5.3 sha256:78f28860971ebadbe52dda88e332dab1fa35205332f0022114caf98414bbbb3c
 v2,large,postgis,3.6.3 (PostgreSQL 18.3; pgRouting 4.0.1),mirror.gcr.io/pgrouting/pgrouting:18-3.6-4.0.1
-v2,osm_norway,tripletrail,commit 5cd7f9a,
-v2,osm_norway,qlever,build f99dcb22a4,mirror.gcr.io/adfreiburg/qlever:commit-f99dcb22a4 sha256:cba9b8c095f44d07104b9df76c223388030d34036d5342a44bed809538a3cf9b
+v2,osm_norway,tripletrail,commit 07cbc05,
+v2,osm_norway,qlever,build 9365b79c5f,mirror.gcr.io/adfreiburg/qlever:commit-9365b79c5f sha256:617f2d80f1933a8e403eca698124fe8d49bb27ace2815cd2b88f6d11a2dfffb6
 v2,osm_norway,jena,6.3.0 (Fuseki GeoSPARQL),
 v2,osm_norway,graphdb,11.5.3 (Free licence: 1 CPU core),mirror.gcr.io/ontotext/graphdb:11.5.3 sha256:78f28860971ebadbe52dda88e332dab1fa35205332f0022114caf98414bbbb3c
 v2,osm_norway,postgis,3.6.3 (PostgreSQL 18.3; pgRouting 4.0.1),mirror.gcr.io/pgrouting/pgrouting:18-3.6-4.0.1
-v2,small,tripletrail,commit 5cd7f9a,
-v2,small,qlever,build f99dcb22a4,mirror.gcr.io/adfreiburg/qlever:commit-f99dcb22a4 sha256:cba9b8c095f44d07104b9df76c223388030d34036d5342a44bed809538a3cf9b
+v2,small,tripletrail,commit 07cbc05,
+v2,small,qlever,build 9365b79c5f,mirror.gcr.io/adfreiburg/qlever:commit-9365b79c5f sha256:617f2d80f1933a8e403eca698124fe8d49bb27ace2815cd2b88f6d11a2dfffb6
 v2,small,jena,6.3.0 (Fuseki GeoSPARQL),
 v2,small,graphdb,11.5.3 (Free licence: 1 CPU core),mirror.gcr.io/ontotext/graphdb:11.5.3 sha256:78f28860971ebadbe52dda88e332dab1fa35205332f0022114caf98414bbbb3c
 v2,small,postgis,3.6.3 (PostgreSQL 18.3; pgRouting 4.0.1),mirror.gcr.io/pgrouting/pgrouting:18-3.6-4.0.1

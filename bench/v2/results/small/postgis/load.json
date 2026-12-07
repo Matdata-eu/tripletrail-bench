@@ -1,10 +1,10 @@
 {
  "engine": "postgis",
  "dataset": "small",
- "load_s": 4.385,
- "parse_and_convert_s": 1.41,
- "total_s": 5.966,
- "disk_bytes": 86999567,
+ "load_s": 3.749,
+ "parse_and_convert_s": 1.357,
+ "total_s": 5.23,
+ "disk_bytes": 87007759,
  "rows": {
   "ne": 26304,
   "track": 1201,
@@ -15,6 +15,6 @@
   "vertex": 52608,
   "micro_edges": 57120
  },
- "wall_s": 6.618,
- "rss_after_start": "298 MiB (sum over backends, shared buffers counted per process)"
+ "wall_s": 5.682,
+ "rss_after_start": "296 MiB (sum over backends, shared buffers counted per process)"
 }

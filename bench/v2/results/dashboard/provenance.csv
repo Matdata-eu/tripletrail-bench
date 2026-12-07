@@ -1,8 +1,8 @@
 suite,dataset,machine,cpus,commit,date,engines,budget,run,extract,hardware,inference
-bsbm,2785,ccx43,16,5cd7f9a,2026-12-01,graphdb jena maplib oxigraph qlever tripletrail,32G / 16 cores,46759314610,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
-bsbm,28480,ccx43,16,5cd7f9a,2026-12-01,graphdb jena maplib oxigraph qlever tripletrail,32G / 16 cores,46759314610,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
+bsbm,2785,ccx43,16,07cbc05,2026-12-06,graphdb jena maplib oxigraph qlever tripletrail,32G / 16 cores,47715471398,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
+bsbm,28480,ccx43,16,07cbc05,2026-12-06,graphdb jena maplib oxigraph qlever tripletrail,32G / 16 cores,47715471398,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
 bsbm,291000,ccx43,16,b8e5d25,2026-12-03,graphdb jena maplib oxigraph qlever tripletrail,32G / 16 cores,47189130399,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
-geographica,all,ccx43,16,5cd7f9a,2026-12-01,graphdb jena qlever tripletrail,32G / 16 cores,46759314610,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
+geographica,all,ccx43,16,07cbc05,2026-12-06,graphdb jena qlever tripletrail,32G / 16 cores,47715471398,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
 rinfshapes,rinf-all,cloud container (4 cores; 16 GB),4,b3f39d4,2026-11-28,jena oxigraph qlever tripletrail,,local-20261128T152621,,4 × Intel(R) Xeon(R) Processor @ 2.10GHz / 16 GiB RAM,none
 scale,osm_benelux,ccx43,16,cee8c3c,2026-11-21,qlever,,44938601022,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
 scale,osm_benelux,ccx43,16,5d76345,2026-11-21,graphdb,,44958878631,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
@@ -12,14 +12,14 @@ scale,osm_europe,ccx43,16,3a26643,2026-11-22,graphdb,,45004762850,,16 × AMD EPY
 shacl,rinf-0076,ccx43,16,b8e5d25,,,32G / 16 cores,,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
 shacl,rinf-0080,ccx43,16,9b736b4,,,32G / 16 cores,,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
 shacl,rinf-all,ccx43,16,63f3986,2026-11-28,jena tripletrail,,46130457055,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
-sparqloscope,bsbm-2785,ccx43,16,5cd7f9a,2026-12-01,graphdb jena maplib oxigraph qlever tripletrail,32G / 16 cores,46759314610,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
-sparqloscope,rinf-0076,ccx43,16,5cd7f9a,2026-12-01,graphdb jena maplib oxigraph qlever tripletrail,32G / 16 cores,46759314610,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
-trainmarks,large,ccx43,16,5cd7f9a,2026-12-01,graphdb jena maplib oxigraph qlever tripletrail,32G / 16 cores,46759314610,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
-trainmarks,medium,ccx43,16,5cd7f9a,2026-12-01,graphdb jena maplib oxigraph qlever tripletrail,32G / 16 cores,46759314610,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
-trainmarks,xlarge,ccx43,16,5cd7f9a,2026-12-01,graphdb jena maplib oxigraph qlever tripletrail,32G / 16 cores,46759314610,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
-updates,bsbm-28480,ccx43,16,5cd7f9a,2026-12-01,graphdb jena oxigraph tripletrail,32G / 16 cores,46759314610,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
-v2,large,ccx43,16,5cd7f9a,2026-12-01,graphdb jena postgis qlever tripletrail,32G / 16 cores,46759314610,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
+sparqloscope,bsbm-2785,ccx43,16,07cbc05,2026-12-06,graphdb jena maplib oxigraph qlever tripletrail,32G / 16 cores,47715471398,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
+sparqloscope,rinf-0076,ccx43,16,07cbc05,2026-12-06,graphdb jena maplib oxigraph qlever tripletrail,32G / 16 cores,47715471398,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
+trainmarks,large,ccx43,16,07cbc05,2026-12-06,graphdb jena maplib oxigraph qlever tripletrail,32G / 16 cores,47715471398,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
+trainmarks,medium,ccx43,16,07cbc05,2026-12-06,graphdb jena maplib oxigraph qlever tripletrail,32G / 16 cores,47715471398,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
+trainmarks,xlarge,ccx43,16,07cbc05,2026-12-06,graphdb jena maplib oxigraph qlever tripletrail,32G / 16 cores,47715471398,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
+updates,bsbm-28480,ccx43,16,07cbc05,2026-12-06,graphdb jena oxigraph tripletrail,32G / 16 cores,47715471398,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
+v2,large,ccx43,16,07cbc05,2026-12-06,graphdb jena postgis qlever tripletrail,32G / 16 cores,47715471398,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
 v2,osm_benelux,ccx43,16,fed8e96,,,,,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
 v2,osm_europe,ccx43,16,ffedff2,,,32G / 16 cores,,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
-v2,osm_norway,ccx43,16,5cd7f9a,2026-12-01,graphdb jena postgis qlever tripletrail,32G / 16 cores,46759314610,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
-v2,small,ccx43,16,5cd7f9a,2026-12-01,graphdb jena postgis qlever tripletrail,32G / 16 cores,46759314610,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
+v2,osm_norway,ccx43,16,07cbc05,2026-12-06,graphdb jena postgis qlever tripletrail,32G / 16 cores,47715471398,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none
+v2,small,ccx43,16,07cbc05,2026-12-06,graphdb jena postgis qlever tripletrail,32G / 16 cores,47715471398,,16 × AMD EPYC-Milan Processor / 61 GiB RAM,none

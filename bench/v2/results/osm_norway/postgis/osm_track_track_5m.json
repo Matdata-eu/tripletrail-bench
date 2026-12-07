@@ -7,7 +7,7 @@
   {
    "phase": "cold",
    "index": 0,
-   "ms": 2533.4,
+   "ms": 2338.965,
    "ok": true,
    "rows": 1,
    "result": {
@@ -19,7 +19,7 @@
   {
    "phase": "warmup",
    "index": 1,
-   "ms": 2297.07,
+   "ms": 2133.962,
    "ok": true,
    "rows": 1,
    "result": {
@@ -31,7 +31,7 @@
   {
    "phase": "warmup",
    "index": 2,
-   "ms": 2274.351,
+   "ms": 2154.912,
    "ok": true,
    "rows": 1,
    "result": {
@@ -43,7 +43,7 @@
   {
    "phase": "warm",
    "index": 3,
-   "ms": 2262.83,
+   "ms": 2148.758,
    "ok": true,
    "rows": 1,
    "result": {
@@ -55,7 +55,7 @@
   {
    "phase": "warm",
    "index": 4,
-   "ms": 2273.886,
+   "ms": 2131.129,
    "ok": true,
    "rows": 1,
    "result": {
@@ -67,7 +67,7 @@
   {
    "phase": "warm",
    "index": 5,
-   "ms": 2273.583,
+   "ms": 2142.789,
    "ok": true,
    "rows": 1,
    "result": {
@@ -78,15 +78,15 @@
   }
  ],
  "status": "ok",
- "cold_ms": 2533.4,
+ "cold_ms": 2338.965,
  "warm": {
   "n": 3,
-  "p50_ms": 2273.583,
-  "p95_ms": 2273.886,
-  "min_ms": 2262.83,
-  "max_ms": 2273.886,
-  "mean_ms": 2270.1
+  "p50_ms": 2142.789,
+  "p95_ms": 2148.758,
+  "min_ms": 2131.129,
+  "max_ms": 2148.758,
+  "mean_ms": 2140.892
  },
  "dataset": "osm_norway",
- "rss_after": "1470 MiB (sum over backends, shared buffers counted per process)"
+ "rss_after": "1443 MiB (sum over backends, shared buffers counted per process)"
 }

@@ -7,7 +7,7 @@
   {
    "phase": "cold",
    "index": 0,
-   "ms": 74.944,
+   "ms": 40.251,
    "ok": true,
    "rows": 1,
    "result": {
@@ -19,16 +19,16 @@
     "read_bytes": 0,
     "rchar": 0,
     "majflt": 0,
-    "rss_kb_before": 2040172,
-    "rss_kb_after": 1942084,
-    "anon_kb_before": 1877632,
-    "anon_kb_after": 1779096
+    "rss_kb_before": 1704352,
+    "rss_kb_after": 1615360,
+    "anon_kb_before": 1530268,
+    "anon_kb_after": 1440956
    }
   },
   {
    "phase": "warmup",
    "index": 1,
-   "ms": 56.531,
+   "ms": 42.243,
    "ok": true,
    "rows": 1,
    "result": {
@@ -40,7 +40,7 @@
   {
    "phase": "warmup",
    "index": 2,
-   "ms": 40.894,
+   "ms": 42.789,
    "ok": true,
    "rows": 1,
    "result": {
@@ -52,7 +52,7 @@
   {
    "phase": "warm",
    "index": 3,
-   "ms": 43.733,
+   "ms": 40.302,
    "ok": true,
    "rows": 1,
    "result": {
@@ -64,7 +64,7 @@
   {
    "phase": "warm",
    "index": 4,
-   "ms": 42.717,
+   "ms": 45.059,
    "ok": true,
    "rows": 1,
    "result": {
@@ -76,7 +76,7 @@
   {
    "phase": "warm",
    "index": 5,
-   "ms": 41.895,
+   "ms": 45.781,
    "ok": true,
    "rows": 1,
    "result": {
@@ -87,22 +87,22 @@
   }
  ],
  "status": "ok",
- "cold_ms": 74.944,
+ "cold_ms": 40.251,
  "warm": {
   "n": 3,
-  "p50_ms": 42.717,
-  "p95_ms": 43.733,
-  "min_ms": 41.895,
-  "max_ms": 43.733,
-  "mean_ms": 42.782
+  "p50_ms": 45.059,
+  "p95_ms": 45.781,
+  "min_ms": 40.302,
+  "max_ms": 45.781,
+  "mean_ms": 43.714
  },
  "dataset": "osm_norway",
  "after_start": {
-  "rchar": 19504,
+  "rchar": 19169,
   "read_bytes": 0,
   "majflt": 0,
-  "rss_kb": 1771028,
-  "anon_kb": 1609320
+  "rss_kb": 364852,
+  "anon_kb": 192880
  },
- "rss_after": "1940 MiB (heap 1780 MiB)"
+ "rss_after": "1560 MiB (heap 1390 MiB)"
 }

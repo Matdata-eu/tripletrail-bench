@@ -7,7 +7,7 @@
   {
    "phase": "cold",
    "index": 0,
-   "ms": 30.044,
+   "ms": 17.022,
    "ok": true,
    "rows": 1,
    "result": {
@@ -19,16 +19,16 @@
     "read_bytes": 0,
     "rchar": 0,
     "majflt": 0,
-    "rss_kb_before": 407672,
-    "rss_kb_after": 411376,
-    "anon_kb_before": 349260,
-    "anon_kb_after": 352964
+    "rss_kb_before": 304076,
+    "rss_kb_after": 266344,
+    "anon_kb_before": 240828,
+    "anon_kb_after": 203096
    }
   },
   {
    "phase": "warmup",
    "index": 1,
-   "ms": 28.726,
+   "ms": 17.73,
    "ok": true,
    "rows": 1,
    "result": {
@@ -40,7 +40,7 @@
   {
    "phase": "warmup",
    "index": 2,
-   "ms": 20.622,
+   "ms": 14.188,
    "ok": true,
    "rows": 1,
    "result": {
@@ -52,7 +52,7 @@
   {
    "phase": "warm",
    "index": 3,
-   "ms": 26.725,
+   "ms": 13.139,
    "ok": true,
    "rows": 1,
    "result": {
@@ -64,7 +64,7 @@
   {
    "phase": "warm",
    "index": 4,
-   "ms": 31.845,
+   "ms": 13.264,
    "ok": true,
    "rows": 1,
    "result": {
@@ -76,7 +76,7 @@
   {
    "phase": "warm",
    "index": 5,
-   "ms": 30.485,
+   "ms": 15.45,
    "ok": true,
    "rows": 1,
    "result": {
@@ -88,7 +88,7 @@
   {
    "phase": "warm",
    "index": 6,
-   "ms": 39.204,
+   "ms": 18.424,
    "ok": true,
    "rows": 1,
    "result": {
@@ -100,7 +100,7 @@
   {
    "phase": "warm",
    "index": 7,
-   "ms": 31.974,
+   "ms": 13.018,
    "ok": true,
    "rows": 1,
    "result": {
@@ -111,22 +111,22 @@
   }
  ],
  "status": "ok",
- "cold_ms": 30.044,
+ "cold_ms": 17.022,
  "warm": {
   "n": 5,
-  "p50_ms": 31.845,
-  "p95_ms": 39.204,
-  "min_ms": 26.725,
-  "max_ms": 39.204,
-  "mean_ms": 32.047
+  "p50_ms": 13.264,
+  "p95_ms": 18.424,
+  "min_ms": 13.018,
+  "max_ms": 18.424,
+  "mean_ms": 14.659
  },
  "dataset": "small",
  "after_start": {
-  "rchar": 20387,
+  "rchar": 19145,
   "read_bytes": 0,
   "majflt": 0,
-  "rss_kb": 287512,
-  "anon_kb": 230188
+  "rss_kb": 170960,
+  "anon_kb": 109248
  },
- "rss_after": "420 MiB (heap 363 MiB)"
+ "rss_after": "278 MiB (heap 216 MiB)"
 }

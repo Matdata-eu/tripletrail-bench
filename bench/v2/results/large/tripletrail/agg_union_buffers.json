@@ -7,7 +7,7 @@
   {
    "phase": "cold",
    "index": 0,
-   "ms": 37.742,
+   "ms": 16.337,
    "ok": true,
    "rows": 1,
    "result": {
@@ -17,18 +17,18 @@
    },
    "io": {
     "read_bytes": 0,
-    "rchar": 114,
+    "rchar": 0,
     "majflt": 0,
-    "rss_kb_before": 2331948,
-    "rss_kb_after": 2267572,
-    "anon_kb_before": 1907376,
-    "anon_kb_after": 1842808
+    "rss_kb_before": 1255840,
+    "rss_kb_after": 1258328,
+    "anon_kb_before": 809644,
+    "anon_kb_after": 812004
    }
   },
   {
    "phase": "warmup",
    "index": 1,
-   "ms": 8.705,
+   "ms": 5.895,
    "ok": true,
    "rows": 1,
    "result": {
@@ -40,7 +40,7 @@
   {
    "phase": "warmup",
    "index": 2,
-   "ms": 5.447,
+   "ms": 3.96,
    "ok": true,
    "rows": 1,
    "result": {
@@ -52,7 +52,7 @@
   {
    "phase": "warm",
    "index": 3,
-   "ms": 10.312,
+   "ms": 3.929,
    "ok": true,
    "rows": 1,
    "result": {
@@ -64,7 +64,7 @@
   {
    "phase": "warm",
    "index": 4,
-   "ms": 5.415,
+   "ms": 4.303,
    "ok": true,
    "rows": 1,
    "result": {
@@ -76,7 +76,7 @@
   {
    "phase": "warm",
    "index": 5,
-   "ms": 8.172,
+   "ms": 6.428,
    "ok": true,
    "rows": 1,
    "result": {
@@ -88,7 +88,7 @@
   {
    "phase": "warm",
    "index": 6,
-   "ms": 6.651,
+   "ms": 5.147,
    "ok": true,
    "rows": 1,
    "result": {
@@ -100,7 +100,7 @@
   {
    "phase": "warm",
    "index": 7,
-   "ms": 9.667,
+   "ms": 3.88,
    "ok": true,
    "rows": 1,
    "result": {
@@ -112,7 +112,7 @@
   {
    "phase": "warm",
    "index": 8,
-   "ms": 9.203,
+   "ms": 3.656,
    "ok": true,
    "rows": 1,
    "result": {
@@ -124,7 +124,7 @@
   {
    "phase": "warm",
    "index": 9,
-   "ms": 9.785,
+   "ms": 3.463,
    "ok": true,
    "rows": 1,
    "result": {
@@ -136,7 +136,7 @@
   {
    "phase": "warm",
    "index": 10,
-   "ms": 12.7,
+   "ms": 7.308,
    "ok": true,
    "rows": 1,
    "result": {
@@ -148,7 +148,7 @@
   {
    "phase": "warm",
    "index": 11,
-   "ms": 12.575,
+   "ms": 5.76,
    "ok": true,
    "rows": 1,
    "result": {
@@ -160,7 +160,7 @@
   {
    "phase": "warm",
    "index": 12,
-   "ms": 9.451,
+   "ms": 4.781,
    "ok": true,
    "rows": 1,
    "result": {
@@ -172,7 +172,7 @@
   {
    "phase": "warm",
    "index": 13,
-   "ms": 4.706,
+   "ms": 4.155,
    "ok": true,
    "rows": 1,
    "result": {
@@ -184,7 +184,7 @@
   {
    "phase": "warm",
    "index": 14,
-   "ms": 8.957,
+   "ms": 4.154,
    "ok": true,
    "rows": 1,
    "result": {
@@ -196,7 +196,7 @@
   {
    "phase": "warm",
    "index": 15,
-   "ms": 11.797,
+   "ms": 4.735,
    "ok": true,
    "rows": 1,
    "result": {
@@ -208,7 +208,7 @@
   {
    "phase": "warm",
    "index": 16,
-   "ms": 8.995,
+   "ms": 4.01,
    "ok": true,
    "rows": 1,
    "result": {
@@ -220,7 +220,7 @@
   {
    "phase": "warm",
    "index": 17,
-   "ms": 4.692,
+   "ms": 3.629,
    "ok": true,
    "rows": 1,
    "result": {
@@ -232,7 +232,7 @@
   {
    "phase": "warm",
    "index": 18,
-   "ms": 11.932,
+   "ms": 4.43,
    "ok": true,
    "rows": 1,
    "result": {
@@ -244,7 +244,7 @@
   {
    "phase": "warm",
    "index": 19,
-   "ms": 9.431,
+   "ms": 3.53,
    "ok": true,
    "rows": 1,
    "result": {
@@ -256,7 +256,7 @@
   {
    "phase": "warm",
    "index": 20,
-   "ms": 4.682,
+   "ms": 4.038,
    "ok": true,
    "rows": 1,
    "result": {
@@ -268,7 +268,7 @@
   {
    "phase": "warm",
    "index": 21,
-   "ms": 6.02,
+   "ms": 4.955,
    "ok": true,
    "rows": 1,
    "result": {
@@ -280,7 +280,7 @@
   {
    "phase": "warm",
    "index": 22,
-   "ms": 8.894,
+   "ms": 3.627,
    "ok": true,
    "rows": 1,
    "result": {
@@ -291,22 +291,22 @@
   }
  ],
  "status": "ok",
- "cold_ms": 37.742,
+ "cold_ms": 16.337,
  "warm": {
   "n": 20,
-  "p50_ms": 9.099,
-  "p95_ms": 12.7,
-  "min_ms": 4.682,
-  "max_ms": 12.7,
-  "mean_ms": 8.702
+  "p50_ms": 4.155,
+  "p95_ms": 7.308,
+  "min_ms": 3.463,
+  "max_ms": 7.308,
+  "mean_ms": 4.496
  },
  "dataset": "large",
  "after_start": {
-  "rchar": 20470,
+  "rchar": 19228,
   "read_bytes": 0,
   "majflt": 0,
-  "rss_kb": 1850060,
-  "anon_kb": 1426896
+  "rss_kb": 875112,
+  "anon_kb": 430900
  },
- "rss_after": "2219 MiB (heap 1804 MiB)"
+ "rss_after": "1242 MiB (heap 806 MiB)"
 }
