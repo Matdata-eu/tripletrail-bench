@@ -4,16 +4,15 @@ Berlin SPARQL Benchmark with the official bsbmtools 0.2 test driver (seed 808080
 
 ## bsbm-2785 (2,785 products, 952,930 triples)
 
-50 timed query mixes after 10 warm-up mixes.
+50 timed query mixes after 10 warm-up mixes, a timeout of 60 s per query.
 
 | | tripletrail | oxigraph | qlever | jena | graphdb | maplib |
 |---|---:|---:|---:|---:|---:|---:|
-| load (s) | 0.605 | 4.303 | 2.387 | 5.677 | 12.863 | 0.458 |
-| QMpH explore | 85,496 | 37,804 | 4,416 * | 6,477 | 27,210 | 20,872 * |
-| QMpH bi | 32,648 | 646 | 13,201 | 3,093 | 6,080 | 20,522 * |
-| QMpH update | 45,450 | 29,198 | n/a | 6,466 | 10,881 | 11,437 * |
+| load (s) | 0.558 | 3.494 | 1.594 | 4.839 | 13.231 | 0.384 |
+| QMpH explore | 171,104 | 74,873 | 6,305 * | 7,318 | 47,283 | 46,056 * |
+| QMpH bi | 65,352 | 745 | 20,776 | 3,686 | 9,789 | 33,274 |
+| QMpH update | 97,120 | 61,973 | n/a | 8,897 | 24,953 | 23,798 * |
 
-\* maplib: BI Q5 skipped: maplib 0.22.0 rejects GROUP BY on a variable its subquery does not bind
 \* maplib: explore-and-update: Q9 (DESCRIBE) and Q12 (CONSTRUCT) skipped: the test driver asks for RDF/XML, which the maplib endpoint does not serve
 \* maplib: explore: Q9 (DESCRIBE) and Q12 (CONSTRUCT) skipped: the test driver asks for RDF/XML, which the maplib endpoint does not serve
 \* qlever: explore: Q9 (DESCRIBE) and Q12 (CONSTRUCT) skipped: the test driver asks for RDF/XML, which QLever does not serve
@@ -22,30 +21,30 @@ Berlin SPARQL Benchmark with the official bsbmtools 0.2 test driver (seed 808080
 
 | query | tripletrail | oxigraph | qlever | jena | graphdb | maplib | results |
 |---|---:|---:|---:|---:|---:|---:|---|
-| Q1 | 1.0 | 1.8 | 12.3 | 1.7 | 3.7 | 4.1 | same |
-| Q2 | 1.7 | 2.7 | 20.6 | 3.8 | 4.9 | 5.5 | same |
-| Q3 | 1.1 | 2.3 | 22.2 | 2.0 | 4.2 | 2.9 | same |
-| Q4 | 1.2 | 2.4 | 42.6 | 2.1 | 4.4 | 5.7 | same |
-| Q5 | 2.0 | 15.2 | 33.8 | 242 | 9.1 | 5.6 | same |
-| Q7 | 1.5 | 3.4 | 64.0 | 3.0 | 5.2 | 15.4 | same |
-| Q8 | 1.4 | 2.6 | 40.3 | 2.5 | 4.5 | 15.2 | same |
-| Q9 | 0.6 | 1.0 | skipped | 1.4 | 3.4 | skipped | bytes (DESCRIBE/CONSTRUCT), not compared |
-| Q10 | 1.4 | 2.2 | 96.9 | 2.0 | 4.6 | 3.2 | same |
-| Q11 | 0.8 | 1.5 | 6.5 | 1.5 | 3.6 | 6.5 | same |
-| Q12 | 0.9 | 1.4 | skipped | 2.1 | 4.3 | skipped | bytes (DESCRIBE/CONSTRUCT), not compared |
+| Q1 | 0.5 | 1.0 | 7.9 | 1.3 | 2.5 | 2.0 | same |
+| Q2 | 0.7 | 1.3 | 9.2 | 2.9 | 2.8 | 2.4 | same |
+| Q3 | 0.5 | 1.2 | 13.7 | 1.5 | 2.4 | 1.4 | same |
+| Q4 | 0.6 | 1.1 | 25.0 | 1.6 | 2.8 | 2.5 | same |
+| Q5 | 0.9 | 7.5 | 17.5 | 219 | 4.6 | 2.7 | same |
+| Q7 | 0.8 | 1.8 | 48.5 | 2.7 | 2.8 | 6.7 | same |
+| Q8 | 0.7 | 1.4 | 22.6 | 2.2 | 2.8 | 6.2 | same |
+| Q9 | 0.3 | 0.6 | skipped | 1.3 | 2.2 | skipped | bytes (DESCRIBE/CONSTRUCT), not compared |
+| Q10 | 0.8 | 1.1 | 92.1 | 1.6 | 2.8 | 1.7 | same |
+| Q11 | 0.4 | 0.7 | 3.1 | 1.0 | 2.1 | 4.2 | same |
+| Q12 | 0.4 | 0.7 | skipped | 1.7 | 2.6 | skipped | bytes (DESCRIBE/CONSTRUCT), not compared |
 
 ### bi: AQET per template (ms), average result count
 
 | query | tripletrail | oxigraph | qlever | jena | graphdb | maplib | results |
 |---|---:|---:|---:|---:|---:|---:|---|
-| Q1 | 3.8 | 86.0 | 8.3 | 191 | 36.1 | 11.4 | same |
-| Q2 | 2.2 | 2149 | 34.6 | 338 | 106 | 11.9 | same |
-| Q3 | 13.4 | 312 | 9.0 | 137 | 34.0 | 9.8 | same |
-| Q4 | 21.1 | 67.9 | 41.4 | 65.3 | 150 | 14.6 | same |
-| Q5 | 2.7 | 6.7 | 10.5 | 5.7 | 8.3 | skipped | same |
-| Q6 | 11.3 | 28.4 | 21.3 | 13.4 | 27.1 | 22.8 | same |
-| Q7 | 1.3 | 330 | 5.8 | 3.1 | 4.1 | 4.2 | same |
-| Q8 | 3.5 | 9.0 | 9.0 | 8.3 | 9.3 | 8.4 | same |
+| Q1 | 1.7 | 66.0 | 5.4 | 178 | 19.2 | 6.0 | same |
+| Q2 | 1.2 | 1903 | 23.8 | 272 | 70.2 | 5.7 | same |
+| Q3 | 5.7 | 266 | 4.9 | 119 | 20.5 | 5.1 | same |
+| Q4 | 12.3 | 54.3 | 29.9 | 56.8 | 106 | 7.2 | same |
+| Q5 | 1.6 | 3.9 | 5.6 | 4.8 | 4.5 | 5.2 | same |
+| Q6 | 5.0 | 15.0 | 12.9 | 11.7 | 13.1 | 12.4 | same |
+| Q7 | 0.7 | 279 | 3.5 | 2.4 | 2.7 | 2.1 | same |
+| Q8 | 1.9 | 4.0 | 5.4 | 6.4 | 4.4 | 4.2 | same |
 
 ## bsbm-28480 (28,480 products, 9,609,918 triples)
 
