@@ -1,19 +1,19 @@
 | Engine | Load (s) | Index / start (s) | On disk | RSS after start | Triples |
 |---|---|---|---|---|---|
-| tripletrail | 1.7 | 1.069 | 130 MiB | 1748 MiB (heap 1590 MiB); 209 MiB (heap 53 MiB) when it first answered | 1,458,029 |
-| PostGIS/pgRouting | 23.8 | - | 816 MiB | 487 MiB (sum over backends, shared buffers counted per process) | 290,336 rows |
-| GraphDB | 15.5 | 29.908 | 1.01 GiB | 20.61GiB / 61.31GiB | 1,458,029 |
-| Jena GeoSPARQL | 13.6 | 32.736 | 811 MiB | 5188 MiB | 1,458,029 |
-| QLever | 10.5 | 0.473 | 193 MiB | 6.133MiB / 61.31GiB | 1,458,029 |
+| tripletrail | 1.1 | 1.045 | 140 MiB | 395 MiB (heap 234 MiB); 305 MiB (heap 146 MiB) when it first answered | 1,458,045 |
+| PostGIS/pgRouting | 20.9 | - | 816 MiB | 487 MiB (sum over backends, shared buffers counted per process) | 290,339 rows |
+| GraphDB | 16.9 | 29.981 | 1.01 GiB | 20.66GiB / 61.31GiB | 1,458,045 |
+| Jena GeoSPARQL | 11.6 | 25.375 | 812 MiB | 5508 MiB | 1,458,045 |
+| QLever | 9.9 | 0.23 | 193 MiB | 6.332MiB / 61.31GiB | 1,458,045 |
 
 
 **Family 8 osm** — warm p50 / p95 in ms (cold first run in brackets)
 
 | Query | tripletrail | PostGIS/pgRouting | GraphDB | Jena GeoSPARQL | QLever |
 |---|---|---|---|---|---|
-| osm_station_admin | 46 / 49 (81) | 58 / 58 (121) | 244 s / 244 s (251 s) | 3.68 s / 5.40 s (5.93 s) | 2.83 s / 2.84 s (2.84 s) |
-| osm_track_landuse | 157 / 182 (173) | 619 / 623 (684) | timeout [1] | timeout [2] | 2.14 s / 2.15 s (2.11 s) |
-| osm_track_track_5m | 43 / 44 (75) | 2.27 s / 2.27 s (2.53 s) | timeout [3] | ~~98 s / 98 s (110 s)~~ wrong [4] | 447 / 482 (493) |
+| osm_station_admin | 15 / 15 (34) | 52 / 52 (86) | 375 s / 375 s (377 s) | 5.49 s / 7.27 s (4.90 s) | 2.45 s / 2.50 s (2.43 s) |
+| osm_track_landuse | 89 / 93 (89) | 562 / 566 (618) | timeout [1] | timeout [2] | 1.73 s / 1.76 s (1.73 s) |
+| osm_track_track_5m | 45 / 46 (40) | 2.14 s / 2.15 s (2.34 s) | timeout [3] | ~~83 s / 88 s (91 s)~~ wrong [4] | 318 / 320 (330) |
 
 Notes:
 

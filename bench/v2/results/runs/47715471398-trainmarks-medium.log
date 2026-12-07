@@ -1,0 +1,83 @@
+Generating medium dataset (~100K triples)...
+  Generated 98000 triples in 0.07s
+  Wrote medium.ttl in 0.01s
+  Wrote medium.nt in 0.15s
+
+Generating large dataset (~1M triples)...
+  Generated 1001000 triples in 0.69s
+  Wrote large.ttl in 0.15s
+  Wrote large.nt in 1.64s
+
+Generating xlarge dataset (~10M triples)...
+  Generated 9995000 triples in 6.95s
+  Wrote xlarge.ttl in 1.44s
+  Wrote xlarge.nt in 15.96s
+
+Wrote 6 SPARQL queries to queries/
+
+File sizes:
+  data/medium.ttl: 3.6 MB
+  data/medium.nt: 10.9 MB
+  data/large.ttl: 36.9 MB
+  data/large.nt: 111.6 MB
+  data/xlarge.ttl: 368.7 MB
+  data/xlarge.nt: 1114.8 MB
+/home/gha/runner/_work/tripletrail-bench/tripletrail-bench/../bench-work/data/trainmarks-medium.nt: 98000 triples
+/home/gha/runner/_work/tripletrail-bench/tripletrail-bench/../bench-work/data/trainmarks-large.nt: 1001000 triples
+/home/gha/runner/_work/tripletrail-bench/tripletrail-bench/../bench-work/data/trainmarks-xlarge.nt: 9995000 triples
+=== trainmarks medium on tripletrail (2026-12-07T06:06:11+00:00)
+loading trainmarks-medium into tripletrail
+tripletrail medium q1_count: 1.001 ms
+tripletrail medium q2_customer_orders: 2.936 ms
+tripletrail medium q3_join_3_entities: 2.256 ms
+tripletrail medium q4_optional_aggregation: 3.075 ms
+tripletrail medium q5_construct: 4.927 ms
+tripletrail medium q6_delete_insert: {'status': 'ok', 'ms': 5.098}
+/home/gha/runner/_work/tripletrail-bench/tripletrail-bench/bench/v2/results/trainmarks/medium/tripletrail.json
+=== trainmarks medium on oxigraph (2026-12-07T06:06:14+00:00)
+loading trainmarks-medium into oxigraph
+oxigraph medium q1_count: 19.701 ms
+oxigraph medium q2_customer_orders: 70.096 ms
+oxigraph medium q3_join_3_entities: 15.001 ms
+oxigraph medium q4_optional_aggregation: 50.591 ms
+oxigraph medium q5_construct: 26.802 ms
+oxigraph medium q6_delete_insert: {'status': 'ok', 'ms': 4.132}
+/home/gha/runner/_work/tripletrail-bench/tripletrail-bench/bench/v2/results/trainmarks/medium/oxigraph.json
+=== trainmarks medium on qlever (2026-12-07T06:06:18+00:00)
+loading trainmarks-medium into qlever
+qlever medium q1_count: 1.963 ms
+qlever medium q2_customer_orders: 10.432 ms
+qlever medium q3_join_3_entities: 23.796 ms
+qlever medium q4_optional_aggregation: 14.52 ms
+qlever medium q5_construct: 23.065 ms
+qlever medium q6_delete_insert: {'status': 'ok', 'ms': 10.947}
+/home/gha/runner/_work/tripletrail-bench/tripletrail-bench/bench/v2/results/trainmarks/medium/qlever.json
+=== trainmarks medium on jena (2026-12-07T06:06:20+00:00)
+loading trainmarks-medium into jena
+jena medium q1_count: 48.589 ms
+jena medium q2_customer_orders: 154.148 ms
+jena medium q3_join_3_entities: 26.996 ms
+jena medium q4_optional_aggregation: 72.553 ms
+jena medium q5_construct: 21.298 ms
+jena medium q6_delete_insert: {'status': 'ok', 'ms': 59.343}
+/home/gha/runner/_work/tripletrail-bench/tripletrail-bench/bench/v2/results/trainmarks/medium/jena.json
+=== trainmarks medium on graphdb (2026-12-07T06:06:31+00:00)
+loading trainmarks-medium into graphdb
+graphdb medium q1_count: 19.165 ms
+graphdb medium q2_customer_orders: 46.832 ms
+graphdb medium q3_join_3_entities: 16.076 ms
+graphdb medium q4_optional_aggregation: 47.445 ms
+graphdb medium q5_construct: 35.72 ms
+graphdb medium q6_delete_insert: {'status': 'ok', 'ms': 180.666}
+/home/gha/runner/_work/tripletrail-bench/tripletrail-bench/bench/v2/results/trainmarks/medium/graphdb.json
+=== trainmarks medium on maplib (2026-12-07T06:07:08+00:00)
+loading trainmarks-medium into maplib
+maplib medium q1_count: 1.047 ms
+maplib medium q2_customer_orders: 4.277 ms
+maplib medium q3_join_3_entities: 2.712 ms
+maplib medium q4_optional_aggregation: 5.419 ms
+maplib medium q5_construct: 10.526 ms
+maplib medium q6_delete_insert: {'status': 'ok', 'ms': 4.573}
+/home/gha/runner/_work/tripletrail-bench/tripletrail-bench/bench/v2/results/trainmarks/medium/maplib.json
+/home/gha/runner/_work/tripletrail-bench/tripletrail-bench/bench/v2/results/trainmarks/report.md
+=== done (2026-12-07T06:07:10+00:00)
