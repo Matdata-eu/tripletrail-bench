@@ -44,7 +44,7 @@
 :nr1 geo:hasGeometry :geom1 . :geom1 geo:asWKT "POINT(4.1 50.8)"^^geo:wktLiteral .
 :nr2 geo:hasGeometry :geom2 . :geom2 geo:asWKT "POINT(4.2 50.9)"^^geo:wktLiteral .
 
-# Validity: as ERA writes it (instants with an xsd:date), as Bane NOR writes it (an
+# Validity: as ERA writes it (instants with an xsd:date), as other publishers write it (an
 # xsd:dateTimeStamp), open ends, a future beginning, an end on the day itself, an entity with two
 # writings, and a writing without a beginning.
 v:p2015 time:hasBeginning v:d2015 ; time:hasEnd v:d2050 .
