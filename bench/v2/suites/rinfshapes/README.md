@@ -38,7 +38,7 @@ python3 bench/v2/suites/rinfshapes/test_queries.py                       # answe
 - **Valid on a day** (`valid`): the sections of line, operational points, running tracks, and
   anything, valid on 2026-11-28, written as a client writes it today, without temporal support in
   the engine: `era:validity/time:hasBeginning/(time:inXSDDate|time:inXSDDateTimeStamp)`, the same
-  for the end, `!BOUND` for an open end, and casts so that ERA's `xsd:date` and Bane NOR's
+  for the end, `!BOUND` for an open end, and casts so that `xsd:date` and
   `xsd:dateTimeStamp` compare as `xsd:dateTime` (a date is midnight UTC; the end day is still
   valid). They are the baseline that tripletrail #303 is measured against. `counts` writes, per
   class, the entities with a validity, their writings, how many writings each has and how many

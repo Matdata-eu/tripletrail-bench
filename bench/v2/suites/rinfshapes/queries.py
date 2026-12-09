@@ -52,7 +52,7 @@ class Query:
 TRACK_DEU_GAUGING = f"?t a era:RunningTrack ; era:inCountry {DEU} ; era:gaugingProfile ?g ."
 # "Valid on a day" as a client writes it today, without temporal support in the engine (tripletrail
 # #311, the baseline of #303): an entity's era:validity is an interval whose beginning and end are
-# instants with an xsd:date or an xsd:dateTimeStamp (Bane NOR writes the latter). An open end has no
+# instants with an xsd:date or an xsd:dateTimeStamp. An open end has no
 # time:hasEnd. A date is read as midnight UTC, so dates and date-times compare as xsd:dateTime; the
 # end day is still valid. An entity with several writings is valid when one of them is.
 DAY = '"2026-11-28T00:00:00Z"^^xsd:dateTime'
