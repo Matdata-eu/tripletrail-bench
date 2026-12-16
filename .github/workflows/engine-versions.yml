@@ -24,8 +24,11 @@ jobs:
         id: check
         run: |
           set -uo pipefail
-          python3 bench/v2/check_versions.py --markdown >table.md
-          echo "status=$?" >>"$GITHUB_OUTPUT"
+          # GitHub runs this under bash -e: a pin behind (exit 1) must not end the step before
+          # its status is kept, or the issue step is skipped and the job fails (#187).
+          status=0
+          python3 bench/v2/check_versions.py --markdown >table.md || status=$?
+          echo "status=$status" >>"$GITHUB_OUTPUT"
           cat table.md | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Open or update the issue
         if: steps.check.outputs.status != '0'
