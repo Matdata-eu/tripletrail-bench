@@ -19,8 +19,10 @@ from compare import verdicts  # noqa: E402
 from run import na_reason  # noqa: E402
 from workload import QUERIES  # noqa: E402
 
-ORDER = ["tripletrail", "tripletrail-1t", "postgis", "graphdb", "jena", "qlever"]
-NAMES = {"tripletrail": "tripletrail", "tripletrail-1t": "tripletrail, 1 thread per query", "postgis": "PostGIS/pgRouting", "graphdb": "GraphDB", "jena": "Jena GeoSPARQL",
+ORDER = ["tripletrail", "tripletrail-1t", "tripletrail-tune-a", "tripletrail-tune-b", "tripletrail-tune-c", "postgis",
+         "graphdb", "jena", "qlever"]
+NAMES = {"tripletrail": "tripletrail", "tripletrail-1t": "tripletrail, 1 thread per query",
+         **{f"tripletrail-tune-{x}": f"tripletrail, settings {x.upper()}" for x in "abc"}, "postgis": "PostGIS/pgRouting", "graphdb": "GraphDB", "jena": "Jena GeoSPARQL",
          "qlever": "QLever"}
 
 

@@ -107,8 +107,10 @@ jobs:
           STALE_OK: ${{ inputs.stale_versions_ok }}
         run: |
           set -uo pipefail
-          python3 bench/v2/check_versions.py --markdown | tee -a "$GITHUB_STEP_SUMMARY"
-          rc=${PIPESTATUS[0]}
+          # The step's shell has -e: without `|| rc=$?`, a stale pin ended the step here,
+          # stale_versions_ok or not.
+          rc=0
+          python3 bench/v2/check_versions.py --markdown | tee -a "$GITHUB_STEP_SUMMARY" || rc=$?
           if [ "$rc" != 0 ]; then
             if [ "$STALE_OK" = true ]; then
               echo "::warning::an engine pin is not the latest release; running anyway (stale_versions_ok)"
