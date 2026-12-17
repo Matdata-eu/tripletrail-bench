@@ -50,12 +50,12 @@ Berlin SPARQL Benchmark with the official bsbmtools 0.2 test driver (seed 808080
 
 50 timed query mixes after 10 warm-up mixes, a timeout of 60 s per query.
 
-| | tripletrail | oxigraph | qlever | jena | graphdb | maplib |
-|---|---:|---:|---:|---:|---:|---:|
-| load (s) | 3.226 | 11.705 | 11.083 | 38.581 | 65.922 | 3.993 |
-| QMpH explore | 133,081 | 19,953 | 6,691 * | 2,135 | 39,495 | 31,800 * |
-| QMpH bi | 33,276 | 59 | 4,868 | 245 | 2,033 | 20,299 |
-| QMpH update | 87,663 | 19,639 | n/a | 2,044 | 20,532 | 14,432 * |
+| | tripletrail | oxigraph | qlever | jena | graphdb | maplib | tripletrail-tune-a | tripletrail-tune-b | tripletrail-tune-c |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| load (s) | 3.763 | 11.705 | 11.083 | 38.581 | 65.922 | 3.993 | 3.791 | 3.731 | 3.209 |
+| QMpH explore | 138,214 | 19,953 | 6,691 * | 2,135 | 39,495 | 31,800 * | 143,757 | 149,733 | 143,698 |
+| QMpH bi | 32,072 | 59 | 4,868 | 245 | 2,033 | 20,299 | 31,519 | 32,077 | 31,245 |
+| QMpH update | 85,569 | 19,639 | n/a | 2,044 | 20,532 | 14,432 * | 85,506 | 89,848 | 89,862 |
 
 \* maplib: explore-and-update: Q9 (DESCRIBE) and Q12 (CONSTRUCT) skipped: the test driver asks for RDF/XML, which the maplib endpoint does not serve
 \* maplib: explore: Q9 (DESCRIBE) and Q12 (CONSTRUCT) skipped: the test driver asks for RDF/XML, which the maplib endpoint does not serve
@@ -63,32 +63,32 @@ Berlin SPARQL Benchmark with the official bsbmtools 0.2 test driver (seed 808080
 
 ### explore: AQET per template (ms), average result count
 
-| query | tripletrail | oxigraph | qlever | jena | graphdb | maplib | results |
-|---|---:|---:|---:|---:|---:|---:|---|
-| Q1 | 0.5 | 2.9 | 6.7 | 1.7 | 2.0 | 2.2 | same |
-| Q2 | 0.8 | 1.4 | 8.0 | 2.8 | 2.3 | 2.4 | same |
-| Q3 | 0.6 | 3.8 | 10.6 | 1.7 | 2.3 | 2.6 | same |
-| Q4 | 0.7 | 3.5 | 21.8 | 2.1 | 2.5 | 2.9 | same |
-| Q5 | 2.9 | 69.3 | 9.8 | 815 | 15.5 | 9.3 | same |
-| Q7 | 0.9 | 2.2 | 48.4 | 3.3 | 2.9 | 7.7 | same |
-| Q8 | 0.8 | 1.4 | 20.5 | 2.2 | 2.6 | 12.8 | same |
-| Q9 | 0.3 | 0.6 | skipped | 1.3 | 1.9 | skipped | bytes (DESCRIBE/CONSTRUCT), not compared |
-| Q10 | 0.9 | 1.3 | 94.3 | 1.6 | 2.6 | 2.4 | same |
-| Q11 | 0.4 | 0.7 | 3.1 | 1.0 | 1.9 | 5.4 | same |
-| Q12 | 0.4 | 0.7 | skipped | 1.6 | 2.1 | skipped | bytes (DESCRIBE/CONSTRUCT), not compared |
+| query | tripletrail | oxigraph | qlever | jena | graphdb | maplib | tripletrail-tune-a | tripletrail-tune-b | tripletrail-tune-c | results |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Q1 | 0.5 | 2.9 | 6.7 | 1.7 | 2.0 | 2.2 | 0.5 | 0.5 | 0.5 | same |
+| Q2 | 0.8 | 1.4 | 8.0 | 2.8 | 2.3 | 2.4 | 0.7 | 0.8 | 0.7 | same |
+| Q3 | 0.6 | 3.8 | 10.6 | 1.7 | 2.3 | 2.6 | 0.5 | 0.6 | 0.5 | same |
+| Q4 | 0.6 | 3.5 | 21.8 | 2.1 | 2.5 | 2.9 | 0.6 | 0.6 | 0.6 | same |
+| Q5 | 3.0 | 69.3 | 9.8 | 815 | 15.5 | 9.3 | 2.9 | 1.9 | 2.9 | same |
+| Q7 | 0.9 | 2.2 | 48.4 | 3.3 | 2.9 | 7.7 | 0.8 | 0.9 | 0.8 | same |
+| Q8 | 0.7 | 1.4 | 20.5 | 2.2 | 2.6 | 12.8 | 0.7 | 0.7 | 0.7 | same |
+| Q9 | 0.3 | 0.6 | skipped | 1.3 | 1.9 | skipped | 0.2 | 0.3 | 0.3 | bytes (DESCRIBE/CONSTRUCT), not compared |
+| Q10 | 0.9 | 1.3 | 94.3 | 1.6 | 2.6 | 2.4 | 0.8 | 0.8 | 0.8 | same |
+| Q11 | 0.4 | 0.7 | 3.1 | 1.0 | 1.9 | 5.4 | 0.4 | 0.4 | 0.4 | same |
+| Q12 | 0.4 | 0.7 | skipped | 1.6 | 2.1 | skipped | 0.4 | 0.5 | 0.4 | bytes (DESCRIBE/CONSTRUCT), not compared |
 
 ### bi: AQET per template (ms), average result count
 
-| query | tripletrail | oxigraph | qlever | jena | graphdb | maplib | results |
-|---|---:|---:|---:|---:|---:|---:|---|
-| Q1 | 10.4 | 828 | 10.7 | 5734 | 111 | 13.3 | same |
-| Q2 | 2.3 | 23040 | 275 | 3615 | 666 | 8.4 | same |
-| Q3 | 32.6 | 3466 | 18.6 | 1464 | 124 | 14.8 | same |
-| Q4 | 25.4 | 123 | 64.2 | 134 | 133 | 10.8 | same |
-| Q5 | 2.0 | 7.0 | 7.3 | 8.6 | 4.6 | 8.0 | same |
-| Q6 | 5.3 | 18.8 | 12.5 | 13.7 | 10.8 | 18.8 | same |
-| Q7 | 0.7 | 5349 | 5.8 | 4.3 | 2.3 | 3.8 | same |
-| Q8 | 2.7 | 7.4 | 7.2 | 11.3 | 4.6 | 8.0 | same |
+| query | tripletrail | oxigraph | qlever | jena | graphdb | maplib | tripletrail-tune-a | tripletrail-tune-b | tripletrail-tune-c | results |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Q1 | 10.2 | 828 | 10.7 | 5734 | 111 | 13.3 | 9.5 | 8.1 | 11.5 | same |
+| Q2 | 2.2 | 23040 | 275 | 3615 | 666 | 8.4 | 2.3 | 2.4 | 2.2 | same |
+| Q3 | 33.6 | 3466 | 18.6 | 1464 | 124 | 14.8 | 33.5 | 32.9 | 34.2 | same |
+| Q4 | 27.4 | 123 | 64.2 | 134 | 133 | 10.8 | 27.8 | 28.1 | 27.6 | same |
+| Q5 | 2.1 | 7.0 | 7.3 | 8.6 | 4.6 | 8.0 | 2.1 | 2.1 | 2.0 | same |
+| Q6 | 5.6 | 18.8 | 12.5 | 13.7 | 10.8 | 18.8 | 5.8 | 5.8 | 5.7 | same |
+| Q7 | 0.7 | 5349 | 5.8 | 4.3 | 2.3 | 3.8 | 0.7 | 0.7 | 0.7 | same |
+| Q8 | 2.6 | 7.4 | 7.2 | 11.3 | 4.6 | 8.0 | 2.7 | 2.6 | 2.6 | same |
 
 ## bsbm-291000 (291,000 products, 96,975,907 triples)
 
