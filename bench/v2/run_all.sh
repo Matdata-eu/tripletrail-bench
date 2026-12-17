@@ -9,7 +9,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 W=${BENCH_WORK:-$HERE/work}
 DS=$1; shift
 ENGINES=${*:-postgis tripletrail qlever jena graphdb}
-ALL="postgis tripletrail tripletrail-1t qlever jena graphdb"
+ALL="postgis tripletrail tripletrail-1t tripletrail-tune-a tripletrail-tune-b tripletrail-tune-c qlever jena graphdb"
 mkdir -p "$HERE/results/$DS"
 python3 "$HERE/env.py" >"$HERE/results/$DS/env.json"
 for e in $ENGINES; do

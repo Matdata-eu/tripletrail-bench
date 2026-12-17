@@ -27,7 +27,7 @@ for x in ${SHACL_SKIP:-}; do
   ENGINES=$(echo " $ENGINES " | sed "s/ $x / /; s/^ *//; s/ *$//")
   DEFAULT=$(echo " $DEFAULT " | sed "s/ $x / /; s/^ *//; s/ *$//")
 done
-ALL="tripletrail tripletrail-ids tripletrail-1t oxigraph qlever jena graphdb maplib postgis"
+ALL="tripletrail tripletrail-ids tripletrail-1t tripletrail-tune-a tripletrail-tune-b tripletrail-tune-c oxigraph qlever jena graphdb maplib postgis"
 # The general suites need no spatial index.
 export GRAPHDB_NO_GEO=1
 mkdir -p "$V2/results/$SUITE"

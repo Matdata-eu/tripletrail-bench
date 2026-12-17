@@ -1,0 +1,13 @@
+# diagnostic
+# Tuning of the parallel row threshold and chunk sizes (tripletrail#347): workflow suite=all
+# dataset=threads-347 engines="tripletrail tripletrail-tune-a tripletrail-tune-b tripletrail-tune-c"
+# on a dedicated 16-core machine (ccx43), with TripleTrail at or after the PR that reads the
+# TRIPLETRAIL_PARALLEL_ROWS, TRIPLETRAIL_CHUNK_ROWS and TRIPLETRAIL_CHUNKS_PER_THREAD settings.
+# tripletrail is the default (65,536 rows, chunks of 4,096, 4 per thread); A lowers the
+# threshold to 16,384, B to 4,096, C keeps it and cuts more, smaller chunks (8 per thread, at
+# least 1,024 rows). The suites are those of threads.txt.
+bsbm 2785 TT_TUNE_A=PARALLEL_ROWS=16384 TT_TUNE_B=PARALLEL_ROWS=4096 TT_TUNE_C=CHUNKS_PER_THREAD=8,CHUNK_ROWS=1024
+bsbm 28480 TT_TUNE_A=PARALLEL_ROWS=16384 TT_TUNE_B=PARALLEL_ROWS=4096 TT_TUNE_C=CHUNKS_PER_THREAD=8,CHUNK_ROWS=1024
+sparqloscope bsbm-2785 TT_TUNE_A=PARALLEL_ROWS=16384 TT_TUNE_B=PARALLEL_ROWS=4096 TT_TUNE_C=CHUNKS_PER_THREAD=8,CHUNK_ROWS=1024
+sparqloscope rinf-0076 TT_TUNE_A=PARALLEL_ROWS=16384 TT_TUNE_B=PARALLEL_ROWS=4096 TT_TUNE_C=CHUNKS_PER_THREAD=8,CHUNK_ROWS=1024
+v2 large TT_TUNE_A=PARALLEL_ROWS=16384 TT_TUNE_B=PARALLEL_ROWS=4096 TT_TUNE_C=CHUNKS_PER_THREAD=8,CHUNK_ROWS=1024

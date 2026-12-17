@@ -45,10 +45,11 @@ python3 "$V2/runs.py" start "$MANIFEST" --run "$RUN" --request "$SUITE $DS" --en
   --machine "${BENCH_MACHINE:-$(hostname)}"
 
 # engines <suite>: the engines of this job (the requested ones the suite supports).
+TUNE="tripletrail-tune-a tripletrail-tune-b tripletrail-tune-c"
 engines() {
   local all extra=""
   case $1 in
-    v2) all="postgis tripletrail qlever jena graphdb"; extra="tripletrail-1t" ;;
+    v2) all="postgis tripletrail qlever jena graphdb"; extra="tripletrail-1t $TUNE" ;;
     geographica) all="tripletrail qlever jena graphdb" ;;
     # GraphDB runs the scale suite only when asked for by name (its own paid run).
     scale) all="tripletrail qlever"; extra="graphdb" ;;
@@ -61,7 +62,8 @@ engines() {
   esac
   # tripletrail-ids (the id-column executor as the default) and tripletrail-1t (one thread per
   # query) run only when asked for by name.
-  case $1 in bsbm|sparqloscope|trainmarks|updates) extra="$extra tripletrail-ids tripletrail-1t" ;; esac
+  # tripletrail-tune-a, -b and -c (tuning settings, tripletrail#347, engines/tripletrail-tune.sh) too.
+  case $1 in bsbm|sparqloscope|trainmarks|updates) extra="$extra tripletrail-ids tripletrail-1t $TUNE" ;; esac
   # rinfshapes: the evaluator as the default too (tripletrail-spareval), for its valid-day queries.
   case $1 in rinfshapes) extra="$extra tripletrail-ids tripletrail-spareval" ;; esac
   [ -z "$REQ" ] && { echo "$all"; return; }

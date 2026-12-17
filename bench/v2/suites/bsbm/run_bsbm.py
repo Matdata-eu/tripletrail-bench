@@ -161,7 +161,7 @@ def failure_reason(err, e):
 
 
 def update_endpoint(e, ep):
-    if e in ("tripletrail", "tripletrail-ids", "tripletrail-1t", "oxigraph", "jena", "maplib"):
+    if e.startswith("tripletrail") or e in ("oxigraph", "jena", "maplib"):
         return ep.rsplit("/query", 1)[0] + "/update"
     if e == "graphdb":
         return ep + "/statements"
