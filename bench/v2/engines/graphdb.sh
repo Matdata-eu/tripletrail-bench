@@ -73,7 +73,9 @@ case "$1" in
     rm -rf "$W/graphdb/$ds"; mkdir -p "$W/graphdb/$ds"
     ensure_image
     t0=$(date +%s.%N)
-    docker run --rm "${AS_ME[@]}" -v "$W/graphdb/$ds:$H" -v "$W/data:/data:ro" \
+    # importrdf writes scratch files in its working directory, which in GraphDB 12 is the
+    # install, not writable by the calling user: run it from /tmp (#188).
+    docker run --rm -w /tmp "${AS_ME[@]}" -v "$W/graphdb/$ds:$H" -v "$W/data:/data:ro" \
       -v "$HERE/graphdb-repo.ttl:/repo.ttl:ro" -e GDB_HEAP_SIZE="$HEAP" "${LIC[@]}" "${HOME_ENV[@]}" \
       -e GDB_JAVA_OPTS="-Xms$HEAP -Xmx$HEAP -Dgraphdb.home=$H$LIC_OPT" \
       --entrypoint $DIST/bin/importrdf "$IMAGE" preload -f -c /repo.ttl "/data/$(basename "$IN")" >"$W/graphdb/$ds.load.log" 2>&1 \
