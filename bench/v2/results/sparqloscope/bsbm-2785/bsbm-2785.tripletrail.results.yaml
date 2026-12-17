@@ -6,7 +6,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/>
     SELECT (COUNT(*) AS ?count) WHERE { ?s bsbm:productPropertyNumeric6 ?o1 . ?s rdf:type ?o2 }'
   runtime_info:
-    client_time: 0.0029755939976894297
+    client_time: 0.00274521200003619
   result_size: 1
   results:
   - - '1000'
@@ -16,7 +16,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/>
     SELECT (COUNT(*) AS ?count) WHERE { ?s rdf:type ?o1 . ?s bsbm:productPropertyNumeric6 ?o2 }'
   runtime_info:
-    client_time: 0.0014249460000428371
+    client_time: 0.0014215999999578344
   result_size: 1
   results:
   - - '1000'
@@ -26,7 +26,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX dc: <http://purl.org/dc/elements/1.1/> SELECT
     (COUNT(*) AS ?count) WHERE { ?s rdf:type ?o1 . ?s dc:publisher ?o2 }'
   runtime_info:
-    client_time: 0.003961476999393199
+    client_time: 0.0034058579999509675
   result_size: 1
   results:
   - - '92144'
@@ -36,7 +36,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/>
     SELECT (COUNT(*) AS ?count) WHERE { ?s bsbm:productFeature ?o1 . ?s rdf:type ?o2 }'
   runtime_info:
-    client_time: 0.0026177530016866513
+    client_time: 0.0025121399999079586
   result_size: 1
   results:
   - - '102772'
@@ -46,7 +46,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/>
     SELECT (COUNT(*) AS ?count) WHERE { ?s bsbm:productFeature ?o1 . ?s rdf:type ?o2 }'
   runtime_info:
-    client_time: 0.0032342699996661395
+    client_time: 0.00544601399997191
   result_size: 1
   results:
   - - '102772'
@@ -56,7 +56,7 @@ queries:
   sparql: 'PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/> SELECT (COUNT(*) AS ?count) WHERE { ?s
     bsbm:rating1 ?o1 . ?s bsbm:rating3 ?o2 }'
   runtime_info:
-    client_time: 0.002370182999584358
+    client_time: 0.0022126050000679243
   result_size: 1
   results:
   - - '13087'
@@ -67,7 +67,7 @@ queries:
     PREFIX dc: <http://purl.org/dc/elements/1.1/> SELECT (COUNT(*) AS ?count) WHERE { ?s dc:publisher ?o1 . ?s rdf:type ?o2
     . ?s bsbm:productFeature ?o3 . }'
   runtime_info:
-    client_time: 0.0036543549977068324
+    client_time: 0.0044574959999863495
   result_size: 1
   results:
   - - '102772'
@@ -78,7 +78,7 @@ queries:
     PREFIX dc: <http://purl.org/dc/elements/1.1/> SELECT (COUNT(*) AS ?count) WHERE { ?a bsbm:vendor ?b . ?b dc:publisher
     ?c . ?c rdf:type ?d . }'
   runtime_info:
-    client_time: 0.0031244490019162185
+    client_time: 0.002792527999986305
   result_size: 1
   results:
   - - '53840'
@@ -89,7 +89,7 @@ queries:
     SELECT (COUNT(*) AS ?count) WHERE { ?s bsbm:productPropertyNumeric6 ?o0 . ?s bsbm:productPropertyTextual6 ?o1 . ?s rdfs:subClassOf
     ?o2 . ?s foaf:homepage ?o3 . }'
   runtime_info:
-    client_time: 0.0011282689993095119
+    client_time: 0.001147329999980684
   result_size: 1
   results:
   - - '0'
@@ -100,7 +100,7 @@ queries:
     SELECT (COUNT(*) AS ?count) WHERE { ?v0 bsbm:productPropertyNumeric6 ?v1 . ?v1 bsbm:productPropertyTextual6 ?v2 . ?v2
     rdfs:subClassOf ?v3 . ?v3 foaf:homepage ?v4 . }'
   runtime_info:
-    client_time: 0.0009687989986559842
+    client_time: 0.001231404999998631
   result_size: 1
   results:
   - - '0'
@@ -110,7 +110,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/>
     SELECT (COUNT(*) AS ?count) WHERE { ?s bsbm:productPropertyNumeric6 ?o1 OPTIONAL { ?s rdf:type ?o2 } }'
   runtime_info:
-    client_time: 0.0012589590005518403
+    client_time: 0.001407859999972061
   result_size: 1
   results:
   - - '1000'
@@ -120,7 +120,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/>
     SELECT (COUNT(*) AS ?count) WHERE { ?s rdf:type ?o1 OPTIONAL { ?s bsbm:productPropertyNumeric6 ?o2 } }'
   runtime_info:
-    client_time: 0.0012654860001930501
+    client_time: 0.0010751790000540495
   result_size: 1
   results:
   - - '92144'
@@ -130,7 +130,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX dc: <http://purl.org/dc/elements/1.1/> SELECT
     (COUNT(*) AS ?count) WHERE { ?s rdf:type ?o1 OPTIONAL { ?s dc:publisher ?o2 } }'
   runtime_info:
-    client_time: 0.003868650001095375
+    client_time: 0.0044659860000138
   result_size: 1
   results:
   - - '92144'
@@ -140,7 +140,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/>
     SELECT (COUNT(*) AS ?count) WHERE { ?s bsbm:productFeature ?o1 . OPTIONAL { ?s rdf:type ?o2 } }'
   runtime_info:
-    client_time: 0.0018816629999491852
+    client_time: 0.0018475289999742017
   result_size: 1
   results:
   - - '102772'
@@ -150,7 +150,7 @@ queries:
   sparql: 'PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/> SELECT (COUNT(*) AS ?count) WHERE { ?s
     bsbm:rating1 ?o1 . OPTIONAL { ?s bsbm:rating3 ?o2 } }'
   runtime_info:
-    client_time: 0.0032486390009580646
+    client_time: 0.001795786999991833
   result_size: 1
   results:
   - - '18744'
@@ -160,7 +160,7 @@ queries:
   sparql: 'PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/> SELECT (COUNT(*) AS ?count) WHERE { ?s
     bsbm:rating3 ?o1 . OPTIONAL { ?s bsbm:rating1 ?o2 } }'
   runtime_info:
-    client_time: 0.002251901001727674
+    client_time: 0.0018763890000172978
   result_size: 1
   results:
   - - '18856'
@@ -171,7 +171,7 @@ queries:
     PREFIX dc: <http://purl.org/dc/elements/1.1/> SELECT (COUNT(*) AS ?count) WHERE { ?s dc:publisher ?o1 . ?s rdf:type ?o2
     . OPTIONAL { ?s bsbm:productFeature ?o3 . } }'
   runtime_info:
-    client_time: 0.008038141997531056
+    client_time: 0.007842223000011472
   result_size: 1
   results:
   - - '189902'
@@ -182,7 +182,7 @@ queries:
     PREFIX dc: <http://purl.org/dc/elements/1.1/> SELECT (COUNT(*) AS ?count) WHERE { ?s dc:publisher ?o1 . OPTIONAL { ?s
     rdf:type ?o2 . ?s bsbm:productFeature ?o3 . } }'
   runtime_info:
-    client_time: 0.004401160000270465
+    client_time: 0.005050434999930076
   result_size: 1
   results:
   - - '189902'
@@ -193,7 +193,7 @@ queries:
     PREFIX dc: <http://purl.org/dc/elements/1.1/> SELECT (COUNT(*) AS ?count) WHERE { ?a bsbm:vendor ?b . ?b dc:publisher
     ?c . OPTIONAL { ?c rdf:type ?d . } }'
   runtime_info:
-    client_time: 0.0025836860004346818
+    client_time: 0.002537675000098716
   result_size: 1
   results:
   - - '53840'
@@ -204,7 +204,7 @@ queries:
     PREFIX dc: <http://purl.org/dc/elements/1.1/> SELECT (COUNT(*) AS ?count) WHERE { ?a bsbm:vendor ?b . OPTIONAL { ?b dc:publisher
     ?c . ?c rdf:type ?d . } }'
   runtime_info:
-    client_time: 0.0016908599973248783
+    client_time: 0.0017018870000811148
   result_size: 1
   results:
   - - '53840'
@@ -214,7 +214,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/>
     SELECT (COUNT(*) AS ?count) WHERE { ?s bsbm:productPropertyNumeric6 ?o1 MINUS { ?s rdf:type ?o2 } }'
   runtime_info:
-    client_time: 0.0012651170000026468
+    client_time: 0.001281806000065444
   result_size: 1
   results:
   - - '0'
@@ -224,7 +224,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/>
     SELECT (COUNT(*) AS ?count) WHERE { ?s rdf:type ?o1 MINUS { ?s bsbm:productPropertyNumeric6 ?o2 } }'
   runtime_info:
-    client_time: 0.0013341710000531748
+    client_time: 0.0011175779999348379
   result_size: 1
   results:
   - - '91144'
@@ -234,7 +234,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX dc: <http://purl.org/dc/elements/1.1/> SELECT
     (COUNT(*) AS ?count) WHERE { ?s rdf:type ?o1 MINUS { ?s dc:publisher ?o2 } }'
   runtime_info:
-    client_time: 0.0032070419983938336
+    client_time: 0.0033947020000368866
   result_size: 1
   results:
   - - '0'
@@ -244,7 +244,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/>
     SELECT (COUNT(*) AS ?count) WHERE { ?s bsbm:productFeature ?o1 . MINUS { ?s rdf:type ?o2 } }'
   runtime_info:
-    client_time: 0.0017783100011001807
+    client_time: 0.0021253239999623474
   result_size: 1
   results:
   - - '0'
@@ -254,7 +254,7 @@ queries:
   sparql: 'PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/> SELECT (COUNT(*) AS ?count) WHERE { ?s
     bsbm:rating1 ?o1 . MINUS { ?s bsbm:rating3 ?o2 } }'
   runtime_info:
-    client_time: 0.0015767350014357362
+    client_time: 0.0024605879999626268
   result_size: 1
   results:
   - - '5657'
@@ -264,7 +264,7 @@ queries:
   sparql: 'PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/> SELECT (COUNT(*) AS ?count) WHERE { ?s
     bsbm:rating3 ?o1 . MINUS { ?s bsbm:rating1 ?o2 } }'
   runtime_info:
-    client_time: 0.0018425279995426536
+    client_time: 0.0021039939999809576
   result_size: 1
   results:
   - - '5769'
@@ -275,7 +275,7 @@ queries:
     PREFIX dc: <http://purl.org/dc/elements/1.1/> SELECT (COUNT(*) AS ?count) WHERE { ?s dc:publisher ?o1 . ?s rdf:type ?o2
     . MINUS { ?s bsbm:productFeature ?o3 . } }'
   runtime_info:
-    client_time: 0.004730541997560067
+    client_time: 0.0067892329999494905
   result_size: 1
   results:
   - - '87130'
@@ -286,7 +286,7 @@ queries:
     PREFIX dc: <http://purl.org/dc/elements/1.1/> SELECT (COUNT(*) AS ?count) WHERE { ?s dc:publisher ?o1 . MINUS { ?s rdf:type
     ?o2 . ?s bsbm:productFeature ?o3 . } }'
   runtime_info:
-    client_time: 0.004313810000894591
+    client_time: 0.0047590829999535345
   result_size: 1
   results:
   - - '87130'
@@ -297,7 +297,7 @@ queries:
     PREFIX dc: <http://purl.org/dc/elements/1.1/> SELECT (COUNT(*) AS ?count) WHERE { ?a bsbm:vendor ?b . ?b dc:publisher
     ?c . MINUS { ?c rdf:type ?d . } }'
   runtime_info:
-    client_time: 0.0030150480015436187
+    client_time: 0.0024411320000581327
   result_size: 1
   results:
   - - '0'
@@ -308,7 +308,7 @@ queries:
     PREFIX dc: <http://purl.org/dc/elements/1.1/> SELECT (COUNT(*) AS ?count) WHERE { ?a bsbm:vendor ?b . MINUS { ?b dc:publisher
     ?c . ?c rdf:type ?d . } }'
   runtime_info:
-    client_time: 0.0013972080014355015
+    client_time: 0.0017382679999400352
   result_size: 1
   results:
   - - '0'
@@ -318,7 +318,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/>
     SELECT (COUNT(*) AS ?count) WHERE { ?s bsbm:productPropertyNumeric6 ?o1 FILTER EXISTS { ?s rdf:type ?o2 } }'
   runtime_info:
-    client_time: 0.0012739389967464376
+    client_time: 0.001192642000091837
   result_size: 1
   results:
   - - '500'
@@ -328,7 +328,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/>
     SELECT (COUNT(*) AS ?count) WHERE { ?s rdf:type ?o1 FILTER EXISTS { ?s bsbm:productPropertyNumeric6 ?o2 } }'
   runtime_info:
-    client_time: 0.0011589409987209365
+    client_time: 0.0011044500000707558
   result_size: 1
   results:
   - - '1000'
@@ -338,7 +338,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX dc: <http://purl.org/dc/elements/1.1/> SELECT
     (COUNT(*) AS ?count) WHERE { ?s rdf:type ?o1 FILTER EXISTS { ?s dc:publisher ?o2 } }'
   runtime_info:
-    client_time: 0.0031290350016206503
+    client_time: 0.00378625500002272
   result_size: 1
   results:
   - - '92144'
@@ -348,7 +348,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/>
     SELECT (COUNT(*) AS ?count) WHERE { ?s bsbm:productFeature ?o1 . FILTER EXISTS { ?s rdf:type ?o2 } }'
   runtime_info:
-    client_time: 0.0017771089987945743
+    client_time: 0.0018169479999414762
   result_size: 1
   results:
   - - '51386'
@@ -358,7 +358,7 @@ queries:
   sparql: 'PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/> SELECT (COUNT(*) AS ?count) WHERE { ?s
     bsbm:rating1 ?o1 . FILTER EXISTS { ?s bsbm:rating3 ?o2 } }'
   runtime_info:
-    client_time: 0.0015827520001039375
+    client_time: 0.0016784339999276199
   result_size: 1
   results:
   - - '13087'
@@ -368,7 +368,7 @@ queries:
   sparql: 'PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/> SELECT (COUNT(*) AS ?count) WHERE { ?s
     bsbm:rating3 ?o1 . FILTER EXISTS { ?s bsbm:rating1 ?o2 } }'
   runtime_info:
-    client_time: 0.0017940319994522724
+    client_time: 0.001390467000078388
   result_size: 1
   results:
   - - '13087'
@@ -379,7 +379,7 @@ queries:
     PREFIX dc: <http://purl.org/dc/elements/1.1/> SELECT (COUNT(*) AS ?count) WHERE { ?s dc:publisher ?o1 . ?s rdf:type ?o2
     . FILTER EXISTS { ?s bsbm:productFeature ?o3 . } }'
   runtime_info:
-    client_time: 0.005622867000056431
+    client_time: 0.004489108000029773
   result_size: 1
   results:
   - - '5014'
@@ -390,7 +390,7 @@ queries:
     PREFIX dc: <http://purl.org/dc/elements/1.1/> SELECT (COUNT(*) AS ?count) WHERE { ?s dc:publisher ?o1 . FILTER EXISTS
     { ?s rdf:type ?o2 . ?s bsbm:productFeature ?o3 . } }'
   runtime_info:
-    client_time: 0.004089442998520099
+    client_time: 0.004524197000023378
   result_size: 1
   results:
   - - '2507'
@@ -401,7 +401,7 @@ queries:
     PREFIX dc: <http://purl.org/dc/elements/1.1/> SELECT (COUNT(*) AS ?count) WHERE { ?a bsbm:vendor ?b . ?b dc:publisher
     ?c . FILTER EXISTS { ?c rdf:type ?d . } }'
   runtime_info:
-    client_time: 0.0024090660008369014
+    client_time: 0.0027266470000313348
   result_size: 1
   results:
   - - '53840'
@@ -412,7 +412,7 @@ queries:
     PREFIX dc: <http://purl.org/dc/elements/1.1/> SELECT (COUNT(*) AS ?count) WHERE { ?a bsbm:vendor ?b . FILTER EXISTS {
     ?b dc:publisher ?c . ?c rdf:type ?d . } }'
   runtime_info:
-    client_time: 0.004016091999801574
+    client_time: 0.0015329229998997107
   result_size: 1
   results:
   - - '53840'
@@ -422,7 +422,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX dc: <http://purl.org/dc/elements/1.1/> SELECT
     (COUNT(*) AS ?count) WHERE { { ?s rdf:type ?o } UNION { ?s dc:publisher ?o } }'
   runtime_info:
-    client_time: 0.0008456599971395917
+    client_time: 0.000830951000011737
   result_size: 1
   results:
   - - '181781'
@@ -433,7 +433,7 @@ queries:
     PREFIX dc: <http://purl.org/dc/elements/1.1/> SELECT (COUNT(*) AS ?count) WHERE { { ?s dc:publisher ?o1 } UNION { ?s rdf:type
     ?o1 } ?s bsbm:productFeature ?o2 }'
   runtime_info:
-    client_time: 0.006275763000303414
+    client_time: 0.007530391000045711
   result_size: 1
   results:
   - - '154158'
@@ -443,7 +443,7 @@ queries:
   sparql: 'PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/> SELECT (COUNT(*) AS ?count) WHERE { {
     ?s bsbm:rating1 ?o1 } UNION { ?s bsbm:rating2 ?o1 } ?s bsbm:rating3 ?o2 }'
   runtime_info:
-    client_time: 0.002226205000624759
+    client_time: 0.0023531300000740885
   result_size: 1
   results:
   - - '26351'
@@ -454,7 +454,7 @@ queries:
     PREFIX dc: <http://purl.org/dc/elements/1.1/> SELECT (COUNT(*) AS ?count) WHERE { { ?s rdf:type ?o1 } UNION { ?s dc:date
     ?o1 } ?s bsbm:productFeature ?o2 }'
   runtime_info:
-    client_time: 0.004423949998454191
+    client_time: 0.004417929000055665
   result_size: 1
   results:
   - - '154158'
@@ -464,7 +464,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX dc: <http://purl.org/dc/elements/1.1/> SELECT
     (COUNT(*) AS ?count) WHERE { { ?s rdf:type ?o } UNION { ?s dc:publisher ?o } FILTER (?s = ?o) }'
   runtime_info:
-    client_time: 0.000920452999707777
+    client_time: 0.0009546320000026753
   result_size: 1
   results:
   - - '89'
@@ -474,7 +474,7 @@ queries:
   sparql: 'PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/> SELECT (COUNT(*) AS ?count) WHERE { ?s
     bsbm:productPropertyNumeric5 ?o . ?s bsbm:productPropertyNumeric4 ?o }'
   runtime_info:
-    client_time: 0.0009234970020770561
+    client_time: 0.000990632000025471
   result_size: 1
   results:
   - - '3'
@@ -484,7 +484,7 @@ queries:
   sparql: 'PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/> PREFIX dc: <http://purl.org/dc/elements/1.1/>
     SELECT (COUNT(*) AS ?count) WHERE { ?s bsbm:vendor ?o . ?s dc:publisher ?o }'
   runtime_info:
-    client_time: 0.00959916400097427
+    client_time: 0.007779095000046254
   result_size: 1
   results:
   - - '53840'
@@ -494,7 +494,7 @@ queries:
   sparql: 'PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/> SELECT ?object (COUNT(?subject) AS ?count)
     { ?subject bsbm:deliveryDays ?object . } GROUP BY ?object ORDER BY DESC(?count) LIMIT 10'
   runtime_info:
-    client_time: 0.0009619210031814873
+    client_time: 0.0009682410000095842
   result_size: 10
   results:
   - - '3'
@@ -513,7 +513,7 @@ queries:
   sparql: 'PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/> SELECT ?object (COUNT(?subject) AS ?count)
     { ?subject bsbm:offerWebpage ?object . } GROUP BY ?object ORDER BY DESC(?count) LIMIT 10'
   runtime_info:
-    client_time: 0.003154098998493282
+    client_time: 0.004141195999977754
   result_size: 10
   results:
   - - http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/instances/dataFromVendor17/Offer31857/
@@ -533,7 +533,7 @@ queries:
     SELECT ?o1 (COUNT(?s) AS ?count) { ?s bsbm:deliveryDays ?o1 . ?s dc:publisher ?o2 . } GROUP BY ?o1 ORDER BY DESC(?count)
     LIMIT 10'
   runtime_info:
-    client_time: 0.0041234189993701875
+    client_time: 0.004104626000071221
   result_size: 10
   results:
   - - '3'
@@ -553,7 +553,7 @@ queries:
     SELECT ?o1 (COUNT(?s) AS ?count) (MIN(?s) AS ?min) (MAX(?s) AS ?max) (SAMPLE(?s) AS ?sample) { ?s bsbm:deliveryDays ?o1
     . ?s dc:publisher ?o2 . } GROUP BY ?o1 ORDER BY DESC(?count) LIMIT 10'
   runtime_info:
-    client_time: 0.005988288998196367
+    client_time: 0.005532774000016616
   result_size: 10
   results:
   - - '3'
@@ -587,7 +587,7 @@ queries:
   sparql: 'PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/> SELECT (COUNT(?o) AS ?count) { ?s bsbm:deliveryDays
     ?o. }'
   runtime_info:
-    client_time: 0.0009213650009769481
+    client_time: 0.0008526409999376483
   result_size: 1
   results:
   - - '53840'
@@ -597,7 +597,7 @@ queries:
   sparql: 'PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/> SELECT (SUM(?o) AS ?sum) { ?s bsbm:deliveryDays
     ?o. }'
   runtime_info:
-    client_time: 0.002148609000869328
+    client_time: 0.0021359590000429307
   result_size: 1
   results:
   - - '190655'
@@ -607,7 +607,7 @@ queries:
   sparql: 'PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/> SELECT (MIN(?o) AS ?min) { ?s bsbm:deliveryDays
     ?o. }'
   runtime_info:
-    client_time: 0.0021773089974885806
+    client_time: 0.001864131999923302
   result_size: 1
   results:
   - - '1'
@@ -617,7 +617,7 @@ queries:
   sparql: 'PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/> SELECT (MAX(?o) AS ?max) { ?s bsbm:deliveryDays
     ?o. }'
   runtime_info:
-    client_time: 0.0019205060016247444
+    client_time: 0.0020546460000332445
   result_size: 1
   results:
   - - '10'
@@ -627,7 +627,7 @@ queries:
   sparql: 'PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/> SELECT (AVG(?o) AS ?avg) { ?s bsbm:deliveryDays
     ?o. }'
   runtime_info:
-    client_time: 0.0022841159989184234
+    client_time: 0.002220535999981621
   result_size: 1
   results:
   - - '3.541140416047548291233284'
@@ -636,7 +636,7 @@ queries:
 - query: group-by-implicit-string-baseline
   sparql: 'PREFIX dc: <http://purl.org/dc/elements/1.1/> SELECT (COUNT(?o) AS ?count) { ?s dc:title ?o. }'
   runtime_info:
-    client_time: 0.0007862999991630204
+    client_time: 0.00079722500004209
   result_size: 1
   results:
   - - '26888'
@@ -645,7 +645,7 @@ queries:
 - query: group-by-implicit-string-min
   sparql: 'PREFIX dc: <http://purl.org/dc/elements/1.1/> SELECT (MIN(?o) AS ?min) { ?s dc:title ?o. }'
   runtime_info:
-    client_time: 0.0016351049998775125
+    client_time: 0.0016451479999659568
   result_size: 1
   results:
   - - aah disgusts resourcefully supines collinses bluebottles reorientation intercalated lecherous investigations futilities
@@ -655,7 +655,7 @@ queries:
 - query: group-by-implicit-string-max
   sparql: 'PREFIX dc: <http://purl.org/dc/elements/1.1/> SELECT (MAX(?o) AS ?max) { ?s dc:title ?o. }'
   runtime_info:
-    client_time: 0.0015670300017518457
+    client_time: 0.001569834999941122
   result_size: 1
   results:
   - - zymoplastic contuses reattachment irately tuber postbags metalling fearfully oriel pharmacists misadded captivation
@@ -666,7 +666,7 @@ queries:
   sparql: 'PREFIX dc: <http://purl.org/dc/elements/1.1/> SELECT (SUM(STRLEN(?cat)) AS ?sum) { { SELECT (GROUP_CONCAT(?o; SEPARATOR="
     ") AS ?cat) { ?s dc:title ?o. } GROUP BY ?s } }'
   runtime_info:
-    client_time: 0.031218235002597794
+    client_time: 0.03376082600004793
   result_size: 1
   results:
   - - '2487830'
@@ -676,7 +676,7 @@ queries:
   sparql: 'PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/> SELECT (COUNT(DISTINCT ?object) AS ?count)
     { ?subject bsbm:deliveryDays ?object . }'
   runtime_info:
-    client_time: 0.0018127569965145085
+    client_time: 0.0023542120000001887
   result_size: 1
   results:
   - - '10'
@@ -686,7 +686,7 @@ queries:
   sparql: 'PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/> SELECT (COUNT(DISTINCT ?object) AS ?count)
     { ?subject bsbm:offerWebpage ?object . }'
   runtime_info:
-    client_time: 0.0016645640025672037
+    client_time: 0.0018373649999148256
   result_size: 1
   results:
   - - '53840'
@@ -696,7 +696,7 @@ queries:
   sparql: 'PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/> PREFIX dc: <http://purl.org/dc/elements/1.1/>
     SELECT (COUNT(DISTINCT ?o1) AS ?count) { ?s bsbm:deliveryDays ?o1 . ?s dc:publisher ?o2 . }'
   runtime_info:
-    client_time: 0.005261942002107389
+    client_time: 0.0030155669999203383
   result_size: 1
   results:
   - - '10'
@@ -705,7 +705,7 @@ queries:
 - query: transitive-path-plus
   sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT (COUNT(*) AS ?count) { ?s rdfs:subClassOf+ ?o }'
   runtime_info:
-    client_time: 0.0009007769986055791
+    client_time: 0.0009253919999991922
   result_size: 1
   results:
   - - '390'
@@ -715,7 +715,7 @@ queries:
   sparql: 'PREFIX bsbminst: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/instances/> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
     SELECT (COUNT(*) AS ?count) { bsbminst:ProductType97 rdfs:subClassOf+ ?o }'
   runtime_info:
-    client_time: 0.0008297990025312174
+    client_time: 0.0009419149999985166
   result_size: 1
   results:
   - - '3'
@@ -725,7 +725,7 @@ queries:
   sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
     SELECT (COUNT(*) AS ?count) { ?s rdf:type/rdfs:subClassOf+ ?o }'
   runtime_info:
-    client_time: 0.00255801999810501
+    client_time: 0.0024266219999162786
   result_size: 1
   results:
   - - '7521'
@@ -735,7 +735,7 @@ queries:
   sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
     SELECT (COUNT(*) AS ?count) { ?s rdf:type/rdfs:subClassOf+ ?o }'
   runtime_info:
-    client_time: 0.004203879998385673
+    client_time: 0.002196373000060703
   result_size: 1
   results:
   - - '7521'
@@ -745,7 +745,7 @@ queries:
   sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT (COUNT(*) AS ?count) WHERE { ?s rdfs:label ?o FILTER
     CONTAINS(?o, "com") }'
   runtime_info:
-    client_time: 0.0022939789996598847
+    client_time: 0.0038821079999706853
   result_size: 1
   results:
   - - '177'
@@ -755,7 +755,7 @@ queries:
   sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT (COUNT(*) AS ?count) WHERE { ?s rdfs:label ?o FILTER
     REGEX(?o, "com") }'
   runtime_info:
-    client_time: 0.0028997090012126137
+    client_time: 0.002342204000001402
   result_size: 1
   results:
   - - '177'
@@ -765,7 +765,7 @@ queries:
   sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT (COUNT(*) AS ?count) WHERE { ?s rdfs:label ?o FILTER
     REGEX(?o, "c.m") }'
   runtime_info:
-    client_time: 0.0032424199998786207
+    client_time: 0.0022394619999204224
   result_size: 1
   results:
   - - '258'
@@ -775,7 +775,7 @@ queries:
   sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT (COUNT(*) AS ?count) WHERE { ?s rdfs:label ?o FILTER
     REGEX(?o, "^C") }'
   runtime_info:
-    client_time: 0.0012339630011410918
+    client_time: 0.001334548000045288
   result_size: 1
   results:
   - - '0'
@@ -785,7 +785,7 @@ queries:
   sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT (COUNT(*) AS ?count) WHERE { ?s rdfs:label ?object
     FILTER REGEX(?object, "^Co") }'
   runtime_info:
-    client_time: 0.001117623000027379
+    client_time: 0.001096839999945587
   result_size: 1
   results:
   - - '0'
@@ -795,7 +795,7 @@ queries:
   sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT (COUNT(*) AS ?count) WHERE { ?s rdfs:label ?object
     FILTER REGEX(?object, "^Com") }'
   runtime_info:
-    client_time: 0.0010067920011351816
+    client_time: 0.0011137230000031195
   result_size: 1
   results:
   - - '0'
@@ -805,7 +805,7 @@ queries:
   sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT (SUM(STRLEN(?o)) AS ?checksum) { ?s rdfs:label ?o .
     }'
   runtime_info:
-    client_time: 0.0014122079992375802
+    client_time: 0.0013890349999883256
   result_size: 1
   results:
   - - '139823'
@@ -815,7 +815,7 @@ queries:
   sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT (SUM(STRLEN(STRBEFORE(?o, "a"))) AS ?checksum) { ?s
     rdfs:label ?o . }'
   runtime_info:
-    client_time: 0.0014804409984208178
+    client_time: 0.0014694749999080159
   result_size: 1
   results:
   - - '34911'
@@ -825,7 +825,7 @@ queries:
   sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT (SUM(STRLEN(STRAFTER(?o, "a"))) AS ?checksum) { ?s
     rdfs:label ?o . }'
   runtime_info:
-    client_time: 0.0015417259965033736
+    client_time: 0.0015502170000445403
   result_size: 1
   results:
   - - '72083'
@@ -835,7 +835,7 @@ queries:
   sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT (SUM(xsd:integer(STRSTARTS(?o,
     "a"))) AS ?count) { ?s rdfs:label ?o . }'
   runtime_info:
-    client_time: 0.0014113670004007872
+    client_time: 0.0015939990000788384
   result_size: 1
   results:
   - - '438'
@@ -845,7 +845,7 @@ queries:
   sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT (SUM(xsd:integer(STRENDS(?o,
     "a"))) AS ?count) { ?s rdfs:label ?o . }'
   runtime_info:
-    client_time: 0.0012303090006753337
+    client_time: 0.0015040729999782343
   result_size: 1
   results:
   - - '59'
@@ -854,7 +854,7 @@ queries:
 - query: result-size-tiny
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT ?s ?o WHERE { ?s rdf:type ?o } LIMIT 10'
   runtime_info:
-    client_time: 0.0009748480006237514
+    client_time: 0.0008004390000451167
   result_size: 10
   results:
   - - http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/instances/ProductType1
@@ -872,7 +872,7 @@ queries:
 - query: result-size-small
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT ?s ?o WHERE { ?s rdf:type ?o } LIMIT 1000'
   runtime_info:
-    client_time: 0.001561912999022752
+    client_time: 0.002000310000084937
   result_size: 1000
   results:
   - - http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/instances/ProductType1
@@ -890,7 +890,7 @@ queries:
 - query: result-size-medium
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT ?s ?o WHERE { ?s rdf:type ?o } LIMIT 100000'
   runtime_info:
-    client_time: 0.04761572899951716
+    client_time: 0.047027553000020816
   result_size: 92144
   results:
   - - http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/instances/ProductType1
@@ -908,7 +908,7 @@ queries:
 - query: result-size-large
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT ?s ?o WHERE { ?s rdf:type ?o } LIMIT 1000000'
   runtime_info:
-    client_time: 0.045357930997852236
+    client_time: 0.04833448299996235
   result_size: 92144
   results:
   - - http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/instances/ProductType1
@@ -926,7 +926,7 @@ queries:
 - query: result-size-xlarge
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT ?s ?o WHERE { ?s rdf:type ?o } LIMIT 10000000'
   runtime_info:
-    client_time: 0.06534618400110048
+    client_time: 0.0702601149999964
   result_size: 92144
   results:
   - - http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/instances/ProductType1
@@ -945,7 +945,7 @@ queries:
   sparql: 'PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/> SELECT (SUM(?o) AS ?sum) WHERE { ?s bsbm:deliveryDays
     ?o }'
   runtime_info:
-    client_time: 0.003971662001276854
+    client_time: 0.003928242999904796
   result_size: 1
   results:
   - - '190655'
@@ -955,7 +955,7 @@ queries:
   sparql: 'PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/> SELECT (SUM(ABS(?o)) AS ?sum) WHERE {
     ?s bsbm:deliveryDays ?o }'
   runtime_info:
-    client_time: 0.003207062000001315
+    client_time: 0.0036165589999654912
   result_size: 1
   results:
   - - '190655'
@@ -965,7 +965,7 @@ queries:
   sparql: 'PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/> SELECT (SUM(CEIL(?o)) AS ?sum) WHERE
     { ?s bsbm:deliveryDays ?o }'
   runtime_info:
-    client_time: 0.0027617199993983377
+    client_time: 0.002833085000020219
   result_size: 1
   results:
   - - '190655'
@@ -975,7 +975,7 @@ queries:
   sparql: 'PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/> SELECT (SUM(FLOOR(?o)) AS ?sum) WHERE
     { ?s bsbm:deliveryDays ?o }'
   runtime_info:
-    client_time: 0.0027011869970010594
+    client_time: 0.003257603000065501
   result_size: 1
   results:
   - - '190655'
@@ -985,7 +985,7 @@ queries:
   sparql: 'PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/> SELECT (SUM(ROUND(?o)) AS ?sum) WHERE
     { ?s bsbm:deliveryDays ?o }'
   runtime_info:
-    client_time: 0.0052774130017496645
+    client_time: 0.0026909779999186867
   result_size: 1
   results:
   - - '190655'
@@ -995,7 +995,7 @@ queries:
   sparql: 'PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/> SELECT (SUM(?o + ?o) AS ?sum) WHERE {
     ?s bsbm:deliveryDays ?o }'
   runtime_info:
-    client_time: 0.0032608049987175036
+    client_time: 0.0033215710000149556
   result_size: 1
   results:
   - - '381310'
@@ -1005,7 +1005,7 @@ queries:
   sparql: 'PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/> SELECT (SUM(?o > 0) AS ?sum) WHERE {
     ?s bsbm:deliveryDays ?o }'
   runtime_info:
-    client_time: 0.0024615379988972563
+    client_time: 0.0018822770000497258
   result_size: 1
   results:
   - - None
@@ -1015,7 +1015,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT (COUNT(?s) AS ?count) { ?s rdf:type ?o . FILTER
     (?s = ?o) }'
   runtime_info:
-    client_time: 0.0012040919973514974
+    client_time: 0.0011314370000263807
   result_size: 1
   results:
   - - '0'
@@ -1025,7 +1025,7 @@ queries:
   sparql: 'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT (COUNT(?s) AS ?count) { ?s rdf:type ?o . FILTER
     (?s != ?o) }'
   runtime_info:
-    client_time: 0.0009282850005547516
+    client_time: 0.001098301999945761
   result_size: 1
   results:
   - - '92144'
@@ -1035,7 +1035,7 @@ queries:
   sparql: 'PREFIX dc: <http://purl.org/dc/elements/1.1/> SELECT (COUNT(?s) AS ?count) { ?s dc:title ?o . FILTER(LANG(?o) =
     "en") }'
   runtime_info:
-    client_time: 0.0013925820021540858
+    client_time: 0.0017908209999859537
   result_size: 1
   results:
   - - '0'
@@ -1044,7 +1044,7 @@ queries:
 - query: date-year
   sparql: 'PREFIX dc: <http://purl.org/dc/elements/1.1/> SELECT (SUM(YEAR(?o)) AS ?sum) WHERE { ?s dc:date ?o }'
   runtime_info:
-    client_time: 0.00364773599721957
+    client_time: 0.0027638390000674917
   result_size: 1
   results:
   - - '179935374'
@@ -1053,7 +1053,7 @@ queries:
 - query: date-month
   sparql: 'PREFIX dc: <http://purl.org/dc/elements/1.1/> SELECT (SUM(MONTH(?o)) AS ?sum) WHERE { ?s dc:date ?o }'
   runtime_info:
-    client_time: 0.0030504169990308583
+    client_time: 0.0027185160000726682
   result_size: 1
   results:
   - - '446439'
@@ -1062,7 +1062,7 @@ queries:
 - query: date-day
   sparql: 'PREFIX dc: <http://purl.org/dc/elements/1.1/> SELECT (SUM(DAY(?o)) AS ?sum) WHERE { ?s dc:date ?o }'
   runtime_info:
-    client_time: 0.0029899729997850955
+    client_time: 0.0027416679999987537
   result_size: 1
   results:
   - - '1412414'
@@ -1071,7 +1071,7 @@ queries:
 - query: number-of-triples
   sparql: SELECT (COUNT(?s) AS ?count) WHERE { ?s ?p ?o }
   runtime_info:
-    client_time: 0.0009703320029075257
+    client_time: 0.0009069369999679111
   result_size: 1
   results:
   - - '952930'
@@ -1080,7 +1080,7 @@ queries:
 - query: number-of-subjects
   sparql: SELECT (COUNT(DISTINCT ?s) AS ?count) WHERE { ?s ?p ?o }
   runtime_info:
-    client_time: 0.0007865890001994558
+    client_time: 0.0008072480000009818
   result_size: 1
   results:
   - - '89637'
@@ -1089,7 +1089,7 @@ queries:
 - query: number-of-predicates
   sparql: SELECT (COUNT(DISTINCT ?p) AS ?count) WHERE { ?s ?p ?o }
   runtime_info:
-    client_time: 0.0008190939988708124
+    client_time: 0.0008450900000980255
   result_size: 1
   results:
   - - '40'
@@ -1098,7 +1098,7 @@ queries:
 - query: number-of-objects
   sparql: SELECT (COUNT(DISTINCT ?o) AS ?count) WHERE { ?s ?p ?o }
   runtime_info:
-    client_time: 0.000767442998039769
+    client_time: 0.0007533030000104191
   result_size: 1
   results:
   - - '201838'
@@ -1107,7 +1107,7 @@ queries:
 - query: number-of-literals
   sparql: SELECT (COUNT(?o) AS ?count) WHERE { ?s ?p ?o FILTER ISLITERAL(?o) }
   runtime_info:
-    client_time: 0.0007841560000088066
+    client_time: 0.0008271960000456602
   result_size: 1
   results:
   - - '500215'
@@ -1116,7 +1116,7 @@ queries:
 - query: number-of-blank-nodes
   sparql: SELECT (COUNT(?s) AS ?count) WHERE { ?s ?p ?o FILTER ISBLANK(?s) }
   runtime_info:
-    client_time: 0.0007421080008498393
+    client_time: 0.0008325940000304399
   result_size: 1
   results:
   - - '0'
@@ -1125,42 +1125,42 @@ queries:
 load:
   engine: tripletrail
   dataset: bsbm-2785
-  load_s: 0.558
-  start_s: 0.532
+  load_s: 0.564
+  start_s: 0.533
   disk_bytes: 81514070
   disk_by_file:
-    dict.idx: 3339408
     LOCK: 0
+    dict.idx: 3339408
     TIMELINE: 33
-    namespaces.bin: 262
-    spog.seg: 11252368
-    gpos.seg: 476512
     geoms.bin: 64
+    gpos.seg: 476512
+    spog.seg: 11252368
+    namespaces.bin: 262
     generation: 1
-    gpso.seg: 476512
     wal.log: 0
+    gpso.seg: 476512
     FORMAT: 2
     stats.bin: 26640
-    spatialb9bc0d9ebc797c.idx: 128
+    spatialdedce1e765.idx: 128
     gosp.seg: 476512
     RETIRED: 5
-    ospg.seg: 4436064
-    compact-keys: 0
     checksums: 333
+    compact-keys: 0
+    ospg.seg: 4436064
     render-wkt: 0
     CURRENT: 2
     psog.seg: 4263568
     spatial.key: 56
-    dict.bin: 52747384
     gspo.seg: 476512
     posg.seg: 3541704
-  load_peak_rss_bytes: 723173376
-  load_peak_anon_bytes: 101236736
-  rss_when_answering: 149 MiB (heap 44 MiB)
+    dict.bin: 52747384
+  load_peak_rss_bytes: 667226112
+  load_peak_anon_bytes: 94961664
+  rss_when_answering: 305 MiB (heap 198 MiB)
   memory_when_answering:
-    rss_kb: 153528
-    anon_kb: 45364
-    file_kb: 108164
+    rss_kb: 313240
+    anon_kb: 202312
+    file_kb: 110928
     counted_bytes: 2555198
     counted:
       dictionary: 278
@@ -1177,9 +1177,9 @@ load:
       vectorIndexes: 0
     mapped_bytes: 103073710
   memory_after_start:
-    rss_kb: 155796
-    anon_kb: 47632
-    file_kb: 108164
+    rss_kb: 313352
+    anon_kb: 202360
+    file_kb: 110992
     counted_bytes: 2555198
     counted:
       dictionary: 278
@@ -1196,21 +1196,21 @@ load:
       vectorIndexes: 0
     mapped_bytes: 103073710
   load_steps:
-  - 'read: 0.2 s, peak RSS 0.7 GB'
-  - '  read/look up: 0.0 s busy, peak RSS 0.7 GB'
-  - '  read/add terms: 0.1 s busy, peak RSS 0.7 GB'
-  - '  read/ids and sorted runs: 0.0 s busy, peak RSS 0.7 GB'
-  - '  read/dictionary to disk: 0.0 s busy, peak RSS 0.7 GB'
-  - '  read/input: 0.0 s busy, peak RSS 0.7 GB'
-  - '  read/parse: 0.1 s busy, peak RSS 0.7 GB'
-  - 'sort: 0.1 s, peak RSS 0.7 GB'
+  - 'read: 0.2 s, peak RSS 0.6 GB'
+  - '  read/look up: 0.0 s busy, peak RSS 0.6 GB'
+  - '  read/add terms: 0.1 s busy, peak RSS 0.6 GB'
+  - '  read/ids and sorted runs: 0.0 s busy, peak RSS 0.6 GB'
+  - '  read/dictionary to disk: 0.0 s busy, peak RSS 0.6 GB'
+  - '  read/input: 0.1 s busy, peak RSS 0.6 GB'
+  - '  read/parse: 0.2 s busy, peak RSS 0.6 GB'
+  - 'sort: 0.1 s, peak RSS 0.6 GB'
   - 'write: 0.1 s, peak RSS 0.7 GB'
-  - '  write/gspo.seg: 0.0 s busy, peak RSS 0.7 GB'
-  - '  write/gpos.seg: 0.0 s busy, peak RSS 0.7 GB'
-  - '  write/stats.bin: 0.0 s busy, peak RSS 0.7 GB'
+  - '  write/namespaces.bin: 0.0 s busy, peak RSS 0.6 GB'
+  - '  write/stats.bin: 0.0 s busy, peak RSS 0.6 GB'
+  - '  write/gpos.seg: 0.0 s busy, peak RSS 0.6 GB'
+  - '  write/gosp.seg: 0.0 s busy, peak RSS 0.6 GB'
   - '  write/gpso.seg: 0.0 s busy, peak RSS 0.7 GB'
-  - '  write/gosp.seg: 0.0 s busy, peak RSS 0.7 GB'
-  - '  write/namespaces.bin: 0.0 s busy, peak RSS 0.7 GB'
+  - '  write/gspo.seg: 0.0 s busy, peak RSS 0.7 GB'
   - '  write/posg.seg: 0.0 s busy, peak RSS 0.7 GB'
   - '  write/psog.seg: 0.0 s busy, peak RSS 0.7 GB'
   - '  write/ospg.seg: 0.0 s busy, peak RSS 0.7 GB'

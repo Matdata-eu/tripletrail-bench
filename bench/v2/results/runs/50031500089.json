@@ -90,6 +90,20 @@
    "seconds": 111,
    "finished": "2026-12-17T10:38:53+00:00",
    "log": "50031500089-bsbm-28480.log"
+  },
+  {
+   "suite": "sparqloscope",
+   "dataset": "bsbm-2785",
+   "engines": [
+    "tripletrail",
+    "tripletrail-tune-a",
+    "tripletrail-tune-b",
+    "tripletrail-tune-c"
+   ],
+   "status": "ok",
+   "seconds": 19,
+   "finished": "2026-12-17T10:39:14+00:00",
+   "log": "50031500089-sparqloscope-bsbm-2785.log"
   }
  ],
  "workflow_run": "https://github.com/Matdata-eu/tripletrail-bench/actions/runs/50031500089"
