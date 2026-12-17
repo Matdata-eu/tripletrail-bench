@@ -20,6 +20,14 @@ if [ -n "${GRAPHDB_LICENSE:-}" ]; then
 elif [ "$(echo "${IMAGE##*:}" | cut -d. -f1)" -ge 11 ] 2>/dev/null; then
   echo "GraphDB ${IMAGE##*:} needs a licence file: set GRAPHDB_LICENSE (README, Engine versions)" >&2; exit 1
 fi
+# GraphDB 12 moved the install from /opt/graphdb/dist to /usr/share/graphdb and keeps its data,
+# work and logs in /var/lib and /var/log (graphdb__home__* in the image's environment); point
+# them all into the mounted home, as graphdb.home alone did before (#188).
+MAJOR=$(echo "${IMAGE##*:}" | cut -d. -f1)
+DIST=/opt/graphdb/dist
+[ "$MAJOR" -ge 12 ] 2>/dev/null && DIST=/usr/share/graphdb
+H=/opt/graphdb/home
+HOME_ENV=(-e graphdb__home__data=$H/data -e graphdb__home__work=$H/work -e graphdb__home__logs=$H/logs)
 NAME=bench-graphdb
 PORT=7200
 EP=http://localhost:$PORT/repositories/bench
@@ -52,8 +60,8 @@ start() {
   ensure_image
   docker rm -f $NAME >/dev/null 2>&1 || true
   docker run -d --name $NAME -p $PORT:7200 "${AS_ME[@]}" \
-    -v "$W/graphdb/$ds:/opt/graphdb/home" "${LIC[@]}" \
-    -e GDB_JAVA_OPTS="-Xms$HEAP -Xmx$HEAP -Dgraphdb.home=/opt/graphdb/home$LIC_OPT" \
+    -v "$W/graphdb/$ds:$H" "${LIC[@]}" "${HOME_ENV[@]}" \
+    -e GDB_JAVA_OPTS="-Xms$HEAP -Xmx$HEAP -Dgraphdb.home=$H$LIC_OPT" \
     "$IMAGE" >/dev/null
   wait_up
 }
@@ -65,10 +73,10 @@ case "$1" in
     rm -rf "$W/graphdb/$ds"; mkdir -p "$W/graphdb/$ds"
     ensure_image
     t0=$(date +%s.%N)
-    docker run --rm "${AS_ME[@]}" -v "$W/graphdb/$ds:/opt/graphdb/home" -v "$W/data:/data:ro" \
-      -v "$HERE/graphdb-repo.ttl:/repo.ttl:ro" -e GDB_HEAP_SIZE="$HEAP" "${LIC[@]}" \
-      -e GDB_JAVA_OPTS="-Xms$HEAP -Xmx$HEAP -Dgraphdb.home=/opt/graphdb/home$LIC_OPT" \
-      --entrypoint /opt/graphdb/dist/bin/importrdf "$IMAGE" preload -f -c /repo.ttl "/data/$(basename "$IN")" >"$W/graphdb/$ds.load.log" 2>&1 \
+    docker run --rm "${AS_ME[@]}" -v "$W/graphdb/$ds:$H" -v "$W/data:/data:ro" \
+      -v "$HERE/graphdb-repo.ttl:/repo.ttl:ro" -e GDB_HEAP_SIZE="$HEAP" "${LIC[@]}" "${HOME_ENV[@]}" \
+      -e GDB_JAVA_OPTS="-Xms$HEAP -Xmx$HEAP -Dgraphdb.home=$H$LIC_OPT" \
+      --entrypoint $DIST/bin/importrdf "$IMAGE" preload -f -c /repo.ttl "/data/$(basename "$IN")" >"$W/graphdb/$ds.load.log" 2>&1 \
       || { echo "graphdb load failed:" >&2; tail -n 30 "$W/graphdb/$ds.load.log" >&2; exit 1; }
     t1=$(date +%s.%N)
     start "$ds"
