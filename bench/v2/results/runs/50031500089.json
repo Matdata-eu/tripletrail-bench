@@ -118,6 +118,20 @@
    "seconds": 110,
    "finished": "2026-12-17T10:41:05+00:00",
    "log": "50031500089-sparqloscope-rinf-0076.log"
+  },
+  {
+   "suite": "v2",
+   "dataset": "large",
+   "engines": [
+    "tripletrail",
+    "tripletrail-tune-a",
+    "tripletrail-tune-b",
+    "tripletrail-tune-c"
+   ],
+   "status": "ok",
+   "seconds": 803,
+   "finished": "2026-12-17T10:54:30+00:00",
+   "log": "50031500089-v2-large.log"
   }
  ],
  "workflow_run": "https://github.com/Matdata-eu/tripletrail-bench/actions/runs/50031500089"

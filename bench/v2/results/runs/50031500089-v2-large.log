@@ -1,0 +1,134 @@
+triples=10539890 elements=344256 relations=406032 signals=313280 ops=54736 tracks=15665 regions=25
+=== tripletrail on large (2026-12-17T10:41:17+00:00)
+ds: map tiles up to zoom 5 drawn from facet indexes: 2 of 2 collections ready in 0.2 s
+{"engine": "tripletrail", "dataset": "large", "load_s": 3.198, "start_s": 0.553, "disk_bytes": 425057841, "disk_by_file": {"LOCK": 0, "dict.idx": 51851424, "TIMELINE": 33, "geoms.bin": 12744984, "gpos.seg": 5269984, "spog.seg": 74162480, "namespaces.bin": 202, "generation": 1, "wal.log": 0, "gpso.seg": 5269984, "FORMAT": 2, "stats.bin": 18000, "gosp.seg": 5269984, "RETIRED": 5, "checksums": 348, "compact-keys": 0, "ospg.seg": 52389432, "render-wkt": 0, "spatial-d4fb0a075ae20340.idx": 21421896, "CURRENT": 2, "psog.seg": 41290240, "spatial.key": 56, "gspo.seg": 5269984, "posg.seg": 38340144, "dict.bin": 111758656}, "load_peak_rss_bytes": 1557565440, "load_peak_anon_bytes": 1481019392, "rss_when_answering": "486 MiB (heap 75 MiB)", "memory_when_answering": {"rss_kb": 556000, "anon_kb": 133772, "file_kb": 422228, "counted_bytes": 218, "counted": {"dictionary": 218, "geometries": 0, "mapCaches": 0, "quads": 0, "rangeIndexes": 0, "resultCache": 0, "routingNetworks": 0, "spatialIndex": 0, "stringRanks": 0, "textIndex": 0, "unionCopies": 0, "vectorIndexes": 0}, "mapped_bytes": 575974185}, "memory_after_start": {"rss_kb": 855952, "anon_kb": 428860, "file_kb": 427092, "counted_bytes": 74853468, "counted": {"dictionary": 218, "geometries": 0, "mapCaches": 15151637, "quads": 0, "rangeIndexes": 0, "resultCache": 0, "routingNetworks": 0, "spatialIndex": 21446293, "stringRanks": 38255320, "textIndex": 0, "unionCopies": 0, "vectorIndexes": 0}, "mapped_bytes": 575974185}, "load_steps": ["read: 1.5 s, peak RSS 1.5 GB", "  read/look up: 0.0 s busy, peak RSS 1.5 GB", "  read/add terms: 1.3 s busy, peak RSS 1.5 GB", "  read/ids and sorted runs: 0.1 s busy, peak RSS 1.5 GB", "  read/dictionary to disk: 0.0 s busy, peak RSS 1.5 GB", "  read/input: 0.2 s busy, peak RSS 1.5 GB", "  read/parse: 1.3 s busy, peak RSS 1.5 GB", "sort: 0.8 s, peak RSS 1.6 GB", "write: 0.3 s, peak RSS 1.6 GB", "  write/stats.bin: 0.0 s busy, peak RSS 1.6 GB", "  write/namespaces.bin: 0.0 s busy, peak RSS 1.6 GB", "  write/gpos.seg: 0.0 s busy, peak RSS 1.6 GB", "  write/gpso.seg: 0.0 s busy, peak RSS 1.6 GB", "  write/gspo.seg: 0.0 s busy, peak RSS 1.6 GB", "  write/gosp.seg: 0.0 s busy, peak RSS 1.6 GB", "  write/posg.seg: 0.1 s busy, peak RSS 1.6 GB", "  write/psog.seg: 0.1 s busy, peak RSS 1.6 GB", "  write/ospg.seg: 0.1 s busy, peak RSS 1.6 GB", "  write/spog.seg: 0.1 s busy, peak RSS 1.6 GB", "  write/dict.idx: 0.3 s busy, peak RSS 1.6 GB", "  write/dict.bin: 0.3 s busy, peak RSS 1.6 GB"], "wall_s": 4.943, "rss_after_start": "836 MiB (heap 419 MiB)", "triples": 10539890}
+[tripletrail] restarted for family 1 selection in 2.1 s
+[tripletrail] sel_bbox                 ok         cold 16.438 ms  p50 2.273 p95 2.902 (n=30)
+[tripletrail] sel_polygon              ok         cold 2.749 ms  p50 1.252 p95 1.508 (n=30)
+[tripletrail] sel_distance             ok         cold 1.351 ms  p50 1.676 p95 2.851 (n=30)
+[tripletrail] restarted for family 2 knn in 2.1 s
+[tripletrail] knn_signals              ok         cold 52.472 ms  p50 5.817 p95 10.916 (n=30)
+[tripletrail] knn_ops                  ok         cold 7.132 ms  p50 9.641 p95 14.248 (n=30)
+[tripletrail] restarted for family 3 join in 2.1 s
+[tripletrail] join_signal_ne_20m       ok         cold 259.543 ms  p50 244.454 p95 246.219 (n=5)
+[tripletrail] join_op_region           ok         cold 36.311 ms  p50 45.165 p95 52.269 (n=5)
+[tripletrail] restarted for family 4 aggregate in 2.1 s
+[tripletrail] agg_length_region        ok         cold 687.852 ms  p50 697.562 p95 723.114 (n=5)
+[tripletrail] agg_total_length         ok         cold 110.005 ms  p50 89.224 p95 101.797 (n=5)
+[tripletrail] agg_union_buffers        ok         cold 25.604 ms  p50 4.125 p95 6.865 (n=20)
+[tripletrail] restarted for family 5 linear referencing in 2.1 s
+[tripletrail] lr_km_to_point           ok         cold 7.306 ms  p50 5.101 p95 7.061 (n=30)
+[tripletrail] lr_assets_between_km     ok         cold 389.171 ms  p50 1.761 p95 1.966 (n=30)
+[tripletrail] restarted for family 6 routing in 2.1 s
+[tripletrail] setup routing: 3.143 ms
+[tripletrail] route_dijkstra           ok         cold 3669.643 ms  p50 31.643 p95 57.696 (n=1000)
+[tripletrail] route_dijkstra_cost      ok         cold 55.005 ms  p50 26.883 p95 51.674 (n=1000)
+[tripletrail] route_bddijkstra         ok         cold 63.389 ms  p50 23.427 p95 54.84 (n=1000)
+[tripletrail] route_ch                 ok         cold 3572.536 ms  p50 4.696 p95 7.628 (n=1000)
+[tripletrail] route_constrained        ok         cold 7364.388 ms  p50 24.365 p95 43.78 (n=200)
+[tripletrail] driving_distance_50km    ok         cold 3.613 ms  p50 4.304 p95 6.329 (n=50)
+[tripletrail] ksp5                     ok         cold 128.451 ms  p50 73.267 p95 168.532 (n=50)
+[tripletrail] cost_matrix_100          ok         cold 524.925 ms  p50 576.829 p95 605.46 (n=10)
+[tripletrail] components               ok         cold 541.736 ms  p50 235.172 p95 241.054 (n=5)
+[tripletrail] restarted for family 7 mixed in 2.6 s
+[tripletrail] mixed_route_signals      ok         cold 1088.095 ms  p50 565.199 p95 639.703 (n=50)
+=== tripletrail-tune-a on large (2026-12-17T10:44:37+00:00)
+ds: map tiles up to zoom 5 drawn from facet indexes: 2 of 2 collections ready in 0.2 s
+{"engine": "tripletrail", "dataset": "large", "load_s": 3.233, "start_s": 0.556, "disk_bytes": 425057841, "disk_by_file": {"LOCK": 0, "dict.idx": 51851424, "TIMELINE": 33, "geoms.bin": 12744984, "gpos.seg": 5269984, "spog.seg": 74162480, "namespaces.bin": 202, "spatialb269e2d74c1.idx": 21421896, "generation": 1, "wal.log": 0, "gpso.seg": 5269984, "FORMAT": 2, "stats.bin": 18000, "gosp.seg": 5269984, "RETIRED": 5, "checksums": 348, "compact-keys": 0, "ospg.seg": 52389432, "render-wkt": 0, "CURRENT": 2, "psog.seg": 41290240, "spatial.key": 56, "gspo.seg": 5269984, "posg.seg": 38340144, "dict.bin": 111758656}, "load_peak_rss_bytes": 1506406400, "load_peak_anon_bytes": 1149444096, "rss_when_answering": "502 MiB (heap 92 MiB)", "memory_when_answering": {"rss_kb": 555020, "anon_kb": 133484, "file_kb": 421536, "counted_bytes": 218, "counted": {"dictionary": 218, "geometries": 0, "mapCaches": 0, "quads": 0, "rangeIndexes": 0, "resultCache": 0, "routingNetworks": 0, "spatialIndex": 0, "stringRanks": 0, "textIndex": 0, "unionCopies": 0, "vectorIndexes": 0}, "mapped_bytes": 575974185}, "memory_after_start": {"rss_kb": 850168, "anon_kb": 423448, "file_kb": 426720, "counted_bytes": 74853468, "counted": {"dictionary": 218, "geometries": 0, "mapCaches": 15151637, "quads": 0, "rangeIndexes": 0, "resultCache": 0, "routingNetworks": 0, "spatialIndex": 21446293, "stringRanks": 38255320, "textIndex": 0, "unionCopies": 0, "vectorIndexes": 0}, "mapped_bytes": 575974185}, "load_steps": ["read: 1.6 s, peak RSS 1.5 GB", "  read/look up: 0.0 s busy, peak RSS 1.5 GB", "  read/add terms: 1.4 s busy, peak RSS 1.5 GB", "  read/ids and sorted runs: 0.1 s busy, peak RSS 1.5 GB", "  read/dictionary to disk: 0.0 s busy, peak RSS 1.5 GB", "  read/input: 0.2 s busy, peak RSS 1.5 GB", "  read/parse: 1.3 s busy, peak RSS 1.5 GB", "sort: 0.8 s, peak RSS 1.5 GB", "write: 0.3 s, peak RSS 1.5 GB", "  write/stats.bin: 0.0 s busy, peak RSS 1.5 GB", "  write/namespaces.bin: 0.0 s busy, peak RSS 1.5 GB", "  write/gosp.seg: 0.0 s busy, peak RSS 1.5 GB", "  write/gspo.seg: 0.0 s busy, peak RSS 1.5 GB", "  write/gpos.seg: 0.0 s busy, peak RSS 1.5 GB", "  write/gpso.seg: 0.0 s busy, peak RSS 1.5 GB", "  write/psog.seg: 0.1 s busy, peak RSS 1.5 GB", "  write/posg.seg: 0.1 s busy, peak RSS 1.5 GB", "  write/ospg.seg: 0.1 s busy, peak RSS 1.5 GB", "  write/spog.seg: 0.1 s busy, peak RSS 1.5 GB", "  write/dict.idx: 0.3 s busy, peak RSS 1.5 GB", "  write/dict.bin: 0.3 s busy, peak RSS 1.5 GB"], "wall_s": 5.014, "rss_after_start": "839 MiB (heap 422 MiB)", "triples": 10539890}
+[tripletrail-tune-a] restarted for family 1 selection in 2.1 s
+[tripletrail-tune-a] sel_bbox                 ok         cold 15.736 ms  p50 1.883 p95 2.513 (n=30)
+[tripletrail-tune-a] sel_polygon              ok         cold 1.799 ms  p50 1.212 p95 1.571 (n=30)
+[tripletrail-tune-a] sel_distance             ok         cold 1.101 ms  p50 1.734 p95 2.944 (n=30)
+[tripletrail-tune-a] restarted for family 2 knn in 2.1 s
+[tripletrail-tune-a] knn_signals              ok         cold 53.49 ms  p50 5.727 p95 11.811 (n=30)
+[tripletrail-tune-a] knn_ops                  ok         cold 6.371 ms  p50 9.189 p95 12.24 (n=30)
+[tripletrail-tune-a] restarted for family 3 join in 2.1 s
+[tripletrail-tune-a] join_signal_ne_20m       ok         cold 264.008 ms  p50 221.231 p95 245.177 (n=5)
+[tripletrail-tune-a] join_op_region           ok         cold 40.781 ms  p50 29.966 p95 43.856 (n=5)
+[tripletrail-tune-a] restarted for family 4 aggregate in 2.1 s
+[tripletrail-tune-a] agg_length_region        ok         cold 688.02 ms  p50 756.093 p95 794.194 (n=5)
+[tripletrail-tune-a] agg_total_length         ok         cold 120.133 ms  p50 97.009 p95 104.224 (n=5)
+[tripletrail-tune-a] agg_union_buffers        ok         cold 15.947 ms  p50 4.453 p95 6.909 (n=20)
+[tripletrail-tune-a] restarted for family 5 linear referencing in 2.1 s
+[tripletrail-tune-a] lr_km_to_point           ok         cold 6.623 ms  p50 4.893 p95 6.053 (n=30)
+[tripletrail-tune-a] lr_assets_between_km     ok         cold 397.321 ms  p50 2.0 p95 3.511 (n=30)
+[tripletrail-tune-a] restarted for family 6 routing in 2.1 s
+[tripletrail-tune-a] setup routing: 3.718 ms
+[tripletrail-tune-a] route_dijkstra           ok         cold 3762.65 ms  p50 29.73 p95 55.862 (n=1000)
+[tripletrail-tune-a] route_dijkstra_cost      ok         cold 50.995 ms  p50 26.467 p95 51.512 (n=1000)
+[tripletrail-tune-a] route_bddijkstra         ok         cold 74.202 ms  p50 23.163 p95 54.6 (n=1000)
+[tripletrail-tune-a] route_ch                 ok         cold 3481.562 ms  p50 4.625 p95 7.702 (n=1000)
+[tripletrail-tune-a] route_constrained        ok         cold 7197.167 ms  p50 23.998 p95 43.743 (n=200)
+[tripletrail-tune-a] driving_distance_50km    ok         cold 2.771 ms  p50 4.456 p95 6.312 (n=50)
+[tripletrail-tune-a] ksp5                     ok         cold 124.489 ms  p50 73.085 p95 174.982 (n=50)
+[tripletrail-tune-a] cost_matrix_100          ok         cold 507.889 ms  p50 547.827 p95 564.642 (n=10)
+[tripletrail-tune-a] components               ok         cold 506.409 ms  p50 232.382 p95 232.919 (n=5)
+[tripletrail-tune-a] restarted for family 7 mixed in 2.6 s
+[tripletrail-tune-a] mixed_route_signals      ok         cold 1073.879 ms  p50 574.757 p95 649.945 (n=50)
+=== tripletrail-tune-b on large (2026-12-17T10:47:55+00:00)
+ds: map tiles up to zoom 5 drawn from facet indexes: 2 of 2 collections ready in 0.2 s
+{"engine": "tripletrail", "dataset": "large", "load_s": 3.19, "start_s": 0.558, "disk_bytes": 425057841, "disk_by_file": {"LOCK": 0, "dict.idx": 51851424, "spatial-d3cd81360b1d02a0.idx": 21421896, "TIMELINE": 33, "geoms.bin": 12744984, "gpos.seg": 5269984, "spog.seg": 74162480, "namespaces.bin": 202, "generation": 1, "wal.log": 0, "gpso.seg": 5269984, "FORMAT": 2, "stats.bin": 18000, "gosp.seg": 5269984, "RETIRED": 5, "checksums": 348, "compact-keys": 0, "ospg.seg": 52389432, "render-wkt": 0, "CURRENT": 2, "psog.seg": 41290240, "spatial.key": 56, "gspo.seg": 5269984, "posg.seg": 38340144, "dict.bin": 111758656}, "load_peak_rss_bytes": 1564577792, "load_peak_anon_bytes": 1487179776, "rss_when_answering": "486 MiB (heap 75 MiB)", "memory_when_answering": {"rss_kb": 498792, "anon_kb": 76964, "file_kb": 421828, "counted_bytes": 218, "counted": {"dictionary": 218, "geometries": 0, "mapCaches": 0, "quads": 0, "rangeIndexes": 0, "resultCache": 0, "routingNetworks": 0, "spatialIndex": 0, "stringRanks": 0, "textIndex": 0, "unionCopies": 0, "vectorIndexes": 0}, "mapped_bytes": 575974185}, "memory_after_start": {"rss_kb": 864224, "anon_kb": 437340, "file_kb": 426884, "counted_bytes": 74853468, "counted": {"dictionary": 218, "geometries": 0, "mapCaches": 15151637, "quads": 0, "rangeIndexes": 0, "resultCache": 0, "routingNetworks": 0, "spatialIndex": 21446293, "stringRanks": 38255320, "textIndex": 0, "unionCopies": 0, "vectorIndexes": 0}, "mapped_bytes": 575974185}, "load_steps": ["read: 1.5 s, peak RSS 1.4 GB", "  read/look up: 0.0 s busy, peak RSS 1.4 GB", "  read/add terms: 1.3 s busy, peak RSS 1.4 GB", "  read/ids and sorted runs: 0.1 s busy, peak RSS 1.4 GB", "  read/dictionary to disk: 0.0 s busy, peak RSS 1.4 GB", "  read/input: 0.3 s busy, peak RSS 1.4 GB", "  read/parse: 1.3 s busy, peak RSS 1.4 GB", "sort: 0.8 s, peak RSS 1.6 GB", "write: 0.3 s, peak RSS 1.6 GB", "  write/namespaces.bin: 0.0 s busy, peak RSS 1.6 GB", "  write/stats.bin: 0.0 s busy, peak RSS 1.6 GB", "  write/gspo.seg: 0.0 s busy, peak RSS 1.6 GB", "  write/gpos.seg: 0.0 s busy, peak RSS 1.6 GB", "  write/gosp.seg: 0.0 s busy, peak RSS 1.6 GB", "  write/gpso.seg: 0.0 s busy, peak RSS 1.6 GB", "  write/posg.seg: 0.1 s busy, peak RSS 1.6 GB", "  write/psog.seg: 0.1 s busy, peak RSS 1.6 GB", "  write/ospg.seg: 0.1 s busy, peak RSS 1.6 GB", "  write/spog.seg: 0.1 s busy, peak RSS 1.6 GB", "  write/dict.idx: 0.3 s busy, peak RSS 1.6 GB", "  write/dict.bin: 0.3 s busy, peak RSS 1.6 GB"], "wall_s": 4.929, "rss_after_start": "852 MiB (heap 435 MiB)", "triples": 10539890}
+[tripletrail-tune-b] restarted for family 1 selection in 2.1 s
+[tripletrail-tune-b] sel_bbox                 ok         cold 16.223 ms  p50 1.939 p95 2.415 (n=30)
+[tripletrail-tune-b] sel_polygon              ok         cold 1.82 ms  p50 1.299 p95 1.546 (n=30)
+[tripletrail-tune-b] sel_distance             ok         cold 1.127 ms  p50 1.924 p95 3.082 (n=30)
+[tripletrail-tune-b] restarted for family 2 knn in 2.1 s
+[tripletrail-tune-b] knn_signals              ok         cold 53.839 ms  p50 5.643 p95 8.658 (n=30)
+[tripletrail-tune-b] knn_ops                  ok         cold 7.104 ms  p50 9.222 p95 13.213 (n=30)
+[tripletrail-tune-b] restarted for family 3 join in 2.1 s
+[tripletrail-tune-b] join_signal_ne_20m       ok         cold 270.163 ms  p50 235.835 p95 250.693 (n=5)
+[tripletrail-tune-b] join_op_region           ok         cold 29.05 ms  p50 34.483 p95 38.465 (n=5)
+[tripletrail-tune-b] restarted for family 4 aggregate in 2.1 s
+[tripletrail-tune-b] agg_length_region        ok         cold 673.473 ms  p50 740.859 p95 770.608 (n=5)
+[tripletrail-tune-b] agg_total_length         ok         cold 116.528 ms  p50 93.692 p95 102.558 (n=5)
+[tripletrail-tune-b] agg_union_buffers        ok         cold 17.191 ms  p50 4.142 p95 6.898 (n=20)
+[tripletrail-tune-b] restarted for family 5 linear referencing in 2.1 s
+[tripletrail-tune-b] lr_km_to_point           ok         cold 6.729 ms  p50 5.084 p95 5.926 (n=30)
+[tripletrail-tune-b] lr_assets_between_km     ok         cold 377.718 ms  p50 2.122 p95 5.17 (n=30)
+[tripletrail-tune-b] restarted for family 6 routing in 2.1 s
+[tripletrail-tune-b] setup routing: 3.434 ms
+[tripletrail-tune-b] route_dijkstra           ok         cold 4344.196 ms  p50 29.429 p95 55.308 (n=1000)
+[tripletrail-tune-b] route_dijkstra_cost      ok         cold 50.839 ms  p50 26.903 p95 51.121 (n=1000)
+[tripletrail-tune-b] route_bddijkstra         ok         cold 68.771 ms  p50 22.62 p95 54.002 (n=1000)
+[tripletrail-tune-b] route_ch                 ok         cold 3581.067 ms  p50 4.673 p95 7.666 (n=1000)
+[tripletrail-tune-b] route_constrained        ok         cold 7266.977 ms  p50 23.916 p95 43.981 (n=200)
+[tripletrail-tune-b] driving_distance_50km    ok         cold 4.438 ms  p50 4.413 p95 6.233 (n=50)
+[tripletrail-tune-b] ksp5                     ok         cold 128.432 ms  p50 70.371 p95 169.53 (n=50)
+[tripletrail-tune-b] cost_matrix_100          ok         cold 527.242 ms  p50 562.288 p95 614.719 (n=10)
+[tripletrail-tune-b] components               ok         cold 517.85 ms  p50 232.162 p95 240.761 (n=5)
+[tripletrail-tune-b] restarted for family 7 mixed in 2.6 s
+[tripletrail-tune-b] mixed_route_signals      ok         cold 1065.841 ms  p50 574.479 p95 636.171 (n=50)
+=== tripletrail-tune-c on large (2026-12-17T10:51:11+00:00)
+ds: map tiles up to zoom 5 drawn from facet indexes: 2 of 2 collections ready in 0.2 s
+{"engine": "tripletrail", "dataset": "large", "load_s": 3.24, "start_s": 0.554, "disk_bytes": 425057841, "disk_by_file": {"LOCK": 0, "dict.idx": 51851424, "TIMELINE": 33, "geoms.bin": 12744984, "gpos.seg": 5269984, "spog.seg": 74162480, "namespaces.bin": 202, "generation": 1, "wal.log": 0, "gpso.seg": 5269984, "FORMAT": 2, "stats.bin": 18000, "gosp.seg": 5269984, "spatial-c42de8fd844adfe7.idx": 21421896, "RETIRED": 5, "checksums": 348, "compact-keys": 0, "ospg.seg": 52389432, "render-wkt": 0, "CURRENT": 2, "psog.seg": 41290240, "spatial.key": 56, "gspo.seg": 5269984, "posg.seg": 38340144, "dict.bin": 111758656}, "load_peak_rss_bytes": 1531723776, "load_peak_anon_bytes": 1452630016, "rss_when_answering": "484 MiB (heap 73 MiB)", "memory_when_answering": {"rss_kb": 497396, "anon_kb": 75472, "file_kb": 421924, "counted_bytes": 218, "counted": {"dictionary": 218, "geometries": 0, "mapCaches": 0, "quads": 0, "rangeIndexes": 0, "resultCache": 0, "routingNetworks": 0, "spatialIndex": 0, "stringRanks": 0, "textIndex": 0, "unionCopies": 0, "vectorIndexes": 0}, "mapped_bytes": 575974185}, "memory_after_start": {"rss_kb": 801360, "anon_kb": 374572, "file_kb": 426788, "counted_bytes": 74853468, "counted": {"dictionary": 218, "geometries": 0, "mapCaches": 15151637, "quads": 0, "rangeIndexes": 0, "resultCache": 0, "routingNetworks": 0, "spatialIndex": 21446293, "stringRanks": 38255320, "textIndex": 0, "unionCopies": 0, "vectorIndexes": 0}, "mapped_bytes": 575974185}, "load_steps": ["read: 1.6 s, peak RSS 1.4 GB", "  read/look up: 0.0 s busy, peak RSS 1.4 GB", "  read/add terms: 1.4 s busy, peak RSS 1.4 GB", "  read/ids and sorted runs: 0.1 s busy, peak RSS 1.4 GB", "  read/dictionary to disk: 0.0 s busy, peak RSS 1.4 GB", "  read/input: 0.2 s busy, peak RSS 1.4 GB", "  read/parse: 1.3 s busy, peak RSS 1.4 GB", "sort: 0.8 s, peak RSS 1.5 GB", "write: 0.3 s, peak RSS 1.5 GB", "  write/namespaces.bin: 0.0 s busy, peak RSS 1.5 GB", "  write/stats.bin: 0.0 s busy, peak RSS 1.5 GB", "  write/gosp.seg: 0.0 s busy, peak RSS 1.5 GB", "  write/gspo.seg: 0.0 s busy, peak RSS 1.5 GB", "  write/gpos.seg: 0.0 s busy, peak RSS 1.5 GB", "  write/gpso.seg: 0.0 s busy, peak RSS 1.5 GB", "  write/psog.seg: 0.1 s busy, peak RSS 1.5 GB", "  write/posg.seg: 0.1 s busy, peak RSS 1.5 GB", "  write/ospg.seg: 0.1 s busy, peak RSS 1.5 GB", "  write/spog.seg: 0.1 s busy, peak RSS 1.5 GB", "  write/dict.idx: 0.3 s busy, peak RSS 1.5 GB", "  write/dict.bin: 0.3 s busy, peak RSS 1.5 GB"], "wall_s": 5.004, "rss_after_start": "784 MiB (heap 367 MiB)", "triples": 10539890}
+[tripletrail-tune-c] restarted for family 1 selection in 2.1 s
+[tripletrail-tune-c] sel_bbox                 ok         cold 18.055 ms  p50 2.194 p95 2.971 (n=30)
+[tripletrail-tune-c] sel_polygon              ok         cold 2.161 ms  p50 1.213 p95 1.498 (n=30)
+[tripletrail-tune-c] sel_distance             ok         cold 1.217 ms  p50 1.679 p95 3.599 (n=30)
+[tripletrail-tune-c] restarted for family 2 knn in 2.1 s
+[tripletrail-tune-c] knn_signals              ok         cold 55.372 ms  p50 6.042 p95 9.458 (n=30)
+[tripletrail-tune-c] knn_ops                  ok         cold 7.249 ms  p50 9.799 p95 15.058 (n=30)
+[tripletrail-tune-c] restarted for family 3 join in 2.1 s
+[tripletrail-tune-c] join_signal_ne_20m       ok         cold 262.077 ms  p50 221.459 p95 260.923 (n=5)
+[tripletrail-tune-c] join_op_region           ok         cold 43.037 ms  p50 45.704 p95 50.58 (n=5)
+[tripletrail-tune-c] restarted for family 4 aggregate in 2.1 s
+[tripletrail-tune-c] agg_length_region        ok         cold 661.757 ms  p50 787.643 p95 800.026 (n=5)
+[tripletrail-tune-c] agg_total_length         ok         cold 111.893 ms  p50 90.002 p95 98.763 (n=5)
+[tripletrail-tune-c] agg_union_buffers        ok         cold 17.994 ms  p50 4.092 p95 6.302 (n=20)
+[tripletrail-tune-c] restarted for family 5 linear referencing in 2.1 s
+[tripletrail-tune-c] lr_km_to_point           ok         cold 6.418 ms  p50 4.605 p95 6.805 (n=30)
+[tripletrail-tune-c] lr_assets_between_km     ok         cold 374.799 ms  p50 1.74 p95 2.255 (n=30)
+[tripletrail-tune-c] restarted for family 6 routing in 2.1 s
+[tripletrail-tune-c] setup routing: 3.14 ms
+[tripletrail-tune-c] route_dijkstra           ok         cold 4295.772 ms  p50 30.461 p95 56.267 (n=1000)
+[tripletrail-tune-c] route_dijkstra_cost      ok         cold 54.162 ms  p50 26.993 p95 51.386 (n=1000)
+[tripletrail-tune-c] route_bddijkstra         ok         cold 65.108 ms  p50 23.106 p95 54.401 (n=1000)
+[tripletrail-tune-c] route_ch                 ok         cold 3508.093 ms  p50 4.582 p95 7.506 (n=1000)
+[tripletrail-tune-c] route_constrained        ok         cold 7231.938 ms  p50 23.342 p95 44.018 (n=200)
+[tripletrail-tune-c] driving_distance_50km    ok         cold 3.087 ms  p50 4.536 p95 6.253 (n=50)
+[tripletrail-tune-c] ksp5                     ok         cold 133.801 ms  p50 73.689 p95 171.74 (n=50)
+[tripletrail-tune-c] cost_matrix_100          ok         cold 498.183 ms  p50 558.548 p95 590.562 (n=10)
+[tripletrail-tune-c] components               ok         cold 491.4 ms  p50 227.59 p95 229.787 (n=5)
+[tripletrail-tune-c] restarted for family 7 mixed in 2.6 s
+[tripletrail-tune-c] mixed_route_signals      ok         cold 1082.539 ms  p50 565.1 p95 659.337 (n=50)
+=== done (2026-12-17T10:54:30+00:00)
