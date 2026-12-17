@@ -1,0 +1,132 @@
+{
+ "engine": "tripletrail-tune-c",
+ "qid": "agg_total_length",
+ "family": "4 aggregate",
+ "kind": "scalars",
+ "runs": [
+  {
+   "phase": "cold",
+   "index": 0,
+   "ms": 111.893,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     166293719.22495377
+    ]
+   },
+   "io": {
+    "read_bytes": 0,
+    "rchar": 0,
+    "majflt": 0,
+    "rss_kb_before": 1628636,
+    "rss_kb_after": 1240788,
+    "anon_kb_before": 1179460,
+    "anon_kb_after": 791612
+   }
+  },
+  {
+   "phase": "warmup",
+   "index": 1,
+   "ms": 99.497,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     166293719.22495377
+    ]
+   }
+  },
+  {
+   "phase": "warmup",
+   "index": 2,
+   "ms": 105.302,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     166293719.22495377
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 3,
+   "ms": 98.763,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     166293719.22495377
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 4,
+   "ms": 90.002,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     166293719.22495377
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 5,
+   "ms": 90.408,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     166293719.22495377
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 6,
+   "ms": 86.652,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     166293719.22495377
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 7,
+   "ms": 88.623,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     166293719.22495377
+    ]
+   }
+  }
+ ],
+ "status": "ok",
+ "cold_ms": 111.893,
+ "warm": {
+  "n": 5,
+  "p50_ms": 90.002,
+  "p95_ms": 98.763,
+  "min_ms": 86.652,
+  "max_ms": 98.763,
+  "mean_ms": 90.89
+ },
+ "dataset": "large",
+ "after_start": {
+  "rchar": 19223,
+  "read_bytes": 0,
+  "majflt": 0,
+  "rss_kb": 776244,
+  "anon_kb": 329116
+ },
+ "rss_after": "1230 MiB (heap 792 MiB)"
+}

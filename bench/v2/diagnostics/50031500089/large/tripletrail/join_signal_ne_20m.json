@@ -1,0 +1,132 @@
+{
+ "engine": "tripletrail",
+ "qid": "join_signal_ne_20m",
+ "family": "3 join",
+ "kind": "scalars",
+ "runs": [
+  {
+   "phase": "cold",
+   "index": 0,
+   "ms": 259.543,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     315812.0
+    ]
+   },
+   "io": {
+    "read_bytes": 0,
+    "rchar": 0,
+    "majflt": 0,
+    "rss_kb_before": 857988,
+    "rss_kb_after": 1261680,
+    "anon_kb_before": 410884,
+    "anon_kb_after": 813552
+   }
+  },
+  {
+   "phase": "warmup",
+   "index": 1,
+   "ms": 224.35,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     315812.0
+    ]
+   }
+  },
+  {
+   "phase": "warmup",
+   "index": 2,
+   "ms": 205.761,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     315812.0
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 3,
+   "ms": 222.086,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     315812.0
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 4,
+   "ms": 244.454,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     315812.0
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 5,
+   "ms": 245.457,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     315812.0
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 6,
+   "ms": 240.369,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     315812.0
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 7,
+   "ms": 246.219,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     315812.0
+    ]
+   }
+  }
+ ],
+ "status": "ok",
+ "cold_ms": 259.543,
+ "warm": {
+  "n": 5,
+  "p50_ms": 244.454,
+  "p95_ms": 246.219,
+  "min_ms": 222.086,
+  "max_ms": 246.219,
+  "mean_ms": 239.717
+ },
+ "dataset": "large",
+ "after_start": {
+  "rchar": 19228,
+  "read_bytes": 0,
+  "majflt": 0,
+  "rss_kb": 857988,
+  "anon_kb": 410884
+ },
+ "rss_after": "1100 MiB (heap 662 MiB)"
+}
