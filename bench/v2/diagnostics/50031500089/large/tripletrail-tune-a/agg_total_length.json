@@ -1,0 +1,132 @@
+{
+ "engine": "tripletrail-tune-a",
+ "qid": "agg_total_length",
+ "family": "4 aggregate",
+ "kind": "scalars",
+ "runs": [
+  {
+   "phase": "cold",
+   "index": 0,
+   "ms": 120.133,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     166293719.22495377
+    ]
+   },
+   "io": {
+    "read_bytes": 0,
+    "rchar": 0,
+    "majflt": 0,
+    "rss_kb_before": 1622680,
+    "rss_kb_after": 1295348,
+    "anon_kb_before": 1172992,
+    "anon_kb_after": 845660
+   }
+  },
+  {
+   "phase": "warmup",
+   "index": 1,
+   "ms": 83.204,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     166293719.22495377
+    ]
+   }
+  },
+  {
+   "phase": "warmup",
+   "index": 2,
+   "ms": 89.157,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     166293719.22495377
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 3,
+   "ms": 101.659,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     166293719.22495377
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 4,
+   "ms": 97.009,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     166293719.22495377
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 5,
+   "ms": 104.224,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     166293719.22495377
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 6,
+   "ms": 96.074,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     166293719.22495377
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 7,
+   "ms": 80.366,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     166293719.22495377
+    ]
+   }
+  }
+ ],
+ "status": "ok",
+ "cold_ms": 120.133,
+ "warm": {
+  "n": 5,
+  "p50_ms": 97.009,
+  "p95_ms": 104.224,
+  "min_ms": 80.366,
+  "max_ms": 104.224,
+  "mean_ms": 95.866
+ },
+ "dataset": "large",
+ "after_start": {
+  "rchar": 19223,
+  "read_bytes": 0,
+  "majflt": 0,
+  "rss_kb": 898864,
+  "anon_kb": 450904
+ },
+ "rss_after": "1284 MiB (heap 845 MiB)"
+}

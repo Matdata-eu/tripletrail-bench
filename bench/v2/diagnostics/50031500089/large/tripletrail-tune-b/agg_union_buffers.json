@@ -1,0 +1,312 @@
+{
+ "engine": "tripletrail-tune-b",
+ "qid": "agg_union_buffers",
+ "family": "4 aggregate",
+ "kind": "scalars",
+ "runs": [
+  {
+   "phase": "cold",
+   "index": 0,
+   "ms": 17.191,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     345517.94868386537
+    ]
+   },
+   "io": {
+    "read_bytes": 0,
+    "rchar": 0,
+    "majflt": 0,
+    "rss_kb_before": 1254696,
+    "rss_kb_after": 1258752,
+    "anon_kb_before": 805556,
+    "anon_kb_after": 809484
+   }
+  },
+  {
+   "phase": "warmup",
+   "index": 1,
+   "ms": 6.11,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     526137.1288256869
+    ]
+   }
+  },
+  {
+   "phase": "warmup",
+   "index": 2,
+   "ms": 4.507,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     353199.55880400166
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 3,
+   "ms": 4.182,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     353292.66023961455
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 4,
+   "ms": 4.331,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     353133.5795882717
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 5,
+   "ms": 6.898,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     706819.2056740075
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 6,
+   "ms": 4.933,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     534081.0938281193
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 7,
+   "ms": 4.162,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     353083.1439327672
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 8,
+   "ms": 4.104,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     345305.0096372068
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 9,
+   "ms": 3.965,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     345293.7011014521
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 10,
+   "ms": 5.2,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     533698.4610714354
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 11,
+   "ms": 6.38,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     518116.2997998744
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 12,
+   "ms": 4.119,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     353217.8302088864
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 13,
+   "ms": 4.122,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     345495.62148007005
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 14,
+   "ms": 3.77,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     345379.70469610393
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 15,
+   "ms": 5.472,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     533793.9060753621
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 16,
+   "ms": 3.64,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     345381.69731609523
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 17,
+   "ms": 3.675,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     353441.20587976277
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 18,
+   "ms": 5.068,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     533529.4105704501
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 19,
+   "ms": 3.663,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     353285.2092847675
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 20,
+   "ms": 3.34,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     345292.76967870444
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 21,
+   "ms": 4.998,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     518325.4227141887
+    ]
+   }
+  },
+  {
+   "phase": "warm",
+   "index": 22,
+   "ms": 3.714,
+   "ok": true,
+   "rows": 1,
+   "result": {
+    "values": [
+     345361.6794587523
+    ]
+   }
+  }
+ ],
+ "status": "ok",
+ "cold_ms": 17.191,
+ "warm": {
+  "n": 20,
+  "p50_ms": 4.142,
+  "p95_ms": 6.898,
+  "min_ms": 3.34,
+  "max_ms": 6.898,
+  "mean_ms": 4.487
+ },
+ "dataset": "large",
+ "after_start": {
+  "rchar": 19223,
+  "read_bytes": 0,
+  "majflt": 0,
+  "rss_kb": 856852,
+  "anon_kb": 409696
+ },
+ "rss_after": "1242 MiB (heap 803 MiB)"
+}
