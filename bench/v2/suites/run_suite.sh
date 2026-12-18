@@ -6,6 +6,7 @@
 #   run_suite.sh updates <dataset> [engine...]        bsbm-<products> | rinf-<code> | any $BENCH_WORK/data/<name>.nt
 #   run_suite.sh shacl <dataset> [engine...]          rinf-<code> | rinf-all (engines: tripletrail jena topbraid graphdb rdf4j pyshacl)
 #   run_suite.sh rinfshapes <dataset> [engine...]     rinf-all | rinf-<code> (engines: tripletrail oxigraph qlever jena graphdb)
+#   run_suite.sh watdiv <dataset> [engine...]         10M | 100M (WatDiv scale factor 100 | 1000)
 # Default engines: tripletrail oxigraph qlever jena graphdb maplib (updates: no qlever, no maplib). Datasets are generated or downloaded
 # on first use (into $BENCH_WORK/data, never into git). DROP_AFTER=1 deletes each engine's store
 # after its run (needed for dblp on a 300 GB disk). Never run in CI on pull requests: see
@@ -62,6 +63,10 @@ case $SUITE in
     # setup makes a venv with rdflib and pySHACL; the suite then runs in it.
     python3 "$HERE/shacl/run_shacl.py" setup || exit 1
     SHPY=$W/shacl-engines/py/bin/python3 ;;
+  watdiv)
+    case $DS in 10M|100M) ;; *) echo "watdiv runs on 10M or 100M" >&2; exit 2 ;; esac
+    [ -f "$W/data/watdiv-$DS.nt" ] && [ -f "$W/watdiv/watdiv-$DS.queries.json" ] \
+      || python3 "$HERE/watdiv/run_watdiv.py" generate --dataset "$DS" || exit 1 ;;
   rinfshapes)
     case $DS in
       rinf-*) [ -f "$W/data/$DS.nt" ] || python3 "$HERE/data/fetch_rinf.py" "${DS#rinf-}" || exit 1 ;;
@@ -98,10 +103,11 @@ for e in $ENGINES; do
       esac
       (exit $rc) ;;
     rinfshapes) python3 "$HERE/rinfshapes/run_rinfshapes.py" run --dataset "$DS" --engine "$e" ;;
+    watdiv) python3 "$HERE/watdiv/run_watdiv.py" run --dataset "$DS" --engine "$e" ;;
   esac || echo "!!! $SUITE $DS failed on $e"
   "$V2/engines/$e.sh" stop >/dev/null 2>&1
   if [ -n "${DROP_AFTER:-}" ]; then
-    case $SUITE in bsbm) d=bsbm-$DS ;; trainmarks) d=trainmarks-$DS ;; updates) d=updates-$DS ;; rinfshapes) d=rinfshapes-${DS#rinf-} ;; *) d=$DS ;; esac
+    case $SUITE in bsbm) d=bsbm-$DS ;; trainmarks) d=trainmarks-$DS ;; watdiv) d=watdiv-$DS ;; updates) d=updates-$DS ;; rinfshapes) d=rinfshapes-${DS#rinf-} ;; *) d=$DS ;; esac
     # tripletrail-ids and tripletrail-1t keep their store in tripletrail's directory (engines/).
     s=$e; case $e in tripletrail-*) s=tripletrail ;; esac
     rm -rf "${W:?}/$s/$d"
@@ -114,6 +120,7 @@ case $SUITE in
   updates) python3 "$HERE/updates/run_updates.py" report ;;
   shacl) python3 "$HERE/shacl/run_shacl.py" report ;;
   rinfshapes) python3 "$HERE/rinfshapes/run_rinfshapes.py" report ;;
+  watdiv) python3 "$HERE/watdiv/run_watdiv.py" report ;;
 esac
 # Again now that the engines' images are pulled (the first capture runs before, on a fresh server).
 python3 "$V2/env.py" >"$ENV_FILE"

@@ -9,6 +9,7 @@ plain Oxigraph, QLever, Jena, GraphDB), so the numbers can be put next to publis
 | [BSBM](bsbm/) | Berlin SPARQL Benchmark: e-commerce explore mix (12 templates), business-intelligence mix (8 analytical templates), explore + update mix; QMpH with the official test driver | generated, any size (`products`: 2785 ≈ 1M triples, 28480 ≈ 10M) | bsbmtools: Apache-2.0 | `bsbm/run_bsbm.py` |
 | [Sparqloscope](sparqloscope/) | ~100 queries, each isolating one SPARQL feature (joins, OPTIONAL/MINUS/EXISTS, UNION, GROUP BY, paths, regex/string, numeric, date, language filters); same YAML as the QLever evaluation site | query sets generated per dataset: `bsbm-<n>`, `rinf-<code>` (real RINF data), `dblp` (official set, 61 GB) | Apache-2.0 | `sparqloscope/run_sparqloscope.py` |
 | [Trainmarks](trainmarks/) | load + 6 queries (count, group-by, 3-way join, OPTIONAL + aggregates, CONSTRUCT, DELETE/INSERT) on a synthetic shop | generated, 100K / 1M / 10M triples | no license: fetched at run time, nothing copied | `trainmarks/run_trainmarks.py` |
+| [WatDiv](watdiv/) | WatDiv basic testing: the 20 query templates of its four join shapes, linear (L1-L5), star (S1-S7), snowflake (F1-F5) and complex (C1-C3), 5 instances each; geometric mean per template, per shape and overall | generated: `10M` (scale factor 100, 10,987,978 triples), `100M` (scale factor 1000, cloud only) | no license file; its site allows use with a citation of the WatDiv paper: downloaded and built at run time, nothing copied | `watdiv/run_watdiv.py` (`run_suite.sh watdiv 10M`) |
 | [Updates](updates/) | update throughput by update size (#496): batches of 10 to 10^6 held-out triples as INSERT DATA, then DELETE DATA (time per triple, p50/p95, failures, count checks), plus INSERT { } WHERE { } updates that mint nodes like the rail KG uplift; store size afterwards | any dataset: `bsbm-<n>` (10M triples hold out all sizes), `rinf-<code>` (smaller graphs stop at 10^5) | ours | `updates/run_updates.py` |
 | [SHACL](shacl/) | SHACL validation (Core, SHACL-SPARQL) with the ERA RINF shapes in three profiles (Core only, per country, as published) on TripleTrail, Jena, TopBraid, GraphDB, RDF4J and pySHACL: time, peak memory, results and agreement with TopBraid and the majority; phase 0 adds feature probes per engine | RINF from ERA's endpoint (fetched, never committed); ERA shapes, ontology and code lists pinned to a commit | data: none published; shapes: EUPL-1.2; probes: ours | `shacl/run_shacl.py` (`run_suite.sh shacl rinf-<code>`, profile `shacl`) |
 | [RINF query shapes](rinfshapes/) | the query shapes of map clients on real railway data: facets over a big class, top-k over a star, stars with combined filters, chains, wide tables with OPTIONALs, anti-joins, valid on a day, and ablation controls; each query in a rows form and a count form | `rinf-all` (every graph of ERA's RINF endpoint, ~43 M triples, fetched, never committed) or `rinf-<code>` | ours | `rinfshapes/run_rinfshapes.py` (`run_suite.sh rinfshapes rinf-all`) |
@@ -26,6 +27,7 @@ git clone https://github.com/Matdata-eu/tripletrail core && (cd core && cargo bu
 bench/v2/suites/run_suite.sh bsbm 2785                       # all five engines
 bench/v2/suites/run_suite.sh sparqloscope rinf-0076 tripletrail oxigraph qlever
 bench/v2/suites/run_suite.sh trainmarks large
+bench/v2/suites/run_suite.sh watdiv 10M tripletrail oxigraph qlever
 bench/v2/suites/run_suite.sh updates bsbm-28480              # tripletrail oxigraph jena graphdb
 bench/v2/suites/run_suite.sh rinfshapes rinf-all tripletrail oxigraph qlever jena
 ```
@@ -92,6 +94,18 @@ suite on one dataset, on a Hetzner server it rents for the run and deletes after
   `engines/maplib_server.py`, a minimal SPARQL protocol endpoint, so it is timed over HTTP like
   the others; its load is reading the file into RAM. xlarge (10M triples) needs the 64 GB server
   (Jena and GraphDB at 8 GB heap); it is part of the `full` profile.
+- **WatDiv** (#186): `fetch` downloads the WatDiv v0.6 source from its site (md5-checked) and
+  builds it in a Debian container with Boost; the build replaces the generator's time-based
+  seed with a fixed one (42), so that every run makes the same data and the same queries.
+  `generate` writes the data (`$BENCH_WORK/data/watdiv-<dataset>.nt`) and instantiates each of
+  the 20 basic testing templates 5 times (`--instances`) from the model it generated; the queries
+  are kept in `$BENCH_WORK/watdiv/`, never in git, as the templates come from WatDiv. Per engine:
+  bulk load, start, then per query one cold run, one warm-up and 3 timed runs (median), 300 s
+  timeout; an engine that fails or times out is restarted before the next query. A template's
+  time is the geometric mean of its instances' medians; an instance whose row count differs from
+  the majority of the engines is wrong and left out. Cite Aluç, Hartig, Özsu and Daugherty,
+  "Diversified Stress Testing of RDF Data Management Systems" (ISWC 2014) with the numbers. The
+  10M lane runs anywhere (about 1.5 GB of N-Triples); 100M is for a rented server.
 - **Updates** (#496, after Bigerl et al., "Efficient Updates for Worst-Case Optimal Join Triple
   Stores", ISWC 2025): `generate` holds out triples of the dataset without blank nodes (seed
   42): 50 batches of 10, 30 of 100, 10 of 1,000, 5 of 10,000, 3 of 100,000 and 1 of 1,000,000

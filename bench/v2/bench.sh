@@ -5,7 +5,7 @@
 #                                            bsbm <products>, sparqloscope <dataset>,
 #                                            trainmarks <scale>, updates <dataset>,
 #                                            shacl rinf-<code>|rinf-all,
-#                                            rinfshapes rinf-all|rinf-<code>,
+#                                            rinfshapes rinf-all|rinf-<code>, watdiv 10M|100M,
 #                                            scale osm_benelux|osm_europe|osm_planet,
 #                                            users small|medium|large (simultaneous users with inference),
 #                                            railpack (only with the enterprise repository's suite and packs)
@@ -190,7 +190,7 @@ while read -r suite ds extra; do
       fi ;;
     geographica)
       [ -d "$W/inputs/geographica2/datasets" ] || skip="input geographica2/ is missing (data/fetch_inputs.sh)" ;;
-    bsbm|sparqloscope|trainmarks|updates|shacl|rinfshapes) ;;
+    bsbm|sparqloscope|trainmarks|updates|shacl|rinfshapes|watdiv) ;;
     railpack)
       [ -d "$V2/../../packs/rail-era" ] && [ -f "$V2/suites/railpack/run_railpack.py" ] \
         || skip="the rail pack (packs/rail-era) is not in this tree" ;;
