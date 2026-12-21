@@ -6,36 +6,36 @@
  "queries": {
   "q1_count": {
    "runs": [
-    28.797,
-    20.04,
-    19.73,
-    19.633,
-    19.497,
-    19.882,
-    19.701
+    62.556,
+    26.267,
+    25.443,
+    25.64,
+    25.648,
+    25.423,
+    25.653
    ],
    "rows": 1,
    "first_row": [
     "98000"
    ],
    "status": "ok",
-   "cold_ms": 28.797,
+   "cold_ms": 62.556,
    "warm": {
     "n": 5,
-    "median_ms": 19.701,
-    "min_ms": 19.497,
-    "max_ms": 19.882
+    "median_ms": 25.64,
+    "min_ms": 25.423,
+    "max_ms": 25.653
    }
   },
   "q2_customer_orders": {
    "runs": [
-    71.204,
-    71.233,
-    71.138,
-    70.096,
-    70.409,
-    69.867,
-    70.028
+    82.985,
+    81.243,
+    81.406,
+    81.205,
+    110.855,
+    81.999,
+    82.051
    ],
    "rows": 20,
    "first_row": [
@@ -44,23 +44,23 @@
     "295454.06999999995"
    ],
    "status": "ok",
-   "cold_ms": 71.204,
+   "cold_ms": 82.985,
    "warm": {
     "n": 5,
-    "median_ms": 70.096,
-    "min_ms": 69.867,
-    "max_ms": 71.138
+    "median_ms": 81.999,
+    "min_ms": 81.205,
+    "max_ms": 110.855
    }
   },
   "q3_join_3_entities": {
    "runs": [
-    15.484,
-    14.958,
-    14.796,
-    14.99,
-    18.992,
-    15.001,
-    15.187
+    43.977,
+    42.71,
+    30.241,
+    18.404,
+    18.325,
+    18.539,
+    18.169
    ],
    "rows": 50,
    "first_row": [
@@ -70,23 +70,23 @@
     "completed"
    ],
    "status": "ok",
-   "cold_ms": 15.484,
+   "cold_ms": 43.977,
    "warm": {
     "n": 5,
-    "median_ms": 15.001,
-    "min_ms": 14.796,
-    "max_ms": 18.992
+    "median_ms": 18.404,
+    "min_ms": 18.169,
+    "max_ms": 30.241
    }
   },
   "q4_optional_aggregation": {
    "runs": [
-    50.793,
-    50.814,
-    50.633,
-    51.939,
-    49.819,
-    50.591,
-    50.431
+    59.458,
+    59.021,
+    59.29,
+    58.603,
+    58.393,
+    58.415,
+    58.856
    ],
    "rows": 50,
    "first_row": [
@@ -96,47 +96,47 @@
     "347"
    ],
    "status": "ok",
-   "cold_ms": 50.793,
+   "cold_ms": 59.458,
    "warm": {
     "n": 5,
-    "median_ms": 50.591,
-    "min_ms": 49.819,
-    "max_ms": 51.939
+    "median_ms": 58.603,
+    "min_ms": 58.393,
+    "max_ms": 59.29
    }
   },
   "q5_construct": {
    "runs": [
-    28.546,
-    27.838,
-    26.481,
-    27.735,
-    26.946,
-    26.802,
-    26.178
+    33.156,
+    32.486,
+    30.497,
+    31.172,
+    31.239,
+    31.185,
+    31.954
    ],
    "rows": 3878,
    "first_row": [
     "<http://benchmark.example/C000004> <http://benchmark.example/country> <http://benchmark.example/Norway> ."
    ],
    "status": "ok",
-   "cold_ms": 28.546,
+   "cold_ms": 33.156,
    "warm": {
     "n": 5,
-    "median_ms": 26.802,
-    "min_ms": 26.178,
-    "max_ms": 27.735
+    "median_ms": 31.185,
+    "min_ms": 30.497,
+    "max_ms": 31.954
    }
   },
   "q6_delete_insert": {
    "status": "ok",
-   "ms": 4.132
+   "ms": 5.927
   }
  },
  "load": {
   "engine": "oxigraph",
   "dataset": "trainmarks-medium",
-  "load_s": 0.406,
-  "start_s": 0.721,
-  "disk_bytes": 13406749
+  "load_s": 0.837,
+  "start_s": 0.97,
+  "disk_bytes": 13406751
  }
 }

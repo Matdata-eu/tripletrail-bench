@@ -8,6 +8,7 @@ the older ones.
 
 | Run | Started | Commit | Machine | Request | Jobs ok / failed / skipped | Time |
 |---|---|---|---|---|---|---|
+| [50779849862](https://github.com/Matdata-eu/tripletrail-bench/actions/runs/50779849862) | 2026-12-21T10:33 | `997b41f7` | ccx43 | all full | 12 / 0 / 0 | 6.9 h |
 | [47715471398](https://github.com/Matdata-eu/tripletrail-bench/actions/runs/47715471398) | 2026-12-06T23:26 | `07cbc059` | ccx43 | all full | 12 / 0 / 0 | 7.1 h |
 | [47516577947](https://github.com/Matdata-eu/tripletrail-bench/actions/runs/47516577947) | 2026-12-05T11:59 | `9b736b42` | ccx43 | all shacl-ml | 0 / 2 / 0 (shacl rinf-0080, shacl rinf-all) | 9.2 h |
 | [47419753156](https://github.com/Matdata-eu/tripletrail-bench/actions/runs/47419753156) | 2026-12-04T20:41 | `ffedff2c` | ccx43 | scale osm_europe | 1 / 0 / 0 | 3.7 h |

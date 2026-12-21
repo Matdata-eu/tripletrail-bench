@@ -7,7 +7,7 @@
   {
    "phase": "cold",
    "index": 0,
-   "ms": 47.786,
+   "ms": 94.397,
    "ok": true,
    "rows": 25,
    "result": {
@@ -43,16 +43,16 @@
     "read_bytes": 0,
     "rchar": 0,
     "majflt": 0,
-    "rss_kb_before": 1269628,
-    "rss_kb_after": 1175180,
-    "anon_kb_before": 824188,
-    "anon_kb_after": 729612
+    "rss_kb_before": 1135292,
+    "rss_kb_after": 1206868,
+    "anon_kb_before": 686132,
+    "anon_kb_after": 757580
    }
   },
   {
    "phase": "warmup",
    "index": 1,
-   "ms": 44.453,
+   "ms": 61.993,
    "ok": true,
    "rows": 25,
    "result": {
@@ -88,7 +88,7 @@
   {
    "phase": "warmup",
    "index": 2,
-   "ms": 43.511,
+   "ms": 75.614,
    "ok": true,
    "rows": 25,
    "result": {
@@ -124,7 +124,7 @@
   {
    "phase": "warm",
    "index": 3,
-   "ms": 42.799,
+   "ms": 80.4,
    "ok": true,
    "rows": 25,
    "result": {
@@ -160,7 +160,7 @@
   {
    "phase": "warm",
    "index": 4,
-   "ms": 42.377,
+   "ms": 90.276,
    "ok": true,
    "rows": 25,
    "result": {
@@ -196,7 +196,7 @@
   {
    "phase": "warm",
    "index": 5,
-   "ms": 40.683,
+   "ms": 68.363,
    "ok": true,
    "rows": 25,
    "result": {
@@ -232,7 +232,7 @@
   {
    "phase": "warm",
    "index": 6,
-   "ms": 39.746,
+   "ms": 95.164,
    "ok": true,
    "rows": 25,
    "result": {
@@ -268,7 +268,7 @@
   {
    "phase": "warm",
    "index": 7,
-   "ms": 41.647,
+   "ms": 93.799,
    "ok": true,
    "rows": 25,
    "result": {
@@ -303,22 +303,22 @@
   }
  ],
  "status": "ok",
- "cold_ms": 47.786,
+ "cold_ms": 94.397,
  "warm": {
   "n": 5,
-  "p50_ms": 41.647,
-  "p95_ms": 42.799,
-  "min_ms": 39.746,
-  "max_ms": 42.799,
-  "mean_ms": 41.45
+  "p50_ms": 90.276,
+  "p95_ms": 95.164,
+  "min_ms": 68.363,
+  "max_ms": 95.164,
+  "mean_ms": 85.6
  },
  "dataset": "large",
  "after_start": {
-  "rchar": 19223,
+  "rchar": 19228,
   "read_bytes": 0,
   "majflt": 0,
-  "rss_kb": 851504,
-  "anon_kb": 407472
+  "rss_kb": 947808,
+  "anon_kb": 499992
  },
- "rss_after": "1167 MiB (heap 732 MiB)"
+ "rss_after": "1084 MiB (heap 645 MiB)"
 }

@@ -1,0 +1,199 @@
+{"quads": 2065148, "file": "/home/gha/runner/_work/tripletrail-bench/tripletrail-bench/../bench-work/data/geographica.nq"}
+=== geographica on tripletrail (2026-12-21T13:04:38+00:00)
+ds: map tiles up to zoom 5 drawn from facet indexes: 57 of 57 collections ready in 0.0 s
+[tripletrail] micro_nontopological      1 Boundary_CLC                                  cold    1799.7 ms rows 44834 warm 1722.2 ms
+[tripletrail] micro_nontopological      2 Envelope_CLC                                  cold     231.3 ms rows 44834 warm 228.2 ms
+[tripletrail] micro_nontopological      3 ConvexHull_CLC                                cold     573.5 ms rows 44834 warm 585.2 ms
+[tripletrail] micro_nontopological      4 Buffer_GeoNames                               cold     225.9 ms rows 21990 warm 216.5 ms
+[tripletrail] micro_nontopological      5 Buffer_LGD                                    cold     819.4 ms rows 12097 warm 813.1 ms
+[tripletrail] micro_nontopological      6 Area_CLC                                      cold     696.9 ms rows 44834 warm 150.1 ms
+[tripletrail] micro_selections          7 Equals_LGD_GivenLine                          cold      59.0 ms rows 1 warm 2.0 ms
+[tripletrail] micro_selections          8 Equals_GAG_GivenPolygon                       cold     362.4 ms rows 1 warm 361.3 ms
+[tripletrail] micro_selections          9 Intersects_LGD_GivenPolygon                   cold     104.0 ms rows 216 warm 32.4 ms
+[tripletrail] micro_selections         10 Intersects_CLC_GivenLine                      cold      19.5 ms rows 20 warm 5.9 ms
+[tripletrail] micro_selections         11 Overlaps_CLC_GivenPolygon                     cold      95.1 ms rows 132 warm 24.9 ms
+[tripletrail] micro_selections         12 Crosses_LGD_GivenLine                         cold     113.2 ms rows 14 warm 2.3 ms
+[tripletrail] micro_selections         13 Within_GeoNames_GivenPolygon                  cold      64.1 ms rows 136 warm 16.1 ms
+[tripletrail] micro_selections         14 Within_GeoNames_Point_Buffer                  cold     137.8 ms rows 1 warm 107.9 ms
+[tripletrail] micro_selections         15 GeoNames_Point_Distance                       cold      33.1 ms rows 153 warm 3.5 ms
+[tripletrail] micro_selections         16 Disjoint_GeoNames_GivenPolygon                cold     220.6 ms rows 21854 warm 220.8 ms
+[tripletrail] micro_selections         17 Disjoint_LGD_GivenPolygon                     cold     247.3 ms rows 11881 warm 271.4 ms
+[tripletrail] micro_joins              18 Equals_GeoNames_DBPedia                       cold      10.0 ms rows 91 warm 17.3 ms
+[tripletrail] micro_joins              19 Intersects_GeoNames_LGD                       cold      19.9 ms rows 0 warm 18.2 ms
+[tripletrail] micro_joins              20 Intersects_GeoNames_GAG                       cold      87.5 ms rows 18689 warm 64.6 ms
+[tripletrail] micro_joins              21 Intersects_LGD_GAG                            cold      62.9 ms rows 13318 warm 61.4 ms
+[tripletrail] micro_joins              22 Within_GeoNames_GAG                           cold      71.4 ms rows 18689 warm 61.1 ms
+[tripletrail] micro_joins              23 Within_LGD_GAG                                cold      66.9 ms rows 10673 warm 56.7 ms
+[tripletrail] micro_joins              24 Within_CLC_GAG                                cold     406.2 ms rows 34083 warm 382.6 ms
+[tripletrail] micro_joins              25 Crosses_LGD_GAG                               cold     338.7 ms rows 2645 warm 318.2 ms
+[tripletrail] micro_joins              26 Touches_GAG_GAG                               cold    1789.4 ms rows 1022 warm 1796.2 ms
+[tripletrail] micro_joins              27 Overlaps_GAG_CLC                              cold    5404.6 ms rows 17005 warm 5403.7 ms
+[tripletrail] micro_aggregations       28 Extent_GAG                                    cold     302.0 ms rows 1 warm 157.2 ms
+[tripletrail] micro_aggregations       29 Union_GAG                                     cold     655.5 ms rows 1 warm 666.0 ms
+[tripletrail] macro_reversegeocoding    0 Find_Closest_Populated_Place                  cold     271.7 ms rows 1 warm 266.5 ms
+[tripletrail] macro_reversegeocoding    1 Find_Closest_Motorway                         cold     266.2 ms rows 1 warm 222.8 ms
+[tripletrail] macro_mapsearch           0 Thematic_Search                               cold       9.3 ms rows 1 warm 4.1 ms
+[tripletrail] macro_mapsearch           1 Get_Around_POIs                               cold      19.6 ms rows 13 warm 10.9 ms
+[tripletrail] macro_mapsearch           2 Get_Around_Roads                              cold      25.0 ms rows 132 warm 24.5 ms
+[tripletrail] macro_rapidmapping        0 Get_CLC_areas                                 cold     872.3 ms rows 30453 warm 755.6 ms
+[tripletrail] macro_rapidmapping        1 Get_highways                                  cold      89.8 ms rows 4559 warm 87.7 ms
+[tripletrail] macro_rapidmapping        2 Get_municipalities                            cold     653.6 ms rows 248 warm 620.1 ms
+[tripletrail] macro_rapidmapping        3 Get_hotspots                                  cold    3865.1 ms rows 902195 warm 3561.1 ms
+[tripletrail] macro_rapidmapping        4 Get_coniferous_forests_in_fire                cold      11.8 ms rows 50 warm 10.3 ms
+[tripletrail] macro_rapidmapping        5 Get_road_segments_affected_by_fire            cold     386.6 ms rows 17275 warm 381.0 ms
+[tripletrail] macro_computestatistics   0 Count_CLC_categories                          cold      16.8 ms rows 12 warm 8.5 ms
+[tripletrail] macro_computestatistics   1 Count_GeoNames_categories                     cold      14.8 ms rows 8 warm 9.2 ms
+[tripletrail] macro_computestatistics   2 Count_GeoNames_categories_in_ContinuousUrbanFabric cold      70.5 ms rows 1 warm 33.7 ms
+=== geographica on qlever (2026-12-21T13:06:02+00:00)
+[qlever] micro_nontopological      1 Boundary_CLC                                  FAILED HTTP 400: {
+    "exception": "Not supported: Function \"<http://www.opengis.net/def/functi
+[qlever] micro_nontopological      2 Envelope_CLC                                  cold     455.9 ms rows 44834 warm 345.8 ms
+[qlever] micro_nontopological      3 ConvexHull_CLC                                FAILED HTTP 400: {
+    "exception": "Not supported: Function \"<http://www.opengis.net/def/functi
+[qlever] micro_nontopological      4 Buffer_GeoNames                               FAILED HTTP 400: {
+    "exception": "Not supported: Function \"<http://www.opengis.net/def/functi
+[qlever] micro_nontopological      5 Buffer_LGD                                    FAILED HTTP 400: {
+    "exception": "Not supported: Function \"<http://www.opengis.net/def/functi
+[qlever] micro_nontopological      6 Area_CLC                                      cold     199.7 ms rows 44834 warm 143.9 ms
+[qlever] micro_selections          7 Equals_LGD_GivenLine                          cold      28.3 ms rows 1 warm 26.4 ms
+[qlever] micro_selections          8 Equals_GAG_GivenPolygon                       cold     118.4 ms rows 1 warm 126.4 ms
+[qlever] micro_selections          9 Intersects_LGD_GivenPolygon                   cold      84.7 ms rows 216 warm 83.2 ms
+[qlever] micro_selections         10 Intersects_CLC_GivenLine                      cold     536.1 ms rows 20 warm 493.9 ms
+[qlever] micro_selections         11 Overlaps_CLC_GivenPolygon                     cold     744.4 ms rows 132 warm 774.8 ms
+[qlever] micro_selections         12 Crosses_LGD_GivenLine                         cold      43.1 ms rows 14 warm 26.1 ms
+[qlever] micro_selections         13 Within_GeoNames_GivenPolygon                  cold      56.1 ms rows 136 warm 49.5 ms
+[qlever] micro_selections         14 Within_GeoNames_Point_Buffer                  FAILED HTTP 400: {
+    "exception": "Not supported: Function \"<http://www.opengis.net/def/functi
+[qlever] micro_selections         15 GeoNames_Point_Distance                       FAILED HTTP 500: {
+    "exception": "Unsupported unit of measurement for distance.. In file \"/ql
+[qlever] micro_selections         16 Disjoint_GeoNames_GivenPolygon                FAILED HTTP 400: {
+    "exception": "Not supported: Function \"<http://www.opengis.net/def/functi
+[qlever] micro_selections         17 Disjoint_LGD_GivenPolygon                     FAILED HTTP 400: {
+    "exception": "Not supported: Function \"<http://www.opengis.net/def/functi
+[qlever] micro_joins              18 Equals_GeoNames_DBPedia                       cold      60.3 ms rows 91 warm 54.9 ms
+[qlever] micro_joins              19 Intersects_GeoNames_LGD                       cold     258.1 ms rows 0 warm 235.2 ms
+[qlever] micro_joins              20 Intersects_GeoNames_GAG                       cold    1615.2 ms rows 18689 warm 1584.3 ms
+[qlever] micro_joins              21 Intersects_LGD_GAG                            cold    1814.8 ms rows 13321 warm 1718.8 ms
+[qlever] micro_joins              22 Within_GeoNames_GAG                           cold    1647.3 ms rows 18689 warm 1585.4 ms
+[qlever] micro_joins              23 Within_LGD_GAG                                cold    1765.9 ms rows 10675 warm 1750.4 ms
+[qlever] micro_joins              24 Within_CLC_GAG                                cold    5015.4 ms rows 34083 warm 4979.3 ms
+[qlever] micro_joins              25 Crosses_LGD_GAG                               cold    1679.2 ms rows 2642 warm 1668.5 ms
+[qlever] micro_joins              26 Touches_GAG_GAG                               cold    2864.1 ms rows 1192 warm 2864.2 ms
+[qlever] micro_joins              27 Overlaps_GAG_CLC                              cold    4881.9 ms rows 17160 warm 4821.5 ms
+[qlever] micro_aggregations       28 Extent_GAG                                    FAILED HTTP 400: {
+    "exception": "Not supported: Function \"<http://www.opengis.net/def/functi
+[qlever] micro_aggregations       29 Union_GAG                                     FAILED HTTP 400: {
+    "exception": "Not supported: Function \"<http://www.opengis.net/def/functi
+[qlever] macro_reversegeocoding    0 Find_Closest_Populated_Place                  FAILED HTTP 500: {
+    "exception": "Unsupported unit of measurement for distance.. In file \"/ql
+[qlever] macro_reversegeocoding    1 Find_Closest_Motorway                         FAILED HTTP 500: {
+    "exception": "Unsupported unit of measurement for distance.. In file \"/ql
+[qlever] macro_mapsearch           0 Thematic_Search                               cold      33.5 ms rows 1 warm 35.2 ms
+[qlever] macro_mapsearch           1 Get_Around_POIs                               cold      84.3 ms rows 13 warm 74.1 ms
+[qlever] macro_mapsearch           2 Get_Around_Roads                              cold      78.8 ms rows 132 warm 75.1 ms
+[qlever] macro_rapidmapping        0 Get_CLC_areas                                 FAILED Invalid control character at: line 1 column 265289729 (char 265289728)
+[qlever] macro_rapidmapping        1 Get_highways                                  cold     385.1 ms rows 4559 warm 300.4 ms
+[qlever] macro_rapidmapping        2 Get_municipalities                            FAILED HTTP 400: {
+    "exception": "Not supported: Function \"<http://www.opengis.net/def/functi
+[qlever] macro_rapidmapping        3 Get_hotspots                                  cold   28687.1 ms rows 902195 warm 28797.9 ms
+[qlever] macro_rapidmapping        4 Get_coniferous_forests_in_fire                cold     991.0 ms rows 50 warm 961.8 ms
+[qlever] macro_rapidmapping        5 Get_road_segments_affected_by_fire            FAILED HTTP 400: {
+    "exception": "Not supported: Function \"<http://www.opengis.net/def/functi
+[qlever] macro_computestatistics   0 Count_CLC_categories                          cold     523.4 ms rows 12 warm 507.7 ms
+[qlever] macro_computestatistics   1 Count_GeoNames_categories                     cold      42.4 ms rows 8 warm 39.5 ms
+[qlever] macro_computestatistics   2 Count_GeoNames_categories_in_ContinuousUrbanFabric cold      92.0 ms rows 1 warm 92.5 ms
+=== geographica on jena (2026-12-21T13:16:36+00:00)
+[jena] micro_nontopological      1 Boundary_CLC                                  cold   17166.8 ms rows 44834 warm 16845.1 ms
+[jena] micro_nontopological      2 Envelope_CLC                                  cold    8326.4 ms rows 44834 warm 6181.5 ms
+[jena] micro_nontopological      3 ConvexHull_CLC                                cold    7751.4 ms rows 44834 warm 7475.2 ms
+[jena] micro_nontopological      4 Buffer_GeoNames                               FAILED HTTP 500: Function 'BufferFF' takes three arguments
+
+[jena] micro_nontopological      5 Buffer_LGD                                    FAILED HTTP 500: Function 'BufferFF' takes three arguments
+
+[jena] micro_nontopological      6 Area_CLC                                      cold   17659.2 ms rows 44834 warm 17049.5 ms
+[jena] micro_selections          7 Equals_LGD_GivenLine                          cold     572.6 ms rows 1 warm 122.4 ms
+[jena] micro_selections          8 Equals_GAG_GivenPolygon                       cold     582.2 ms rows 1 warm 95.6 ms
+[jena] micro_selections          9 Intersects_LGD_GivenPolygon                   cold     138.3 ms rows 216 warm 93.3 ms
+[jena] micro_selections         10 Intersects_CLC_GivenLine                      cold    5684.5 ms rows 20 warm 5722.6 ms
+[jena] micro_selections         11 Overlaps_CLC_GivenPolygon                     cold    5977.5 ms rows 132 warm 6074.9 ms
+[jena] micro_selections         12 Crosses_LGD_GivenLine                         cold     159.2 ms rows 14 warm 32.0 ms
+[jena] micro_selections         13 Within_GeoNames_GivenPolygon                  cold     539.7 ms rows 136 warm 172.0 ms
+[jena] micro_selections         14 Within_GeoNames_Point_Buffer                  FAILED HTTP 500: Function 'BufferFF' takes three arguments
+
+[jena] micro_selections         15 GeoNames_Point_Distance                       cold      80.4 ms rows 153 warm 68.4 ms
+[jena] micro_selections         16 Disjoint_GeoNames_GivenPolygon                cold     513.1 ms rows 21854 warm 277.6 ms
+[jena] micro_selections         17 Disjoint_LGD_GivenPolygon                     cold     495.9 ms rows 11881 warm 345.7 ms
+[jena] micro_joins              18 Equals_GeoNames_DBPedia                       cold  266880.3 ms rows 0
+[jena] micro_joins              19 Intersects_GeoNames_LGD                       FAILED HTTP 503: Query timed out
+
+[jena] micro_joins              20 Intersects_GeoNames_GAG                       cold    9684.0 ms rows 18689 warm 8177.6 ms
+[jena] micro_joins              21 Intersects_LGD_GAG                            cold    5826.6 ms rows 13318 warm 5205.5 ms
+[jena] micro_joins              22 Within_GeoNames_GAG                           cold   17313.5 ms rows 18689 warm 17284.0 ms
+[jena] micro_joins              23 Within_LGD_GAG                                cold    8352.6 ms rows 10673 warm 8366.7 ms
+[jena] micro_joins              24 Within_CLC_GAG                                cold   44037.5 ms rows 34083 warm 41347.8 ms
+[jena] micro_joins              25 Crosses_LGD_GAG                               cold    9448.4 ms rows 2645 warm 8569.9 ms
+[jena] micro_joins              26 Touches_GAG_GAG                               cold    1290.2 ms rows 1022 warm 1246.4 ms
+[jena] micro_joins              27 Overlaps_GAG_CLC                              FAILED Expecting ',' delimiter: line 13418 column 1 (char 700229)
+[jena] micro_aggregations       28 Extent_GAG                                    cold      10.6 ms rows 325 warm 4.2 ms
+[jena] micro_aggregations       29 Union_GAG                                     cold       3.4 ms rows 325 warm 3.4 ms
+[jena] macro_reversegeocoding    0 Find_Closest_Populated_Place                  cold     212.4 ms rows 1 warm 103.4 ms
+[jena] macro_reversegeocoding    1 Find_Closest_Motorway                         cold      98.3 ms rows 1 warm 47.4 ms
+[jena] macro_mapsearch           0 Thematic_Search                               cold       6.8 ms rows 1 warm 4.9 ms
+[jena] macro_mapsearch           1 Get_Around_POIs                               cold     304.2 ms rows 13 warm 275.5 ms
+[jena] macro_mapsearch           2 Get_Around_Roads                              cold    1218.4 ms rows 132 warm 844.4 ms
+[jena] macro_rapidmapping        0 Get_CLC_areas                                 cold   12821.5 ms rows 30453 warm 12050.5 ms
+[jena] macro_rapidmapping        1 Get_highways                                  cold     177.0 ms rows 4559 warm 142.3 ms
+[jena] macro_rapidmapping        2 Get_municipalities                            cold    1215.8 ms rows 248 warm 682.2 ms
+[jena] macro_rapidmapping        3 Get_hotspots                                  cold   24148.3 ms rows 902195 warm 24046.3 ms
+[jena] macro_rapidmapping        4 Get_coniferous_forests_in_fire                cold     956.8 ms rows 50 warm 621.1 ms
+[jena] macro_rapidmapping        5 Get_road_segments_affected_by_fire            FAILED Expecting ',' delimiter: line 1566 column 1 (char 244085)
+[jena] macro_computestatistics   0 Count_CLC_categories                          cold    5666.5 ms rows 12 warm 5681.5 ms
+[jena] macro_computestatistics   1 Count_GeoNames_categories                     cold     287.7 ms rows 8 warm 224.2 ms
+[jena] macro_computestatistics   2 Count_GeoNames_categories_in_ContinuousUrbanFabric cold     229.9 ms rows 1 warm 187.9 ms
+=== geographica on graphdb (2026-12-21T13:46:51+00:00)
+[graphdb] micro_nontopological      1 Boundary_CLC                                  cold   15895.8 ms rows 44834 warm 12040.2 ms
+[graphdb] micro_nontopological      2 Envelope_CLC                                  cold    6465.4 ms rows 44834 warm 6340.4 ms
+[graphdb] micro_nontopological      3 ConvexHull_CLC                                cold    7641.0 ms rows 44834 warm 7592.9 ms
+[graphdb] micro_nontopological      4 Buffer_GeoNames                               cold     941.6 ms rows 21990 warm 641.0 ms
+[graphdb] micro_nontopological      5 Buffer_LGD                                    cold    2246.3 ms rows 12097 warm 1880.4 ms
+[graphdb] micro_nontopological      6 Area_CLC                                      FAILED HTTP 500: Query evaluation error: Unknown function 'http://www.opengis.net/def/function/ge
+[graphdb] micro_selections          7 Equals_LGD_GivenLine                          cold     288.7 ms rows 1 warm 202.8 ms
+[graphdb] micro_selections          8 Equals_GAG_GivenPolygon                       cold     668.5 ms rows 1 warm 622.7 ms
+[graphdb] micro_selections          9 Intersects_LGD_GivenPolygon                   cold     239.8 ms rows 216 warm 197.7 ms
+[graphdb] micro_selections         10 Intersects_CLC_GivenLine                      cold    6085.0 ms rows 20 warm 5932.5 ms
+[graphdb] micro_selections         11 Overlaps_CLC_GivenPolygon                     cold    6212.9 ms rows 132 warm 6269.8 ms
+[graphdb] micro_selections         12 Crosses_LGD_GivenLine                         cold     185.2 ms rows 14 warm 179.3 ms
+[graphdb] micro_selections         13 Within_GeoNames_GivenPolygon                  cold     162.5 ms rows 136 warm 114.5 ms
+[graphdb] micro_selections         14 Within_GeoNames_Point_Buffer                  cold     734.1 ms rows 150 warm 715.3 ms
+[graphdb] micro_selections         15 GeoNames_Point_Distance                       cold     132.0 ms rows 153 warm 133.4 ms
+[graphdb] micro_selections         16 Disjoint_GeoNames_GivenPolygon                cold     217.4 ms rows 21854 warm 245.0 ms
+[graphdb] micro_selections         17 Disjoint_LGD_GivenPolygon                     cold     292.6 ms rows 11881 warm 245.9 ms
+[graphdb] micro_joins              18 Equals_GeoNames_DBPedia                       FAILED HTTP 503: Query interrupted: Query evaluation took too long
+
+[graphdb] micro_joins              19 Intersects_GeoNames_LGD                       FAILED HTTP 503: Query interrupted: Query evaluation took too long
+
+[graphdb] micro_joins              20 Intersects_GeoNames_GAG                       FAILED ("Connection broken: InvalidChunkLength(got length b'', 0 bytes read)", InvalidChunkLength
+[graphdb] micro_joins              21 Intersects_LGD_GAG                            FAILED ("Connection broken: InvalidChunkLength(got length b'', 0 bytes read)", InvalidChunkLength
+[graphdb] micro_joins              22 Within_GeoNames_GAG                           FAILED ("Connection broken: InvalidChunkLength(got length b'', 0 bytes read)", InvalidChunkLength
+[graphdb] micro_joins              23 Within_LGD_GAG                                FAILED ("Connection broken: InvalidChunkLength(got length b'', 0 bytes read)", InvalidChunkLength
+[graphdb] micro_joins              24 Within_CLC_GAG                                FAILED ("Connection broken: InvalidChunkLength(got length b'', 0 bytes read)", InvalidChunkLength
+[graphdb] micro_joins              25 Crosses_LGD_GAG                               FAILED ("Connection broken: InvalidChunkLength(got length b'', 0 bytes read)", InvalidChunkLength
+[graphdb] micro_joins              26 Touches_GAG_GAG                               cold  166325.8 ms rows 1022
+[graphdb] micro_joins              27 Overlaps_GAG_CLC                              FAILED ("Connection broken: InvalidChunkLength(got length b'', 0 bytes read)", InvalidChunkLength
+[graphdb] micro_aggregations       28 Extent_GAG                                    FAILED HTTP 500: Query evaluation error: Unknown function 'http://www.opengis.net/def/function/ge
+[graphdb] micro_aggregations       29 Union_GAG                                     FAILED HTTP 500: Query evaluation error: Unknown function 'http://www.opengis.net/def/function/ge
+[graphdb] macro_reversegeocoding    0 Find_Closest_Populated_Place                  cold     195.5 ms rows 1 warm 110.1 ms
+[graphdb] macro_reversegeocoding    1 Find_Closest_Motorway                         cold     103.0 ms rows 1 warm 96.9 ms
+[graphdb] macro_mapsearch           0 Thematic_Search                               cold       7.8 ms rows 1 warm 10.4 ms
+[graphdb] macro_mapsearch           1 Get_Around_POIs                               cold     186.0 ms rows 13 warm 170.9 ms
+[graphdb] macro_mapsearch           2 Get_Around_Roads                              cold     197.7 ms rows 132 warm 166.5 ms
+[graphdb] macro_rapidmapping        0 Get_CLC_areas                                 cold    8364.5 ms rows 30453 warm 8283.5 ms
+[graphdb] macro_rapidmapping        1 Get_highways                                  cold     130.0 ms rows 4559 warm 99.0 ms
+[graphdb] macro_rapidmapping        2 Get_municipalities                            cold    1111.6 ms rows 248 warm 1060.3 ms
+[graphdb] macro_rapidmapping        3 Get_hotspots                                  cold   16670.1 ms rows 902195 warm 16617.5 ms
+[graphdb] macro_rapidmapping        4 Get_coniferous_forests_in_fire                cold   13512.7 ms rows 50 warm 13424.7 ms
+[graphdb] macro_rapidmapping        5 Get_road_segments_affected_by_fire            FAILED HTTP 503: Query interrupted: Query evaluation took too long
+
+[graphdb] macro_computestatistics   0 Count_CLC_categories                          cold    6156.1 ms rows 12 warm 6118.1 ms
+[graphdb] macro_computestatistics   1 Count_GeoNames_categories                     cold     151.6 ms rows 8 warm 118.0 ms
+[graphdb] macro_computestatistics   2 Count_GeoNames_categories_in_ContinuousUrbanFabric cold     249.7 ms rows 1 warm 244.3 ms

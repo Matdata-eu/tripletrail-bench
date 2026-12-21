@@ -1,0 +1,40 @@
+{"source": "osm_norway.osm.pbf", "triples": 1458045, "bbox": [-9.6846279, 54.3168041, 34.6889114, 81.0280176], "counts": {"track": 13108, "station": 1123, "landuse": 275718, "admin": 390}, "extract_s": 39.9, "data_version": 2, "shared_iris": 0}
+=== postgis on osm_norway (2026-12-21T12:17:28+00:00)
+NOTICE:  database "rinf_osm_norway" does not exist, skipping
+{"engine": "postgis", "dataset": "osm_norway", "load_s": 18.502, "disk_bytes": 883769871, "rows": {"track": 13108, "station": 1123, "landuse": 275718, "admin": 390}, "wall_s": 58.847, "rss_after_start": "462 MiB (sum over backends, shared buffers counted per process)"}
+[postgis] restarted for family 8 osm in 2.3 s
+[postgis] osm_station_admin        ok         cold 120.762 ms  p50 59.802 p95 59.845 (n=3)
+[postgis] osm_track_landuse        ok         cold 770.125 ms  p50 639.451 p95 643.496 (n=3)
+[postgis] osm_track_track_5m       ok         cold 2325.661 ms  p50 2304.945 p95 2311.007 (n=3)
+=== tripletrail on osm_norway (2026-12-21T12:18:51+00:00)
+ds: map tiles up to zoom 5 drawn from facet indexes: 2 of 2 collections ready in 0.1 s
+{"engine": "tripletrail", "dataset": "osm_norway", "load_s": 1.677, "start_s": 1.095, "disk_bytes": 146348190, "disk_by_file": {"LOCK": 0, "dict.idx": 10567552, "TIMELINE": 33, "geoms.bin": 10542992, "gpos.seg": 729056, "spog.seg": 10847136, "namespaces.bin": 216, "generation": 1, "wal.log": 0, "gpso.seg": 729056, "FORMAT": 2, "stats.bin": 7056, "spatialcf43ff532cf9467.idx": 8729080, "gosp.seg": 729056, "RETIRED": 5, "checksums": 339, "compact-keys": 0, "ospg.seg": 4802976, "render-wkt": 0, "CURRENT": 2, "psog.seg": 6253856, "spatial.key": 56, "gspo.seg": 729056, "posg.seg": 4445968, "dict.bin": 87234696}, "load_peak_rss_bytes": 1468968960, "load_peak_anon_bytes": 866283520, "rss_when_answering": "232 MiB (heap 74 MiB)", "memory_when_answering": {"rss_kb": 245364, "anon_kb": 82452, "file_kb": 162912, "counted_bytes": 232, "counted": {"dictionary": 232, "geometries": 0, "mapCaches": 0, "quads": 0, "rangeIndexes": 0, "resultCache": 0, "routingNetworks": 0, "spatialIndex": 0, "stringRanks": 0, "textIndex": 0, "unionCopies": 0, "vectorIndexes": 0}, "mapped_bytes": 150501632}, "memory_after_start": {"rss_kb": 514984, "anon_kb": 346924, "file_kb": 168060, "counted_bytes": 39291070, "counted": {"dictionary": 232, "geometries": 0, "mapCaches": 20772441, "quads": 0, "rangeIndexes": 472, "resultCache": 0, "routingNetworks": 0, "spatialIndex": 8741193, "stringRanks": 7782348, "textIndex": 1994384, "unionCopies": 0, "vectorIndexes": 0}, "mapped_bytes": 150501632}, "load_steps": ["read: 0.5 s, peak RSS 1.5 GB", "  read/look up: 0.0 s busy, peak RSS 1.5 GB", "  read/add terms: 0.4 s busy, peak RSS 1.5 GB", "  read/ids and sorted runs: 0.0 s busy, peak RSS 1.5 GB", "  read/dictionary to disk: 0.0 s busy, peak RSS 1.5 GB", "  read/input: 0.1 s busy, peak RSS 1.5 GB", "  read/parse: 0.3 s busy, peak RSS 1.5 GB", "sort: 0.2 s, peak RSS 1.5 GB", "write: 0.6 s, peak RSS 1.5 GB", "  write/stats.bin: 0.0 s busy, peak RSS 1.5 GB", "  write/gosp.seg: 0.0 s busy, peak RSS 1.5 GB", "  write/gpso.seg: 0.0 s busy, peak RSS 1.5 GB", "  write/namespaces.bin: 0.0 s busy, peak RSS 1.5 GB", "  write/gspo.seg: 0.0 s busy, peak RSS 1.5 GB", "  write/gpos.seg: 0.0 s busy, peak RSS 1.5 GB", "  write/ospg.seg: 0.0 s busy, peak RSS 1.5 GB", "  write/psog.seg: 0.0 s busy, peak RSS 1.5 GB", "  write/posg.seg: 0.0 s busy, peak RSS 1.5 GB", "  write/spog.seg: 0.0 s busy, peak RSS 1.5 GB", "  write/dict.idx: 0.2 s busy, peak RSS 1.5 GB", "  write/dict.bin: 0.6 s busy, peak RSS 1.5 GB"], "wall_s": 3.569, "rss_after_start": "661 MiB (heap 497 MiB)", "triples": 1458045}
+[tripletrail] restarted for family 8 osm in 2.1 s
+[tripletrail] osm_station_admin        ok         cold 74.051 ms  p50 26.285 p95 136.209 (n=3)
+[tripletrail] osm_track_landuse        ok         cold 141.908 ms  p50 164.191 p95 169.07 (n=3)
+[tripletrail] osm_track_track_5m       ok         cold 75.496 ms  p50 51.014 p95 53.053 (n=3)
+=== qlever on osm_norway (2026-12-21T12:19:00+00:00)
+{"engine": "qlever", "dataset": "osm_norway", "load_s": 10.693, "start_s": 0.502, "disk_bytes": 201830996, "wall_s": 11.315, "rss_after_start": "6.203MiB / 61.31GiB", "triples": 1458045}
+[qlever] restarted for family 8 osm in 0.7 s
+[qlever] osm_station_admin        ok         cold 2451.123 ms  p50 2394.24 p95 2455.257 (n=3)
+[qlever] osm_track_landuse        ok         cold 2093.896 ms  p50 2026.376 p95 2062.276 (n=3)
+[qlever] osm_track_track_5m       ok         cold 498.048 ms  p50 475.038 p95 482.635 (n=3)
+=== jena on osm_norway (2026-12-21T12:19:47+00:00)
+{"engine": "jena", "dataset": "osm_norway", "load_s": 14.383, "start_and_spatial_index_s": 30.718, "disk_bytes": 851950222, "wall_s": 45.138, "rss_after_start": "5398 MiB", "triples": 1458045}
+[jena] restarted for family 8 osm in 3.2 s
+[jena] osm_station_admin        ok         cold 5517.729 ms  p50 5218.62 p95 8199.89 (n=3)
+[jena] restarted after a failed run in 4.3 s
+[jena] osm_track_landuse        failed     cold - ms  p50 - p95 - (n=0)  HTTP 503: Query timed out
+
+[jena] osm_track_track_5m       ok         cold 118165.452 ms  p50 100008.687 p95 101526.654 (n=3)
+=== graphdb on osm_norway (2026-12-21T12:41:30+00:00)
+{"engine": "graphdb", "dataset": "osm_norway", "load_s": 20.554, "start_s": 17.112, "spatial_index_s": 38.996, "disk_bytes": 1113816147, "wall_s": 76.787, "rss_after_start": "20.84GiB / 61.31GiB", "triples": 1458045}
+[graphdb] restarted for family 8 osm in 19.7 s
+[graphdb] osm_station_admin        ok         cold 6215.294 ms  p50 4501.539 p95 6767.071 (n=3)
+[graphdb] restarted after a failed run in 18.1 s
+[graphdb] osm_track_landuse        failed     cold - ms  p50 - p95 - (n=0)  HTTP 503: Query interrupted: Query evaluation took too long
+
+[graphdb] restarted after a failed run in 18.5 s
+[graphdb] osm_track_track_5m       failed     cold - ms  p50 - p95 - (n=0)  HTTP 503: Query interrupted: Query evaluation took too long
+
+=== done (2026-12-21T13:04:18+00:00)

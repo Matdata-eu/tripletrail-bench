@@ -1,7 +1,7 @@
 {
  "osm_station_admin/graphdb": {
   "counts": {
-   "match": 4,
+   "match": 6,
    "tie": 0,
    "mismatch": 0,
    "method": 0,
@@ -136,39 +136,39 @@
   "counts": {
    "match": 0,
    "tie": 0,
-   "mismatch": 0,
-   "method": 6,
+   "mismatch": 6,
+   "method": 0,
    "no_reference": 0
   },
   "examples": [
    {
     "index": 0,
-    "verdict": "method",
-    "note": "method: between the reference and the answer on a sphere of the mean radius"
+    "verdict": "mismatch",
+    "note": "[42326.0] vs [42306.0]"
    },
    {
     "index": 1,
-    "verdict": "method",
-    "note": "method: between the reference and the answer on a sphere of the mean radius"
+    "verdict": "mismatch",
+    "note": "[42326.0] vs [42306.0]"
    },
    {
     "index": 2,
-    "verdict": "method",
-    "note": "method: between the reference and the answer on a sphere of the mean radius"
+    "verdict": "mismatch",
+    "note": "[42326.0] vs [42306.0]"
    },
    {
     "index": 3,
-    "verdict": "method",
-    "note": "method: between the reference and the answer on a sphere of the mean radius"
+    "verdict": "mismatch",
+    "note": "[42326.0] vs [42306.0]"
    },
    {
     "index": 4,
-    "verdict": "method",
-    "note": "method: between the reference and the answer on a sphere of the mean radius"
+    "verdict": "mismatch",
+    "note": "[42326.0] vs [42306.0]"
    }
   ],
   "notes": {
-   "method: between the reference and the answer on a sphere of the mean radius": 6
+   "[42326.0] vs [42306.0]": 6
   }
  },
  "osm_track_track_5m/tripletrail": {

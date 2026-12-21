@@ -7,86 +7,86 @@
   {
    "phase": "cold",
    "index": 0,
-   "ms": 330.451,
+   "ms": 498.048,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     42346.0
+     42306.0
     ]
    }
   },
   {
    "phase": "warmup",
    "index": 1,
-   "ms": 319.292,
+   "ms": 496.079,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     42346.0
+     42306.0
     ]
    }
   },
   {
    "phase": "warmup",
    "index": 2,
-   "ms": 320.229,
+   "ms": 474.477,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     42346.0
+     42306.0
     ]
    }
   },
   {
    "phase": "warm",
    "index": 3,
-   "ms": 317.512,
+   "ms": 424.339,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     42346.0
+     42306.0
     ]
    }
   },
   {
    "phase": "warm",
    "index": 4,
-   "ms": 320.295,
+   "ms": 475.038,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     42346.0
+     42306.0
     ]
    }
   },
   {
    "phase": "warm",
    "index": 5,
-   "ms": 316.051,
+   "ms": 482.635,
    "ok": true,
    "rows": 1,
    "result": {
     "values": [
-     42346.0
+     42306.0
     ]
    }
   }
  ],
  "status": "ok",
- "cold_ms": 330.451,
+ "cold_ms": 498.048,
  "warm": {
   "n": 3,
-  "p50_ms": 317.512,
-  "p95_ms": 320.295,
-  "min_ms": 316.051,
-  "max_ms": 320.295,
-  "mean_ms": 317.953
+  "p50_ms": 475.038,
+  "p95_ms": 482.635,
+  "min_ms": 424.339,
+  "max_ms": 482.635,
+  "mean_ms": 460.671
  },
  "dataset": "osm_norway",
- "rss_after": "367.2MiB / 61.31GiB"
+ "rss_after": "296.1MiB / 61.31GiB"
 }

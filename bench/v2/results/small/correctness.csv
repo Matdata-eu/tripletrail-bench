@@ -7,7 +7,7 @@ sel_polygon,graphdb,postgis,33,33,0,0,0,0,0,
 sel_polygon,jena,postgis,33,33,0,0,0,0,0,
 sel_polygon,qlever,postgis,33,33,0,0,0,0,0,
 sel_polygon,tripletrail,postgis,33,33,0,0,0,0,0,
-sel_distance,graphdb,postgis,33,33,0,0,0,0,0,
+sel_distance,graphdb,postgis,33,32,0,0,1,0,0,method: the answer on a sphere
 sel_distance,jena,postgis,33,32,0,0,1,0,0,method: the answer on a sphere
 sel_distance,qlever,postgis,33,32,0,0,1,0,0,method: the answer on a sphere
 sel_distance,tripletrail,postgis,33,33,0,0,0,0,0,
@@ -15,14 +15,14 @@ knn_signals,graphdb,postgis,33,33,0,0,0,0,0,
 knn_signals,jena,postgis,33,33,0,0,0,0,0,
 knn_signals,qlever,postgis,33,33,0,0,0,0,0,
 knn_signals,tripletrail,postgis,33,33,0,0,0,0,0,
-knn_ops,graphdb,postgis,33,33,0,0,0,0,0,
+knn_ops,graphdb,postgis,33,32,0,1,0,0,0,"match: same set, other order; 9/10 in common"
 knn_ops,jena,postgis,33,32,0,1,0,0,0,"match: same set, other order; 9/10 in common"
 knn_ops,qlever,postgis,33,32,0,1,0,0,0,"match: same set, other order; 9/10 in common"
 knn_ops,tripletrail,postgis,33,33,0,0,0,0,0,
 join_signal_ne_20m,graphdb,postgis,0,0,0,0,0,0,0,"failed: HTTP 503: Query interrupted: Query evaluation took too long
 "
 join_signal_ne_20m,jena,postgis,8,0,0,8,0,0,0,"traced: measures from the point of the element nearest in degrees of longitude and latitude, not the nearest in metres (at 60 degrees north a degree of longitude is half a degree of latitude), so it overstates distances: the same method on the generated data gives exactly 24,084, below every earth m"
-join_signal_ne_20m,qlever,postgis,8,8,0,0,0,0,0,
+join_signal_ne_20m,qlever,postgis,8,0,0,0,8,0,0,method: the answer on a sphere of radius 6378137 m (x8)
 join_signal_ne_20m,tripletrail,postgis,8,8,0,0,0,0,0,
 join_op_region,graphdb,postgis,8,8,0,0,0,0,0,
 join_op_region,jena,postgis,8,8,0,0,0,0,0,
