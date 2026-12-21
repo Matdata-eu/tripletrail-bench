@@ -7,11 +7,11 @@ sel_polygon,graphdb,postgis,33,33,0,0,0,0,0,
 sel_polygon,jena,postgis,33,33,0,0,0,0,0,
 sel_polygon,qlever,postgis,33,33,0,0,0,0,0,
 sel_polygon,tripletrail,postgis,33,33,0,0,0,0,0,
-sel_distance,graphdb,postgis,33,33,0,0,0,0,0,
+sel_distance,graphdb,postgis,33,32,0,0,1,0,0,method: the answer on a sphere
 sel_distance,jena,postgis,33,32,0,0,1,0,0,method: the answer on a sphere
 sel_distance,qlever,postgis,33,32,0,0,1,0,0,method: the answer on a sphere
 sel_distance,tripletrail,postgis,33,33,0,0,0,0,0,
-knn_signals,graphdb,postgis,33,33,0,0,0,0,0,
+knn_signals,graphdb,postgis,33,33,0,0,0,0,0,"match: same set, other order"
 knn_signals,jena,postgis,33,33,0,0,0,0,0,"match: same set, other order"
 knn_signals,qlever,postgis,33,33,0,0,0,0,0,"match: same set, other order"
 knn_signals,tripletrail,postgis,33,33,0,0,0,0,0,

@@ -1,0 +1,154 @@
+triples=805538 elements=26304 relations=30864 signals=24000 ops=4176 tracks=1201 regions=9
+=== postgis on small (2026-12-21T10:33:52+00:00)
+NOTICE:  database "rinf_small" does not exist, skipping
+{"engine": "postgis", "dataset": "small", "load_s": 4.35, "parse_and_convert_s": 1.437, "total_s": 5.958, "disk_bytes": 86974991, "rows": {"ne": 26304, "track": 1201, "signal": 24000, "op": 4176, "line": 48, "region": 9, "vertex": 52608, "micro_edges": 57120}, "wall_s": 6.54, "rss_after_start": "270 MiB (sum over backends, shared buffers counted per process)"}
+[postgis] restarted for family 1 selection in 1.5 s
+[postgis] sel_bbox                 ok         cold 30.761 ms  p50 0.633 p95 0.818 (n=30)
+[postgis] sel_polygon              ok         cold 0.777 ms  p50 0.598 p95 0.725 (n=30)
+[postgis] sel_distance             ok         cold 28.005 ms  p50 2.199 p95 3.539 (n=30)
+[postgis] restarted for family 2 knn in 1.3 s
+[postgis] knn_signals              ok         cold 49.102 ms  p50 0.959 p95 1.141 (n=30)
+[postgis] knn_ops                  ok         cold 2.113 ms  p50 1.081 p95 1.28 (n=30)
+[postgis] restarted for family 3 join in 1.3 s
+[postgis] join_signal_ne_20m       ok         cold 248.802 ms  p50 176.237 p95 179.779 (n=5)
+[postgis] join_op_region           ok         cold 5.686 ms  p50 3.337 p95 3.367 (n=5)
+[postgis] restarted for family 4 aggregate in 1.3 s
+[postgis] agg_length_region        ok         cold 360.056 ms  p50 307.335 p95 308.644 (n=5)
+[postgis] agg_total_length         ok         cold 68.857 ms  p50 64.997 p95 71.21 (n=5)
+[postgis] agg_union_buffers        ok         cold 6.178 ms  p50 4.074 p95 6.017 (n=20)
+[postgis] restarted for family 5 linear referencing in 1.2 s
+[postgis] lr_km_to_point           ok         cold 53.978 ms  p50 2.953 p95 3.751 (n=30)
+[postgis] lr_assets_between_km     ok         cold 0.922 ms  p50 0.405 p95 0.448 (n=30)
+[postgis] restarted for family 6 routing in 1.3 s
+[postgis] route_dijkstra           ok         cold 88.58 ms  p50 39.193 p95 44.005 (n=1000)
+[postgis] route_dijkstra_cost      ok         cold 31.677 ms  p50 31.867 p95 36.37 (n=1000)
+[postgis] route_bddijkstra         ok         cold 38.288 ms  p50 39.009 p95 44.52 (n=1000)
+[postgis] route_ch                 n/a        cold - ms  p50 - p95 - (n=0)  pgRouting has no contraction-hierarchy query (pgr_contraction only contracts)
+[postgis] route_constrained        ok         cold 34.756 ms  p50 32.386 p95 36.553 (n=200)
+[postgis] driving_distance_50km    ok         cold 31.342 ms  p50 86.453 p95 116.033 (n=50)
+[postgis] ksp5                     ok         cold 127.249 ms  p50 235.349 p95 642.092 (n=50)
+[postgis] cost_matrix_100          ok         cold 432.822 ms  p50 437.522 p95 462.363 (n=10)
+[postgis] components               ok         cold 45.862 ms  p50 43.796 p95 43.89 (n=5)
+[postgis] restarted for family 7 mixed in 1.3 s
+[postgis] mixed_route_signals      ok         cold 113.733 ms  p50 44.566 p95 51.926 (n=50)
+=== tripletrail on small (2026-12-21T10:36:48+00:00)
+ds: map tiles up to zoom 5 drawn from facet indexes: 3 of 3 collections ready in 0.0 s
+{"engine": "tripletrail", "dataset": "small", "load_s": 0.613, "start_s": 0.568, "disk_bytes": 31780324, "disk_by_file": {"LOCK": 0, "dict.idx": 3967392, "TIMELINE": 33, "geoms.bin": 975432, "gpos.seg": 402816, "spog.seg": 5389016, "namespaces.bin": 202, "generation": 1, "wal.log": 0, "gpso.seg": 402816, "FORMAT": 2, "stats.bin": 18000, "gosp.seg": 402816, "RETIRED": 5, "checksums": 335, "compact-keys": 0, "ospg.seg": 3841168, "render-wkt": 0, "spatialbcaea435624.idx": 1639952, "CURRENT": 2, "psog.seg": 3163496, "spatial.key": 56, "gspo.seg": 402816, "posg.seg": 2939168, "dict.bin": 8234800}, "load_peak_rss_bytes": 531185664, "load_peak_anon_bytes": 155787264, "rss_when_answering": "129 MiB (heap 68 MiB)", "memory_when_answering": {"rss_kb": 130752, "anon_kb": 67476, "file_kb": 63276, "counted_bytes": 11335830, "counted": {"dictionary": 218, "geometries": 0, "mapCaches": 3195679, "quads": 0, "rangeIndexes": 3865440, "resultCache": 0, "routingNetworks": 0, "spatialIndex": 1641317, "stringRanks": 2633176, "textIndex": 0, "unionCopies": 0, "vectorIndexes": 0}, "mapped_bytes": 42867422}, "memory_after_start": {"rss_kb": 179328, "anon_kb": 115796, "file_kb": 63532, "counted_bytes": 16581448, "counted": {"dictionary": 218, "geometries": 0, "mapCaches": 3198186, "quads": 0, "rangeIndexes": 3865440, "resultCache": 0, "routingNetworks": 0, "spatialIndex": 1641317, "stringRanks": 2633176, "textIndex": 5243111, "unionCopies": 0, "vectorIndexes": 0}, "mapped_bytes": 42867422}, "load_steps": ["read: 0.2 s, peak RSS 0.5 GB", "  read/look up: 0.0 s busy, peak RSS 0.5 GB", "  read/add terms: 0.1 s busy, peak RSS 0.5 GB", "  read/ids and sorted runs: 0.0 s busy, peak RSS 0.5 GB", "  read/dictionary to disk: 0.0 s busy, peak RSS 0.5 GB", "  read/input: 0.1 s busy, peak RSS 0.5 GB", "  read/parse: 0.1 s busy, peak RSS 0.5 GB", "sort: 0.1 s, peak RSS 0.5 GB", "write: 0.1 s, peak RSS 0.5 GB", "  write/stats.bin: 0.0 s busy, peak RSS 0.5 GB", "  write/namespaces.bin: 0.0 s busy, peak RSS 0.5 GB", "  write/gpos.seg: 0.0 s busy, peak RSS 0.5 GB", "  write/gosp.seg: 0.0 s busy, peak RSS 0.5 GB", "  write/gspo.seg: 0.0 s busy, peak RSS 0.5 GB", "  write/gpso.seg: 0.0 s busy, peak RSS 0.5 GB", "  write/posg.seg: 0.0 s busy, peak RSS 0.5 GB", "  write/psog.seg: 0.0 s busy, peak RSS 0.5 GB", "  write/ospg.seg: 0.0 s busy, peak RSS 0.5 GB", "  write/spog.seg: 0.0 s busy, peak RSS 0.5 GB", "  write/dict.bin: 0.0 s busy, peak RSS 0.5 GB", "  write/dict.idx: 0.0 s busy, peak RSS 0.5 GB"], "wall_s": 1.464, "rss_after_start": "192 MiB (heap 130 MiB)", "triples": 805538}
+[tripletrail] restarted for family 1 selection in 1.1 s
+[tripletrail] sel_bbox                 ok         cold 22.556 ms  p50 3.069 p95 4.455 (n=30)
+[tripletrail] sel_polygon              ok         cold 3.087 ms  p50 2.574 p95 2.885 (n=30)
+[tripletrail] sel_distance             ok         cold 3.254 ms  p50 2.533 p95 3.134 (n=30)
+[tripletrail] restarted for family 2 knn in 1.1 s
+[tripletrail] knn_signals              ok         cold 9.642 ms  p50 5.205 p95 9.283 (n=30)
+[tripletrail] knn_ops                  ok         cold 14.473 ms  p50 11.058 p95 15.756 (n=30)
+[tripletrail] restarted for family 3 join in 1.1 s
+[tripletrail] join_signal_ne_20m       ok         cold 85.818 ms  p50 66.33 p95 69.706 (n=5)
+[tripletrail] join_op_region           ok         cold 13.293 ms  p50 11.598 p95 12.129 (n=5)
+[tripletrail] restarted for family 4 aggregate in 1.1 s
+[tripletrail] agg_length_region        ok         cold 138.691 ms  p50 94.401 p95 114.452 (n=5)
+[tripletrail] agg_total_length         ok         cold 37.604 ms  p50 31.11 p95 34.333 (n=5)
+[tripletrail] agg_union_buffers        ok         cold 19.902 ms  p50 9.159 p95 11.848 (n=20)
+[tripletrail] restarted for family 5 linear referencing in 1.1 s
+[tripletrail] lr_km_to_point           ok         cold 6.548 ms  p50 5.389 p95 6.468 (n=30)
+[tripletrail] lr_assets_between_km     ok         cold 3.454 ms  p50 2.923 p95 3.248 (n=30)
+[tripletrail] restarted for family 6 routing in 1.1 s
+[tripletrail] setup routing: 7.39 ms
+[tripletrail] route_dijkstra           ok         cold 304.287 ms  p50 7.506 p95 12.021 (n=1000)
+[tripletrail] route_dijkstra_cost      ok         cold 4.998 ms  p50 4.971 p95 8.181 (n=1000)
+[tripletrail] route_bddijkstra         ok         cold 5.798 ms  p50 6.458 p95 12.13 (n=1000)
+[tripletrail] route_ch                 ok         cold 115.639 ms  p50 3.599 p95 5.792 (n=1000)
+[tripletrail] route_constrained        ok         cold 574.024 ms  p50 6.973 p95 10.141 (n=200)
+[tripletrail] driving_distance_50km    ok         cold 3.733 ms  p50 6.81 p95 9.072 (n=50)
+[tripletrail] ksp5                     ok         cold 14.139 ms  p50 18.527 p95 43.236 (n=50)
+[tripletrail] cost_matrix_100          ok         cold 64.647 ms  p50 33.16 p95 35.055 (n=10)
+[tripletrail] components               ok         cold 38.324 ms  p50 19.486 p95 33.619 (n=5)
+[tripletrail] restarted for family 7 mixed in 1.1 s
+[tripletrail] mixed_route_signals      ok         cold 122.457 ms  p50 89.838 p95 99.896 (n=50)
+=== qlever on small (2026-12-21T10:37:41+00:00)
+{"engine": "qlever", "dataset": "small", "load_s": 2.86, "start_s": 0.532, "disk_bytes": 16917046, "wall_s": 16.657, "rss_after_start": "6.09MiB / 61.31GiB", "triples": 805538}
+[qlever] restarted for family 1 selection in 0.8 s
+[qlever] sel_bbox                 ok         cold 39.135 ms  p50 24.237 p95 28.164 (n=30)
+[qlever] sel_polygon              ok         cold 21.385 ms  p50 24.436 p95 27.444 (n=30)
+[qlever] sel_distance             ok         cold 24.673 ms  p50 19.683 p95 22.955 (n=30)
+[qlever] restarted for family 2 knn in 0.9 s
+[qlever] knn_signals              ok         cold 45.042 ms  p50 19.994 p95 30.844 (n=30)
+[qlever] knn_ops                  ok         cold 18.307 ms  p50 17.1 p95 18.848 (n=30)
+[qlever] restarted for family 3 join in 0.8 s
+[qlever] join_signal_ne_20m       ok         cold 311.813 ms  p50 289.081 p95 317.626 (n=5)
+[qlever] join_op_region           ok         cold 100.696 ms  p50 85.185 p95 98.156 (n=5)
+[qlever] restarted for family 4 aggregate in 0.8 s
+[qlever] agg_length_region        n/a        cold - ms  p50 - p95 - (n=0)  geof:intersection is not supported by QLever (HTTP 400 'not supported')
+[qlever] agg_total_length         ok         cold 72.402 ms  p50 43.608 p95 50.011 (n=5)
+[qlever] agg_union_buffers        n/a        cold - ms  p50 - p95 - (n=0)  geof:buffer and geof:aggUnion are not supported by QLever
+[qlever] restarted for family 5 linear referencing in 0.8 s
+[qlever] lr_km_to_point           n/a        cold - ms  p50 - p95 - (n=0)  no linear-referencing functions
+[qlever] lr_assets_between_km     ok         cold 26.444 ms  p50 15.486 p95 17.2 (n=30)
+[qlever] route_dijkstra           n/a        cold - ms  p50 - p95 - (n=0)  no routing
+[qlever] route_dijkstra_cost      n/a        cold - ms  p50 - p95 - (n=0)  no routing
+[qlever] route_bddijkstra         n/a        cold - ms  p50 - p95 - (n=0)  no routing
+[qlever] route_ch                 n/a        cold - ms  p50 - p95 - (n=0)  no routing
+[qlever] route_constrained        n/a        cold - ms  p50 - p95 - (n=0)  no routing
+[qlever] driving_distance_50km    n/a        cold - ms  p50 - p95 - (n=0)  no routing
+[qlever] ksp5                     n/a        cold - ms  p50 - p95 - (n=0)  no routing
+[qlever] cost_matrix_100          n/a        cold - ms  p50 - p95 - (n=0)  no routing
+[qlever] components               n/a        cold - ms  p50 - p95 - (n=0)  no routing
+[qlever] mixed_route_signals      n/a        cold - ms  p50 - p95 - (n=0)  no routing
+=== jena on small (2026-12-21T10:38:22+00:00)
+{"engine": "jena", "dataset": "small", "load_s": 6.184, "start_and_spatial_index_s": 5.275, "disk_bytes": 332869271, "wall_s": 11.492, "rss_after_start": "1598 MiB", "triples": 805538}
+[jena] restarted for family 1 selection in 3.2 s
+[jena] sel_bbox                 ok         cold 134.446 ms  p50 17.218 p95 29.892 (n=30)
+[jena] sel_polygon              ok         cold 114.708 ms  p50 22.11 p95 44.56 (n=30)
+[jena] sel_distance             ok         cold 43.678 ms  p50 18.437 p95 30.933 (n=30)
+[jena] restarted for family 2 knn in 3.2 s
+[jena] knn_signals              ok         cold 1377.69 ms  p50 188.964 p95 323.596 (n=30)
+[jena] knn_ops                  ok         cold 150.541 ms  p50 54.255 p95 63.208 (n=30)
+[jena] restarted for family 3 join in 3.2 s
+[jena] join_signal_ne_20m       ok         cold 11314.735 ms  p50 9435.801 p95 11384.282 (n=5)
+[jena] join_op_region           ok         cold 543.06 ms  p50 259.772 p95 270.126 (n=5)
+[jena] agg_length_region        n/a        cold - ms  p50 - p95 - (n=0)  geof:metricLength / metricArea / aggUnion are not implemented by jena-geosparql 6.2 (they return no value; geof:intersection works)
+[jena] agg_total_length         n/a        cold - ms  p50 - p95 - (n=0)  geof:metricLength / metricArea / aggUnion are not implemented by jena-geosparql 6.2 (they return no value; geof:intersection works)
+[jena] agg_union_buffers        n/a        cold - ms  p50 - p95 - (n=0)  geof:metricLength / metricArea / aggUnion are not implemented by jena-geosparql 6.2 (they return no value; geof:intersection works)
+[jena] restarted for family 5 linear referencing in 4.3 s
+[jena] lr_km_to_point           n/a        cold - ms  p50 - p95 - (n=0)  no linear-referencing functions
+[jena] lr_assets_between_km     ok         cold 145.548 ms  p50 22.387 p95 28.419 (n=30)
+[jena] route_dijkstra           n/a        cold - ms  p50 - p95 - (n=0)  no routing
+[jena] route_dijkstra_cost      n/a        cold - ms  p50 - p95 - (n=0)  no routing
+[jena] route_bddijkstra         n/a        cold - ms  p50 - p95 - (n=0)  no routing
+[jena] route_ch                 n/a        cold - ms  p50 - p95 - (n=0)  no routing
+[jena] route_constrained        n/a        cold - ms  p50 - p95 - (n=0)  no routing
+[jena] driving_distance_50km    n/a        cold - ms  p50 - p95 - (n=0)  no routing
+[jena] ksp5                     n/a        cold - ms  p50 - p95 - (n=0)  no routing
+[jena] cost_matrix_100          n/a        cold - ms  p50 - p95 - (n=0)  no routing
+[jena] components               n/a        cold - ms  p50 - p95 - (n=0)  no routing
+[jena] mixed_route_signals      n/a        cold - ms  p50 - p95 - (n=0)  no routing
+=== graphdb on small (2026-12-21T10:40:22+00:00)
+{"engine": "graphdb", "dataset": "small", "load_s": 14.081, "start_s": 16.636, "spatial_index_s": 2.973, "disk_bytes": 204899970, "wall_s": 46.481, "rss_after_start": "5.014GiB / 61.31GiB", "triples": 805538}
+[graphdb] restarted for family 1 selection in 17.3 s
+[graphdb] sel_bbox                 ok         cold 193.771 ms  p50 49.751 p95 72.774 (n=30)
+[graphdb] sel_polygon              ok         cold 44.463 ms  p50 33.484 p95 38.953 (n=30)
+[graphdb] sel_distance             ok         cold 336.853 ms  p50 248.775 p95 303.07 (n=30)
+[graphdb] restarted for family 2 knn in 17.0 s
+[graphdb] knn_signals              ok         cold 700.356 ms  p50 441.603 p95 875.471 (n=30)
+[graphdb] knn_ops                  ok         cold 71.198 ms  p50 61.175 p95 81.948 (n=30)
+[graphdb] restarted for family 3 join in 18.0 s
+[graphdb] restarted after a failed run in 18.5 s
+[graphdb] join_signal_ne_20m       failed     cold - ms  p50 - p95 - (n=0)  HTTP 503: Query interrupted: Query evaluation took too long
+
+[graphdb] join_op_region           ok         cold 586.311 ms  p50 362.549 p95 386.058 (n=5)
+[graphdb] agg_length_region        n/a        cold - ms  p50 - p95 - (n=0)  geof:metricLength / metricArea / aggUnion (GeoSPARQL 1.1) are unknown to GraphDB 10.8 (HTTP 500 'Unknown function')
+[graphdb] agg_total_length         n/a        cold - ms  p50 - p95 - (n=0)  geof:metricLength / metricArea / aggUnion (GeoSPARQL 1.1) are unknown to GraphDB 10.8 (HTTP 500 'Unknown function')
+[graphdb] agg_union_buffers        n/a        cold - ms  p50 - p95 - (n=0)  geof:metricLength / metricArea / aggUnion (GeoSPARQL 1.1) are unknown to GraphDB 10.8 (HTTP 500 'Unknown function')
+[graphdb] restarted for family 5 linear referencing in 17.1 s
+[graphdb] lr_km_to_point           n/a        cold - ms  p50 - p95 - (n=0)  no linear-referencing functions
+[graphdb] lr_assets_between_km     ok         cold 103.865 ms  p50 16.296 p95 23.863 (n=30)
+[graphdb] route_dijkstra           n/a        cold - ms  p50 - p95 - (n=0)  no routing
+[graphdb] route_dijkstra_cost      n/a        cold - ms  p50 - p95 - (n=0)  no routing
+[graphdb] route_bddijkstra         n/a        cold - ms  p50 - p95 - (n=0)  no routing
+[graphdb] route_ch                 n/a        cold - ms  p50 - p95 - (n=0)  no routing
+[graphdb] route_constrained        n/a        cold - ms  p50 - p95 - (n=0)  no routing
+[graphdb] driving_distance_50km    n/a        cold - ms  p50 - p95 - (n=0)  no routing
+[graphdb] ksp5                     n/a        cold - ms  p50 - p95 - (n=0)  no routing
+[graphdb] cost_matrix_100          n/a        cold - ms  p50 - p95 - (n=0)  no routing
+[graphdb] components               n/a        cold - ms  p50 - p95 - (n=0)  no routing
+[graphdb] mixed_route_signals      n/a        cold - ms  p50 - p95 - (n=0)  no routing
+=== done (2026-12-21T10:48:21+00:00)
