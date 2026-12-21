@@ -89,14 +89,22 @@
  },
  "sel_distance/graphdb": {
   "counts": {
-   "match": 33,
+   "match": 32,
    "tie": 0,
    "mismatch": 0,
-   "method": 0,
+   "method": 1,
    "no_reference": 0
   },
-  "examples": [],
-  "notes": {}
+  "examples": [
+   {
+    "index": 12,
+    "verdict": "method",
+    "note": "method: the answer on a sphere"
+   }
+  ],
+  "notes": {
+   "method: the answer on a sphere": 1
+  }
  },
  "sel_distance/jena": {
   "counts": {
@@ -193,14 +201,23 @@
  },
  "knn_ops/graphdb": {
   "counts": {
-   "match": 33,
+   "match": 32,
    "tie": 0,
-   "mismatch": 0,
+   "mismatch": 1,
    "method": 0,
    "no_reference": 0
   },
-  "examples": [],
-  "notes": {}
+  "examples": [
+   {
+    "index": 32,
+    "verdict": "mismatch",
+    "note": "9/10 in common"
+   }
+  ],
+  "notes": {
+   "match: same set, other order": 1,
+   "9/10 in common": 1
+  }
  },
  "knn_ops/jena": {
   "counts": {
@@ -294,14 +311,42 @@
  },
  "join_signal_ne_20m/qlever": {
   "counts": {
-   "match": 8,
+   "match": 0,
    "tie": 0,
    "mismatch": 0,
-   "method": 0,
+   "method": 8,
    "no_reference": 0
   },
-  "examples": [],
-  "notes": {}
+  "examples": [
+   {
+    "index": 0,
+    "verdict": "method",
+    "note": "method: the answer on a sphere of radius 6378137 m"
+   },
+   {
+    "index": 1,
+    "verdict": "method",
+    "note": "method: the answer on a sphere of radius 6378137 m"
+   },
+   {
+    "index": 2,
+    "verdict": "method",
+    "note": "method: the answer on a sphere of radius 6378137 m"
+   },
+   {
+    "index": 3,
+    "verdict": "method",
+    "note": "method: the answer on a sphere of radius 6378137 m"
+   },
+   {
+    "index": 4,
+    "verdict": "method",
+    "note": "method: the answer on a sphere of radius 6378137 m"
+   }
+  ],
+  "notes": {
+   "method: the answer on a sphere of radius 6378137 m": 8
+  }
  },
  "join_signal_ne_20m/tripletrail": {
   "counts": {
