@@ -121,6 +121,22 @@
    "seconds": 6066,
    "finished": "2026-12-21T14:45:26+00:00",
    "log": "50779849862-geographica-all.log"
+  },
+  {
+   "suite": "bsbm",
+   "dataset": "2785",
+   "engines": [
+    "tripletrail",
+    "oxigraph",
+    "qlever",
+    "jena",
+    "graphdb",
+    "maplib"
+   ],
+   "status": "ok",
+   "seconds": 822,
+   "finished": "2026-12-21T14:59:10+00:00",
+   "log": "50779849862-bsbm-2785.log"
   }
  ],
  "workflow_run": "https://github.com/Matdata-eu/tripletrail-bench/actions/runs/50779849862"
