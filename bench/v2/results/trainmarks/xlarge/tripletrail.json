@@ -6,36 +6,36 @@
  "queries": {
   "q1_count": {
    "runs": [
-    3.406,
-    2.404,
-    1.249,
-    0.988,
-    0.971,
-    0.892,
-    0.865
+    5.879,
+    2.726,
+    2.37,
+    2.361,
+    2.366,
+    2.233,
+    2.533
    ],
    "rows": 1,
    "first_row": [
     "9995000"
    ],
    "status": "ok",
-   "cold_ms": 3.406,
+   "cold_ms": 5.879,
    "warm": {
     "n": 5,
-    "median_ms": 0.971,
-    "min_ms": 0.865,
-    "max_ms": 1.249
+    "median_ms": 2.366,
+    "min_ms": 2.233,
+    "max_ms": 2.533
    }
   },
   "q2_customer_orders": {
    "runs": [
-    76.28,
-    73.868,
-    77.915,
-    70.872,
-    78.711,
-    79.68,
-    72.353
+    139.746,
+    117.527,
+    97.15,
+    89.437,
+    74.113,
+    83.251,
+    86.389
    ],
    "rows": 20,
    "first_row": [
@@ -44,23 +44,23 @@
     "13698872.59"
    ],
    "status": "ok",
-   "cold_ms": 76.28,
+   "cold_ms": 139.746,
    "warm": {
     "n": 5,
-    "median_ms": 77.915,
-    "min_ms": 70.872,
-    "max_ms": 79.68
+    "median_ms": 86.389,
+    "min_ms": 74.113,
+    "max_ms": 97.15
    }
   },
   "q3_join_3_entities": {
    "runs": [
-    973.878,
-    4.233,
-    2.541,
-    2.85,
-    2.697,
-    2.698,
-    3.813
+    3.533,
+    3.885,
+    3.155,
+    3.125,
+    2.757,
+    2.684,
+    2.458
    ],
    "rows": 50,
    "first_row": [
@@ -70,23 +70,23 @@
     "completed"
    ],
    "status": "ok",
-   "cold_ms": 973.878,
+   "cold_ms": 3.533,
    "warm": {
     "n": 5,
-    "median_ms": 2.698,
-    "min_ms": 2.541,
-    "max_ms": 3.813
+    "median_ms": 2.757,
+    "min_ms": 2.458,
+    "max_ms": 3.155
    }
   },
   "q4_optional_aggregation": {
    "runs": [
-    132.47,
-    123.46,
-    121.563,
-    126.586,
-    121.177,
-    125.012,
-    135.87
+    176.979,
+    196.443,
+    192.051,
+    199.177,
+    198.33,
+    195.453,
+    206.15
    ],
    "rows": 50,
    "first_row": [
@@ -96,89 +96,89 @@
     "28110"
    ],
    "status": "ok",
-   "cold_ms": 132.47,
+   "cold_ms": 176.979,
    "warm": {
     "n": 5,
-    "median_ms": 125.012,
-    "min_ms": 121.177,
-    "max_ms": 135.87
+    "median_ms": 198.33,
+    "min_ms": 192.051,
+    "max_ms": 206.15
    }
   },
   "q5_construct": {
    "runs": [
-    448.496,
-    452.085,
-    423.767,
-    427.545,
-    455.043,
-    447.909,
-    445.691
+    593.279,
+    593.257,
+    632.806,
+    657.276,
+    648.494,
+    619.188,
+    597.833
    ],
    "rows": 439240,
    "first_row": [
     "<http://benchmark.example/C000011> <http://benchmark.example/country> <http://benchmark.example/Norway> ."
    ],
    "status": "ok",
-   "cold_ms": 448.496,
+   "cold_ms": 593.279,
    "warm": {
     "n": 5,
-    "median_ms": 445.691,
-    "min_ms": 423.767,
-    "max_ms": 455.043
+    "median_ms": 632.806,
+    "min_ms": 597.833,
+    "max_ms": 657.276
    }
   },
   "q6_delete_insert": {
    "status": "ok",
-   "ms": 110.13
+   "ms": 133.333
   }
  },
  "load": {
   "engine": "tripletrail",
   "dataset": "trainmarks-xlarge",
-  "load_s": 2.211,
-  "start_s": 0.534,
+  "load_s": 2.787,
+  "start_s": 0.563,
   "disk_bytes": 274652426,
   "disk_by_file": {
-   "dict.idx": 17467672,
    "LOCK": 0,
+   "dict.idx": 17467672,
    "TIMELINE": 33,
-   "namespaces.bin": 91,
-   "spog.seg": 88282552,
-   "gpos.seg": 4997536,
    "geoms.bin": 64,
+   "gpos.seg": 4997536,
+   "spog.seg": 88282552,
+   "namespaces.bin": 91,
    "generation": 1,
-   "gpso.seg": 4997536,
    "wal.log": 0,
+   "gpso.seg": 4997536,
    "FORMAT": 2,
    "stats.bin": 12240,
    "gosp.seg": 4997536,
    "RETIRED": 5,
-   "ospg.seg": 40309872,
-   "compact-keys": 0,
    "checksums": 340,
+   "compact-keys": 0,
+   "ospg.seg": 40309872,
    "render-wkt": 0,
-   "spatialc6a41a39088a8b.idx": 128,
    "CURRENT": 2,
    "psog.seg": 41384816,
+   "spatiala1cd574785cbcc0.idx": 128,
    "spatial.key": 56,
-   "dict.bin": 30240360,
    "gspo.seg": 4997536,
-   "posg.seg": 36964048
+   "posg.seg": 36964048,
+   "dict.bin": 30240360
   },
-  "load_peak_rss_bytes": 1203974144,
-  "load_peak_anon_bytes": 1148477440,
-  "rss_when_answering": "355 MiB (heap 67 MiB)",
+  "load_peak_rss_bytes": 1205489664,
+  "load_peak_anon_bytes": 1135415296,
+  "rss_when_answering": "405 MiB (heap 116 MiB)",
   "memory_when_answering": {
-   "rss_kb": 364588,
-   "anon_kb": 68328,
-   "file_kb": 296260,
-   "counted_bytes": 14276783,
+   "rss_kb": 486116,
+   "anon_kb": 189240,
+   "file_kb": 296876,
+   "counted_bytes": 15858191,
    "counted": {
     "dictionary": 91,
     "geometries": 0,
     "mapCaches": 0,
     "quads": 0,
-    "rangeIndexes": 0,
+    "rangeIndexes": 1581408,
     "resultCache": 0,
     "routingNetworks": 0,
     "spatialIndex": 0,
@@ -190,16 +190,16 @@
    "mapped_bytes": 461590136
   },
   "memory_after_start": {
-   "rss_kb": 364660,
-   "anon_kb": 68400,
-   "file_kb": 296260,
-   "counted_bytes": 14276783,
+   "rss_kb": 551276,
+   "anon_kb": 251584,
+   "file_kb": 299692,
+   "counted_bytes": 75146943,
    "counted": {
     "dictionary": 91,
     "geometries": 0,
     "mapCaches": 0,
     "quads": 0,
-    "rangeIndexes": 0,
+    "rangeIndexes": 60870160,
     "resultCache": 0,
     "routingNetworks": 0,
     "spatialIndex": 0,
@@ -211,27 +211,27 @@
    "mapped_bytes": 461590136
   },
   "load_steps": [
-   "read: 1.2 s, peak RSS 1.2 GB",
+   "read: 1.4 s, peak RSS 1.2 GB",
    "  read/look up: 0.0 s busy, peak RSS 1.2 GB",
-   "  read/add terms: 0.9 s busy, peak RSS 1.2 GB",
-   "  read/ids and sorted runs: 0.1 s busy, peak RSS 1.2 GB",
+   "  read/add terms: 1.0 s busy, peak RSS 1.2 GB",
+   "  read/ids and sorted runs: 0.2 s busy, peak RSS 1.2 GB",
    "  read/dictionary to disk: 0.0 s busy, peak RSS 1.2 GB",
    "  read/input: 0.2 s busy, peak RSS 1.2 GB",
-   "  read/parse: 1.1 s busy, peak RSS 1.2 GB",
-   "sort: 0.7 s, peak RSS 1.2 GB",
-   "write: 0.1 s, peak RSS 1.2 GB",
+   "  read/parse: 1.3 s busy, peak RSS 1.2 GB",
+   "sort: 0.8 s, peak RSS 1.2 GB",
+   "write: 0.3 s, peak RSS 1.2 GB",
    "  write/namespaces.bin: 0.0 s busy, peak RSS 1.2 GB",
    "  write/stats.bin: 0.0 s busy, peak RSS 1.2 GB",
-   "  write/gpso.seg: 0.0 s busy, peak RSS 1.2 GB",
    "  write/gspo.seg: 0.0 s busy, peak RSS 1.2 GB",
-   "  write/gosp.seg: 0.0 s busy, peak RSS 1.2 GB",
+   "  write/gpso.seg: 0.0 s busy, peak RSS 1.2 GB",
    "  write/gpos.seg: 0.0 s busy, peak RSS 1.2 GB",
-   "  write/ospg.seg: 0.1 s busy, peak RSS 1.2 GB",
+   "  write/gosp.seg: 0.0 s busy, peak RSS 1.2 GB",
    "  write/posg.seg: 0.1 s busy, peak RSS 1.2 GB",
-   "  write/psog.seg: 0.1 s busy, peak RSS 1.2 GB",
-   "  write/dict.bin: 0.1 s busy, peak RSS 1.2 GB",
-   "  write/dict.idx: 0.1 s busy, peak RSS 1.2 GB",
-   "  write/spog.seg: 0.1 s busy, peak RSS 1.2 GB"
+   "  write/dict.bin: 0.2 s busy, peak RSS 1.2 GB",
+   "  write/dict.idx: 0.2 s busy, peak RSS 1.2 GB",
+   "  write/ospg.seg: 0.3 s busy, peak RSS 1.2 GB",
+   "  write/psog.seg: 0.3 s busy, peak RSS 1.2 GB",
+   "  write/spog.seg: 0.3 s busy, peak RSS 1.2 GB"
   ]
  }
 }
