@@ -89,14 +89,22 @@
  },
  "sel_distance/graphdb": {
   "counts": {
-   "match": 33,
+   "match": 32,
    "tie": 0,
    "mismatch": 0,
-   "method": 0,
+   "method": 1,
    "no_reference": 0
   },
-  "examples": [],
-  "notes": {}
+  "examples": [
+   {
+    "index": 2,
+    "verdict": "method",
+    "note": "method: the answer on a sphere"
+   }
+  ],
+  "notes": {
+   "method: the answer on a sphere": 1
+  }
  },
  "sel_distance/jena": {
   "counts": {
@@ -156,7 +164,9 @@
    "no_reference": 0
   },
   "examples": [],
-  "notes": {}
+  "notes": {
+   "match: same set, other order": 1
+  }
  },
  "knn_signals/jena": {
   "counts": {
