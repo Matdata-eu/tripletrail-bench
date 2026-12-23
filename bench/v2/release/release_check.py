@@ -50,6 +50,7 @@ import os
 import random
 import re
 import shutil
+import socket
 import statistics
 import subprocess
 import sys
@@ -70,7 +71,9 @@ OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 class Server:
     def __init__(self, binary, store, extra=()):
         self.log = open(os.path.join(os.path.dirname(store), "serve.log"), "a+")
-        port = random.randrange(20000, 40000)
+        with socket.socket() as s:  # a free port, chosen by the system
+            s.bind(("127.0.0.1", 0))
+            port = s.getsockname()[1]
         self.base = f"http://127.0.0.1:{port}"
         started = time.perf_counter()
         self.proc = subprocess.Popen(
