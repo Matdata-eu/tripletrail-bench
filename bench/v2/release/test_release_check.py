@@ -7,11 +7,11 @@ import os
 import tempfile
 import unittest
 
-from release_check import answer, report, turns
+from release_check import answer, ends_ordered, report, turns
 
 
-def rows(build, ms, peak=100, answers=("200 a",)):
-    return [{"suite": "s", "case": c, "build": build, "start": i, "first": 0, "ms": m, "peak": peak, "answers": list(answers)}
+def rows(build, ms, peak=100, answers=("200 a",), suite="s"):
+    return [{"suite": suite, "case": c, "build": build, "start": i, "first": 0, "ms": m, "peak": peak, "answers": list(answers)}
             for c, all_ms in ms.items() for i, m in enumerate(all_ms)]
 
 
@@ -35,8 +35,25 @@ class Report(unittest.TestCase):
         self.assertEqual(got, {"a": "memory, ANSWERS"})
 
     def test_timeout_is_no_wrong_answer(self):
-        got = self.table(rows("old", {"a": [120000]}, answers=("503 timeout",)) + rows("new", {"a": [10]}))
+        got = self.table(rows("old", {"a": [120000]}, answers=("503 The operation took longer than its timeout",)) + rows("new", {"a": [10]}))
         self.assertEqual(got, {"a": "old timed out"})
+
+    def test_a_failure_in_both_builds_is_flagged(self):
+        for suite, bad, good, flag in (
+            ("s", "400 bad query", "200 a", "failed (400 bad query)"),
+            ("clients", "412 errors, 0 wrong x", "0 errors, 0 wrong ", "412 errors, 0 wrong x"),
+            ("clients", "0 errors, 3 wrong ", "0 errors, 0 wrong ", "0 errors, 3 wrong"),
+            ("bsbm", "2 timeouts, rows ['1']", "0 timeouts, rows ['1']", "2 timeouts"),
+            ("load", "1", "0", "load failed (1)"),
+        ):
+            both = [self.table(rows("old", {"a": [10]}, answers=(x,), suite=suite) + rows("new", {"a": [10]}, answers=(x,), suite=suite))["a"] for x in (bad, good)]
+            self.assertEqual(both, [f"old {flag}, new {flag}", ""])
+
+    def test_one_round_is_compared_with_the_first(self):
+        old, new = rows("old", {"a": [50]}), rows("new", {"a": [5]})
+        old[0].update(rounds=1, first=50)
+        new[0].update(rounds=3, first=49)
+        self.assertEqual(self.table(new + old), {"a": ""})
 
 
 class Runs(unittest.TestCase):
@@ -47,6 +64,9 @@ class Runs(unittest.TestCase):
     def test_answers_without_order_and_versions(self):
         self.assertEqual(answer(200, b"a\nb\n"), answer(200, b"b\na\n"))
         self.assertNotEqual(answer(200, b"a\nb\n"), answer(200, b"a\nc\n"))
+        self.assertNotEqual(answer(200, b"a\nb\n", True), answer(200, b"b\na\n", True))
+        self.assertTrue(ends_ordered("SELECT ?a { ?a ?b ?c } order by ?a LIMIT 3"))
+        self.assertFalse(ends_ordered("SELECT ?a { { SELECT ?a { ?a ?b ?c } ORDER BY ?a LIMIT 3 } }"))
         self.assertEqual(answer(200, b'{"n": 1, "dataVersion": 1}'), answer(200, b'{"n": 1, "dataVersion": 2}'))
 
 

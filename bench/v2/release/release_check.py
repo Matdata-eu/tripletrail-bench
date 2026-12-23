@@ -10,7 +10,10 @@ memory and answers of queries, map requests, writes and many clients at once.
       of the builds turned around on every other start
   release_check.py report --work DIR
       the table: median time and peak memory per case and build. `slower` / `memory` flag what
-      is more than 10 % (and --floor ms / 64 MB) worse, `ANSWERS` a different answer
+      is more than 10 % (and --floor ms / 64 MB) worse, `slower?` when the starts of both builds
+      overlap, `ANSWERS` a different answer. A case that failed is named, also when both failed.
+      The time is that of the warm rounds. The results file also has the `first` round (for
+      `clients` the p99, for `load` the MB of the store)
 
 Suites and the file in DIR/data each reads:
   sparqloscope  bsbm.nt        the committed Sparqloscope queries for BSBM
@@ -29,7 +32,8 @@ of a store with that data, oltp.nq from `oltp gen`. With three starts per build 
 takes about two hours on 4 cores; measure what it flags again with --only, --starts and a
 --results file of its own, and look for the commit with `git bisect`. The clients of a faster
 build write more in the same time, so a read workload after a write workload reads other data:
-measure a flagged one alone.
+measure a flagged one alone. The same holds for `memory`: a case starts with what the process
+kept from the cases before it.
 
 The result cache is off (--result-cache-mb 0) and every map request of a case asks for another
 tile or box, so nothing is answered from a cache of answers. Memory is the peak of RssAnon,
@@ -136,13 +140,15 @@ class Server:
         self.log.close()
 
 
-def answer(status, body):
-    """The answer without the order of its lines, and what a different one is shown as."""
+def answer(status, body, ordered=False):
+    """The answer in short, without the order of its lines unless it is `ordered`."""
     if status != 200 and status != 204:
         return f"{status} {body[:200].decode(errors='replace')}"
     if body[:1] == b"{":
         body = json.dumps(scrub(json.loads(body)), sort_keys=True).encode()
-    lines = sorted(body.split(b"\n"))
+    lines = body.split(b"\n")
+    if not ordered:
+        lines.sort()
     digest = hashlib.sha256(b"\n".join(lines)).hexdigest()[:16]
     return f"{status} {len(lines)} lines {digest}"
 
@@ -157,8 +163,8 @@ def scrub(v):
 class Case:
     """Requests timed together: `rounds` lists of calls. One round is a warm-up."""
 
-    def __init__(self, name, rounds, budget=8.0):
-        self.name, self.rounds, self.budget = name, rounds, budget
+    def __init__(self, name, rounds, budget=8.0, ordered=False):
+        self.name, self.rounds, self.budget, self.ordered = name, rounds, budget, ordered
 
     def run(self, server):
         server.peak = server.rss()
@@ -169,17 +175,37 @@ class Case:
                 t = time.perf_counter()
                 status, body = call(server)
                 took += time.perf_counter() - t
-                answers.append(answer(status, body))
+                answers.append(answer(status, body, self.ordered))
             times.append(took * 1e3)
             spent = time.perf_counter() - began
             if spent > self.budget and (i >= 2 or spent > 5 * self.budget):
                 break
-        return {"case": self.name, "first": times[0], "ms": statistics.median(times[1:] or times),
+        return {"case": self.name, "first": times[0], "rounds": len(times), "ms": statistics.median(times[1:] or times),
                 "peak": round(server.peak), "answers": answers}
 
 
+def ends_ordered(q):
+    """Whether the query's own answer has an order: an ORDER BY outside every group."""
+    return "ORDER BY" in q.rsplit("}", 1)[-1].upper()
+
+
+def failed(row):
+    """What went wrong in a case, whatever the other build did; empty when nothing did."""
+    a = row["answers"]
+    if row["suite"] == "load":
+        return "" if a == ["0"] else f"load failed ({a[0]})"
+    if row["suite"] == "clients":
+        return "" if a[:1] == ["0 errors, 0 wrong "] or not a else a[0].strip()
+    if row["suite"] == "bsbm":
+        return "" if not a or a[0].startswith("0 timeouts") else a[0].split(",")[0]
+    bad = [x for x in a if x[:4] not in ("200 ", "204 ")]
+    if not bad:
+        return ""
+    return "timed out" if all(x.startswith("503") and "timeout" in x for x in bad) else f"failed ({bad[0][:60].strip()})"
+
+
 def queries(pairs, reps=7):
-    return [Case(name, [[lambda s, q=q: s.query(q)]] * reps) for name, q in pairs]
+    return [Case(name, [[lambda s, q=q: s.query(q)]] * reps, ordered=ends_ordered(q)) for name, q in pairs]
 
 
 # ---- suites -------------------------------------------------------------------------------
@@ -458,19 +484,23 @@ def report(a):
     for (suite, case), by in rows.items():
         if old not in by or new not in by:
             continue
-        t = [statistics.median(r["ms"] for r in by[b]) for b in (old, new)]
+        # A build that had time for one round only has a cold time: then the other's is too.
+        time_of = "first" if any(r.get("rounds", 2) == 1 for b in (old, new) for r in by[b]) else "ms"
+        t = [statistics.median(r[time_of] for r in by[b]) for b in (old, new)]
         m = [statistics.median(r["peak"] for r in by[b]) for b in (old, new)]
         flags = []
         if t[1] > t[0] * 1.1 and t[1] - t[0] > a.floor:
-            low = min(r["ms"] for r in by[new]) > max(r["ms"] for r in by[old])
+            low = min(r[time_of] for r in by[new]) > max(r[time_of] for r in by[old])
             flags.append("slower" if low else "slower?")
         if m[1] > m[0] * 1.1 and m[1] - m[0] > 64:
             flags.append("memory")
+        if suite == "load" and statistics.median(r["first"] for r in by[new]) > 1.1 * statistics.median(r["first"] for r in by[old]):
+            flags.append("larger store")
         # Fewer rounds may fit the budget in one build: only the rounds both have are compared.
         seen = [r["answers"] for b in (old, new) for r in by[b]]
-        late = [all(x.startswith("503") for r in by[b] for x in r["answers"][:1]) for b in (old, new)]
-        if any(late) and seen[0]:
-            flags.append(" and ".join(b for b, x in zip((old, new), late) if x) + " timed out")
+        wrong = [next((f for f in map(failed, by[b]) if f), "") for b in (old, new)]
+        if any(wrong):  # also when both do: nothing was compared then
+            flags += [f"{b} {w}" for b, w in zip((old, new), wrong) if w]
         elif any(len(set(x)) > 1 for x in zip(*seen)):
             flags.append("ANSWERS")
         if a.flagged and not flags:
