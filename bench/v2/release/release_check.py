@@ -25,11 +25,17 @@ Suites and the file in DIR/data each reads:
   graphs        poly.nq        COPY, MOVE, ADD and DROP of a graph of a million polygons, and big
                                updates (made here)
   clients       oltp.nq        `oltp` (../suites/oltp) from 1 to 64 clients; --oltp PATH
+  shapes        poly.nq        measures, buffers, overlays and unions of many small geometries and
+                               of a few with thousands of vertices
+  long          bsbm.nt        long query texts, large sorts, groups and joins, full-text search,
+                               answers in several formats, SHACL validation
+  routing       grid.nq        pgRouting functions on a street grid of 90,000 crossings (made here)
+  imports       grid.nq        uploads in several formats, large updates (made here)
 
 bsbm.nt and td_data come from bsbmtools' generator (`-pc 100000 -s nt -fn DIR/data/bsbm -dir
 DIR/data/td_data`: 35M triples), rinf.nq from ../suites/data/fetch_rinf.py or `tripletrail dump`
 of a store with that data, oltp.nq from `oltp gen`. With three starts per build the whole run
-takes about two hours on 4 cores; measure what it flags again with --only, --starts and a
+takes about three hours on 4 cores; measure what it flags again with --only, --starts and a
 --results file of its own, and look for the commit with `git bisect`. The clients of a faster
 build write more in the same time, so a read workload after a write workload reads other data:
 measure a flagged one alone. The same holds for `memory`: a case starts with what the process
@@ -201,7 +207,7 @@ def failed(row):
         return "" if a[:1] == ["0 errors, 0 wrong "] or not a else a[0].strip()
     if row["suite"] == "bsbm":
         return "" if not a or a[0].startswith("0 timeouts") else a[0].split(",")[0]
-    bad = [x for x in a if x[:4] not in ("200 ", "204 ")]
+    bad = [x for x in a if x[:4] not in ("200 ", "201 ", "204 ")]
     if not bad:
         return ""
     return "timed out" if all(x.startswith("503") and "timeout" in x for x in bad) else f"failed ({bad[0][:60].strip()})"
@@ -372,6 +378,171 @@ def clients(a):
     return [Load(f"{w}-{n}", (w, n)) for w in ("point", "hop", "insert", "edit", "gsp", "read90", "rw50") for n in (1, 8, 64)]
 
 
+def wavy(n, x, y, size, waves=40, closed=False):
+    """A line of `n` vertices, or a ring, that goes up and down: no two parts of it cross."""
+    pts = []
+    for i in range(n):
+        t = i / (n if closed else n - 1)
+        if closed:
+            r = size * (1 + 0.2 * math.sin(waves * 2 * math.pi * t))
+            pts.append((x + r * math.cos(2 * math.pi * t), y + r * math.sin(2 * math.pi * t)))
+        else:
+            pts.append((x + size * t, y + size * 0.05 * math.sin(waves * 2 * math.pi * t)))
+    text = ", ".join(f"{a:.6f} {b:.6f}" for a, b in (pts + pts[:1] if closed else pts))
+    return f'"{"POLYGON((" if closed else "LINESTRING("}{text}{"))" if closed else ")"}"^^geo:wktLiteral'
+
+
+def shapes(_):
+    some = "GRAPH <http://e/g> { ?s <http://e/n> 5 ; geo:asWKT ?w } "  # 1,000 polygons
+    more = "GRAPH <http://e/g> { ?s a <http://e/C1> ; geo:asWKT ?w } "  # 50,000 polygons
+    total = lambda what, of=more: f"SELECT (SUM(?m) AS ?n) WHERE {{ {of} BIND({what} AS ?m) }}"  # noqa: E731
+    size = lambda what, of=more: f"SELECT (SUM(STRLEN(STR(?m))) AS ?n) WHERE {{ {of} BIND({what} AS ?m) }}"  # noqa: E731
+    line, line2 = wavy(20_000, 5, 50, 1.0, 400), wavy(20_000, 5.01, 50.001, 1.0, 390)
+    ring, ring2 = wavy(20_000, 5, 50, 0.5, 200, True), wavy(20_000, 5.1, 50.05, 0.5, 210, True)
+    ask = lambda a, b="": f"SELECT ?r WHERE {{ BIND({a} AS ?a) {'BIND(' + b + ' AS ?b)' if b else ''} "  # noqa: E731
+    pairs = [
+        ("area", total("geof:area(?w, uom:squareMetre)")),
+        ("perimeter", total("geof:perimeter(?w, uom:metre)")),
+        ("distance", total(f'geof:distance(?w, "POINT(5 50)"^^geo:wktLiteral, uom:metre)')),
+        ("envelope", size("geof:envelope(?w)")),
+        ("centroid", size("geof:centroid(?w)")),
+        ("convex-hull", size("geof:convexHull(?w)")),
+        ("transform", size("geof:transform(?w, <http://www.opengis.net/def/crs/EPSG/0/3035>)")),
+        ("geojson", size("geof:asGeoJSON(?w)")),
+        ("buffer-metre", total("geof:area(geof:buffer(?w, 100, uom:metre), uom:squareMetre)", some)),
+        ("buffer-degree", total("geof:area(geof:buffer(?w, 0.01, uom:degree), uom:squareMetre)", some)),
+        ("overlay-box", total(f"geof:area(geof:intersection(?w, {box(10, 50, 5)}), uom:squareMetre)")),
+        ("overlay-ring", total(f"geof:area(geof:difference(?w, {wavy(2000, 5, 50, 0.5, 40, True)}), uom:squareMetre)", some)),
+        ("relate-ring", f"SELECT (COUNT(*) AS ?n) WHERE {{ {more} FILTER(geof:sfIntersects(?w, {ring})) }}"),
+        ("agg-union-1000", f"SELECT (geof:area(geof:aggUnion(?w), uom:squareMetre) AS ?n) WHERE {{ {some} }}"),
+        ("agg-union-50000", f"SELECT (geof:area(geof:aggUnion(?w), uom:squareMetre) AS ?n) WHERE {{ {more} }}"),
+        ("agg-hull", f"SELECT (geof:aggConvexHull(?w) AS ?n) WHERE {{ {more} }}"),
+        ("long-line-buffer", ask(line) + "BIND(geof:area(geof:buffer(?a, 200, uom:metre), uom:squareMetre) AS ?r) }"),
+        ("long-line-crossing", ask(line, line2) + "BIND(geof:sfIntersects(?a, ?b) AS ?r) }"),
+        ("long-line-distance", ask(wavy(2000, 5, 50, 1.0), wavy(2000, 5, 51, 1.0)) + "BIND(geof:distance(?a, ?b, uom:metre) AS ?r) }"),
+        ("long-ring-union", ask(ring, ring2) + "BIND(geof:area(geof:union(?a, ?b), uom:squareMetre) AS ?r) }"),
+        ("long-ring-difference", ask(ring, ring2) + "BIND(geof:area(geof:difference(?a, ?b), uom:squareMetre) AS ?r) }"),
+        ("long-ring-buffer", ask(ring) + "BIND(geof:area(geof:buffer(?a, 200, uom:metre), uom:squareMetre) AS ?r) }"),
+        ("long-ring-inside", ask(ring) + "BIND(geof:buffer(?a, -200, uom:metre) AS ?b) BIND(geof:area(?b, uom:squareMetre) AS ?r) }"),
+        ("long-ring-relate", ask(ring, ring2) + "BIND(geof:sfOverlaps(?a, ?b) AS ?r) }"),
+        ("long-ring-hull", ask(ring) + "BIND(geof:area(geof:convexHull(?a), uom:squareMetre) AS ?r) }"),
+    ]
+    return queries([(k, GEO + q) for k, q in pairs], reps=5)
+
+
+V = "http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/"
+SHAPES = f"""@prefix sh: <http://www.w3.org/ns/shacl#> . @prefix v: <{V}> . @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> . @prefix e: <http://e/> .
+"""
+PRODUCT = SHAPES + """e:P a sh:NodeShape ; sh:targetClass v:Product ;
+  sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 3 ] ,
+    [ sh:path v:producer ; sh:minCount 1 ; sh:class v:Producer ] , [ sh:path v:productFeature ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ,
+    [ sh:path v:productPropertyNumeric1 ; sh:minInclusive 1 ; sh:maxInclusive 1999 ; sh:datatype xsd:integer ] ,
+    [ sh:path v:productPropertyTextual1 ; sh:pattern "^[a-z]" ] ."""
+OFFER = SHAPES + """e:O a sh:NodeShape ; sh:targetClass v:Offer ;
+  sh:property [ sh:path v:deliveryDays ; sh:maxInclusive 6 ; sh:minCount 1 ] , [ sh:path v:validFrom ; sh:lessThan v:validTo ; sh:minCount 1 ] ,
+    [ sh:path v:vendor ; sh:minCount 1 ; sh:maxCount 1 ] ."""
+RULE = SHAPES + f"""e:S a sh:NodeShape ; sh:targetClass v:Product ; sh:sparql [ sh:select
+  "SELECT $this WHERE {{ $this <{V}productPropertyNumeric1> ?a ; <{V}productPropertyNumeric2> ?b FILTER(?a > ?b + 1900) }}" ] ."""
+
+
+def long(_):
+    p = f"PREFIX v: <{V}> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> PREFIX tt: <http://w3id.org/tripletrail/fn#> "
+    inst = "http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/instances/"
+    feature = [f"<{inst}ProductFeature{i}>" for i in range(1, 20_001)]
+    n = "SELECT (COUNT(*) AS ?n) WHERE { "
+    chain = "".join(f"OPTIONAL {{ ?p v:productPropertyNumeric{i} ?n{i} }} OPTIONAL {{ ?p v:productPropertyTextual{i} ?t{i} }} " for i in range(1, 6))
+    pairs = [
+        ("union-500", n + " UNION ".join(f"{{ ?p v:productFeature {f} }}" for f in feature[:500]) + " }"),
+        ("values-20000", n + "VALUES ?f { " + " ".join(feature) + " } ?p v:productFeature ?f }"),
+        ("in-5000", n + "?p v:productFeature ?f FILTER(?f IN (" + ", ".join(feature[:5000]) + ")) }"),
+        ("or-500", n + "?p v:productPropertyNumeric1 ?x FILTER(" + " || ".join(f"?x = {i}" for i in range(500)) + ") }"),
+        ("optional-10", "SELECT * WHERE { ?p a v:Product . " + chain + "}"),
+        ("sort-all", "SELECT ?o ?x WHERE { ?o v:price ?x } ORDER BY ?x ?o LIMIT 100000"),
+        ("sort-top", "SELECT ?o ?x WHERE { ?o v:price ?x } ORDER BY DESC(?x) ?o LIMIT 10"),
+        ("group-large", "SELECT (COUNT(*) AS ?k) WHERE { SELECT ?p (AVG(?d) AS ?a) (COUNT(?o) AS ?c) WHERE { ?o v:product ?p ; v:deliveryDays ?d } GROUP BY ?p }"),
+        ("distinct-large", "SELECT (COUNT(*) AS ?k) WHERE { SELECT DISTINCT ?v ?d ?p WHERE { ?o v:vendor ?v ; v:deliveryDays ?d ; v:product ?p } }"),
+        ("text-functions", n + "?p v:productPropertyTextual1 ?t FILTER(STRLEN(REPLACE(UCASE(?t), 'A', 'bb')) > 90) }"),
+        ("path-star", n + "?p a ?t . ?t rdfs:subClassOf+ <" + inst + "ProductType1> }"),
+        ("search-word", 'SELECT ?s ?l WHERE { ?s tt:search ("gene*" ?score ?l 100) }'),
+        ("search-words", 'SELECT ?s ?l WHERE { ?s tt:search ("+gene* +hon*" ?score ?l 100) }'),
+    ]
+    cases = queries([(k, p + q) for k, q in pairs], reps=5)
+    some = f"{p} CONSTRUCT {{ ?p ?q ?o }} WHERE {{ {{ SELECT ?p WHERE {{ ?p a v:Product }} ORDER BY ?p LIMIT 5000 }} ?p ?q ?o }}"
+    for name, mime in (("turtle", "text/turtle"), ("rdfxml", "application/rdf+xml"), ("nt", "application/n-triples")):
+        cases.append(Case(f"construct-{name}", [[lambda s, m=mime: s.request("POST", "/ds/query", some.encode(), {"Content-Type": "application/sparql-query", "Accept": m})]] * 5))
+    for name, mime in (("json", "application/sparql-results+json"), ("xml", "application/sparql-results+xml"), ("csv", "text/csv")):
+        q = f"{p} SELECT ?o ?x ?d WHERE {{ ?o v:price ?x ; v:deliveryDays ?d }} LIMIT 300000"
+        cases.append(Case(f"select-{name}", [[lambda s, m=mime, q=q: s.request("POST", "/ds/query", q.encode(), {"Content-Type": "application/sparql-query", "Accept": m})]] * 5))
+    for name, body in (("products", PRODUCT), ("offers", OFFER), ("sparql", RULE)):
+        cases.append(Case(f"validate-{name}", [[lambda s, b=body: counted(s.request("POST", "/ds/shacl", b.encode(), {"Content-Type": "text/turtle", "Accept": "application/n-triples"}))]] * 3, 20))
+    return cases
+
+
+def counted(reply):
+    """A validation report by its number of results: its blank nodes have other labels each time."""
+    status, body = reply
+    return status, body if status != 200 else str(body.count(b"#resultPath>") + body.count(b"#sourceConstraintComponent>")).encode()
+
+
+def routing(_):
+    node = lambda x, y: f"<http://e/v{x}_{y}>"  # noqa: E731
+    edges = "{ SELECT ?id ?source ?target ?cost ?reverse_cost WHERE { ?id <http://e/from> ?source ; <http://e/to> ?target ; <http://e/len> ?cost BIND(?cost AS ?reverse_cost) } }"
+    ways = "{ SELECT ?id ?source ?target ?cost WHERE { ?id <http://e/from> ?source ; <http://e/to> ?target ; <http://e/len> ?cost } }"
+    call = lambda out, f, args, e=edges: f"PREFIX pgr: <http://w3id.org/tripletrail/pgr#> SELECT {out} WHERE {{ SERVICE <http://w3id.org/tripletrail/pgr> {{ [] pgr:function pgr:{f} ; {args} . {e} }} }}"  # noqa: E731
+    cost = "(SUM(?c) AS ?n) (COUNT(*) AS ?k)"
+    at = lambda name, spots: " ; ".join(f"pgr:{name} {node(*v)}" for v in spots)  # noqa: E731
+    spots = [(i * 37 % 300, i * 91 % 300) for i in range(40)]
+    a, b = at("start_vid", [(0, 0)]), at("end_vid", [(299, 299)])
+    pairs = [
+        ("dijkstra", call(cost, "pgr_dijkstra", f"{a} ; {b} ; pgr:cost ?c")),
+        ("dijkstra-directed", call(cost, "pgr_dijkstra", f"{a} ; {b} ; pgr:cost ?c", ways)),
+        ("cost-40x40", call(cost, "pgr_dijkstraCost", f"{at('start_vid', spots)} ; {at('end_vid', spots)} ; pgr:agg_cost ?c")),
+        ("bidirectional", call(cost, "pgr_bdDijkstra", f"{a} ; {b} ; pgr:cost ?c")),
+        ("driving-distance", call(cost, "pgr_drivingDistance", f"{at('start_vid', [(150, 150)])} ; pgr:distance 8000 ; pgr:agg_cost ?c")),
+        ("k-shortest", call(cost, "pgr_KSP", f"{at('start_vid', [(100, 100)])} ; {at('end_vid', [(130, 130)])} ; pgr:K 10 ; pgr:cost ?c")),
+        ("components", call("(COUNT(DISTINCT ?c) AS ?n)", "pgr_connectedComponents", "pgr:component ?c")),
+        ("bridges", call("(COUNT(*) AS ?n)", "pgr_bridges", "pgr:edge ?c")),
+        ("spanning-tree", call(cost, "pgr_kruskal", "pgr:cost ?c")),
+    ]
+    cases = queries(pairs)
+    route = pairs[0][1]
+    # A write to the network, then a route: the network is read again.
+    cases.append(Case("after-a-write", [[lambda s, i=i: s.update(f"INSERT DATA {{ <http://e/x{i}> <http://e/from> {node(0, 0)} ; <http://e/to> <http://e/y{i}> ; <http://e/len> 1 }}"),
+                                         lambda s: s.query(route)] for i in range(6)]))
+    return cases
+
+
+def imports(_):
+    rnd = random.Random(11)
+    n = 60_000  # subjects of 5 triples
+    rows = [(i, rnd.randrange(1000), rnd.uniform(-10, 30), rnd.uniform(36, 68)) for i in range(n)]
+    wkt = "http://www.opengis.net/ont/geosparql#"
+    ttl = f"@prefix e: <http://i/> . @prefix geo: <{wkt}> .\n" + "".join(
+        f'e:s{i} a e:C{v % 9} ; e:name "Name {i}" ; e:v {v} ; e:next e:s{(i * 7) % n} ; geo:asWKT "POINT({x:.5f} {y:.5f})"^^geo:wktLiteral .\n' for i, v, x, y in rows)
+    nt = "".join(f'<http://i/s{i}> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://i/C{v % 9}> .\n<http://i/s{i}> <http://i/name> "Name {i}" .\n'
+                 f'<http://i/s{i}> <http://i/v> "{v}"^^<http://www.w3.org/2001/XMLSchema#integer> .\n<http://i/s{i}> <http://i/next> <http://i/s{(i * 7) % n}> .\n'
+                 f'<http://i/s{i}> <{wkt}asWKT> "POINT({x:.5f} {y:.5f})"^^<{wkt}wktLiteral> .\n' for i, v, x, y in rows)
+    doc = json.dumps({"@context": {"@vocab": "http://i/", "geo": wkt, "next": {"@type": "@id"}, "at": {"@id": "geo:asWKT", "@type": "geo:wktLiteral"}},
+                      "@graph": [{"@id": f"http://i/s{i}", "@type": f"C{v % 9}", "name": f"Name {i}", "v": v, "next": f"http://i/s{(i * 7) % n}", "at": f"POINT({x:.5f} {y:.5f})"} for i, v, x, y in rows]})
+    xml = (f'<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:e="http://i/" xmlns:geo="{wkt}">' + "".join(
+        f'<e:C{v % 9} rdf:about="http://i/s{i}"><e:name>Name {i}</e:name><e:v rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">{v}</e:v><e:next rdf:resource="http://i/s{(i * 7) % n}"/>'
+        f'<geo:asWKT rdf:datatype="{wkt}wktLiteral">POINT({x:.5f} {y:.5f})</geo:asWKT></e:C{v % 9}>' for i, v, x, y in rows) + "</rdf:RDF>")
+    put = lambda body, mime: [[lambda s: s.request("PUT", "/ds/data?graph=http://e/up", body, {"Content-Type": mime})]] * 4  # noqa: E731
+    count = lambda s: s.query("SELECT (COUNT(*) AS ?n) WHERE { GRAPH <http://e/up> { ?s ?p ?o } }")  # noqa: E731
+    cases = []
+    for name, body, mime in (("turtle", ttl, "text/turtle"), ("nt", nt, "application/n-triples"), ("jsonld", doc, "application/ld+json"), ("rdfxml", xml, "application/rdf+xml")):
+        cases += [Case(f"put-{name}", put(body.encode(), mime), 60), Case(f"put-{name}/check", [[count]])]
+    head = "".join(nt.splitlines(True)[:100_000])
+    insert = f"INSERT DATA {{ GRAPH <http://e/ins> {{ {head} }} }}"
+    delete = f"DELETE DATA {{ GRAPH <http://e/ins> {{ {head} }} }}"
+    cases.append(Case("insert-data-100000", [[lambda s: s.update(insert)], [lambda s: s.update(delete + ' ; ' + insert)]] * 2, 60))
+    many = " ; ".join(f"INSERT DATA {{ GRAPH <http://e/m> {{ <http://i/m{i}> <http://i/v> {i} }} }}" for i in range(2000))
+    cases.append(Case("update-of-2000", [[lambda s: s.update(many)]] * 4, 60))
+    cases.append(Case("get-graph", [[lambda s: s.request("GET", "/ds/data?graph=http://e/up", headers={"Accept": "application/n-triples"})]] * 5))
+    return cases
+
+
 #              data file, writes to its store, extra arguments, cases
 ALL = {
     "sparqloscope": ("bsbm.nt", False, [], sparqloscope),
@@ -381,12 +552,26 @@ ALL = {
     "squares": ("squares.nq", False, [], squares),
     "graphs": ("poly.nq", True, [], graphs),
     "clients": ("oltp.nq", True, [], clients),
+    "shapes": ("poly.nq", False, [], shapes),
+    "long": ("bsbm.nt", False, [], long),
+    "routing": ("grid.nq", True, [], routing),
+    "imports": ("grid.nq", True, [], imports),
 }
 
 
 def make(path):
-    """The two generated files."""
+    """The generated files."""
     rnd = random.Random(7)
+    if path.endswith("grid.nq"):
+        with open(path + ".part", "w") as out:
+            for x in range(300):
+                for y in range(300):
+                    for a, b in ((x + 1, y), (x, y + 1)):
+                        if a < 300 and b < 300:
+                            e = f"<http://e/e{x}_{y}_{a}_{b}>"
+                            out.write(f"{e} <http://e/from> <http://e/v{x}_{y}> .\n{e} <http://e/to> <http://e/v{a}_{b}> .\n"
+                                      f'{e} <http://e/len> "{rnd.uniform(80, 200):.1f}"^^<http://www.w3.org/2001/XMLSchema#double> .\n')
+        return os.rename(path + ".part", path)
     n, size = (1_000_000, None) if path.endswith("poly.nq") else (20_000, 0.5)
     with open(path + ".part", "w") as out:
         for i in range(n):
@@ -424,7 +609,7 @@ def write(a, row):
 def load(a):
     for data in dict.fromkeys(ALL[s][0] for s in a.suite):
         path = os.path.join(a.work, "data", data)
-        if not os.path.exists(path) and data in ("poly.nq", "squares.nq"):
+        if not os.path.exists(path) and data in ("poly.nq", "squares.nq", "grid.nq"):
             make(path)
         for start, build, binary in turns(a):
             store = store_of(a, build, data)
